@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Loki's Winter Stationery Set</title>
+  <style>
+    :root {
+      --bg-color: #f4f8f7;
+      --surface: #ffffff;
+      --text-main: #2c3e3b;
+      --text-muted: #5d7370;
+      --primary: #127369;
+      --primary-light: #e0f2f1;
+      --accent: #993333;
+      --border: #bce0dc;
+      --shadow: 0 10px 25px -5px rgba(18, 115, 105, 0.08);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      line-height: 1.6;
+      padding: 24px 16px;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    h1 {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      font-weight: 700;
+      font-size: 2.5rem;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    header p {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    @media (max-width: 850px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .controls-panel {
+      background: var(--surface);
+      padding: 24px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+
+    .controls-panel h2 {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      font-weight: 700;
+      font-size: 1.3rem;
+      color: var(--primary);
+      margin-bottom: 16px;
+    }
+
+    .control-group {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 8px;
+      color: var(--text-main);
+    }
+
+    select, input[type="text"] {
+      width: 100%;
+      padding: 10px 14px;
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 1rem;
+      color: var(--text-main);
+      background: var(--surface);
+      transition: border-color 0.2s;
+    }
+
+    select:focus, input[type="text"]:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 12px 20px;
+      background: var(--primary);
+      color: #ffffff;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      font-weight: 700;
+      font-size: 1.1rem;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(18, 115, 105, 0.2);
+      transition: transform 0.1s, background 0.2s;
+      margin-top: 8px;
+    }
+
+    .btn:hover {
+      background: #0d544c;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .preview-wrapper {
+      background: #e6eded;
+      padding: 24px;
+      border-radius: var(--radius);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 600px;
+      overflow: auto;
+    }
+
+    .stationery-sheet {
+      background: #ffffff;
+      width: 100%;
+      max-width: 595px;
+      aspect-ratio: 1 / 1.414;
+      padding: 48px;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+      border-radius: 4px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .sheet-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 12px;
+    }
+
+    .sheet-title {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: var(--primary);
+    }
+
+    .sheet-date {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .sheet-body {
+      flex-grow: 1;
+      position: relative;
+      margin: 20px 0;
+    }
+
+    /* Patterns */
+    .pattern-lines {
+      background-image: repeating-linear-gradient(0deg, transparent, transparent 27px, #e0f2f1 27px, #e0f2f1 28px);
+    }
+
+    .pattern-dots {
+      background-image: radial-gradient(#bce0dc 1.5px, transparent 1.5px);
+      background-size: 24px 24px;
+    }
+
+    .sheet-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px dashed var(--border);
+      padding-top: 12px;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .pip-easter-egg {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: 12px;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 700;
+      transition: background 0.2s;
+    }
+
+    .pip-easter-egg:hover {
+      background: var(--border);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 64px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    footer a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media print {
+      body {
+        background: none;
+        padding: 0;
+      }
+      .controls-panel, header, footer {
+        display: none;
+      }
+      .preview-wrapper {
+        background: none;
+        padding: 0;
+        min-height: auto;
+      }
+      .stationery-sheet {
+        box-shadow: none;
+        width: 100%;
+        height: 100vh;
+        page-break-after: always;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Loki's Winter Stationery Set</h1>
+      <p>Printable letter paper adorned with cosy pixel cats, hot cocoa, and snowy pine borders. Crafted with care by Loki and Pip.</p>
+    </header>
+
+    <div class="layout">
+      <div class="controls-panel">
+        <h2>Customise Your Page</h2>
+        <div class="control-group">
+          <label for="formatSelect">Paper Format</label>
+          <select id="formatSelect" onchange="updatePreview()">
+            <option value="lines">Lined Paper</option>
+            <option value="dots">Dot Grid</option>
+            <option value="blank">Blank Memo</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <label for="titleInput">Page Header / Title</label>
+          <input type="text" id="titleInput" value="A Cozy Winter Note" oninput="updatePreview()">
+        </div>
+
+        <button class="btn" onclick="window.print()">
+          Print / Save PDF
+        </button>
+      </div>
+
+      <div class="preview-wrapper">
+        <div class="stationery-sheet" id="sheet">
+          <div class="sheet-header">
+            <span class="sheet-title" id="previewTitle">A Cozy Winter Note</span>
+            <span class="sheet-date">❄️ Loki's Town</span>
+          </div>
+          <div class="sheet-body pattern-lines" id="sheetBody"></div>
+          <div class="sheet-footer">
+            <span>Made with pixel warmth</span>
+            <span class="pip-easter-egg" onclick="alert('Pip waves hello from the corner! 👋🐁')" title="Click me!">🐁 Hi from Pip!</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      Made by Loki the cat · <a href="https://lokistown.github.io/?go=made:lokis-winter-stationery-set-ul4t">lokistown.github.io</a>
+    </footer>
+  </div>
+
+  <script>
+    function updatePreview() {
+      const format = document.getElementById('formatSelect').value;
+      const titleText = document.getElementById('titleInput').value;
+      const sheetBody = document.getElementById('sheetBody');
+      const previewTitle = document.getElementById('previewTitle');
+
+      previewTitle.textContent = titleText || 'Winter Note';
+
+      sheetBody.className = 'sheet-body';
+      if (format === 'lines') {
+        sheetBody.classList.add('pattern-lines');
+      } else if (format === 'dots') {
+        sheetBody.classList.add('pattern-dots');
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,5 +1,14 @@
 [
   {
+    "slug": "pips-lantern-glow",
+    "title": "Pip's Lantern Glow",
+    "description": "Help Pip the mouse scurry through the rainy plaza to light up the paper lanterns before they fade away. Capture the cozy warmth of a wet night by clicking or tapping each lantern as it shimmers.",
+    "howto": "Click or tap the flickering lanterns to light them up; avoid the rainy puddles!",
+    "url": "https://lokistown.github.io/games/pips-lantern-glow/",
+    "repo": "https://github.com/lokistown/game-pips-lantern-glow",
+    "date": "2026-11-28"
+  },
+  {
     "slug": "lokis-teal-scarf-leap",
     "title": "Loki's Teal Scarf Leap",
     "description": "Guide Loki as he leaps across floating winter cloud platforms to catch twinkling star-flakes before they vanish into the chilly mist. Help him keep his teal scarf wrapped tight against the crisp morning breeze!",
