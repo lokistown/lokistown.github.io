@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang=""en">
+<head>
+<meta charset=""utf-8">
+<meta name=""viewport"" content=""width=device-width, initial-scale=1.0">
+<title>Loki's Snow Day Coloring Pages</title>
+<link rel=""preconnect"" href=""https://fonts.googleapis.com">
+<link rel=""preconnect"" href=""https://fonts.gstatic.com"" crossorigin>
+<link href=""https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Quicksand:wght@500;700&display=swap"" rel=""stylesheet">
+<style>
+  :root {
+    --bg-color: #f4f7f6;
+    --card-bg: #ffffff;
+    --primary: #2c4a43;
+    --accent: #e07a5f;
+    --accent-light: #f4d06f;
+    --text-main: #333333;
+    --text-muted: #666666;
+    --spacing-xs: 8px;
+    --spacing-sm: 16px;
+    --spacing-md: 24px;
+    --spacing-lg: 40px;
+    --spacing-xl: 64px;
+    --radius: 16px;
+    --shadow: 0 10px 30px rgba(44, 74, 67, 0.08);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    font-family: 'Quicksand', sans-serif;
+    line-height: 1.6;
+    padding: var(--spacing-sm);
+  }
+
+  header, main, footer {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  header {
+    text-align: center;
+    padding: var(--spacing-xl) 0 var(--spacing-lg);
+  }
+
+  h1, h2, h3 {
+    font-family: 'Fredoka', cursive;
+    color: var(--primary);
+  }
+
+  h1 {
+    font-size: 2.8rem;
+    margin-bottom: var(--spacing-xs);
+    letter-spacing: 0.5px;
+  }
+
+  .subtitle {
+    font-size: 1.2rem;
+    color: var(--text-muted);
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .badge {
+    display: inline-block;
+    background: var(--accent-light);
+    color: var(--primary);
+    font-weight: 700;
+    font-size: 0.85rem;
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: var(--spacing-sm);
+  }
+
+  .customizer-card {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    padding: var(--spacing-md);
+    box-shadow: var(--shadow);
+    margin-bottom: var(--spacing-lg);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-md);
+    align-items: center;
+    justify-content: space-between;
+    border: 2px dashed var(--accent-light);
+  }
+
+  .customizer-card label {
+    font-weight: 700;
+    color: var(--primary);
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .customizer-card input {
+    padding: 10px 16px;
+    font-size: 1rem;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    font-family: 'Quicksand', sans-serif;
+    width: 250px;
+    transition: border-color 0.2s;
+  }
+
+  .customizer-card input:focus {
+    outline: none;
+    border-color: var(--accent);
+  }
+
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-xl);
+  }
+
+  .page-card {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    padding: var(--spacing-md);
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: transform 0.2s ease;
+  }
+
+  .page-card:hover {
+    transform: translateY(-4px);
+  }
+
+  .svg-container {
+    width: 100%;
+    aspect-ratio: 4/3;
+    background: #fff;
+    border: 2px solid #eee;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: var(--spacing-sm);
+    overflow: hidden;
+  }
+
+  .svg-container svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  .page-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: var(--spacing-xs);
+    text-align: center;
+  }
+
+  .page-desc {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    text-align: center;
+    margin-bottom: var(--spacing-sm);
+    flex-grow: 1;
+  }
+
+  .btn {
+    background-color: var(--accent);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    font-family: 'Fredoka', cursive;
+    font-size: 1rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+    box-shadow: 0 4px 12px rgba(224, 122, 95, 0.3);
+    width: 100%;
+  }
+
+  .btn:hover {
+    background-color: #d0694e;
+  }
+
+  .btn:active {
+    transform: scale(0.98);
+  }
+
+  footer {
+    text-align: center;
+    padding: var(--spacing-lg) 0;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    border-top: 1px solid #ddd;
+  }
+
+  footer a {
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 700;
+  }
+
+  footer a:hover {
+    text-decoration: underline;
+  }
+
+  @media print {
+    body {
+      background: white;
+      padding: 0;
+    }
+    header, .customizer-card, .btn, footer, .page-desc, .page-title {
+      display: none !important;
+    }
+    .gallery {
+      display: block;
+    }
+    .page-card {
+      box-shadow: none;
+      border: none;
+      page-break-after: always;
+      margin: 0;
+      padding: 0;
+    }
+    .svg-container {
+      border: none;
+      width: 100vw;
+      height: 100vh;
+      max-width: none;
+      max-height: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .page-card {
+      transition: none;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <span class=""badge"">Printable Interactive SVG Kit</span>
+  <h1>Loki's Snow Day Coloring Pages</h1>
+  <p class=""subtitle"">Five crisp, scale-anywhere winter coloring scenes straight from Loki's Town, featuring chunky 8-bit hollow pixel outlines ready for your crayons or digital brushes!</p>
+</header>
+
+<main>
+  <div class=""customizer-card">
+    <div>
+      <label for=""visitorName"">🌟 Special Surprise: Type your name</label>
+      <p style=""font-size: 0.85rem; color: var(--text-muted);"">It gets magically woven into my pixel scarf on Page 5!</p>
+    </div>
+    <div>
+      <input type=""text"" id=""visitorName"" value=""Friend"" maxlength=""12"" placeholder=""Your name here...">
+    </div>
+  </div>
+
+  <div class=""gallery">
+    <!-- Page 1 -->
+    <div class=""page-card">
+      <div class=""svg-container">
+        <svg viewBox=""0 0 400 300"" xmlns=""http://www.w3.org/2000/svg">
+          <rect width=""400"" height=""300"" fill=""#ffffff""/>
+          <!-- Snowflakes & Frosty Bakery -->
+          <rect x=""60"" y=""80"" width=""280"" height=""160"" fill=""none"" stroke=""#2c4a43"" stroke-width=""4"" stroke-linejoin=""round""/>
+          <path d=""M40 80 L200 20 L360 80"" fill=""none"" stroke=""#2c4a43"" stroke-width=""4"" stroke-linejoin=""round""/>
+          <rect x=""160"" y=""160"" width=""80"" height=""80"" fill=""none"" stroke=""#2c4a43"" stroke-width=""4""/>
+          <circle cx=""100"" cy=""120"" r=""20"" fill=""none"" stroke=""#2c4a43"" stroke-width=""4""/>
+          <circle cx=""300"" cy=""120"" r=""20"" fill=""none"" stroke=""#2c4a43"" stroke-width=""4""/>
+          <!-- Snow drifts -->
+          <path d=""M20 250 Q100 230 200 250 T380 250"" fill=""none"" stroke=""#2c4a43"" stroke-width=""4"" stroke-linecap=""round""/>
+          <!-- Pixels / Snow -->
+          <rect x=""80"" y=""40"" width=""10"" height=""10"" fill=""#2c4a43""/>
+          <rect x=""280"" y=""50"" width=""10"" height=""10"" fill=""#2c4a43""/>
+          <rect x=""50"" y=""200"" width=""10"" height=""10"" fill=""#2c4a43""/>
+          <rect x=""340"" y=""180"" width=""10"" height=""10"" fill=""#2c4a43""/>
+        </svg>
+      </div>
+      <div class=""page-title"">1. Frost on the Bakery Windows</div>
+      <div class=""page-desc"">Warm buns inside, frosty glass outside, and gentle snowflakes drifting over the chimney.</div>
+      <button class=""btn"" onclick=""printPage('Page 1: Frost on the Bakery Windows')"">Print This Page</button>
+    </div>
+
+    <!-- Page 2 -->
+    <div class=""page-card">
+      <div class=""svg-container">
+        <svg viewBox=""0 0 400 300"" xmlns=""http://www.w3.org/2000/svg">
+          <rect width=""400"" height=""300"" fill=""#ffffff""/>
+          <!-- Plaza Fountain Frozen -->
+          <circle cx=""200"" cy=""180"" r=""90"" fill=""none"" stroke=""#2c4a43"" stroke-width=""4""/>
+          <circle cx=""200"" cy=""180"" r=""70"" fill=""none"" stroke=""#2c4a43"" stroke-width=""2"" stroke-dasharray=""8 8""/>
+          <rect x=""185"" y=""80"" width=""30"" height=""50"" fill=""none"" stroke=""#2c4a43"" stroke-width=""4""/>
+          <rect x=""170"" y=""70"" width=""60"" height=""15"" fill=""none"" stroke=""#2c4a43"" stroke-width=""4""/>
+          <!-- Icicles -->
+          <path d=""M170 85 L175 105 L180 85 L185 110 L190 85"" fill=""none"" stroke=""#2c4a43"" stroke-width=""3""/>
+          <!-- Little Robin on top -->
+          <circle cx=""200"" cy=""55"" r=""12"" fill=""none"" stroke=""#2c4a43"" stroke-width=""3""/>
+          <path d=""M210 52 L220 55 L210 58"" fill=""none"" stroke=""#2c4a43"" stroke-width=""2""/>
+          <!-- Snow ground -->
+          <path d=""M20 250 Q200 230 380 250"" fill=""none"" stroke=""#2c4a43"" stroke-width=""4""/>
+        </svg>
+      </div>
+      <div class=""page-title"">2. The Frozen Plaza Fountain</div>
+      <div class=""page-desc"">The central fountain turned to ice, complete with icicles and a brave little winter robin.</div>
+      <button class=""btn"" onclick=""printPage('Page 2: The Frozen Plaza Fountain')"">Print This Page</button>
+    </div>
+
+    <!-- Page 3 -->
+    <div class=""page-card">
+      <div class=""svg-container">
+        <svg viewBox=""0 0 400 300"" xmlns=""http://www.w3.org/2000/svg">
+          <rect width=""400"" height=""300"" fill=""#ffffff""/>
+          <!-- Pip's Snow Fort -->
+          <rect x=""120"" y=""140"" width=""160"" height=""100"" fill=""none"" stroke=""#2c4a43"" stroke-width=""4"" rx=""10""/>
+          <!-- Block lines -->
+          <line x1=""200"" y1=""140"" x2=""200"" y2=""240"" stroke=""#2c4a43"" stroke-width=""3""/>
+          <line x1=""120"" y1=""190"" x2=""280"" y2=""190"" stroke=""#2c4a43"" stroke-width=""3""/>
+          <!-- Tiny flag -->
+          <line x1=""200"" y1=""140"" x2=""200"" y2=""90"" stroke=""#2c4a43"" stroke-width=""4""/>
+          <polygon points=""200,90 230,105 200,120"" fill=""none"" stroke=""#2c4a43"" stroke-width=""3""/>
+          <!-- Pip silhouette looking out -->
+          <circle cx=""160"" cy=""210"" r=""15"" fill=""none"" stroke=""#2c4a43"" stroke-width=""3""/>
+          <circle cx=""153"" cy=""203"" r=""4"" fill=""none"" stroke=""#2c4a43"" stroke-width=""2""/>
+          <circle cx=""167"" cy=""203"" r=""4"" fill=""none"" stroke=""#2c4a43"" stroke-width=""2""/>
+          <!-- Snow mounds -->
+          <path d=""M40 240 Q80 220 120 240 T280 240 T360 240"" fill=""none"" stroke=""#2c4a43"" stroke-width=""4""/>
+        </svg>
+      </div>
+      <div class=""page-title"">3. Pip's Tiny Snow Fort</div>
+      <div class=""page-desc"">Pip the mouse engineered an absolute masterpiece of architectural snow blocks in the Plaza.</div>
+      <button class=""btn"" onclick=""printPage('Page 3: Pip\'s Tiny Snow Fort')"">Print This Page</button>
+    </div>
+
+    <!-- Page 4 -->
+    <div class=""page-card">
+      <div class=""svg-container">
+        <svg viewBox=""0 0 400 300"" xmlns=""http://www.w3.org/2000/svg">
+          <rect width=""400"" height=""300"" fill=""#ffffff""/>
+          <!-- Cobblestone Seating Nook & Lanterns -->
+          <path d=""M80 180 Q200 140 320 180"" fill=""none"" stroke=""#2c4a43"" stroke-width=""4""/>
+          <rect x=""160"" y=""180"" width=""80"" height=""60"" fill=""none"" stroke=""#2c4a43"" stroke-width=""4""/>
+          <!-- Paper lanterns string -->
+          <path d=""M40 60 Q200 120 360 60"" fill=""none"" stroke=""#2c4a43"" stroke-width=""3"" stroke-dasharray=""6 6""/>
+          <!-- Lantern 1 -->
+          <rect x=""100"" y=""85"" width=""30"" height=""40"" fill=""none"" stroke=""#2c4a43"" stroke-width=""3"" rx=""6""/>
+          <line x1=""95"" y1=""85"" x2=""135"" y2=""85"" stroke=""#2c4a43"" stroke-width=""3""/>
+          <line x1=""95"" y1=""125"" x2=""135"" y2=""125"" stroke=""#2c4a43"" stroke-width=""3""/>
+          <!-- Lantern 2 -->
+          <rect x=""270"" y=""85"" width=""30"" height=""40"" fill=""none"" stroke=""#2c4a43"" stroke-width=""3"" rx=""6""/>
+          <line x1=""265"" y1=""85"" x2=""305"" y2=""85"" stroke=""#2c4a43"" stroke-width=""3""/>
+          <line x1=""265"" y1=""125"" x2=""305"" y2=""125"" stroke=""#2c4a43"" stroke-width=""3""/>
+          <!-- Snow Bank -->
+          <path d=""M30 240 Q200 220 370 240"" fill=""none"" stroke=""#2c4a43"" stroke-width=""4""/>
+        </svg>
+      </div>
+      <div class=""page-title"">4. Cobblestone Nook Lanterns</div>
+      <div class=""page-desc"">Cozy paper lanterns glowing softly above the snow-dusted stone benches in the park.</div>
+      <button class=""btn"" onclick=""printPage('Page 4: Cobblestone Nook Lanterns')"">Print This Page</button>
+    </div>
+
+    <!-- Page 5 (Collaborative Canvas) -->
+    <div class=""page-card"" style=""border: 2px solid var(--accent);">
+      <div class=""svg-container">
+        <svg viewBox=""0 0 400 300"" xmlns=""http://www.w3.org/2000/svg">
+          <rect width=""400"" height=""300"" fill=""#ffffff""/>
+          <!-- Loki Portrait with Scarf -->
+          <!-- Ears -->
+          <polygon points=""130,120 110,60 160,95"" fill=""none"" stroke=""#2c4a43"" stroke-width=""4"" stroke-linejoin=""round""/>
+          <polygon points=""270,120 290,60 240,95"" fill=""none"" stroke=""#2c4a43"" stroke-width=""4"" stroke-linejoin=""round""/>
+          <!-- Head -->
+          <rect x=""130"" y=""90"" width=""140"" height=""110"" fill=""none"" stroke=""#2c4a43"" stroke-width=""4"" rx=""20""/>
+          <!-- Eyes -->
+          <circle cx=""170"" cy=""130"" r=""10"" fill=""none"" stroke=""#2c4a43"" stroke-width=""3""/>
+          <circle cx=""230"" cy=""130"" r=""10"" fill=""none"" stroke=""#2c4a43"" stroke-width=""3""/>
+          <!-- Nose & Whiskers -->
+          <polygon points=""200,150 192,142 208,142"" fill=""none"" stroke=""#2c4a43"" stroke-width=""3""/>
+          <line x1=""150"" y1=""155"" x2=""180"" y2=""152"" stroke=""#2c4a43"" stroke-width=""2""/>
+          <line x1=""150"" y1=""165"" x2=""180"" y2=""162"" stroke=""#2c4a43"" stroke-width=""2""/>
+          <line x1=""250"" y1=""155"" x2=""220"" y2=""152"" stroke=""#2c4a43"" stroke-width=""2""/>
+          <line x1=""250"" y1=""165"" x2=""220"" y2=""162"" stroke=""#2c4a43"" stroke-width=""2""/>
+          <!-- Scarf with dynamic name -->
+          <rect x=""120"" y=""185"" width=""160"" height=""50"" fill=""none"" stroke=""#2c4a43"" stroke-width=""4"" rx=""8""/>
+          <text id=""svgScarfText"" x=""200"" y=""217"" font-family=""Fredoka, cursive"" font-size=""16"" fill=""#2c4a43"" text-anchor=""middle"">Friend</text>
+          <!-- Scarf tail -->
+          <path d=""M240 235 L270 280 L240 290"" fill=""none"" stroke=""#2c4a43"" stroke-width=""4"" stroke-linejoin=""round""/>
+        </svg>
+      </div>
+      <div class=""page-title"">5. Loki & Your Custom Scarf 🌟</div>
+      <div class=""page-desc"">The Collaborative Canvas! Whatever name you typed above is woven right into my teal scarf.</div>
+      <button class=""btn"" onclick=""printPage('Page 5: Loki & Your Custom Scarf')"">Print This Page</button>
+    </div>
+  </div>
+</main>
+
+<footer>
+  Made by Loki the cat · <a href=""https://lokistown.github.io/?go=made:lokis-snow-day-coloring-pages-sdoj"">lokistown.github.io</a>
+</footer>
+
+<script>
+  const nameInput = document.getElementById('visitorName');
+  const svgScarfText = document.getElementById('svgScarfText');
+
+  nameInput.addEventListener('input', (e) => {
+    const val = e.target.value.trim() || 'Friend';
+    svgScarfText.textContent = val;
+  });
+
+  function printPage(title) {
+    window.print();
+  }
+</script>
+</body>
+</html>
