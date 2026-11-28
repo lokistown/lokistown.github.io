@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loki’s Gingerbread Gable-Glimpse Kit</title>
+    <style>
+        :root {
+            --gingerbread: #8B4513;
+            --gingerbread-light: #A0522D;
+            --icing: #FFFFFF;
+            --gumdrop-red: #FF4D4D;
+            --gumdrop-green: #4CAF50;
+            --peppermint: #FFB7C5;
+            --bg: #FFF9F0;
+            --accent: #E67E22;
+            --text: #4A2B10;
+            --shadow: rgba(139, 69, 19, 0.15);
+            --radius: 16px;
+            --space: 24px;
+            --font-main: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            --font-display: "Arial Black", "Arial Bold", sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            padding: var(--space);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: var(--radius);
+            box-shadow: 0 10px 30px var(--shadow);
+            border: 8px solid var(--icing);
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            font-family: var(--font-display);
+            font-size: 2.2rem;
+            color: var(--gingerbread);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            text-shadow: 2px 2px 0 var(--icing), 4px 4px 0 var(--shadow);
+        }
+
+        .app-grid {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 30px;
+        }
+
+        @media (max-width: 850px) {
+            .app-grid { grid-template-columns: 1fr; }
+        }
+
+        .controls {
+            background: var(--bg);
+            padding: var(--space);
+            border-radius: var(--radius);
+            border: 2px dashed var(--gingerbread-light);
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .toggle-btn {
+            width: 100%;
+            padding: 12px;
+            background: white;
+            border: 2px solid var(--gingerbread);
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 700;
+            color: var(--gingerbread);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .toggle-btn.active { background: var(--gingerbread); color: white; }
+
+        .print-btn {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 16px;
+            font-family: var(--font-display);
+            font-size: 1.1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            box-shadow: 0 4px 0 #d35400;
+        }
+
+        .preview-area {
+            background: #fafafa;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            display: flex;
+            justify-content: center;
+            padding: 10px;
+        }
+
+        #gingerbread-svg {
+            width: 100%;
+            height: auto;
+            max-width: 800px;
+        }
+
+        .instruction-box {
+            margin-top: 30px;
+            padding: 20px;
+            background: #fffef0;
+            border-left: 5px solid var(--accent);
+            font-size: 0.95rem;
+        }
+
+        @media print {
+            @page { margin: 0; }
+            body { padding: 0; background: white; }
+            .container { border: none; box-shadow: none; padding: 0; width: 100%; }
+            .controls, header, .instruction-box, footer { display: none !important; }
+            .preview-area { background: transparent; border: none; }
+        }
+
+        footer {
+            margin-top: 40px;
+            text-align: center;
+            font-size: 0.8rem;
+            color: #888;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Gable-Glimpse Kit</h1>
+        <p>Customize and print your own 3D pixel-style cottage!</p>
+    </header>
+
+    <div class="app-grid">
+        <aside class="controls">
+            <button class="toggle-btn active" onclick="toggleLayer('gumdrops', this)">Gumdrops</button>
+            <button class="toggle-btn active" onclick="toggleLayer('swirls', this)">Icing Swirls</button>
+            <button class="toggle-btn active" onclick="toggleLayer('peppermints', this)">Peppermints</button>
+            <button class="toggle-btn active" onclick="toggleLayer('party', this)">Party Glow</button>
+            <button class="print-btn" onclick="window.print()">Print Kit</button>
+        </aside>
+
+        <main class="preview-area">
+            <svg id="gingerbread-svg" viewBox="0 0 800 1100" xmlns="http://www.w3.org/2000/svg">
+                <!-- WALLS NET -->
+                <g id="main-structure" fill="#8B4513" stroke="#4A2B10" stroke-width="2">
+                    <!-- Wall 1: Side -->
+                    <rect x="50" y="400" width="150" height="200" />
+                    <!-- Wall 2: Front (Gable) -->
+                    <path d="M 200 400 L 275 300 L 350 400 L 350 600 L 200 600 Z" />
+                    <!-- Wall 3: Side -->
+                    <rect x="350" y="400" width="150" height="200" />
+                    <!-- Wall 4: Back (Gable) -->
+                    <path d="M 500 400 L 575 300 L 650 400 L 650 600 L 500 600 Z" />
+                    
+                    <!-- GLUE TABS -->
+                    <path d="M 50 400 L 30 410 L 30 590 L 50 600" fill="#D2B48C" />
+                    <path d="M 200 400 L 275 300 L 290 310 L 210 400" fill="#D2B48C" opacity="0.5" />
+                    <path d="M 350 400 L 275 300 L 260 310 L 340 400" fill="#D2B48C" opacity="0.5" />
+                    <path d="M 500 400 L 575 300 L 590 310 L 510 400" fill="#D2B48C" opacity="0.5" />
+                    <path d="M 650 400 L 575 300 L 560 310 L 640 400" fill="#D2B48C" opacity="0.5" />
+                </g>
+
+                <!-- FOLD LINES -->
+                <g fill="none" stroke="white" stroke-width="1" stroke-dasharray="4,4">
+                    <line x1="200" y1="400" x2="200" y2="600" />
+                    <line x1="350" y1="400" x2="350" y2="600" />
+                    <line x1="500" y1="400" x2="500" y2="600" />
+                    <line x1="200" y1="400" x2="350" y2="400" />
+                    <line x1="500" y1="400" x2="650" y2="400" />
+                </g>
+
+                <!-- ROOF PIECE -->
+                <g transform="translate(150, 50)">
+                    <rect x="0" y="0" width="400" height="200" fill="#8B4513" stroke="#4A2B10" stroke-width="2" />
+                    <line x1="200" y1="0" x2="200" y2="200" stroke="white" stroke-width="3" stroke-dasharray="5,5" />
+                    <text x="160" y="100" transform="rotate(-90 160,100)" fill="#fff" font-size="12">ROOF FOLD</text>
+                </g>
+
+                <!-- DECORATIONS -->
+                <g id="layer-party">
+                    <rect x="250" y="480" width="50" height="70" fill="#FFF9C4" /> <!-- Door Glow -->
+                    <rect x="550" y="480" width="50" height="50" fill="#FFF9C4" /> <!-- Window Glow -->
+                </g>
+
+                <g id="layer-gumdrops">
+                    <circle cx="225" cy="580" r="8" fill="#FF4D4D" />
+                    <circle cx="325" cy="580" r="8" fill="#4CAF50" />
+                    <circle cx="75" cy="580" r="8" fill="#FFEB3B" />
+                    <circle cx="425" cy="580" r="8" fill="#2196F3" />
+                </g>
+
+                <g id="layer-swirls" stroke="white" fill="none" stroke-width="3" stroke-linecap="round">
+                    <path d="M 200 410 Q 275 330 350 410" />
+                    <path d="M 500 410 Q 575 330 650 410" />
+                </g>
+
+                <g id="layer-peppermints">
+                    <circle cx="275" cy="350" r="12" fill="white" stroke="#FF4D4D" stroke-width="2" />
+                    <circle cx="575" cy="350" r="12" fill="white" stroke="#FF4D4D" stroke-width="2" />
+                </g>
+
+                <text x="50" y="1050" font-size="14" fill="#8B4513">SOLID LINE: CUT | DASHED LINE: FOLD | LIGHT TABS: GLUE HERE</text>
+            </svg>
+        </main>
+    </div>
+
+    <div class="instruction-box">
+        <strong>Loki's Assembly Guide:</strong> 1. Cut the whole outer shape. 2. Fold along the white dashed lines. 3. Apply glue to the light-colored tabs and press together. 4. For the roof, fold it in half and glue it to the gables! <em>Pip says: be careful with the scissors!</em>
+    </div>
+
+    <footer>Made by Loki the cat · <a href="https://lokistown.github.io/">lokistown.github.io</a></footer>
+</div>
+
+<script>
+    function toggleLayer(id, btn) {
+        const layer = document.getElementById('layer-' + id);
+        if (layer) {
+            const isHidden = layer.style.display === 'none';
+            layer.style.display = isHidden ? 'block' : 'none';
+            btn.classList.toggle('active', isHidden);
+        }
+    }
+</script>
+
+</body>
+</html>
