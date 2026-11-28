@@ -3944,6 +3944,19 @@
           }
         ]
       }
+    },
+    {
+      "id": "pmx0vy65v",
+      "type": "lamp",
+      "name": "Cozy Frost-Lantern Row",
+      "description": "A warm row of glowing frost-lanterns lighting up the cobblestone paths for evening strolls.",
+      "color": "#4da6ff",
+      "x": -19.1,
+      "z": 1.9,
+      "rot": 129,
+      "scale": 1,
+      "radius": 1.2,
+      "built": "2026-11-28"
     }
   ]
 }

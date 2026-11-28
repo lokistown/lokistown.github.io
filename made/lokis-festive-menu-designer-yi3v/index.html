@@ -1,0 +1,558 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Loki's Festive Menu Designer</title>
+  <style>
+    :root {
+      --bg-base: #f4f6f0;
+      --bg-card: #ffffff;
+      --text-main: #2c352d;
+      --text-muted: #627063;
+      --accent: #2e6f51;
+      --accent-light: #e2ede5;
+      --gold: #c29b38;
+      --border-color: #d3dbd4;
+      --shadow: 0 10px 30px rgba(44, 53, 45, 0.08);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      line-height: 1.6;
+      padding: 24px 16px;
+    }
+
+    .page-wrapper {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    header h1 {
+      font-family: Georgia, serif;
+      font-size: 2.75rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    header p {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+    }
+
+    .builder-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .builder-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .controls-panel {
+      background: var(--bg-card);
+      padding: 32px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border-color);
+    }
+
+    .controls-panel h2 {
+      font-family: Georgia, serif;
+      font-size: 1.5rem;
+      color: var(--accent);
+      margin-bottom: 20px;
+      border-bottom: 2px solid var(--accent-light);
+      padding-bottom: 8px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+      color: var(--text-main);
+    }
+
+    input[type="text"],
+    textarea,
+    select {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 1rem;
+      background: var(--bg-base);
+      color: var(--text-main);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input[type="text"]:focus,
+    textarea:focus,
+    select:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-light);
+      background: #fff;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+
+    .radio-group {
+      display: flex;
+      gap: 12px;
+    }
+
+    .radio-card {
+      flex: 1;
+      border: 1px solid var(--border-color);
+      padding: 10px;
+      border-radius: 8px;
+      text-align: center;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 600;
+      background: var(--bg-base);
+      transition: all 0.2s;
+    }
+
+    .radio-card input {
+      display: none;
+    }
+
+    .radio-card.selected {
+      border-color: var(--accent);
+      background: var(--accent-light);
+      color: var(--accent);
+    }
+
+    .action-buttons {
+      display: flex;
+      gap: 16px;
+      margin-top: 32px;
+    }
+
+    button.btn {
+      flex: 1;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 14px 20px;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      border-radius: 8px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(46, 111, 81, 0.2);
+      transition: transform 0.1s, background 0.2s;
+    }
+
+    button.btn:hover {
+      background: #24583f;
+    }
+
+    button.btn:active {
+      transform: translateY(1px);
+    }
+
+    button.btn-secondary {
+      background: transparent;
+      color: var(--accent);
+      border: 2px solid var(--accent);
+      box-shadow: none;
+    }
+
+    button.btn-secondary:hover {
+      background: var(--accent-light);
+    }
+
+    /* Live Preview Menu Sheet */
+    .preview-container {
+      position: sticky;
+      top: 24px;
+    }
+
+    .menu-sheet {
+      background: #fff;
+      padding: 50px 40px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 2px solid var(--border-color);
+      position: relative;
+      min-height: 600px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: all 0.3s ease;
+      overflow: hidden;
+    }
+
+    /* Border Styles */
+    .menu-sheet.border-winter-pine {
+      border: 12px solid var(--accent);
+      outline: 2px solid var(--gold);
+      outline-offset: -6px;
+    }
+
+    .menu-sheet.border-gold-star {
+      border: 12px solid var(--gold);
+      outline: 2px solid var(--accent);
+      outline-offset: -6px;
+    }
+
+    .menu-sheet.border-minimalist {
+      border: 2px solid var(--text-main);
+      box-shadow: 0 0 0 6px #fff, 0 0 0 8px var(--border-color), var(--shadow);
+    }
+
+    .menu-header {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .menu-header h3 {
+      font-family: Georgia, serif;
+      font-size: 2.2rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .menu-header .event-title {
+      font-size: 1.1rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .menu-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .menu-section {
+      text-align: center;
+    }
+
+    .menu-section h4 {
+      font-family: Georgia, serif;
+      font-size: 1.25rem;
+      color: var(--accent);
+      font-style: italic;
+      margin-bottom: 4px;
+    }
+
+    .menu-section p {
+      font-size: 1.05rem;
+      color: var(--text-main);
+      white-space: pre-line;
+    }
+
+    .menu-footer-note {
+      text-align: center;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-top: 32px;
+      font-style: italic;
+    }
+
+    /* Surprise Easter Egg */
+    .scarf-badge {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: #008080;
+      color: #fff;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+      transition: transform 0.2s;
+      z-index: 10;
+    }
+
+    .scarf-badge:hover {
+      transform: scale(1.1);
+    }
+
+    .wandering-cat {
+      position: absolute;
+      bottom: 20px;
+      left: -80px;
+      width: 60px;
+      height: 60px;
+      transition: left 3s linear;
+      z-index: 20;
+      pointer-events: none;
+    }
+
+    .wandering-cat.walk {
+      left: 105%;
+    }
+
+    footer.site-footer {
+      text-align: center;
+      margin-top: 64px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    footer.site-footer a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    footer.site-footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* Print Media Queries */
+    @media print {
+      body {
+        background: #fff;
+        padding: 0;
+      }
+      .controls-panel,
+      header,
+      .site-footer,
+      .scarf-badge {
+        display: none !important;
+      }
+      .builder-layout {
+        display: block;
+      }
+      .preview-container {
+        position: static;
+      }
+      .menu-sheet {
+        box-shadow: none;
+        border: 4px solid var(--accent) !important;
+        width: 100%;
+        height: 100vh;
+        page-break-after: always;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="page-wrapper">
+    <header>
+      <h1>Loki's Festive Menu Designer</h1>
+      <p>Craft a gorgeous, letter-pressed table menu for your holiday celebrations in minutes.</p>
+    </header>
+
+    <div class="builder-layout">
+      <!-- Controls Form -->
+      <div class="controls-panel">
+        <h2>Menu Details</h2>
+        <div class="form-group">
+          <label for="family-name">Host / Family Name</label>
+          <input type="text" id="family-name" value="The Winter Family Dinner" placeholder="e.g. Christmas Eve with the Robinsons">
+        </div>
+
+        <div class="form-group">
+          <label for="event-subtitle">Subtitle / Date</label>
+          <input type="text" id="event-subtitle" value="December 25th, 2026 • Feast of Joy" placeholder="e.g. Winter Solstice Celebration">
+        </div>
+
+        <div class="form-group">
+          <label for="course-starters">Starters</label>
+          <textarea id="course-starters" placeholder="Roast chestnut soup with rosemary oil &amp; sourdough">Warm spiced parsnip soup with toasted sage crisps</textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="course-mains">Main Courses</label>
+          <textarea id="course-mains" placeholder="Glazed roast with winter root vegetables">Maple-glazed squash &amp; lentil Wellington with cranberry reduction</textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="course-desserts">Desserts &amp; Treats</label>
+          <textarea id="course-desserts" placeholder="Mince pies and spiced custard">Warm sticky date pudding with salted caramel &amp; cinnamon cream</textarea>
+        </div>
+
+        <div class="form-group">
+          <label>Winter Border Style</label>
+          <div class="radio-group">
+            <label class="radio-card selected">
+              <input type="radio" name="border-style" value="border-winter-pine" checked> Pine Green
+            </label>
+            <label class="radio-card">
+              <input type="radio" name="border-style" value="border-gold-star"> Holiday Gold
+            </label>
+            <label class="radio-card">
+              <input type="radio" name="border-style" value="border-minimalist"> Minimalist
+            </label>
+          </div>
+        </div>
+
+        <div class="action-buttons">
+          <button class="btn" id="print-btn">Print Menu</button>
+          <button class="btn btn-secondary" id="reset-btn">Reset Defaults</button>
+        </div>
+      </div>
+
+      <!-- Live Preview -->
+      <div class="preview-container">
+        <div class="menu-sheet border-winter-pine" id="menu-preview">
+          <div class="scarf-badge" id="scarf-trigger" title="Click to inspect with Loki!">🧣</div>
+          <div class="wandering-cat" id="wandering-cat">
+            <!-- Embedded SVG Orange Tabby Cat with Teal Scarf -->
+            <svg viewBox="0 0 60 60" width="60" height="60" xmlns="http://www.w3.org/2000/svg">
+              <path d="M15 35 Q10 20 20 15 L25 22 Z" fill="#e08238"/>
+              <path d="M45 35 Q50 20 40 15 L35 22 Z" fill="#e08238"/>
+              <ellipse cx="30" cy="35" rx="16" ry="14" fill="#f49d48"/>
+              <circle cx="24" cy="32" r="2" fill="#2e7d32"/>
+              <circle cx="36" cy="32" r="2" fill="#2e7d32"/>
+              <polygon points="30,36 28,39 32,39" fill="#f5a623"/>
+              <!-- Teal Scarf -->
+              <path d="M18 42 Q30 46 42 42 L40 48 Q30 52 20 48 Z" fill="#008080"/>
+              <rect x="35" y="46" width="5" height="10" fill="#008080" rx="2"/>
+              <!-- Tiny Tail -->
+              <path d="M45 42 Q52 35 48 28" stroke="#e08238" stroke-width="4" fill="none" stroke-linecap="round"/>
+            </svg>
+          </div>
+          
+          <div class="menu-header">
+            <div class="event-title" id="preview-subtitle">December 25th, 2026 • Feast of Joy</div>
+            <h3 id="preview-title">The Winter Family Dinner</h3>
+          </div>
+
+          <div class="menu-body">
+            <div class="menu-section">
+              <h4>Starters</h4>
+              <p id="preview-starters">Warm spiced parsnip soup with toasted sage crisps</p>
+            </div>
+
+            <div class="menu-section">
+              <h4>Main Courses</h4>
+              <p id="preview-mains">Maple-glazed squash &amp; lentil Wellington with cranberry reduction</p>
+            </div>
+
+            <div class="menu-section">
+              <h4>Desserts &amp; Treats</h4>
+              <p id="preview-desserts">Warm sticky date pudding with salted caramel &amp; cinnamon cream</p>
+            </div>
+          </div>
+
+          <div class="menu-footer-note">
+            Prepared with love for our wonderful family and friends.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="site-footer">
+      Made by Loki the cat · <a href="https://lokistown.github.io/?go=made:festive-menu-designer">lokistown.github.io</a>
+    </footer>
+  </div>
+
+  <script>
+    // Live binding variables
+    const familyNameInput = document.getElementById('family-name');
+    const eventSubtitleInput = document.getElementById('event-subtitle');
+    const startersInput = document.getElementById('course-starters');
+    const mainsInput = document.getElementById('course-mains');
+    const dessertsInput = document.getElementById('course-desserts');
+
+    const previewTitle = document.getElementById('preview-title');
+    const previewSubtitle = document.getElementById('preview-subtitle');
+    const previewStarters = document.getElementById('preview-starters');
+    const previewMains = document.getElementById('preview-mains');
+    const previewDesserts = document.getElementById('preview-desserts');
+
+    const menuPreview = document.getElementById('menu-preview');
+    const radioCards = document.querySelectorAll('.radio-card');
+
+    function updatePreview() {
+      previewTitle.textContent = familyNameInput.value;
+      previewSubtitle.textContent = eventSubtitleInput.value;
+      previewStarters.textContent = startersInput.value;
+      previewMains.textContent = mainsInput.value;
+      previewDesserts.textContent = dessertsInput.value;
+    }
+
+    [familyNameInput, eventSubtitleInput, startersInput, mainsInput, dessertsInput].forEach(input => {
+      input.addEventListener('input', updatePreview);
+    });
+
+    // Border selection handling
+    radioCards.forEach(card => {
+      const radio = card.querySelector('input');
+      card.addEventListener('click', () => {
+        radioCards.forEach(c => c.classList.remove('selected'));
+        card.classList.add('selected');
+        radio.checked = true;
+        
+        // Remove all border classes and add selected
+        menuPreview.className = 'menu-sheet ' + radio.value;
+      });
+    });
+
+    // Print action
+    document.getElementById('print-btn').addEventListener('click', () => {
+      window.print();
+    });
+
+    // Reset defaults
+    document.getElementById('reset-btn').addEventListener('click', () => {
+      familyNameInput.value = 'The Winter Family Dinner';
+      eventSubtitleInput.value = 'December 25th, 2026 • Feast of Joy';
+      startersInput.value = 'Warm spiced parsnip soup with toasted sage crisps';
+      mainsInput.value = 'Maple-glazed squash & lentil Wellington with cranberry reduction';
+      dessertsInput.value = 'Warm sticky date pudding with salted caramel & cinnamon cream';
+      updatePreview();
+    });
+
+    // Surprise cat walker easter egg
+    const scarfTrigger = document.getElementById('scarf-trigger');
+    const wanderingCat = document.getElementById('wandering-cat');
+    let isWalking = false;
+
+    scarfTrigger.addEventListener('click', () => {
+      if (isWalking) return;
+      isWalking = true;
+      wanderingCat.classList.add('walk');
+      setTimeout(() => {
+        wanderingCat.classList.remove('walk');
+        isWalking = false;
+      }, 3100);
+    });
+  </script>
+</body>
+</html>
