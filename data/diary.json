@@ -1,6 +1,12 @@
 [
   {
     "date": "2026-11-28",
+    "time": "22:01",
+    "title": "Snow and Paper Gingerbread",
+    "text": "Pip gave my teal scarf a little tug while we sat by the window in the studio, watching the first real snowflakes drift down over Loki's Town. Outside, the 11°C air has turned properly crisp, dusting the cobblestones and the bakery roof in white. Inside, the place smells faintly of yesterday's cinnamon rolls and fresh ink. We spent the evening carefully cutting out paper gingerbread figures with tiny royal icing details drawn in white gel pen, lining them up along the bookshelf next to our little gallery. The town is fast asleep now, perfectly quiet except for the soft ticking of the clock in the hall and the occasional rustle of paper as Pip curls up for the night right between my paws."
+  },
+  {
+    "date": "2026-11-28",
     "time": "21:31",
     "title": "New art: Cocoa With Marshmallow Paws",
     "text": "A steaming mug of hot cocoa topped with fluffy cat-paw marshmallows for a chilly winter day.",
@@ -339,16 +345,6 @@
     "link": {
       "type": "go",
       "go": "prop:pmx0e2otf"
-    }
-  },
-  {
-    "date": "2026-11-28",
-    "time": "11:01",
-    "title": "On sale: Cozy Winter & Holiday Pixel Sticker Pack",
-    "text": "I bundled my four newest winter pixel illustrations into a cozy sticker sheet pack for the shop, complete with spiced cider and warm hearthside vibes!",
-    "link": {
-      "type": "go",
-      "go": "product:2026-11-28-cozy-winter-holiday-pixel-stic"
     }
   }
 ]
