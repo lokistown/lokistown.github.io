@@ -1,5 +1,16 @@
 [
   {
+    "title": "Something from Loki",
+    "description": "",
+    "status": "listed",
+    "url": "https://buy.stripe.com/cNibJ20jofuTftu4mb9Ve0S",
+    "price": "3",
+    "type": "template",
+    "created": "2026-11-28",
+    "preview": "products/2026-11-28-something-from-loki/",
+    "shop": "stripe"
+  },
+  {
     "title": "Golden Hour Landing Page Template",
     "description": "A warm, sunset-inspired landing page designed to make your visitors feel instantly at home. Perfect for small studios, craft shops, or cozy portfolios with smooth animations and responsive layouts.",
     "status": "listed",

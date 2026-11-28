@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Cozy Creator - A Website Template by Loki</title>
+    <style>
+        :root {
+            --primary-color: #e67e22;
+            --secondary-color: #1abc9c;
+            --bg-color: #fdfaf6;
+            --card-bg: #ffffff;
+            --text-main: #2c3e50;
+            --text-light: #7f8c8d;
+            --accent-soft: #f39c12;
+            --border-radius: 12px;
+            --pixel-shadow: 4px 4px 0px rgba(0,0,0,0.1);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background: #fff;
+            padding: 15px 0;
+            border-bottom: 3px solid var(--primary-color);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            font-weight: 900;
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-main);
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--secondary-color);
+        }
+
+        .hero {
+            padding: 100px 0;
+            text-align: center;
+            background: linear-gradient(135deg, #fff 0%, #fff9f0 100%);
+            border-bottom: 1px solid #eee;
+        }
+
+        .hero h1 {
+            font-size: clamp(2rem, 8vw, 3.5rem);
+            margin-bottom: 20px;
+            color: var(--primary-color);
+            line-height: 1.1;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-light);
+            max-width: 700px;
+            margin: 0 auto 40px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 35px;
+            background: var(--primary-color);
+            color: white;
+            text-decoration: none;
+            border-radius: var(--border-radius);
+            font-weight: bold;
+            box-shadow: var(--pixel-shadow);
+            transition: transform 0.2s, box-shadow 0.2s;
+            border: none;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .btn:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0px rgba(0,0,0,0.15);
+        }
+
+        .btn-secondary {
+            background: var(--secondary-color);
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 2.2rem;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background: var(--secondary-color);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: var(--border-radius);
+            border: 1px solid #eee;
+            transition: border-color 0.3s;
+        }
+
+        .card:hover {
+            border-color: var(--primary-color);
+        }
+
+        .card-icon {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .showcase {
+            background: #f0f4f4;
+        }
+
+        .portfolio-item {
+            background: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .portfolio-img {
+            width: 100%;
+            height: 200px;
+            background: #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+            font-weight: bold;
+            background-image: linear-gradient(45deg, #eee 25%, transparent 25%, transparent 50%, #eee 50%, #eee 75%, transparent 75%, transparent);
+            background-size: 20px 20px;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .feature-list {
+            list-style: none;
+            margin-top: 20px;
+        }
+
+        .feature-list li {
+            margin-bottom: 10px;
+            padding-left: 30px;
+            position: relative;
+        }
+
+        .feature-list li::before {
+            content: '\2713';
+            position: absolute;
+            left: 0;
+            color: var(--secondary-color);
+            font-weight: bold;
+        }
+
+        footer {
+            background: #2c3e50;
+            color: white;
+            padding: 60px 0 20px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 50px;
+            margin-bottom: 40px;
+        }
+
+        .footer-logo {
+            color: var(--primary-color);
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .footer-links h4 {
+            margin-bottom: 20px;
+            color: var(--secondary-color);
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #bdc3c7;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            font-size: 1.5rem;
+        }
+
+        .social-links a {
+            text-decoration: none;
+            filter: grayscale(1);
+            transition: filter 0.3s;
+        }
+
+        .social-links a:hover {
+            filter: grayscale(0);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #3e4f5f;
+            font-size: 0.9rem;
+            color: #95a5a6;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            background: var(--accent-soft);
+            color: white;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                justify-content: center;
+            }
+            .nav-links {
+                width: 100%;
+                justify-content: center;
+                gap: 15px;
+                font-size: 0.9rem;
+            }
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .nav-links {
+                display: none; /* Hide standard links on tiny screens to save space */
+            }
+            .hero {
+                padding: 60px 0;
+            }
+            .logo {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <nav>
+                <a href="#" class="logo" aria-label="The Creator Home">
+                    <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="32" height="32" rx="6" fill="var(--primary-color)"/>
+                        <path d="M16 8L24 16L16 24L8 16L16 8Z" fill="white"/>
+                    </svg>
+                    The Creator
+                </a>
+                <ul class="nav-links">
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#showcase">Showcase</a></li>
+                    <li><a href="#about">Story</a></li>
+                </ul>
+                <a href="#contact" class="btn" style="padding: 10px 20px; font-size: 0.9rem;">Get Started</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <span class="badge">New Template Version 2.0</span>
+                <h1>Build your cozy corner <br>of the internet.</h1>
+                <p>A professional, lightweight, and responsive template designed for makers, digital gardeners, and creative souls who want to share their work.</p>
+                <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
+                    <a href="#" class="btn">Purchase License</a>
+                    <a href="#" class="btn btn-secondary">View Documentation</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="features" class="container">
+            <div class="section-title">
+                <h2>Why choose this template?</h2>
+                <p>Everything you need to showcase your talent without the bloat.</p>
+            </div>
+            <div class="grid">
+                <div class="card">
+                    <span class="card-icon" aria-hidden="true">🎨</span>
+                    <h3>Pixel-Perfect Design</h3>
+                    <p>Every element is aligned with care, ensuring your content looks beautiful on every screen size from mobile to desktop.</p>
+                </div>
+                <div class="card">
+                    <span class="card-icon" aria-hidden="true">⚡</span>
+                    <h3>Blazing Fast</h3>
+                    <p>No heavy frameworks or external dependencies. Pure HTML and CSS ensure your site loads in the blink of an eye.</p>
+                </div>
+                <div class="card">
+                    <span class="card-icon" aria-hidden="true">🛠️</span>
+                    <h3>Easy to Customize</h3>
+                    <p>Clean, documented code with CSS variables. Change the entire look and feel by editing just a few color values.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="showcase" class="showcase">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Project Showcase</h2>
+                    <p>See how your projects will look in this elegant grid layout.</p>
+                </div>
+                <div class="grid">
+                    <article class="portfolio-item">
+                        <div class="portfolio-img" aria-hidden="true">Project Preview 1</div>
+                        <div class="portfolio-content">
+                            <span class="badge" style="background: var(--secondary-color);">Design</span>
+                            <h3>The Pastel Collection</h3>
+                            <p>A series of digital illustrations focused on soft colors and cozy interiors.</p>
+                        </div>
+                    </article>
+                    <article class="portfolio-item">
+                        <div class="portfolio-img" aria-hidden="true">Project Preview 2</div>
+                        <div class="portfolio-content">
+                            <span class="badge" style="background: #9b59b6;">Development</span>
+                            <h3>Micro-Tools Library</h3>
+                            <p>A collection of small JavaScript utilities to help developers build faster.</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="container">
+            <div class="about-grid">
+                <div style="width: 100%; aspect-ratio: 1/1; background: #eee; border: 2px dashed var(--text-light); border-radius: var(--border-radius); display: flex; align-items: center; justify-content: center; font-size: 3rem;" aria-hidden="true">📸</div>
+                <div>
+                    <h2 style="font-size: 2.5rem; margin-bottom: 20px;">Share your story.</h2>
+                    <p style="margin-bottom: 20px;">This template isn't just a layout; it's a home for your ideas. I created this because I believe the web should be more personal.</p>
+                    <ul class="feature-list">
+                        <li>Standard-compliant semantic HTML</li>
+                        <li>SEO optimized structure</li>
+                        <li>Accessible color contrasts</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" style="background: var(--primary-color); color: white; text-align: center;">
+            <div class="container">
+                <h2 style="font-size: 2.5rem; margin-bottom: 20px;">Ready to start?</h2>
+                <p style="font-size: 1.2rem; margin-bottom: 40px; opacity: 0.9;">Join over 500+ creators who have already built their homes here.</p>
+                <a href="#" class="btn" style="background: white; color: var(--primary-color);">Get the Template Now</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="footer-logo">The Creator</div>
+                    <p style="opacity: 0.7; margin-bottom: 20px;">Empowering individuals to share their passions through beautiful, simple design.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Twitter">🐦</a>
+                        <a href="#" aria-label="Instagram">📷</a>
+                        <a href="#" aria-label="GitHub">🐙</a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="#">Documentation</a></li>
+                        <li><a href="#">Tutorials</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">License Info</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2026 Loki's Town Designs. Made with purrs and pixels by Loki. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        console.log("Meow! Template initialized. Enjoy building! - Loki");
+    </script>
+</body>
+</html>
