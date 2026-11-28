@@ -1,5 +1,12 @@
 [
   {
+    "slug": "lokis-hearth-spark-embedder-3hxt",
+    "title": "Loki's Hearth-Spark Embedder",
+    "kind": "cozy html widget",
+    "pitch": "A tiny, crackling pixel-art fireplace you can paste onto any personal homepage to keep your corner of the web warm.",
+    "date": "2026-11-28"
+  },
+  {
     "slug": "lokis-holiday-cracker-joke-fate-writ-0sdq",
     "title": "Loki's Holiday Cracker Joke & Fate Writer",
     "kind": "interactive browser toy",

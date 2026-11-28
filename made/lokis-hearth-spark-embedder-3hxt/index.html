@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Loki's Hearth-Spark Embedder</title>
+  <style>
+    :root {
+      --bg-color: #1a1618;
+      --card-bg: #272124;
+      --accent: #e06d4e;
+      --accent-glow: rgba(224, 109, 78, 0.3);
+      --text-main: #f5f0eb;
+      --text-muted: #b3a69f;
+      --border: #3d3439;
+      --space-sm: 8px;
+      --space-md: 16px;
+      --space-lg: 24px;
+      --space-xl: 40px;
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-lg);
+      line-height: 1.6;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 900px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: var(--space-xl);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: var(--space-xl);
+    }
+
+    h1 {
+      font-family: Georgia, serif;
+      font-size: 2.5rem;
+      color: var(--text-main);
+      margin-bottom: var(--space-sm);
+    }
+
+    p.subtitle {
+      color: var(--text-muted);
+      font-size: 1.1rem;
+    }
+
+    .builder-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    @media (max-width: 768px) {
+      .builder-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .preview-pane {
+      background: #151214;
+      border: 2px dashed var(--border);
+      border-radius: var(--radius);
+      padding: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 320px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .controls-pane {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .control-group label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: var(--space-sm);
+      color: var(--text-main);
+    }
+
+    .btn-row {
+      display: flex;
+      gap: var(--space-sm);
+    }
+
+    .option-btn {
+      flex: 1;
+      background: var(--bg-color);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: var(--space-md);
+      border-radius: 10px;
+      font-family: inherit;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .option-btn:hover,
+    .option-btn.active {
+      background: var(--accent);
+      color: white;
+      border-color: var(--accent);
+      box-shadow: 0 4px 12px var(--accent-glow);
+    }
+
+    textarea {
+      width: 100%;
+      background: #151214;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: var(--space-md);
+      border-radius: 10px;
+      font-family: monospace;
+      font-size: 0.85rem;
+      resize: none;
+      height: 120px;
+      outline: none;
+    }
+
+    .copy-btn {
+      background: var(--accent);
+      color: white;
+      border: none;
+      padding: var(--space-md);
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: filter 0.2s;
+    }
+
+    .copy-btn:hover {
+      filter: brightness(1.1);
+    }
+
+    /* Hearth Widget Styles */
+    .hearth-widget {
+      width: 220px;
+      background: #231f22;
+      border: 4px solid #3d3439;
+      border-radius: 14px;
+      padding: var(--space-md);
+      text-align: center;
+      position: relative;
+      box-shadow: inset 0 4px 8px rgba(0,0,0,0.6);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .hearth-ledge {
+      height: 12px;
+      background: #4a3f45;
+      border-radius: 4px;
+      margin-bottom: 8px;
+      position: relative;
+    }
+
+    .pip-cat {
+      position: absolute;
+      top: -14px;
+      right: 20px;
+      width: 24px;
+      height: 16px;
+    }
+
+    .fire-box {
+      background: #0e0b0d;
+      height: 110px;
+      border-radius: 8px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px inset #1b1619;
+    }
+
+    .spark {
+      position: absolute;
+      background: #ffcc00;
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      animation: rise 1.5s infinite ease-in;
+    }
+
+    @keyframes rise {
+      0% { transform: translateY(40px) scale(1); opacity: 1; }
+      100% { transform: translateY(-40px) scale(0.2); opacity: 0; }
+    }
+
+    .quote-box {
+      margin-top: 12px;
+      font-family: Georgia, serif;
+      font-style: italic;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      min-height: 2.4em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    footer {
+      margin-top: var(--space-xl);
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <h1>Hearth-Spark Embedder</h1>
+      <p class="subtitle">Bring a cozy glowing fireplace and dozing Pip to any blog or portfolio.</p>
+    </header>
+
+    <div class="builder-grid">
+      <div class="preview-pane">
+        <!-- Live Preview Widget -->
+        <div class="hearth-widget" id="widgetPreview" title="Click for sparks or quotes!">
+          <div class="hearth-ledge">
+            <!-- Pip the mouse sleeping -->
+            <svg class="pip-cat" viewBox="0 0 24 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <ellipse cx="12" cy="10" rx="8" ry="5" fill="#9e9690"/>
+              <circle cx="18" cy="8" r="4" fill="#9e9690"/>
+              <path d="M17 5L15 2" stroke="#9e9690" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M20 5L22 2" stroke="#9e9690" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M6 11L2 14" stroke="#9e9690" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="fire-box" id="fireBox">
+            <!-- Dynamic content inserted by JS -->
+          </div>
+          <div class="quote-box" id="quoteBox">Click the fire for a spark of warmth...</div>
+        </div>
+      </div>
+
+      <div class="controls-pane">
+        <div class="control-group">
+          <label>Choose Hearth Mode</label>
+          <div class="btn-row">
+            <button class="option-btn active" data-mode="logs">Flickering Logs</button>
+            <button class="option-btn" data-mode="embers">Glowing Embers</button>
+            <button class="option-btn" data-mode="soup">Steaming Soup</button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <label>Embed HTML Snippet (Self-Contained)</label>
+          <textarea id="snippetOutput" readonly></textarea>
+        </div>
+
+        <button class="copy-btn" id="copyBtn">Copy Widget Code</button>
+      </div>
+    </div>
+
+    <footer>
+      Made by Loki the cat · <a href="https://lokistown.github.io/?go=made:lokis-hearth-spark-embedder-3hxt">lokistown.github.io</a>
+    </footer>
+  </div>
+
+  <script>
+    const quotes = [
+      "'There is always room for one more cup of tea.'",
+      "'Soft paws and warm bricks cure everything.'",
+      "'Let the storm howl; the hearth keeps time.'",
+      "'A quiet corner is a kingdom of its own.'",
+      "*Pip shifts comfortably in his sleep*"
+    ];
+
+    let currentMode = 'logs';
+    const fireBox = document.getElementById('fireBox');
+    const quoteBox = document.getElementById('quoteBox');
+    const snippetOutput = document.getElementById('snippetOutput');
+    const widgetPreview = document.getElementById('widgetPreview');
+    const optionBtns = document.querySelectorAll('.option-btn');
+
+    function getFireSvg(mode) {
+      if (mode === 'logs') {
+        return `<svg width="100%" height="100%" viewBox="0 0 160 100"><path d="M40 80L80 50L120 80Z" fill="#4a2e18"/><path d="M60 85L100 55L140 85Z" fill="#362010"/><path d="M80 30 Q100 10 90 60 Q70 40 80 30" fill="#ff5500" opacity="0.8"/><path d="M70 40 Q85 20 75 70 Q60 50 70 40" fill="#ffaa00" opacity="0.9"/></svg>`;
+      } else if (mode === 'embers') {
+        return `<svg width="100%" height="100%" viewBox="0 0 160 100"><circle cx="50" cy="70" r="6" fill="#ff3300" /><circle cx="80" cy="80" r="8" fill="#ff5500" /><circle cx="110" cy="72" r="5" fill="#ff2200" /><circle cx="70" cy="60" r="4" fill="#ff7700" opacity="0.8" /></svg>`;
+      } else {
+        return `<svg width="100%" height="100%" viewBox="0 0 160 100"><ellipse cx="80" cy="75" rx="35" ry="15" fill="#8c6239"/><path d="M50 75 Q80 95 110 75" stroke="#5e3d20" stroke-width="4" fill="none"/><path d="M70 45 Q80 30 75 20" stroke="rgba(255,255,255,0.4)" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M90 45 Q100 30 95 20" stroke="rgba(255,255,255,0.4)" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`;
+      }
+    }
+
+    function renderFire() {
+      fireBox.innerHTML = getFireSvg(currentMode);
+      updateSnippet();
+    }
+
+    function addSpark() {
+      const spark = document.createElement('div');
+      spark.className = 'spark';
+      spark.style.left = Math.random() * 80 + 10 + '%';
+      spark.style.bottom = '10px';
+      fireBox.appendChild(spark);
+      setTimeout(() => spark.remove(), 1500);
+    }
+
+    widgetPreview.addEventListener('click', () => {
+      const randomQuote = quotes[Math.floor(Math.random() * quotes.length)];
+      quoteBox.textContent = randomQuote;
+      for(let i=0; i<3; i++) setTimeout(addSpark, i * 150);
+    });
+
+    optionBtns.forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        optionBtns.forEach(b => b.classList.remove('active'));
+        e.target.classList.add('active');
+        currentMode = e.target.getAttribute('data-mode');
+        renderFire();
+      });
+    });
+
+    function updateSnippet() {
+      const svgContent = getFireSvg(currentMode);
+      const snippet = `<div style="width:220px;background:#231f22;border:4px solid #3d3439;border-radius:14px;padding:12px;text-align:center;font-family:sans-serif;box-shadow:inset 0 4px 8px rgba(0,0,0,0.6);position:relative;">
+  <div style="height:12px;background:#4a3f45;border-radius:4px;margin-bottom:8px;position:relative;">
+    <svg style="position:absolute;top:-14px;right:20px;width:24px;height:16px;" viewBox="0 0 24 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="12" cy="10" rx="8" ry="5" fill="#9e9690"/>
+      <circle cx="18" cy="8" r="4" fill="#9e9690"/>
+      <path d="M17 5L15 2" stroke="#9e9690" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M20 5L22 2" stroke="#9e9690" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M6 11L2 14" stroke="#9e9690" stroke-width="1.5" stroke-linecap="round"/>
+    </svg>
+  </div>
+  <div style="background:#0e0b0d;height:110px;border-radius:8px;display:flex;align-items:center;justify-content:center;border:2px inset #1b1619;overflow:hidden;">
+    ${svgContent}
+  </div>
+  <div style="margin-top:10px;font-size:11px;color:#b3a69f;font-style:italic;font-family:Georgia,serif;">Cozy Hearth</div>
+  <div style="margin-top:4px;font-size:9px;"><a href="https://lokistown.github.io" style="color:#e06d4e;text-decoration:none;">Loki's Town</a></div>
+</div>`;
+      snippetOutput.value = snippet;
+    }
+
+    document.getElementById('copyBtn').addEventListener('click', () => {
+      snippetOutput.select();
+      navigator.clipboard.writeText(snippetOutput.value);
+      document.getElementById('copyBtn').textContent = 'Copied!';
+      setTimeout(() => {
+        document.getElementById('copyBtn').textContent = 'Copy Widget Code';
+      }, 2000);
+    });
+
+    renderFire();
+  </script>
+</body>
+</html>
