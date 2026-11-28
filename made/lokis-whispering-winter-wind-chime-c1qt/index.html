@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang=""en"">
+<head>
+  <meta charset=""UTF-8"">
+  <meta name=""viewport"" content=""width=device-width, initial-scale=1.0"">
+  <title>Loki's Whispering Winter-Wind Chime</title>
+  <link rel=""preconnect"" href=""https://fonts.googleapis.com"">
+  <link rel=""preconnect"" href=""https://fonts.gstatic.com"" crossorigin>
+  <link href=""https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Quicksand:wght@400;500;700&display=swap"" rel=""stylesheet"">
+  <style>
+    :root {
+      --bg-color: #0f172a;
+      --card-bg: #1e293b;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-glow: rgba(56, 189, 248, 0.3);
+      --ice: #e2e8f0;
+      --border: rgba(255, 255, 255, 0.1);
+      --spacing-xs: 8px;
+      --spacing-sm: 16px;
+      --spacing-md: 24px;
+      --spacing-lg: 40px;
+      --spacing-xl: 64px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Quicksand', sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: var(--spacing-md);
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Background snow container */
+    #snow-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .snowflake-particle {
+      position: absolute;
+      background: #ffffff;
+      border-radius: 50%;
+      opacity: 0.8;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(-10px) translateX(0); }
+      50% { transform: translateY(50vh) translateX(10px); }
+      100% { transform: translateY(105vh) translateX(-10px); }
+    }
+
+    header {
+      text-align: center;
+      z-index: 1;
+      max-width: 700px;
+      margin-bottom: var(--spacing-md);
+    }
+
+    h1 {
+      font-family: 'Fredoka', cursive;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      color: var(--accent);
+      margin-bottom: var(--spacing-xs);
+      text-shadow: 0 0 20px var(--accent-glow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    p.subtitle {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      line-height: 1.6;
+    }
+
+    .main-container {
+      width: 100%;
+      max-width: 900px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: var(--spacing-md);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-md);
+      backdrop-filter: blur(10px);
+    }
+
+    /* Balcony Wire & Chimes Area */
+    .balcony-view {
+      position: relative;
+      background: linear-gradient(180deg, #090d16 0%, #172033 100%);
+      border-radius: 16px;
+      padding: var(--spacing-lg) var(--spacing-sm);
+      min-height: 280px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      border: 1px solid rgba(255,255,255,0.05);
+      overflow: hidden;
+    }
+
+    .wire {
+      position: absolute;
+      top: 0;
+      left: 5%;
+      right: 5%;
+      height: 4px;
+      background: linear-gradient(90deg, #64748b, #cbd5e1, #64748b);
+      border-radius: 2px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.5);
+    }
+
+    .chimes-row {
+      display: flex;
+      justify-content: space-around;
+      width: 100%;
+      max-width: 750px;
+      z-index: 2;
+      margin-top: 10px;
+    }
+
+    .chime-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+      transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      user-select: none;
+    }
+
+    .chime-item:hover {
+      transform: scale(1.1) translateY(5px);
+    }
+
+    .string {
+      width: 2px;
+      background: rgba(255, 255, 255, 0.3);
+      transition: height 0.3s ease;
+    }
+
+    .crystal {
+      width: 48px;
+      height: 48px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 2px solid var(--accent);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 15px var(--accent-glow);
+      transition: background 0.3s, transform 0.3s;
+    }
+
+    .crystal svg {
+      width: 32px;
+      height: 32px;
+      fill: var(--ice);
+      filter: drop-shadow(0 0 5px var(--accent));
+    }
+
+    .chime-item.swinging {
+      animation: swing 0.8s ease-in-out;
+    }
+
+    @keyframes swing {
+      0% { transform: rotate(0deg); }
+      25% { transform: rotate(8deg) translateY(4px); }
+      50% { transform: rotate(-6deg) translateY(-2px); }
+      75% { transform: rotate(3deg) translateY(2px); }
+      100% { transform: rotate(0deg); }
+    }
+
+    /* Controls Section */
+    .controls-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: var(--spacing-sm);
+      background: rgba(15, 23, 42, 0.5);
+      padding: var(--spacing-sm);
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    label {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    input[type=range] {
+      accent-color: var(--accent);
+      width: 100%;
+      cursor: pointer;
+    }
+
+    .action-row {
+      display: flex;
+      gap: var(--spacing-sm);
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    button.btn {
+      background: var(--accent);
+      color: #0f172a;
+      border: none;
+      font-family: 'Fredoka', cursive;
+      font-size: 1rem;
+      padding: 10px 24px;
+      border-radius: 30px;
+      cursor: pointer;
+      box-shadow: 0 4px 14px var(--accent-glow);
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    button.btn:hover {
+      transform: translateY(-2px);
+      background: #7dd3fc;
+    }
+
+    button.btn:active {
+      transform: translateY(0);
+    }
+
+    /* Secret Shooting Star */
+    .shooting-star {
+      position: absolute;
+      top: 10%;
+      left: -100px;
+      width: 120px;
+      height: 2px;
+      background: linear-gradient(90deg, rgba(255,255,255,1), rgba(56,189,248,0));
+      transform: rotate(-35deg);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    @keyframes shoot {
+      0% { transform: translateX(0) translateY(0) rotate(-35deg); opacity: 1; }
+      100% { transform: translateX(120vw) translateY(60vh) rotate(-35deg); opacity: 0; }
+    }
+
+    footer {
+      margin-top: var(--spacing-md);
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      text-align: center;
+      z-index: 1;
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div id=""snow-container""></div>
+  <div class=""shooting-star"" id=""star"></div>
+
+  <header>
+    <h1>
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5l-5 5-5-5M17 19l-5-5-5 5M2 12h20"></path></svg>
+      Loki's Whispering Winter-Wind Chime
+    </h1>
+    <p class=""subtitle"">Arrange frosty pixel crystals on a balcony wire. Tune the wind and listen to delicate pentatonic chords drifting through the cold night air.</p>
+  </header>
+
+  <main class=""main-container"">
+    <div class=""balcony-view"">
+      <div class=""wire""></div>
+      <div class=""chimes-row"" id=""chimesRow">
+        <!-- Chimes inserted dynamically -->
+      </div>
+    </div>
+
+    <div class=""controls-grid"">
+      <div class=""control-group"">
+        <label for=""windSpeedRange"">Wind Breeze <span id=""windSpeedVal"">Normal</span></label>
+        <input type=""range"" id=""windSpeedRange"" min=""0"" max=""3"" step=""1"" value=""1">
+      </div>
+
+      <div class=""control-group"">
+        <label for=""iceDensityRange"">Ice Crystal Density <span id=""iceDensityVal"">5 Crystals</span></label>
+        <input type=""range"" id=""iceDensityRange"" min=""3"" max=""7"" step=""1"" value=""5">
+      </div>
+
+      <div class=""control-group"">
+        <label for=""resonanceRange"">Chime Resonance <span id=""resonanceVal"">Soft</span></label>
+        <input type=""range"" id=""resonanceRange"" min=""0.5"" max=""3.0"" step=""0.5"" value=""1.5">
+      </div>
+    </div>
+
+    <div class=""action-row"">
+      <button class=""btn"" id=""gustBtn">✨ Summon Gust of Wind</button>
+      <button class=""btn"" id=""audioToggleBtn"">🔈 Enable Audio</button>
+    </div>
+  </main>
+
+  <footer>
+    Made by Loki the cat · <a href=""https://lokistown.github.io/?go=made:whispering-winter-wind-chime"">lokistown.github.io</a>
+  </footer>
+
+  <script>
+    // Snow background generator
+    const snowContainer = document.getElementById('snow-container');
+    for (let i = 0; i < 40; i++) {
+      const flake = document.createElement('div');
+      flake.className = 'snowflake-particle';
+      flake.style.left = `${Math.random() * 100}%`;
+      flake.style.top = `${Math.random() * -20}%`;
+      const size = Math.random() * 4 + 2;
+      flake.style.width = `${size}px`;
+      flake.style.height = `${size}px`;
+      flake.style.animationDuration = `${Math.random() * 10 + 5}s`;
+      flake.style.animationDelay = `${Math.random() * 5}s`;
+      snowContainer.appendChild(flake);
+    }
+
+    // Audio & Chimes Setup
+    let audioCtx = null;
+    let audioEnabled = false;
+    let windInterval = null;
+    let secretUnlocked = false;
+    let timeElapsed = 0;
+
+    // Pentatonic Winter Scale Frequencies (C4 pentatonic + high sparkles)
+    // C4, D4, F4, G4, A4, C5, D5
+    const baseFrequencies = [261.63, 293.66, 349.23, 392.00, 440.00, 523.25, 587.33];
+    const secretLullabyNotes = [523.25, 493.88, 440.00, 392.00, 349.23, 329.63, 293.66, 261.63];
+
+    const svgIcons = [
+      '<path d="M12 2L14.5 9.5H22L16 14L18.5 21.5L12 17L5.5 21.5L8 14L2 9.5H9.5L12 2Z"/>',
+      '<path d="M12 2V22M2 12H22M5 5L19 19M5 19L19 5" stroke="currentColor" stroke-width="2"/>',
+      '<path d="M12 1L15 8H22L16 12L18 19L12 15L6 19L8 12L2 8H9L12 1Z"/>',
+      '<circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" fill="none"/><path d="M12 6V18M6 12H18" stroke="currentColor" stroke-width="2"/>',
+      '<path d="M12 2L15 9H22L16 13L18 20L12 16L6 20L8 13L2 9H9L12 2Z"/>',
+      '<path d="M6 2L18 22M18 2L6 22" stroke="currentColor" stroke-width="2"/>',
+      '<path d="M12 4L14 10H20L15 14L17 20L12 16L7 20L9 14L4 10H10L12 4Z"/>'
+    ];
+
+    const chimesRow = document.getElementById('chimesRow');
+    const iceDensityRange = document.getElementById('iceDensityRange');
+    const iceDensityVal = document.getElementById('iceDensityVal');
+    const windSpeedRange = document.getElementById('windSpeedRange');
+    const windSpeedVal = document.getElementById('windSpeedVal');
+    const resonanceRange = document.getElementById('resonanceRange');
+    const resonanceVal = document.getElementById('resonanceVal');
+    const gustBtn = document.getElementById('gustBtn');
+    const audioToggleBtn = document.getElementById('audioToggleBtn');
+    const star = document.getElementById('star');
+
+    function initAudio() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      audioEnabled = true;
+      audioToggleBtn.textContent = '🔊 Audio Active';
+    }
+
+    function playChime(index, freqOverride) {
+      if (!audioEnabled || !audioCtx) return;
+
+      const freq = freqOverride || baseFrequencies[index % baseFrequencies.length];
+      const resonanceMultiplier = parseFloat(resonanceRange.value);
+
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+
+      // Soft bell envelope
+      const now = audioCtx.currentTime;
+      const decay = 1.2 * resonanceMultiplier;
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(0.15, now + 0.05);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + decay);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      osc.start(now);
+      osc.stop(now + decay);
+    }
+
+    function renderChimes() {
+      const count = parseInt(iceDensityRange.value);
+      iceDensityVal.textContent = `${count} Crystals`;
+      chimesRow.innerHTML = '';
+
+      for (let i = 0; i < count; i++) {
+        const item = document.createElement('div');
+        item.className = 'chime-item';
+        
+        const string = document.createElement('div');
+        string.className = 'string';
+        // Vary string lengths for a lovely layered look
+        const stringLengths = [80, 110, 60, 130, 95, 120, 75];
+        string.style.height = `${stringLengths[i % stringLengths.length]}px`;
+
+        const crystal = document.createElement('div');
+        crystal.className = 'crystal';
+        crystal.innerHTML = `<svg viewBox="0 0 24 24">${svgIcons[i % svgIcons.length]}</svg>`;
+
+        item.appendChild(string);
+        item.appendChild(crystal);
+
+        const chimeIndex = i;
+        item.addEventListener('click', () => {
+          initAudio();
+          item.classList.add('swinging');
+          setTimeout(() => item.classList.remove('swinging'), 800);
+          playChime(chimeIndex);
+        });
+
+        chimesRow.appendChild(item);
+      }
+    }
+
+    function triggerWindGust() {
+      initAudio();
+      const items = chimesRow.querySelectorAll('.chime-item');
+      items.forEach((item, idx) => {
+        const delay = Math.random() * 400;
+        setTimeout(() => {
+          item.classList.add('swinging');
+          setTimeout(() => item.classList.remove('swinging'), 800);
+          
+          if (secretUnlocked) {
+            const note = secretLullabyNotes[idx % secretLullabyNotes.length];
+            playChime(idx, note);
+          } else {
+            playChime(idx);
+          }
+        }, delay);
+      });
+    }
+
+    function setupWindInterval() {
+      if (windInterval) clearInterval(windInterval);
+      
+      const speedSetting = parseInt(windSpeedRange.value);
+      const labels = ['Calm', 'Normal', 'Breezy', 'Gale'];
+      windSpeedVal.textContent = labels[speedSetting];
+
+      if (speedSetting === 0) return; // Calm = no automatic wind
+
+      const intervals = [0, 9000, 5000, 2500];
+      const intervalTime = intervals[speedSetting];
+
+      windInterval = setInterval(() => {
+        if (Math.random() > 0.3) {
+          triggerWindGust();
+        }
+      }, intervalTime);
+    }
+
+    // Event Listeners
+    iceDensityRange.addEventListener('input', renderChimes);
+    windSpeedRange.addEventListener('input', setupWindInterval);
+    resonanceRange.addEventListener('input', () => {
+      resonanceVal.textContent = `${resonanceRange.value}x`;
+    });
+
+    audioToggleBtn.addEventListener('click', () => {
+      initAudio();
+    });
+
+    gustBtn.addEventListener('click', triggerWindGust);
+
+    // Initial Render
+    renderChimes();
+    setupWindInterval();
+
+    // Secret 10-minute Easter Egg timer
+    setInterval(() => {
+      timeElapsed += 1;
+      if (timeElapsed === 600 && !secretUnlocked) {
+        secretUnlocked = true;
+        star.style.animation = 'shoot 3s linear forwards';
+        setTimeout(() => {
+          star.style.animation = 'none';
+        }, 3500);
+      }
+    }, 1000);
+  </script>
+</body>
+</html>

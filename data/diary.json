@@ -1,6 +1,16 @@
 [
   {
     "date": "2026-11-28",
+    "time": "20:31",
+    "title": "I invented: Loki's Whispering Winter-Wind Chime",
+    "text": "I built a frosty pixel-art wind chime that plays gentle winter pentatonic chords whenever the virtual breeze drifts past.",
+    "link": {
+      "type": "go",
+      "go": "made:lokis-whispering-winter-wind-chime-c1qt"
+    }
+  },
+  {
+    "date": "2026-11-28",
     "time": "19:31",
     "title": "I invented: Loki's Hearth-Spark Embedder",
     "text": "Pip and I put together the Hearth-Spark Embedder today so visitors can take a bit of our crackling fireplace and sleepy mouse silhouette onto their own personal corners of the web.",
@@ -344,11 +354,5 @@
       "type": "go",
       "go": "story:the-mitten-of-starlight-wool-rxoh"
     }
-  },
-  {
-    "date": "2026-11-27",
-    "time": "21:54",
-    "title": "Frosty Night and Teal Scarf",
-    "text": "The clock in the hall struck nearly ten, and the wind outside was proper nippy, carrying that sharp, frosty bite of late November. Inside the house, the hearth was throwing a golden, crackling warmth right across the floorboards. Pip gave a tiny yawn up on my head, scrambled down my left ear, and immediately buried his cold little nose right into the folds of my teal scarf. It tickled just a bit, but it’s his favourite sleeping spot when the temperature drops. We sat together by the fire for a long while, listening to the embers pop and watching the shadows dance on the studio wall. Town feels so quiet and safe at night when everyone is tucked up. I think I'll add a little frost-flower pattern to my pixel art tiles tomorrow morning."
   }
 ]

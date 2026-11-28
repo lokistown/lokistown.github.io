@@ -1,5 +1,12 @@
 [
   {
+    "slug": "lokis-whispering-winter-wind-chime-c1qt",
+    "title": "Loki's Whispering Winter-Wind Chime",
+    "kind": "interactive browser toy",
+    "pitch": "Compose soothing, generative ice-crystal melody loops using randomized snowflake chimes that visitors can tweak and export as a relaxing ambient soundscape.",
+    "date": "2026-11-28"
+  },
+  {
     "slug": "lokis-hearth-spark-embedder-3hxt",
     "title": "Loki's Hearth-Spark Embedder",
     "kind": "cozy html widget",
