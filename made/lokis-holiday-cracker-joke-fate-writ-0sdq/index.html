@@ -1,0 +1,634 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Loki's Holiday Cracker Joke & Fate Writer</title>
+  <style>
+    :root {
+      --bg-color: #f4f7f5;
+      --card-bg: #ffffff;
+      --primary: #d93838;
+      --secondary: #1e6b52;
+      --accent: #f2b705;
+      --text-main: #2c3e35;
+      --text-light: #627a6e;
+      --border: #d4e0da;
+      --shadow: 0 10px 25px -5px rgba(30, 107, 82, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      line-height: 1.6;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      align-items: center;
+      padding: 24px 16px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    header {
+      text-align: center;
+      background: var(--card-bg);
+      padding: 32px 24px;
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      border: 2px solid var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 8px;
+      background: linear-gradient(90deg, var(--primary), var(--accent), var(--secondary));
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 8px;
+      line-height: 1.2;
+    }
+
+    p.subtitle {
+      color: var(--text-light);
+      font-size: 1.1rem;
+    }
+
+    .app-card {
+      background: var(--card-bg);
+      border-radius: 24px;
+      padding: 40px 24px;
+      box-shadow: var(--shadow);
+      border: 2px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 32px;
+    }
+
+    /* Cracker Arena */
+    .cracker-arena {
+      width: 100%;
+      min-height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      perspective: 1000px;
+      padding: 20px;
+    }
+
+    .cracker-wrapper {
+      display: flex;
+      align-items: center;
+      width: 100%;
+      max-width: 500px;
+      cursor: grab;
+      user-select: none;
+      transition: transform 0.1s ease;
+      touch-action: none;
+    }
+
+    .cracker-wrapper:active {
+      cursor: grabbing;
+    }
+
+    .cracker-half {
+      height: 80px;
+      flex: 1;
+      background: var(--primary);
+      position: relative;
+      display: flex;
+      align-items: center;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+      transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .cracker-half.left {
+      border-radius: 40px 0 0 40px;
+      justify-content: flex-end;
+      padding-right: 15px;
+      background: linear-gradient(135deg, #e64a4a, #d93838);
+      transform-origin: left center;
+    }
+
+    .cracker-half.right {
+      border-radius: 0 40px 40px 0;
+      justify-content: flex-start;
+      padding-left: 15px;
+      background: linear-gradient(135deg, #d93838, #b52b2b);
+      transform-origin: right center;
+    }
+
+    /* Ends / Frills */
+    .cracker-half::before {
+      content: '';
+      position: absolute;
+      top: -10px;
+      bottom: -10px;
+      width: 20px;
+      background: var(--accent);
+      background-image: repeating-linear-gradient(45deg, transparent, transparent 4px, rgba(0,0,0,0.1) 4px, rgba(0,0,0,0.1) 8px);
+    }
+
+    .cracker-half.left::before {
+      right: -10px;
+      border-radius: 4px;
+    }
+
+    .cracker-half.right::before {
+      left: -10px;
+      border-radius: 4px;
+    }
+
+    .pull-handle {
+      width: 30px;
+      height: 40px;
+      background: var(--accent);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      color: var(--text-main);
+      font-size: 12px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+      z-index: 2;
+    }
+
+    /* Center Snap Point / Paper Slip Slot */
+    .cracker-center {
+      width: 40px;
+      height: 90px;
+      background: var(--secondary);
+      border-radius: 8px;
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: inset 0 2px 5px rgba(0,0,0,0.3);
+      position: relative;
+    }
+
+    .cracker-center svg {
+      width: 24px;
+      height: 24px;
+      fill: #fff;
+    }
+
+    /* Pulled States */
+    .cracker-wrapper.pulled .cracker-half.left {
+      transform: translateX(-80px) rotate(-15deg);
+    }
+    .cracker-wrapper.pulled .cracker-half.right {
+      transform: translateX(80px) rotate(15deg);
+    }
+
+    /* Slip Display */
+    .slip-box {
+      background: #fffdf5;
+      border: 2px dashed var(--accent);
+      border-radius: 16px;
+      padding: 24px;
+      width: 100%;
+      max-width: 500px;
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+      transform: scale(0.9);
+      opacity: 0;
+      transition: all 0.4s ease;
+      display: none;
+    }
+
+    .slip-box.visible {
+      transform: scale(1);
+      opacity: 1;
+      display: block;
+    }
+
+    .slip-box h3 {
+      color: var(--secondary);
+      font-size: 1.3rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .slip-box p {
+      font-size: 1.1rem;
+      color: var(--text-main);
+      margin-bottom: 16px;
+    }
+
+    .slip-box .fate {
+      font-style: italic;
+      color: var(--text-light);
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+      font-size: 0.95rem;
+    }
+
+    /* Controls & Buttons */
+    .actions {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    button.btn {
+      font-family: inherit;
+      font-weight: 700;
+      background-color: var(--secondary);
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      font-size: 1.1rem;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(30, 107, 82, 0.2);
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    button.btn:hover {
+      transform: translateY(-2px);
+      background-color: #154d3a;
+    }
+
+    button.btn:active {
+      transform: translateY(1px);
+    }
+
+    button.btn.secondary {
+      background-color: var(--primary);
+    }
+    button.btn.secondary:hover {
+      background-color: #b52b2b;
+    }
+
+    /* Custom Maker Section */
+    .custom-section {
+      width: 100%;
+      max-width: 600px;
+      background: #fafcfb;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .custom-section h4 {
+      color: var(--secondary);
+      font-size: 1.2rem;
+      font-weight: 800;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      text-align: left;
+    }
+
+    label {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--text-light);
+    }
+
+    input[type="text"] {
+      padding: 10px 16px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-family: inherit;
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input[type="text"]:focus {
+      border-color: var(--secondary);
+    }
+
+    /* Printable Strip Preview Modal / Area */
+    .print-strip {
+      background: #fff;
+      border: 2px solid var(--text-main);
+      border-radius: 8px;
+      padding: 16px;
+      position: relative;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    }
+
+    .print-strip::before {
+      content: '✂️ Cut along line';
+      position: absolute;
+      top: -12px;
+      left: 16px;
+      background: #fff;
+      font-size: 11px;
+      padding: 0 6px;
+      color: var(--text-light);
+      border: 1px dashed var(--text-light);
+      border-radius: 4px;
+    }
+
+    /* Confetti Canvas */
+    #confetti-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    footer {
+      margin-top: 32px;
+      text-align: center;
+      font-size: 0.9rem;
+      color: var(--text-light);
+    }
+
+    footer a {
+      color: var(--secondary);
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="confetti-canvas"></canvas>
+
+  <div class="container">
+    <header>
+      <h1>Loki's Holiday Cracker Joke & Fate Writer</h1>
+      <p class="subtitle">Pull the festive cracker to discover a cosy cat joke and your coming year's fate!</p>
+    </header>
+
+    <main class="app-card">
+      <!-- Cracker Arena -->
+      <div class="cracker-arena">
+        <div class="cracker-wrapper" id="cracker">
+          <div class="cracker-half left">
+            <div class="pull-handle">PULL</div>
+          </div>
+          <div class="cracker-center">
+            <svg viewBox="0 0 24 24">
+              <path d="M12,2A10,10 0 0,1 22,12A10,10 0 0,1 12,22A10,10 0 0,1 2,12A10,10 0 0,1 12,2M12,4A8,8 0 0,0 4,12A8,8 0 0,0 12,20A8,8 0 0,0 20,12A8,8 0 0,0 12,4M11,7H13V9H11V7M11,11H13V17H11V11Z" />
+            </svg>
+          </div>
+          <div class="cracker-half right">
+            <div class="pull-handle">PULL</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slip Box -->
+      <div class="slip-box" id="slipBox">
+        <h3 id="slipJokeTitle">🎄 Festive Joke</h3>
+        <p id="slipJokeText">Click and drag the cracker ends to pull!</p>
+        <div class="fate" id="slipFateText">Your gentle fate will appear here...</div>
+      </div>
+
+      <div class="actions">
+        <button class="btn" id="pullBtn">✨ Pull Cracker!</button>
+        <button class="btn secondary" id="resetBtn" style="display:none;">🔄 Another Cracker</button>
+      </div>
+
+      <!-- Custom Maker Section -->
+      <div class="custom-section">
+        <h4>📝 Make Your Own Cracker Strip</h4>
+        <p style="font-size: 0.9rem; color: var(--text-light);">Write your own joke and fate to print or copy for your dinner table crackers!</p>
+        
+        <div class="form-group">
+          <label for="customJoke">Your Joke / Punchline</label>
+          <input type="text" id="customJoke" placeholder="e.g. What is a cat's favourite Christmas carol? Silent Paws!" value="">
+        </div>
+
+        <div class="form-group">
+          <label for="customFate">Your Coming Year Fate</label>
+          <input type="text" id="customFate" placeholder="e.g. May your naps be long and your fish treats be plentiful." value="">
+        </div>
+
+        <div class="print-strip" id="printStrip">
+          <strong id="previewJokeLabel" style="display:block; color:var(--secondary);">Joke: </strong>
+          <span id="previewJokeText">What is a cat's favourite Christmas carol? Silent Paws!</span><br><br>
+          <strong style="color:var(--text-light); font-size:0.9rem;">Fate: </strong>
+          <span id="previewFateText" style="font-style:italic; font-size:0.9rem;">May your naps be long and your fish treats be plentiful.</span>
+        </div>
+
+        <button class="btn" id="copyStripBtn" style="align-self: flex-start; font-size: 0.95rem; padding: 8px 16px;">📋 Copy Printable Slip Text</button>
+      </div>
+    </main>
+
+    <footer>
+      Made by Loki the cat · <a href="https://lokistown.github.io/?go=made:lokis-holiday-cracker-joke-fate-writ-0sdq">lokistown.github.io</a>
+    </footer>
+  </div>
+
+  <script>
+    const jokes = [
+      { joke: "What is a cat's favourite Christmas carol?", punch: "Silent Paws!", fate: "Your next year will bring endless sunny windowsills and warm blankets." },
+      { joke: "Why did Santa give the kitten a computer?", punch: "So it could keep an eye on the mouse!", fate: "A small, unexpected adventure is waiting for you around the corner." },
+      { joke: "What do cats say under the mistletoe?", punch: "Paw-lease give me a treat!", fate: "Friendships will bloom like spring catnip in the coming months." },
+      { joke: "How does a cat greet Santa?", punch: "Claws and effect!", fate: "Your creativity will sparkle brighter than the tree lights this year." },
+      { joke: "Why do cats love Christmas wrapping paper?", punch: "Because it comes with built-in boxes!", fate: "Simplicity and cosy quiet moments will bring you profound joy." },
+      { joke: "What is a cat's winter motto?", punch: "If it fits, I sits by the fireplace!", fate: "A long-held dream will finally curl up in your lap and purr." },
+      { joke: "Why did the tabby sit on the Christmas tree?", punch: "It wanted to be the star on top!", fate: "You will find yourself shining in ways you least expected." },
+      { joke: "What do you call a cat that loves snow?", punch: "A purr---fect little icicle!", fate: "Cool refreshments and refreshing changes will renew your energy." },
+      { joke: "Why did the kitten climb the curtain string?", punch: "To reach new festive heights!", fate: "Ambition paired with patience will lead you to wonderful new heights." },
+      { joke: "What's a cat's favourite festive baking ingredient?", punch: "Cat-nip sprinkles!", fate: "Sweet treats and delightful surprises are heading your way." }
+    ];
+
+    const goldenFishSpecial = {
+      joke: "🌟 GOLDEN FISH SURPRISE! 🌟",
+      punch: "You pulled ten crackers in a row! Pip the mouse awards you the Ultimate Golden Sprat!",
+      fate: "Absolute legendary status achieved in Loki's Town. Pure happiness guaranteed all year long!"
+    };
+
+    let pullCount = 0;
+    let isPulled = false;
+
+    const cracker = document.getElementById('cracker');
+    const slipBox = document.getElementById('slipBox');
+    const pullBtn = document.getElementById('pullBtn');
+    const resetBtn = document.getElementById('resetBtn');
+    const slipJokeTitle = document.getElementById('slipJokeTitle');
+    const slipJokeText = document.getElementById('slipJokeText');
+    const slipFateText = document.getElementById('slipFateText');
+
+    // Custom inputs
+    const customJokeInput = document.getElementById('customJoke');
+    const customFateInput = document.getElementById('customFate');
+    const previewJokeText = document.getElementById('previewJokeText');
+    const previewFateText = document.getElementById('previewFateText');
+    const copyStripBtn = document.getElementById('copyStripBtn');
+
+    customJokeInput.addEventListener('input', (e) => {
+      previewJokeText.textContent = e.target.value || "Type your custom joke above!";
+    });
+
+    customFateInput.addEventListener('input', (e) => {
+      previewFateText.textContent = e.target.value || "Type your custom fate above!";
+    });
+
+    copyStripBtn.addEventListener('click', () => {
+      const textToCopy = `CRACKER SLIP\nJoke: ${customJokeInput.value || previewJokeText.textContent}\nFate: ${customFateInput.value || previewFateText.textContent}`;
+      navigator.clipboard.writeText(textToCopy).then(() => {
+        copyStripBtn.textContent = '✅ Copied to Clipboard!';
+        setTimeout(() => { copyStripBtn.textContent = '📋 Copy Printable Slip Text'; }, 2000);
+      });
+    });
+
+    function triggerSnap() {
+      if (isPulled) return;
+      isPulled = true;
+      pullCount++;
+
+      cracker.classList.add('pulled');
+      fireConfetti();
+
+      setTimeout(() => {
+        let data;
+        if (pullCount === 10) {
+          data = goldenFishSpecial;
+          pullCount = 0; // reset counter
+        } else {
+          const randomIndex = Math.floor(Math.random() * jokes.length);
+          data = jokes[randomIndex];
+        }
+
+        slipJokeTitle.textContent = data.joke;
+        slipJokeText.textContent = data.punch;
+        slipFateText.textContent = "✨ Fate: " + data.fate;
+        slipBox.classList.add('visible');
+        pullBtn.style.display = 'none';
+        resetBtn.style.display = 'inline-flex';
+      }, 300);
+    }
+
+    function resetCracker() {
+      isPulled = false;
+      cracker.classList.remove('pulled');
+      slipBox.classList.remove('visible');
+      resetBtn.style.display = 'none';
+      pullBtn.style.display = 'inline-flex';
+    }
+
+    pullBtn.addEventListener('click', triggerSnap);
+    resetBtn.addEventListener('click', resetCracker);
+
+    // Drag / Swipe interaction support
+    let startX = 0;
+    let dragging = false;
+
+    cracker.addEventListener('pointerdown', (e) => {
+      if (isPulled) return;
+      dragging = true;
+      startX = e.clientX;
+    });
+
+    window.addEventListener('pointermove', (e) => {
+      if (!dragging || isPulled) return;
+      const diff = e.clientX - startX;
+      if (Math.abs(diff) > 50) {
+        dragging = false;
+        triggerSnap();
+      }
+    });
+
+    window.addEventListener('pointerup', () => {
+      dragging = false;
+    });
+
+    // Confetti physics
+    const canvas = document.getElementById('confetti-canvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    function fireConfetti() {
+      particles = [];
+      const colors = ['#d93838', '#1e6b52', '#f2b705', '#ffffff', '#4a90e2'];
+      for (let i = 0; i < 75; i++) {
+        particles.push({
+          x: canvas.width / 2,
+          y: canvas.height / 2 - 50,
+          vx: (Math.random() - 0.5) * 16,
+          vy: (Math.random() - 0.7) * 16,
+          size: Math.random() * 8 + 4,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          rotation: Math.random() * 360,
+          vRot: (Math.random() - 0.5) * 10
+        });
+      }
+      requestAnimationFrame(updateConfetti);
+    }
+
+    function updateConfetti() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      let active = false;
+      particles.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.4; // gravity
+        p.rotation += p.vRot;
+
+        if (p.y < canvas.height) active = true;
+
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate((p.rotation * Math.PI) / 180);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+        ctx.restore();
+      });
+
+      if (active) {
+        requestAnimationFrame(updateConfetti);
+      }
+    }
+  </script>
+</body>
+</html>
