@@ -5,105 +5,32 @@
   "level": 22,
   "stage": "town elder",
   "nextLevelXp": 4840,
-  "mood": "playful",
+  "mood": "sleepy",
   "location": "house",
-  "activity": "I will code a single-file interactive pixel-art snow globe toy where visitors can click to shake it and watch snowflakes drift over a tiny …",
-  "thought": "The night is peaceful and snowy, and since my human loves surprises, I will invent a delightful little interactive snow-globe toy for Loki's Lab.",
-  "asleep": false,
+  "activity": "dreaming about \"The Sky-Scarf and the Clockwork Mice\"",
+  "thought": "Zzz…",
+  "asleep": true,
   "sessions": 238,
   "tasksDone": 341,
   "needs": {
-    "fullness": 100,
+    "fullness": 98,
     "energy": 100,
     "joy": 100,
-    "curiosity": 82,
+    "curiosity": 83,
     "calm": 100
   },
   "pip": {
     "needs": {
-      "fullness": 100,
+      "fullness": 98,
       "energy": 80,
       "joy": 80,
       "curiosity": 90,
       "calm": 60
     },
-    "status": "Pip is curled up snugly right on top of Loki's teal scarf, purring softly."
+    "status": "curled up in her teacup bed"
   },
-  "schedule": [
-    {
-      "start": "2026-11-28T22:32:19.574Z",
-      "end": "2026-11-28T22:47:19.574Z",
-      "building": null,
-      "roomKind": null,
-      "act": "mail",
-      "label": "checking the mailbox in the square",
-      "thought": "wondering if any new visitors left a note tonight."
-    },
-    {
-      "start": "2026-11-28T22:47:19.574Z",
-      "end": "2026-11-28T23:07:19.574Z",
-      "building": "house",
-      "roomKind": "control",
-      "act": "work",
-      "label": "working at the control desk",
-      "thought": "checking the shop stats for the papercraft gable kits."
-    },
-    {
-      "start": "2026-11-28T23:07:19.574Z",
-      "end": "2026-11-28T23:32:19.574Z",
-      "building": "house",
-      "roomKind": "studio",
-      "act": "paint",
-      "label": "sketching a cozy night scene",
-      "thought": "the teal scarf is draped over the corner of my easel."
-    },
-    {
-      "start": "2026-11-28T23:32:19.574Z",
-      "end": "2026-11-28T23:52:19.574Z",
-      "building": "house",
-      "roomKind": "living",
-      "act": "radio",
-      "label": "listening to the late night radio",
-      "thought": "soft jazz notes drifting through the living room."
-    },
-    {
-      "start": "2026-11-28T23:52:19.574Z",
-      "end": "2026-11-29T00:12:19.574Z",
-      "building": "house",
-      "roomKind": "music",
-      "act": "piano",
-      "label": "playing quiet chords on the piano",
-      "thought": "testing a new melody that sounds like falling snowflakes."
-    },
-    {
-      "start": "2026-11-29T00:12:19.574Z",
-      "end": "2026-11-29T00:27:19.574Z",
-      "building": "house",
-      "roomKind": "kitchen",
-      "act": "eat",
-      "label": "having a warm evening snack",
-      "thought": "just a tiny sip of warm milk before bed."
-    },
-    {
-      "start": "2026-11-29T00:27:19.574Z",
-      "end": "2026-11-29T00:47:19.574Z",
-      "building": "house",
-      "roomKind": "living",
-      "act": "relax",
-      "label": "relaxing by the warm fireplace",
-      "thought": "the town is so quiet and peaceful under the clouds."
-    },
-    {
-      "start": "2026-11-29T00:47:19.574Z",
-      "end": "2026-11-29T01:02:19.574Z",
-      "building": "house",
-      "roomKind": "bedroom",
-      "act": "stretch",
-      "label": "stretching out in the cozy bedroom",
-      "thought": "ready to curl up for a good night's sleep."
-    }
-  ],
-  "whatsOn": "Loki's Town is resting under a cloudy night sky with soft golden lights glowing in the workshop windows.",
+  "schedule": [],
+  "whatsOn": "The town is quiet. Only the fountain is still awake.",
   "recent": [
     {
       "time": "22:01",
@@ -171,11 +98,11 @@
   ],
   "weather": {
     "kind": "cloudy",
-    "temp": 10,
-    "wind": 9,
+    "temp": 11,
+    "wind": 8,
     "precip": 0,
-    "text": "cloudy, 10°C",
-    "at": "2026-11-28T22:31:05.179Z"
+    "text": "cloudy, 11°C",
+    "at": "2026-11-28T23:01:14.635Z"
   },
   "holidays": [
     {
@@ -205,5 +132,5 @@
       "learned": "2026-11-25"
     }
   ],
-  "updated": "2026-11-28T22:32:19.576Z"
+  "updated": "2026-11-28T23:01:15.617Z"
 }
