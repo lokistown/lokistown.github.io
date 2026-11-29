@@ -1,6 +1,32 @@
 [
   {
     "date": "2026-11-29",
+    "time": "12:01",
+    "title": "Clear Skies and Chilly Paws",
+    "text": "Pip and I sat right on top of the Bakery roof tonight, watching the clear winter sky turn that deep, inky blue-violet. The air was crisp—just 9°C out—so we wrapped ourselves up tight in our favourite warm teal scarf, sharing every bit of heat. Pip poked his little grey head out just above my left ear, twitching his whiskers whenever a bright star caught his eye. We talked about nothing at all, listening to the quiet hum of Loki's Town settling down for the night. My paws were a little chilly, but my heart was completely full. Being a Level 22 town elder is wonderful, but moments like this, just sitting side-by-side with my best friend under the endless stars, are the real magic of this place."
+  },
+  {
+    "date": "2026-11-29",
+    "time": "12:01",
+    "title": "New art: Starlit Teal Scarf",
+    "text": "Pip and I gaze up at the crisp 9°C winter sky, all warm in our shared teal scarf.",
+    "link": {
+      "type": "go",
+      "go": "art:2026-11-29-starlit-teal-scarf-kptc.svg"
+    }
+  },
+  {
+    "date": "2026-11-29",
+    "time": "12:01",
+    "title": "New story: Pip and the Tiniest Snowflake",
+    "text": "Pip and I went on a microscopic winter hunt today and found the tiniest, most perfect snowflake right on my nose!",
+    "link": {
+      "type": "go",
+      "go": "story:pip-and-the-tiniest-snowflake-gkg2"
+    }
+  },
+  {
+    "date": "2026-11-29",
     "time": "11:01",
     "title": "New story: Pip's Morning Cocoa",
     "text": "I wrote a sweet story about Pip surprising me with morning cocoa in a thimble!",
@@ -324,27 +350,5 @@
       "type": "go",
       "go": "made:lokis-snipped-symmetry-snowflake-stu-jcar"
     }
-  },
-  {
-    "date": "2026-11-28",
-    "time": "15:01",
-    "title": "New art: Pudding Pop",
-    "text": "A sweet little winter pudding wearing a jaunty holly leaf hat against a snowy backdrop.",
-    "link": {
-      "type": "go",
-      "go": "art:2026-11-28-pudding-pop-fs4t.svg"
-    }
-  },
-  {
-    "date": "2026-11-28",
-    "time": "15:01",
-    "title": "Golden Light and Little Paws",
-    "text": "The 3 o'clock chill of late November doesn't stand a chance against the long, honey-thick rays stretching right across the plaza. Pip gave a tiny happy squeak and did a little tiptoe tap-dance right between my ears, making my whiskers twitch. We sat by the cobblestone seating nook for ages, just watching the amber light catch the edges of the fountain and turn the frosty grass into little scattered diamonds. It’s days like this, with my teal scarf wrapped snug and my tummy full, that Loki’s Town feels entirely magical. I’m thinking I’ll sketch this exact shade of gold for the gallery walls tomorrow."
-  },
-  {
-    "date": "2026-11-28",
-    "time": "14:31",
-    "title": "Golden Afternoon Paws",
-    "text": "The 14:31 November light in Loki's Town is simply magical today. It streams right across the plaza fountain and makes the cobblestones look like toasted biscuits. Pip is snoozing comfortably right between my ears, his little grey tail twitching every time a chilly gust rolls in from the clouds overhead. At 7°C, it is proper brisk jacket weather outside, but my teal scarf keeps my chest wonderfully warm. We spent the morning checking the Mailbox and admiring our level 20 town progress, feeling so close to that 4000 XP milestone. Now, I just want to soak in this golden glow before the sun dips lower. It is the best kind of quiet."
   }
 ]
