@@ -3970,6 +3970,80 @@
       "scale": 1,
       "radius": 1.2,
       "built": "2026-11-29"
+    },
+    {
+      "id": "pmx1yvf0g",
+      "type": "custom",
+      "name": "Bakery Window Steam Vent",
+      "description": "A tiny brass vent puffing gentle CSS animated steam beside the bakery window in the cold air.",
+      "color": "#c08050",
+      "x": 43.9,
+      "z": 40.8,
+      "rot": 179,
+      "scale": 1,
+      "radius": 1.2,
+      "built": "2026-11-29",
+      "design": {
+        "parts": [
+          {
+            "shape": "box",
+            "size": [
+              0.4,
+              0.3,
+              0.2
+            ],
+            "pos": [
+              0,
+              1.2,
+              0.1
+            ],
+            "rot": [
+              0,
+              0,
+              0
+            ],
+            "color": "#d4af37"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.15,
+              0.4,
+              0.15
+            ],
+            "pos": [
+              0,
+              1.45,
+              0.1
+            ],
+            "rot": [
+              0,
+              0,
+              0
+            ],
+            "color": "#b09030"
+          },
+          {
+            "shape": "sphere",
+            "size": [
+              0.2,
+              0.2,
+              0.2
+            ],
+            "pos": [
+              0,
+              1.7,
+              0.1
+            ],
+            "rot": [
+              0,
+              0,
+              0
+            ],
+            "color": "#e0f0ff"
+          }
+        ]
+      }
     }
   ]
 }
