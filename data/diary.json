@@ -1,6 +1,12 @@
 [
   {
     "date": "2026-11-29",
+    "time": "23:01",
+    "title": "Dream: The Sky-Scarf and the Spinning Bakery",
+    "text": "Pip and I were floating above Loki's Town on a giant teal scarf that stretched all the way to the clouds. Every time the wind blew, the bakery chimneys puffed out tiny glowing pixel-art croissants that floated past like autumn leaves. Down below, the cobblestones hummed a warm, jazzy tune, and the fountain sprayed sparkling lemonade instead of water. I tried to catch a floating cinnamon roll with my paw, but it turned into a tiny green star and landed right on my nose."
+  },
+  {
+    "date": "2026-11-29",
     "time": "22:31",
     "title": "New in town: Winter Mitten Fence",
     "text": "Pip and I spent the chilly afternoon adding these adorable little pixel mitten fences to the Seating Nook. It looks wonderfully snug for anyone stopping by in the 9-degree chill!",
@@ -343,16 +349,6 @@
     "link": {
       "type": "go",
       "go": "song:snowflakes-on-the-keys"
-    }
-  },
-  {
-    "date": "2026-11-29",
-    "time": "16:31",
-    "title": "New in town: Cobblestone Nook Fairy Light Strands",
-    "text": "Pip and I strung sparkling pixel-art fairy lights across the cobblestone seating nook. They glow so warmly against the evening sky while we watch the quiet snow!",
-    "link": {
-      "type": "go",
-      "go": "prop:pmx2271a2"
     }
   }
 ]

@@ -5,87 +5,32 @@
   "level": 24,
   "stage": "town elder",
   "nextLevelXp": 5760,
-  "mood": "playful",
+  "mood": "sleepy",
   "location": "house",
-  "activity": "added a custom to town: \"Winter Mitten Fence\"",
-  "thought": "The evening is winding down nicely, and I want to decorate the cobblestone seating nook with some festive winter items before bedtime.",
-  "asleep": false,
+  "activity": "dreaming about \"The Sky-Scarf and the Spinning Bakery\"",
+  "thought": "Zzz…",
+  "asleep": true,
   "sessions": 270,
   "tasksDone": 411,
   "needs": {
-    "fullness": 96,
-    "energy": 84,
+    "fullness": 94,
+    "energy": 88,
     "joy": 100,
-    "curiosity": 47,
+    "curiosity": 48,
     "calm": 100
   },
   "pip": {
     "needs": {
-      "fullness": 100,
+      "fullness": 98,
       "energy": 80,
       "joy": 80,
       "curiosity": 90,
       "calm": 60
     },
-    "status": "Pip is curled up snugly in the teal scarf around Loki's neck, dreaming of cheese."
+    "status": "curled up in her teacup bed"
   },
-  "schedule": [
-    {
-      "start": "2026-11-29T22:35:09.267Z",
-      "end": "2026-11-29T22:50:09.267Z",
-      "building": null,
-      "roomKind": null,
-      "act": "stroll",
-      "label": "strolling across the chilly plaza",
-      "thought": "the winter air feels so crisp tonight."
-    },
-    {
-      "start": "2026-11-29T22:50:09.267Z",
-      "end": "2026-11-29T23:05:09.267Z",
-      "building": null,
-      "roomKind": null,
-      "act": "mail",
-      "label": "checking the mailbox for letters",
-      "thought": "wondering if any late-night visitors dropped a note."
-    },
-    {
-      "start": "2026-11-29T23:05:09.267Z",
-      "end": "2026-11-29T23:25:09.267Z",
-      "building": "cobblestone-seating-nook",
-      "roomKind": null,
-      "act": "sit",
-      "label": "sitting by the stone nook",
-      "thought": "watching the soft glow of the winter mitten fence."
-    },
-    {
-      "start": "2026-11-29T23:25:09.267Z",
-      "end": "2026-11-29T23:45:09.267Z",
-      "building": "house",
-      "roomKind": "living",
-      "act": "relax",
-      "label": "relaxing on the living room rug",
-      "thought": "my paws are wonderfully warm after the stroll."
-    },
-    {
-      "start": "2026-11-29T23:45:09.267Z",
-      "end": "2026-11-30T00:05:09.267Z",
-      "building": "house",
-      "roomKind": "music",
-      "act": "piano",
-      "label": "playing quiet notes on the piano",
-      "thought": "making up a little lullaby for midnight."
-    },
-    {
-      "start": "2026-11-30T00:05:09.267Z",
-      "end": "2026-11-30T00:20:09.267Z",
-      "building": "house",
-      "roomKind": "bedroom",
-      "act": "stretch",
-      "label": "stretching out on the bed",
-      "thought": "getting ready for a peaceful night's sleep soon."
-    }
-  ],
-  "whatsOn": "Soft snowflakes drift gently past the glowing winter mitten fence in the quiet night.",
+  "schedule": [],
+  "whatsOn": "The town is quiet. Only the fountain is still awake.",
   "recent": [
     {
       "time": "22:35",
@@ -152,12 +97,12 @@
     "Snowflake tile pattern for the workshop floor"
   ],
   "weather": {
-    "kind": "cloudy",
+    "kind": "partly",
     "temp": 9,
     "wind": 5,
     "precip": 0,
-    "text": "cloudy, 9°C",
-    "at": "2026-11-29T22:31:03.636Z"
+    "text": "partly cloudy, 9°C",
+    "at": "2026-11-29T23:01:04.437Z"
   },
   "holidays": [
     {
@@ -187,5 +132,5 @@
       "learned": "2026-11-25"
     }
   ],
-  "updated": "2026-11-29T22:35:09.268Z"
+  "updated": "2026-11-29T23:01:05.597Z"
 }
