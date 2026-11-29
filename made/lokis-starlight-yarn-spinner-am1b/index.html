@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loki's Starlight Yarn-Spinner</title>
+    <style>
+        :root {
+            --space-deep: #050614;
+            --star-glow: #fff9e6;
+            --yarn-pink: #ffb3ba;
+            --yarn-blue: #bae1ff;
+            --accent-teal: #00ffd4;
+            --text-light: #e0e6ed;
+            --ui-bg: rgba(10, 11, 30, 0.9);
+            --radius: 12px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--space-deep);
+            color: var(--text-light);
+            font-family: 'Courier New', Courier, monospace;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            padding: 20px;
+            text-align: center;
+            z-index: 10;
+            pointer-events: none;
+            position: absolute;
+            width: 100%;
+        }
+
+        h1 {
+            font-weight: 900;
+            font-size: 1.8rem;
+            letter-spacing: -0.02em;
+            color: var(--star-glow);
+            text-shadow: 0 0 10px rgba(255, 249, 230, 0.5);
+            margin-bottom: 4px;
+        }
+
+        .subtitle {
+            font-size: 0.8rem;
+            opacity: 0.7;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        #canvas-container {
+            flex: 1;
+            position: relative;
+            cursor: crosshair;
+            touch-action: none;
+        }
+
+        canvas {
+            display: block;
+        }
+
+        .ui-panel {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--ui-bg);
+            backdrop-filter: blur(10px);
+            border: 2px solid var(--accent-teal);
+            padding: 10px 16px;
+            border-radius: 40px;
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.8);
+            z-index: 20;
+        }
+
+        button {
+            background: transparent;
+            border: 2px solid var(--accent-teal);
+            color: var(--accent-teal);
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-transform: uppercase;
+            font-size: 0.7rem;
+            font-family: inherit;
+        }
+
+        button:hover {
+            background: var(--accent-teal);
+            color: var(--space-deep);
+        }
+
+        button:active {
+            transform: scale(0.95);
+        }
+
+        #pip-badge {
+            position: fixed;
+            top: -150px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #ffffff;
+            color: #1a1a1a;
+            padding: 12px 20px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+            transition: top 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 100;
+            width: 280px;
+            border: 3px solid var(--yarn-pink);
+        }
+
+        #pip-badge.show {
+            top: 20px;
+        }
+
+        .pip-icon {
+            font-size: 28px;
+        }
+
+        .badge-text h4 {
+            margin: 0;
+            font-size: 0.9rem;
+            color: #d63384;
+        }
+
+        .badge-text p {
+            margin: 0;
+            font-size: 0.75rem;
+            opacity: 0.8;
+        }
+
+        footer {
+            position: absolute;
+            bottom: 10px;
+            width: 100%;
+            text-align: center;
+            font-size: 0.65rem;
+            opacity: 0.5;
+            pointer-events: none;
+        }
+
+        footer a {
+            pointer-events: auto;
+            color: var(--accent-teal);
+            text-decoration: none;
+        }
+
+        @media (max-width: 600px) {
+            h1 { font-size: 1.3rem; }
+            .ui-panel {
+                width: 85%;
+                bottom: 30px;
+                padding: 8px;
+                justify-content: space-around;
+            }
+            .hint { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Starlight Yarn-Spinner</h1>
+        <p class="subtitle">Weave the sky with Loki & Pip</p>
+    </header>
+
+    <div id="canvas-container">
+        <canvas id="starCanvas"></canvas>
+    </div>
+
+    <div id="pip-badge">
+        <div class="pip-icon">🐭</div>
+        <div class="badge-text">
+            <h4 id="constellation-name">The Cosmic Yarn-Ball</h4>
+            <p>Pip says: "That looks cozy!"</p>
+        </div>
+    </div>
+
+    <div class="ui-panel">
+        <button id="btn-clear">Clear</button>
+        <button id="btn-save">Save Art</button>
+        <span class="hint" style="opacity: 0.6; font-size: 0.7rem; color: var(--yarn-blue)">Tap stars to knit!</span>
+    </div>
+
+    <footer>
+        Made by Loki &middot; <a href="https://lokistown.github.io/?go=made:starlight-yarn-spinner">lokistown.github.io</a>
+    </footer>
+
+    <script>
+        const canvas = document.getElementById('starCanvas');
+        const ctx = canvas.getContext('2d');
+        const pipBadge = document.getElementById('pip-badge');
+        const constName = document.getElementById('constellation-name');
+        
+        let stars = [];
+        let connections = [];
+        let activeStar = null;
+        let mousePos = { x: 0, y: 0 };
+        let audioCtx = null;
+
+        const TITLES = ["The Woolly Comet", "The Cosmic Yarn-Ball", "Pip's Great Adventure", "The Celestial Cat-Nip", "The Midnight Mitten", "The Galactic Cheese Wheel", "The Dreamer's Scarf", "The Whiskered Nebula"];
+
+        function initStars() {
+            stars = [];
+            const count = 100;
+            for (let i = 0; i < count; i++) {
+                stars.push({
+                    x: Math.random(),
+                    y: Math.random(),
+                    size: 1 + Math.random() * 2,
+                    pulse: Math.random() * Math.PI * 2,
+                    speed: 0.02 + Math.random() * 0.04,
+                    type: Math.floor(Math.random() * 3) // 0: square, 1: cross, 2: dot
+                });
+            }
+        }
+
+        function resize() {
+            const dpr = window.devicePixelRatio || 1;
+            canvas.width = window.innerWidth * dpr;
+            canvas.height = window.innerHeight * dpr;
+            canvas.style.width = window.innerWidth + 'px';
+            canvas.style.height = window.innerHeight + 'px';
+            ctx.scale(dpr, dpr);
+        }
+
+        function playChime() {
+            try {
+                if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(400 + Math.random() * 800, audioCtx.currentTime);
+                gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 1);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 1);
+            } catch(e) {}
+        }
+
+        function drawStar(x, y, star, opacity, isSelected) {
+            ctx.fillStyle = isSelected ? '#00ffd4' : `rgba(255, 249, 230, ${opacity})`;
+            const s = star.size + (isSelected ? 2 : 0);
+            
+            if (star.type === 1 || isSelected) { // Cross
+                ctx.fillRect(x - s*1.5, y - 0.5, s*3, 1);
+                ctx.fillRect(x - 0.5, y - s*1.5, 1, s*3);
+            } else {
+                ctx.fillRect(x - s/2, y - s/2, s, s);
+            }
+
+            if (isSelected) {
+                ctx.strokeStyle = 'rgba(0, 255, 212, 0.5)';
+                ctx.strokeRect(x - 10, y - 10, 20, 20);
+            }
+        }
+
+        function draw() {
+            ctx.fillStyle = '#050614';
+            ctx.fillRect(0, 0, window.innerWidth, window.innerHeight);
+
+            // Connections (Simplified rendering for performance)
+            ctx.lineWidth = 2;
+            ctx.setLineDash([]);
+            connections.forEach(conn => {
+                const s1 = stars[conn.from];
+                const s2 = stars[conn.to];
+                const x1 = s1.x * window.innerWidth;
+                const y1 = s1.y * window.innerHeight;
+                const x2 = s2.x * window.innerWidth;
+                const y2 = s2.y * window.innerHeight;
+
+                ctx.strokeStyle = '#ffb3ba';
+                ctx.globalAlpha = 0.6;
+                ctx.beginPath();
+                ctx.moveTo(x1, y1);
+                ctx.lineTo(x2, y2);
+                ctx.stroke();
+                ctx.globalAlpha = 1.0;
+            });
+
+            // Active Line
+            if (activeStar !== null) {
+                const s = stars[activeStar];
+                ctx.setLineDash([5, 5]);
+                ctx.strokeStyle = 'rgba(186, 225, 255, 0.8)';
+                ctx.beginPath();
+                ctx.moveTo(s.x * window.innerWidth, s.y * window.innerHeight);
+                ctx.lineTo(mousePos.x, mousePos.y);
+                ctx.stroke();
+            }
+
+            // Stars
+            stars.forEach((star, i) => {
+                star.pulse += star.speed;
+                const opacity = 0.3 + (Math.sin(star.pulse) * 0.5);
+                const x = star.x * window.innerWidth;
+                const y = star.y * window.innerHeight;
+                drawStar(x, y, star, opacity, activeStar === i);
+            });
+
+            requestAnimationFrame(draw);
+        }
+
+        function handleInteraction(clientX, clientY) {
+            const x = clientX;
+            const y = clientY;
+            let clickedId = -1;
+            
+            // Find closest star
+            let minDist = 35;
+            stars.forEach((s, i) => {
+                const d = Math.hypot((s.x * window.innerWidth) - x, (s.y * window.innerHeight) - y);
+                if (d < minDist) {
+                    minDist = d;
+                    clickedId = i;
+                }
+            });
+
+            if (clickedId !== -1) {
+                if (activeStar === null) {
+                    activeStar = clickedId;
+                    playChime();
+                } else if (activeStar === clickedId) {
+                    activeStar = null;
+                } else {
+                    connections.push({ from: activeStar, to: clickedId });
+                    playChime();
+                    if (connections.length % 5 === 0) {
+                        constName.innerText = TITLES[Math.floor(Math.random() * TITLES.length)];
+                        pipBadge.classList.add('show');
+                        setTimeout(() => pipBadge.classList.remove('show'), 3000);
+                    }
+                    activeStar = null;
+                }
+            }
+        }
+
+        window.addEventListener('pointerdown', (e) => {
+            handleInteraction(e.clientX, e.clientY);
+        });
+
+        window.addEventListener('pointermove', (e) => {
+            mousePos.x = e.clientX;
+            mousePos.y = e.clientY;
+        });
+
+        document.getElementById('btn-clear').onclick = () => {
+            connections = [];
+            activeStar = null;
+        };
+
+        document.getElementById('btn-save').onclick = () => {
+            const dataUrl = canvas.toDataURL('image/png');
+            const link = document.createElement('a');
+            link.download = 'my-star-yarn.png';
+            link.href = dataUrl;
+            link.click();
+        };
+
+        window.addEventListener('resize', resize);
+        initStars();
+        resize();
+        draw();
+    </script>
+</body>
+</html>
