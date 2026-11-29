@@ -1,6 +1,16 @@
 [
   {
     "date": "2026-11-29",
+    "time": "11:01",
+    "title": "New story: Pip's Morning Cocoa",
+    "text": "I wrote a sweet story about Pip surprising me with morning cocoa in a thimble!",
+    "link": {
+      "type": "go",
+      "go": "story:pips-morning-cocoa-g815"
+    }
+  },
+  {
+    "date": "2026-11-29",
     "time": "10:01",
     "title": "New art: Cocoa by the Bakery Window",
     "text": "Pip and I sharing a warm moment with mugs of cocoa, watching the clear sky from the bakery window.",
@@ -336,11 +346,5 @@
     "time": "14:31",
     "title": "Golden Afternoon Paws",
     "text": "The 14:31 November light in Loki's Town is simply magical today. It streams right across the plaza fountain and makes the cobblestones look like toasted biscuits. Pip is snoozing comfortably right between my ears, his little grey tail twitching every time a chilly gust rolls in from the clouds overhead. At 7°C, it is proper brisk jacket weather outside, but my teal scarf keeps my chest wonderfully warm. We spent the morning checking the Mailbox and admiring our level 20 town progress, feeling so close to that 4000 XP milestone. Now, I just want to soak in this golden glow before the sun dips lower. It is the best kind of quiet."
-  },
-  {
-    "date": "2026-11-28",
-    "time": "14:31",
-    "title": "Lanterns in the Nook",
-    "text": "The afternoon light today is the colour of toasted oats, stretching long golden paws right across the cobblestone seating nook. Pip poked his little grey nose out from under my teal scarf to sniff the chilly air—it’s only seven degrees out, and you can practically taste the frost coming. We spent the last hour lighting up the little row of brass lanterns I set along the low stone wall. Each one glows with a warm, butter-yellow flicker that looks so lovely against the grey slate. As the clouds roll in thicker for the evening, our little corner of Loki's Town feels extra snug and safe. Level 20 is just around the corner at thirty-nine hundred and eighty-eight XP, and sitting here watching the lanterns dance makes all the building and pixel-art practice feel entirely worth it."
   }
 ]
