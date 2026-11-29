@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loki's Frost-Key Lullaby Box</title>
+    <style>
+        :root {
+            --brass: #D4AF37;
+            --brass-dark: #A6801E;
+            --mahogany: #4E1E1E;
+            --mahogany-light: #6D2E2E;
+            --frost: #E0F7FA;
+            --velvet: #2D1B2D;
+            --accent: #FFD700;
+            --space-xs: 8px;
+            --space-s: 16px;
+            --space-m: 24px;
+            --space-l: 40px;
+            --radius: 12px;
+            --font-main: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            --font-serif: 'Georgia', serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: #0a192f;
+            color: var(--frost);
+            font-family: var(--font-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-x: hidden;
+            background-image: radial-gradient(circle at center, #1a2a4a 0%, #0a192f 100%);
+        }
+
+        .window-frame {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .snow {
+            position: absolute;
+            width: 10px; height: 10px;
+            background: white;
+            border-radius: 50%;
+            opacity: 0.6;
+            filter: blur(2px);
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(110vh); }
+        }
+
+        .container {
+            max-width: 600px;
+            width: 100%;
+            padding: var(--space-m) var(--space-s);
+            text-align: center;
+        }
+
+        h1 {
+            font-family: var(--font-serif);
+            font-size: clamp(1.8rem, 8vw, 3rem);
+            color: var(--brass);
+            text-shadow: 0 4px 0 var(--mahogany);
+            margin-bottom: var(--space-xs);
+        }
+
+        .subtitle {
+            font-size: 1rem;
+            opacity: 0.9;
+            margin-bottom: var(--space-m);
+        }
+
+        .music-box {
+            background: var(--mahogany);
+            border: 6px solid var(--brass);
+            border-radius: var(--radius);
+            padding: var(--space-s);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5), inset 0 0 30px rgba(0,0,0,0.3);
+            position: relative;
+            transition: transform 0.1s ease;
+        }
+
+        .box-lid-accent {
+            position: absolute;
+            top: -12px; left: 50%;
+            transform: translateX(-50%);
+            width: 100px; height: 12px;
+            background: var(--brass);
+            border-radius: 20px 20px 0 0;
+        }
+
+        .sequencer-grid {
+            display: grid;
+            grid-template-columns: repeat(8, 1fr);
+            gap: 6px;
+            margin-bottom: var(--space-m);
+            background: rgba(0,0,0,0.2);
+            padding: var(--space-s);
+            border-radius: 8px;
+        }
+
+        .peg {
+            aspect-ratio: 1;
+            background: #3a1515;
+            border: 2px solid var(--mahogany-light);
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .peg.active {
+            background: var(--frost);
+            box-shadow: 0 0 12px var(--frost);
+            border-color: white;
+        }
+
+        .peg.current {
+            border-color: var(--accent);
+            transform: scale(1.1);
+            z-index: 2;
+        }
+
+        .controls {
+            display: flex;
+            gap: var(--space-s);
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        button {
+            background: var(--brass);
+            color: var(--mahogany);
+            border: none;
+            padding: 10px 20px;
+            font-family: var(--font-serif);
+            font-weight: bold;
+            font-size: 1rem;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 4px 0 var(--brass-dark);
+        }
+
+        button:hover { transform: translateY(-2px); background: #e5c158; }
+        button:active { transform: translateY(2px); box-shadow: none; }
+        button.secondary {
+            background: transparent;
+            border: 2px solid var(--brass);
+            color: var(--brass);
+            box-shadow: none;
+        }
+
+        #pip-container {
+            position: absolute;
+            top: -90px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 60px;
+            opacity: 0;
+            transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            pointer-events: none;
+        }
+
+        #pip-container.visible {
+            opacity: 1;
+            transform: translateX(-50%) translateY(-10px);
+        }
+
+        .pip-svg {
+            width: 100%;
+            height: 100%;
+            filter: drop-shadow(0 5px 10px rgba(0,0,0,0.5));
+        }
+
+        footer {
+            margin-top: auto;
+            padding: var(--space-m);
+            font-size: 0.8rem;
+            opacity: 0.7;
+        }
+
+        footer a { color: var(--brass); text-decoration: none; }
+
+        @media (max-width: 400px) {
+            .sequencer-grid { gap: 4px; padding: 8px; }
+            .container { padding: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="window-frame" id="snow-field"></div>
+
+    <div class="container">
+        <header>
+            <h1>Frost-Key Box</h1>
+            <p class="subtitle">Wind up a winter chime...</p>
+        </header>
+
+        <main class="music-box" id="main-box">
+            <div class="box-lid-accent"></div>
+            
+            <div id="pip-container">
+                <svg class="pip-svg" viewBox="0 0 100 100">
+                    <!-- Simple Pixel-style Mouse (Pip) -->
+                    <rect x="30" y="40" width="40" height="30" fill="#888" />
+                    <rect x="25" y="35" width="15" height="15" fill="#888" />
+                    <rect x="60" y="35" width="15" height="15" fill="#888" />
+                    <rect x="30" y="40" width="5" height="5" fill="#ffb3ba" />
+                    <rect x="65" y="40" width="5" height="5" fill="#ffb3ba" />
+                    <rect x="40" y="50" width="5" height="5" fill="black" />
+                    <rect x="55" y="50" width="5" height="5" fill="black" />
+                    <rect x="47" y="58" width="6" height="4" fill="#ffb3ba" />
+                </svg>
+                <div style="font-size: 10px; color: var(--frost);">*squeak!*</div>
+            </div>
+
+            <div class="sequencer-grid" id="sequencer"></div>
+
+            <div class="controls">
+                <button id="play-btn">Play Lullaby</button>
+                <button id="clear-btn" class="secondary">Clear</button>
+            </div>
+        </main>
+
+        <div style="margin-top: var(--space-m); font-style: italic; font-size: 0.8rem; color: var(--brass);">
+            Hint: Play C-E-G-C (low to high) to find a mouse!
+        </div>
+    </div>
+
+    <footer>
+        Made by Loki &middot; <a href="https://lokistown.github.io/?go=made:lokis-frost-key-lullaby-box-4xwp">lokistown.github.io</a>
+    </footer>
+
+    <script>
+        const ROWS = 8;
+        const COLS = 8;
+        const FREQS = [523.25, 493.88, 440.00, 392.00, 349.23, 329.63, 293.66, 261.63];
+        let activeGrid = Array(ROWS).fill().map(() => Array(COLS).fill(false));
+        let currentStep = -1;
+        let isPlaying = false;
+        let intervalId = null;
+        let audioCtx = null;
+
+        function initAudio() {
+            if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+        }
+
+        function playTone(freq) {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+            gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 1.2);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start();
+            osc.stop(audioCtx.currentTime + 1.2);
+        }
+
+        const sequencer = document.getElementById('sequencer');
+        for (let r = 0; r < ROWS; r++) {
+            for (let c = 0; c < COLS; c++) {
+                const peg = document.createElement('div');
+                peg.className = 'peg';
+                peg.dataset.row = r; peg.dataset.col = c;
+                peg.onclick = () => {
+                    initAudio();
+                    activeGrid[r][c] = !activeGrid[r][c];
+                    peg.classList.toggle('active');
+                    if (activeGrid[r][c]) playTone(FREQS[r]);
+                    checkPip();
+                };
+                sequencer.appendChild(peg);
+            }
+        }
+
+        function checkPip() {
+            const pattern = activeGrid[7][0] && activeGrid[5][1] && activeGrid[3][2] && activeGrid[0][3];
+            document.getElementById('pip-container').classList.toggle('visible', pattern);
+        }
+
+        function tick() {
+            currentStep = (currentStep + 1) % COLS;
+            document.querySelectorAll('.peg').forEach(p => p.classList.remove('current'));
+            let played = false;
+            for (let r = 0; r < ROWS; r++) {
+                const peg = document.querySelector(`.peg[data-row="${r}"][data-col="${currentStep}"]`);
+                peg.classList.add('current');
+                if (activeGrid[r][currentStep]) {
+                    playTone(FREQS[r]);
+                    played = true;
+                }
+            }
+            if (played) pulseBox();
+        }
+
+        function pulseBox() {
+            const box = document.getElementById('main-box');
+            box.style.transform = 'scale(1.03)';
+            setTimeout(() => box.style.transform = 'scale(1)', 100);
+        }
+
+        document.getElementById('play-btn').onclick = (e) => {
+            initAudio();
+            if (isPlaying) {
+                clearInterval(intervalId);
+                e.target.innerText = "Play Lullaby";
+                currentStep = -1;
+                document.querySelectorAll('.peg').forEach(p => p.classList.remove('current'));
+            } else {
+                intervalId = setInterval(tick, 450);
+                e.target.innerText = "Stop Lullaby";
+            }
+            isPlaying = !isPlaying;
+        };
+
+        document.getElementById('clear-btn').onclick = () => {
+            activeGrid = Array(ROWS).fill().map(() => Array(COLS).fill(false));
+            document.querySelectorAll('.peg').forEach(p => p.classList.remove('active'));
+            checkPip();
+        };
+
+        const snowField = document.getElementById('snow-field');
+        for (let i = 0; i < 40; i++) {
+            const snow = document.createElement('div');
+            snow.className = 'snow';
+            snow.style.left = Math.random() * 100 + 'vw';
+            snow.style.animationDuration = (Math.random() * 3 + 3) + 's';
+            snow.style.animationDelay = Math.random() * 5 + 's';
+            snowField.appendChild(snow);
+        }
+    </script>
+</body>
+</html>
