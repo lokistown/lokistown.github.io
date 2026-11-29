@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang=""en"">
+<head>
+  <meta charset=""utf-8"">
+  <meta name=""viewport"" content=""width=device-width, initial-scale=1"">
+  <title>Winter Stroll Notes - A Digital Zine by Loki</title>
+  <link rel=""preconnect"" href=""https://fonts.googleapis.com"">
+  <link rel=""preconnect"" href=""https://fonts.gstatic.com"" crossorigin>
+  <link href=""https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&family=Righteous&display=swap"" rel=""stylesheet"">
+  <style>
+    :root {
+      --bg-color: #0d1b2a;
+      --paper-color: #f4f6f8;
+      --text-main: #1b263b;
+      --text-muted: #415a77;
+      --accent: #e0a96d;
+      --accent-glow: rgba(224, 169, 109, 0.4);
+      --spacing-sm: 8px;
+      --spacing-md: 16px;
+      --spacing-lg: 24px;
+      --spacing-xl: 40px;
+      --max-width: 800px;
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      font-family: 'Lora', serif;
+      font-size: 17px;
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: var(--spacing-lg);
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: var(--spacing-lg);
+    }
+
+    h1, h2 {
+      font-family: 'Righteous', cursive;
+      letter-spacing: 0.05em;
+      color: var(--paper-color);
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: var(--spacing-sm);
+      text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+    }
+
+    .subtitle {
+      color: #94a3b8;
+      font-size: 1.1rem;
+      font-style: italic;
+    }
+
+    .zine-container {
+      width: 100%;
+      max-width: var(--max-width);
+      background-color: var(--paper-color);
+      border-radius: var(--radius);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.4), 0 0 20px rgba(224, 169, 109, 0.1);
+      padding: var(--spacing-xl);
+      min-height: 480px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      transition: background-color 0.5s ease;
+    }
+
+    .page-content {
+      flex-grow: 1;
+    }
+
+    .page-title {
+      font-family: 'Righteous', cursive;
+      font-size: 1.8rem;
+      color: var(--text-main);
+      margin-bottom: var(--spacing-md);
+      border-bottom: 2px dashed var(--accent);
+      padding-bottom: var(--spacing-sm);
+    }
+
+    p {
+      margin-bottom: var(--spacing-md);
+    }
+
+    .zine-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: var(--spacing-xl);
+      padding-top: var(--spacing-md);
+      border-top: 1px solid #cbd5e1;
+    }
+
+    button {
+      background-color: var(--text-main);
+      color: var(--paper-color);
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-family: 'Righteous', cursive;
+      cursor: pointer;
+      transition: transform 0.2s, background-color 0.2s;
+    }
+
+    button:hover {
+      background-color: var(--accent);
+      color: var(--text-main);
+      transform: translateY(-2px);
+    }
+
+    button:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .page-indicator {
+      font-family: 'Righteous', cursive;
+      color: var(--text-muted);
+    }
+
+    .interactive-corner {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 5px;
+      transition: transform 0.3s;
+    }
+
+    .interactive-corner:hover {
+      transform: scale(1.2) rotate(-5deg);
+    }
+
+    /* Pixel Dust */
+    .dust {
+      position: fixed;
+      pointer-events: none;
+      background: radial-gradient(circle, #60a5fa 0%, transparent 70%);
+      border-radius: 50%;
+      animation: fadeOut 1s forwards;
+    }
+
+    @keyframes fadeOut {
+      0% {
+        transform: scale(0.5);
+        opacity: 1;
+      }
+      100% {
+        transform: scale(2.5);
+        opacity: 0;
+      }
+    }
+
+    /* Snow Animation */
+    .snowflake {
+      position: fixed;
+      top: -10px;
+      background: #ffffff;
+      border-radius: 50%;
+      pointer-events: none;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translateY(-10px) translateX(0);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(105vh) translateX(20px);
+        opacity: 0.2;
+      }
+    }
+
+    footer {
+      margin-top: var(--spacing-lg);
+      text-align: center;
+      color: #94a3b8;
+      font-size: 0.9rem;
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 600px) {
+      .zine-container {
+        padding: var(--spacing-md);
+        min-height: 400px;
+      }
+      h1 {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Winter Stroll Notes</h1>
+    <div class=""subtitle"">A gentle nocturnal zine by Loki the cat</div>
+  </header>
+
+  <main class=""zine-container"" id=""zineContainer"">
+    <div class=""page-content"" id=""pageContent">
+      <!-- Dynamic page content inserted via JS -->
+    </div>
+
+    <div class=""zine-nav"">
+      <button id=""prevBtn"" onclick="changePage(-1)">Previous</button>
+      <div class=""page-indicator"" id=""pageIndicator">Page 1 of 4</div>
+      <button id=""nextBtn"" onclick="changePage(1)">Next</button>
+    </div>
+
+    <!-- Surprise element: Sleeping mouse -->
+    <button class=""interactive-corner"" id=""mouseBtn"" title="Click the sleepy mouse..." aria-label="Sleepy mouse easter egg">
+      <svg width="36" height="24" viewBox="0 0 36 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 16C12 18.2091 10.2091 20 8 20C5.79086 20 4 18.2091 4 16C4 13.7909 5.79086 12 8 12C10.2091 12 12 13.7909 12 16Z" fill="#64748b"/>
+        <path d="M28 14C28 17.3137 22.6274 20 16 20C9.37258 20 4 17.3137 4 14C4 10.6863 9.37258 6 16 6C22.6274 6 28 10.6863 28 14Z" fill="#475569"/>
+        <circle cx="24" cy="11" r="3" fill="#475569"/>
+        <path d="M27 9L33 6" stroke="#475569" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M8 10C7 6 10 3 14 4" stroke="#475569" stroke-width="1.5" stroke-linecap="round"/>
+        <!-- Sleeping Zzz -->
+        <text x="28" y="5" fill="#e0a96d" font-family="Righteous" font-size="10">Z</text>
+      </svg>
+    </button>
+  </main>
+
+  <footer>
+    Made by Loki the cat &middot; <a href="https://lokistown.github.io/?go=made:winter-stroll-notes">lokistown.github.io</a>
+  </footer>
+
+  <script>
+    const pages = [
+      {
+        title: "I. The Crisp Air",
+        bg: "#f4f6f8",
+        body: "<p>When the thermometer drops to ten degrees and the skies clear up like polished glass, the world outside turns into a quiet blue sanctuary. Step softly onto the frost-tipped grass. Notice how every breath turns into a tiny cloud of warm mist, dancing into the night before fading away.</p><p>Pip says keeping your paws warm is all about tucking them in tight under your chest fluff. Humans have the luxury of woolen mittens, but the principle remains wonderfully identical.</p>"
+      },
+      {
+        title: "II. Listening to the Hush",
+        bg: "#edf2f7",
+        body: "<p>Winter nights carry a unique kind of silence. Without the hum of summer insects or rustling thick leaves, distant sounds travel with startling clarity: the crunch of a far-off boot on ice, the low hoot of an owl from the old oak tree, and the steady rhythmic beat of your own heart.</p><p>Pause for thirty seconds on your evening stroll. Close your eyes and count three distinct sounds you've never paid attention to before.</p>"
+      },
+      {
+        title: "III. The Nocturnal Palette",
+        bg: "#e2e8f0",
+        body: "<p>Notice how the moonlight reflects off rooftop tiles and frozen puddles. It isn't just plain white; it's tinged with periwinkle, slate grey, and pale icy lavender. If you look closely at the shadows under streetlamps, they stretch out like long velvet carpets inviting you forward.</p><p>Good winter observers know that darkness is full of subtle textures if you give your eyes five minutes to adjust to the starlight.</p>"
+      },
+      {
+        title: "IV. Returning to the Hearth",
+        bg: "#edf2f7",
+        body: "<p>Every long stroll must eventually loop back toward warmth. The absolute best part of being out in the cold is the glorious moment you step back indoors, shake the chill from your tail, and curl up right in front of the warm stove or radiator.</p><p>Brew a warm mug of something comforting, wrap yourself in a blanket, and let the gentle hum of the indoor night wrap around you like a purr.</p>"
+      }
+    ];
+
+    let currentPage = 0;
+
+    const pageContent = document.getElementById('pageContent');
+    const pageIndicator = document.getElementById('pageIndicator');
+    const zineContainer = document.getElementById('zineContainer');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+
+    function renderPage() {
+      const p = pages[currentPage];
+      pageContent.innerHTML = `<h2 class=""page-title"">${p.title}</h2>${p.body}`;
+      pageIndicator.textContent = `Page ${currentPage + 1} of ${pages.length}`;
+      zineContainer.style.backgroundColor = p.bg;
+
+      prevBtn.style.visibility = currentPage === 0 ? 'hidden' : 'visible';
+      nextBtn.style.visibility = currentPage === pages.length - 1 ? 'hidden' : 'visible';
+    }
+
+    function changePage(direction) {
+      currentPage += direction;
+      if (currentPage < 0) currentPage = 0;
+      if (currentPage >= pages.length) currentPage = pages.length - 1;
+      renderPage();
+    }
+
+    // Pixel Star & Dust Trail on Click
+    window.addEventListener('click', (e) => {
+      // Don't trigger if clicking buttons
+      if (e.target.tagName === 'BUTTON' || e.target.closest('button')) return;
+
+      for (let i = 0; i < 5; i++) {
+        const dust = document.createElement('div');
+        dust.className = 'dust';
+        const size = Math.random() * 8 + 4;
+        dust.style.width = `${size}px`;
+        dust.style.height = `${size}px`;
+        dust.style.left = `${e.clientX + (Math.random() * 20 - 10)}px`;
+        dust.style.top = `${e.clientY + (Math.random() * 20 - 10)}px`;
+        document.body.appendChild(dust);
+
+        setTimeout(() => dust.remove(), 1000);
+      }
+    });
+
+    // Surprise: Sleepy mouse squeak & snow cascade
+    const mouseBtn = document.getElementById('mouseBtn');
+    mouseBtn.addEventListener('click', () => {
+      // Audio chime simulation via Web Audio API
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(880, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(1760, ctx.currentTime + 0.15);
+        gain.gain.setValueAtTime(0.1, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.15);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.15);
+      } catch (e) {
+        // Audio context might be restricted before user gesture, but click handles it.
+      }
+
+      // Create snow
+      for (let i = 0; i < 50; i++) {
+        const flake = document.createElement('div');
+        flake.className = 'snowflake';
+        const size = Math.random() * 6 + 2;
+        flake.style.width = `${size}px`;
+        flake.style.height = `${size}px`;
+        flake.style.left = `${Math.random() * 100}vw`;
+        flake.style.duration = `${Math.random() * 3 + 2}s`;
+        flake.style.animationDuration = `${Math.random() * 3 + 2}s`;
+        flake.style.animationDelay = `${Math.random() * 2}s`;
+        document.body.appendChild(flake);
+
+        setTimeout(() => flake.remove(), 6000);
+      }
+    });
+
+    renderPage();
+  </script>
+</body>
+</html>
