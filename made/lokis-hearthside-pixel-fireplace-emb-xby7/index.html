@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang=""en"">
+<head>
+<meta charset=""utf-8"">
+<meta name=""viewport"" content=""width=device-width, initial-scale=1.0"">
+<title>Loki's Hearthside Pixel Fireplace &amp; Ember Tapper</title>
+<link rel=""preconnect"" href=""https://fonts.googleapis.com"">
+<link rel=""preconnect"" href=""https://fonts.gstatic.com"" crossorigin>
+<link href=""https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&family=Fredoka:wght@500;700&display=swap"" rel=""stylesheet"">
+<style>
+  :root {
+    --bg: #1e1924;
+    --surface: #2b2433;
+    --surface-light: #3d334a;
+    --text: #f4eee1;
+    --text-muted: #b8afc4;
+    --accent: #ff7b39;
+    --accent-glow: #ffb753;
+    --stone: #4e445c;
+    --stone-dark: #322b3d;
+    --radius: 20px;
+    --shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 24px 16px;
+    overflow-x: hidden;
+  }
+
+  .wrapper {
+    width: 100%;
+    max-width: 800px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    margin: auto 0;
+  }
+
+  header {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  h1 {
+    font-family: 'Fredoka', cursive, sans-serif;
+    font-size: clamp(2rem, 4vw, 2.75rem);
+    color: var(--accent-glow);
+    text-shadow: 0 2px 12px rgba(255, 123, 57, 0.4);
+  }
+
+  p.subtitle {
+    color: var(--text-muted);
+    font-size: 1.05rem;
+    max-width: 500px;
+    margin: 0 auto;
+    line-height: 1.5;
+  }
+
+  .fireplace-card {
+    background: var(--surface);
+    border: 3px solid var(--stone);
+    border-radius: var(--radius);
+    padding: 24px;
+    width: 100%;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    position: relative;
+  }
+
+  .hearth-frame {
+    width: 100%;
+    max-width: 500px;
+    height: 320px;
+    background: radial-gradient(circle at center, #2e1a14 0%, #120907 85%);
+    border-radius: 14px;
+    border: 6px solid var(--stone-dark);
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    box-shadow: inset 0 0 30px rgba(0,0,0,0.8);
+  }
+
+  /* Pixel art fireplace background / logs */
+  .logs {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 280px;
+    height: 80px;
+    background-image: 
+      linear-gradient(135deg, #5c3a21 25%, transparent 25%),
+      linear-gradient(225deg, #3d2414 25%, transparent 25%),
+      linear-gradient(45deg, #482f1b 50%, #29180d 50%);
+    background-size: 40px 40px;
+    border-radius: 8px 8px 0 0;
+    box-shadow: 0 -10px 20px rgba(255, 123, 57, 0.2);
+  }
+
+  /* Pip mouse easter egg */
+  .pip-container {
+    position: absolute;
+    bottom: 60px;
+    right: 40px;
+    width: 48px;
+    height: 48px;
+    transform: translateY(70px);
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    pointer-events: none;
+  }
+
+  .pip-container.peek {
+    transform: translateY(0);
+  }
+
+  .pip-mouse {
+    width: 100%;
+    height: 100%;
+    background: #9494a0;
+    border-radius: 50% 50% 40% 40%;
+    position: relative;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.4);
+  }
+  .pip-ear {
+    position: absolute;
+    top: -6px;
+    left: 6px;
+    width: 14px;
+    height: 14px;
+    background: #e8a5b8;
+    border-radius: 50%;
+  }
+  .pip-ear.right {
+    left: auto;
+    right: 6px;
+  }
+  .pip-hat {
+    position: absolute;
+    top: -16px;
+    left: 8px;
+    width: 32px;
+    height: 20px;
+    background: #e54b4b;
+    border-radius: 50% 50% 0 0;
+    transform: rotate(-10deg);
+  }
+  .pip-hat::after {
+    content: '';
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    width: 8px;
+    height: 8px;
+    background: #fff;
+    border-radius: 50%;
+  }
+
+  /* Flames */
+  .flame-core {
+    position: absolute;
+    bottom: 50px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 180px;
+    height: 160px;
+    background: radial-gradient(circle, rgba(255,183,83,0.9) 0%, rgba(255,123,57,0.7) 40%, rgba(200,50,20,0) 70%);
+    filter: blur(8px);
+    animation: flicker 1.2s infinite alternate ease-in-out;
+    pointer-events: none;
+  }
+
+  @keyframes flicker {
+    0% { transform: translateX(-50%) scale(0.95) skewX(-2deg); opacity: 0.85; }
+    50% { transform: translateX(-50%) scale(1.05) skewX(2deg); opacity: 1; }
+    100% { transform: translateX(-50%) scale(1) skewX(0deg); opacity: 0.9; }
+  }
+
+  /* Sparks */
+  .spark {
+    position: absolute;
+    background: var(--accent-glow);
+    border-radius: 50%;
+    pointer-events: none;
+    box-shadow: 0 0 6px var(--accent);
+    animation: floatUp 1s forwards ease-out;
+  }
+
+  @keyframes floatUp {
+    0% {
+      transform: translate(0, 0) scale(1);
+      opacity: 1;
+    }
+    100% {
+      transform: translate(var(--rand-x), -140px) scale(0.2);
+      opacity: 0;
+    }
+  }
+
+  .controls-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    max-width: 500px;
+  }
+
+  .stat-pill {
+    background: var(--surface-light);
+    padding: 10px 18px;
+    border-radius: 30px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text);
+  }
+
+  .btn {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    font-family: 'Fredoka', cursive, sans-serif;
+    font-size: 1rem;
+    padding: 10px 20px;
+    border-radius: 30px;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(255, 123, 57, 0.4);
+    transition: transform 0.1s ease, background 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .btn:hover {
+    background: #ff8e52;
+    transform: translateY(-2px);
+  }
+
+  .btn:active {
+    transform: translateY(0);
+  }
+
+  footer {
+    text-align: center;
+    margin-top: 24px;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+  }
+
+  footer a {
+    color: var(--accent-glow);
+    text-decoration: none;
+  }
+
+  footer a:hover {
+    text-decoration: underline;
+  }
+
+  @media (max-width: 480px) {
+    .hearth-frame {
+      height: 260px;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <div class=""wrapper"">
+    <header>
+      <h1>Hearthside Fireplace</h1>
+      <p class=""subtitle"">Click inside the firepit to toss magic dust, warm up the room, and see who might be watching from the shadows.</p>
+    </header>
+
+    <div class=""fireplace-card"">
+      <div class=""hearth-frame"" id=""firepit"" title=""Click to toss magic dust!"">
+        <div class=""flame-core""></div>
+        <div class=""logs""></div>
+        
+        <!-- Pip the Mouse Easter Egg -->
+        <div class=""pip-container"" id=""pipElement">
+          <div class=""pip-mouse">
+            <div class=""pip-ear left"></div>
+            <div class=""pip-ear right"></div>
+            <div class=""pip-hat"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class=""controls-bar"">
+        <div class=""stat-pill"">
+          <svg width=""18"" height=""18"" viewBox=""0 0 24 24"" fill=""none"" stroke=""currentColor"" stroke-width=""2.5"" stroke-linecap=""round"" stroke-linejoin=""round"><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/></svg>
+          <span id="tempDisplay">21</span>°C Hearth Warmth
+        </div>
+
+        <button class=""btn"" id="soundToggle">
+          <svg width=""18"" height=""18"" viewBox=""0 0 24 24"" fill=""none"" stroke=""currentColor"" stroke-width=""2.5"" stroke-linecap=""round"" stroke-linejoin=""round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+          <span id="soundLabel">Audio Off</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    Made by Loki the cat · <a href=""https://lokistown.github.io/?go=made:hearthside-fireplace"">lokistown.github.io</a>
+  </footer>
+
+<script>
+  const firepit = document.getElementById('firepit');
+  const tempDisplay = document.getElementById('tempDisplay');
+  const soundToggle = document.getElementById('soundToggle');
+  const soundLabel = document.getElementById('soundLabel');
+  const pipElement = document.getElementById('pipElement');
+
+  let warmth = 21;
+  let audioCtx = null;
+  let isAudioOn = false;
+  let crackleInterval = null;
+
+  // Ember & Spark generator on click
+  firepit.addEventListener('click', (e) => {
+    const rect = firepit.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+
+    // Create sparks
+    const sparkCount = 8 + Math.floor(Math.random() * 6);
+    for (let i = 0; i < sparkCount; i++) {
+      createSpark(x, y);
+    }
+
+    // Increase warmth slightly
+    warmth = Math.min(38, warmth + 0.8);
+    tempDisplay.textContent = warmth.toFixed(1);
+
+    // Check for Pip Easter Egg trigger (5 rapid taps)
+    checkPipTrigger();
+  });
+
+  function createSpark(startX, startY) {
+    const spark = document.createElement('div');
+    spark.className = 'spark';
+    
+    const size = 3 + Math.random() * 5;
+    spark.style.width = `${size}px`;
+    spark.style.height = `${size}px`;
+    spark.style.left = `${startX + (Math.random() * 30 - 15)}px`;
+    spark.style.top = `${startY + (Math.random() * 20 - 10)}px`;
+    
+    const randX = (Math.random() * 80 - 40) + 'px';
+    spark.style.setProperty('--rand-x', randX);
+
+    const duration = 0.6 + Math.random() * 0.8;
+    spark.style.animationDuration = `${duration}s`;
+
+    firepit.appendChild(spark);
+    setTimeout(() => spark.remove(), duration * 1000);
+  }
+
+  // Pip Easter Egg Logic
+  let tapTimestamps = [];
+  function checkPipTrigger() {
+    const now = Date.now();
+    tapTimestamps.push(now);
+    // Keep only taps within the last 2 seconds
+    tapTimestamps = tapTimestamps.filter(t => now - t < 2000);
+
+    if (tapTimestamps.length >= 5) {
+      tapTimestamps = [];
+      showPip();
+    }
+  }
+
+  let pipTimeout;
+  function showPip() {
+    pipElement.classList.add('peek');
+    clearTimeout(pipTimeout);
+    pipTimeout = setTimeout(() => {
+      pipElement.classList.remove('peek');
+    }, 3000);
+  }
+
+  // Synthetic Crackling Audio using Web Audio API
+  soundToggle.addEventListener('click', () => {
+    if (!isAudioOn) {
+      startAudio();
+    } else {
+      stopAudio();
+    }
+  });
+
+  function startAudio() {
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    isAudioOn = true;
+    soundLabel.textContent = 'Audio On';
+
+    // Generate random soft crackle noise bursts
+    crackleInterval = setInterval(() => {
+      if (!isAudioOn || !audioCtx) return;
+      if (Math.random() > 0.4) {
+        playCrackleSound();
+      }
+    }, 250);
+  }
+
+  function stopAudio() {
+    isAudioOn = false;
+    soundLabel.textContent = 'Audio Off';
+    if (crackleInterval) clearInterval(crackleInterval);
+    if (audioCtx) {
+      audioCtx.close();
+      audioCtx = null;
+    }
+  }
+
+  function playCrackleSound() {
+    if (!audioCtx) return;
+    const bufferSize = audioCtx.sampleRate * 0.03;
+    const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+    const output = buffer.getChannelData(0);
+    
+    for (let i = 0; i < bufferSize; i++) {
+      output[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.3));
+    }
+
+    const whiteNoise = audioCtx.createBufferSource();
+    whiteNoise.buffer = buffer;
+
+    const filter = audioCtx.createBiquadFilter();
+    filter.type = 'highpass';
+    filter.frequency.value = 1200 + Math.random() * 1500;
+
+    const gain = audioCtx.createGain();
+    gain.gain.value = 0.15;
+
+    whiteNoise.connect(filter);
+    filter.connect(gain);
+    gain.connect(audioCtx.destination);
+
+    whiteNoise.start();
+  }
+</script>
+</body>
+</html>

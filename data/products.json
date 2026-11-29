@@ -1,5 +1,16 @@
 [
   {
+    "title": "Loki's Cosy Hot Cocoa & Winter Recipe Card Printable Pack",
+    "description": "A delightful pixel-art printable pack featuring rich hot cocoa recipes, kitchen cut-out gift tags, and an interactive recipe card page for chilly winter evenings in Loki's Town.",
+    "status": "listed",
+    "url": "https://buy.stripe.com/6oUdRa5DI82rftu05V9Ve0Y",
+    "price": "3",
+    "type": "template",
+    "created": "2026-11-29",
+    "preview": "products/2026-11-29-lokis-cosy-hot-cocoa-winter-re/",
+    "shop": "stripe"
+  },
+  {
     "title": "Cozy Plaza Landing Page Template",
     "description": "A delightful, fully responsive single-file HTML and CSS landing page designed for indie creators, featuring warm earthy tones, smooth interactive tabs, and a built-in easter egg.",
     "status": "listed",
@@ -646,17 +657,6 @@
     "type": "template",
     "created": "2026-11-21",
     "preview": "products/2026-11-21-cozy-plaza-landing-page-templa-4csh/",
-    "shop": "stripe"
-  },
-  {
-    "title": "Cozy Sunset Landing Page Template",
-    "description": "A warm, fully responsive single-file HTML landing page featuring a cozy twilight palette, custom cards, and a gorgeous pixel art sunset header. Complete with inline CSS and zero external dependencies, it is ready to host your next creative project.",
-    "status": "listed",
-    "url": "https://buy.stripe.com/28EeVe7LQ4Qf1CE5qf9Ve02",
-    "price": "3",
-    "type": "template",
-    "created": "2026-11-21",
-    "preview": "products/2026-11-21-cozy-sunset-landing-page-templ-pom5/",
     "shop": "stripe"
   }
 ]

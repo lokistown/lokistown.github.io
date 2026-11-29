@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Loki's Cosy Hot Cocoa & Winter Recipe Cards</title>
+<style>
+  :root {
+    --bg-dark: #181216;
+    --bg-card: #251b22;
+    --bg-card-hover: #31242d;
+    --border-color: #44323e;
+    --accent-amber: #f69d62;
+    --accent-cream: #fbe3b5;
+    --accent-cocoa: #8c533e;
+    --accent-teal: #73daca;
+    --text-primary: #faf4ed;
+    --text-secondary: #c0b7be;
+    --radius-lg: 20px;
+    --radius-md: 12px;
+    --font-heading: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    --font-body: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background-color: var(--bg-dark);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    line-height: 1.6;
+    font-size: 17px;
+  }
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+  header {
+    padding: 24px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border-color);
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: var(--font-heading);
+    font-weight: 800;
+    font-size: 22px;
+    color: var(--accent-amber);
+  }
+  .brand svg {
+    width: 32px;
+    height: 32px;
+    fill: var(--accent-amber);
+  }
+  .badge {
+    background: rgba(246, 157, 98, 0.15);
+    color: var(--accent-amber);
+    padding: 4px 12px;
+    border-radius: 99px;
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .hero {
+    padding: 80px 0 60px;
+    text-align: center;
+  }
+  .hero h1 {
+    font-family: var(--font-heading);
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    line-height: 1.1;
+    color: var(--accent-cream);
+    margin-bottom: 20px;
+  }
+  .hero p {
+    max-width: 680px;
+    margin: 0 auto 32px;
+    color: var(--text-secondary);
+    font-size: 19px;
+  }
+  .btn-group {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 28px;
+    border-radius: var(--radius-md);
+    font-weight: 700;
+    font-size: 16px;
+    cursor: pointer;
+    border: none;
+    transition: transform 0.2s ease, background 0.2s ease;
+    text-decoration: none;
+  }
+  .btn-primary {
+    background: var(--accent-amber);
+    color: var(--bg-dark);
+  }
+  .btn-primary:hover {
+    background: #ffaa75;
+    transform: translateY(-2px);
+  }
+  .btn-secondary {
+    background: var(--bg-card);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+  }
+  .btn-secondary:hover {
+    background: var(--bg-card-hover);
+    transform: translateY(-2px);
+  }
+  .features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+    padding: 60px 0;
+  }
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 32px;
+    transition: border-color 0.2s ease;
+  }
+  .card:hover {
+    border-color: var(--accent-amber);
+  }
+  .card-icon {
+    width: 48px;
+    height: 48px;
+    background: rgba(251, 227, 181, 0.1);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    color: var(--accent-cream);
+  }
+  .card h3 {
+    font-family: var(--font-heading);
+    font-size: 22px;
+    margin-bottom: 10px;
+    color: var(--accent-cream);
+  }
+  .card p {
+    color: var(--text-secondary);
+    font-size: 15px;
+  }
+  .interactive-section {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 40px;
+    margin: 40px 0 80px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+  }
+  @media (max-width: 768px) {
+    .interactive-section { grid-template-columns: 1fr; }
+  }
+  .recipe-card {
+    background: #fff8f0;
+    color: #36241b;
+    padding: 32px;
+    border-radius: var(--radius-md);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    border: 3px dashed var(--accent-cocoa);
+    position: relative;
+  }
+  .recipe-card h4 {
+    font-family: var(--font-heading);
+    font-size: 24px;
+    color: var(--accent-cocoa);
+    margin-bottom: 4px;
+  }
+  .recipe-meta {
+    font-size: 13px;
+    color: #7a6358;
+    font-weight: 700;
+    margin-bottom: 16px;
+    text-transform: uppercase;
+  }
+  .ingredient-list {
+    list-style: none;
+    margin-bottom: 20px;
+  }
+  .ingredient-list li {
+    padding: 6px 0;
+    border-bottom: 1px solid #eadad2;
+    display: flex;
+    justify-content: space-between;
+    font-size: 15px;
+  }
+  .topping-counter {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #f2e3d8;
+    padding: 12px;
+    border-radius: 8px;
+    margin-top: 16px;
+  }
+  .marshmallow-btn {
+    background: var(--accent-cocoa);
+    color: #fff;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 700;
+  }
+  .testimonials {
+    text-align: center;
+    padding: 40px 0 80px;
+  }
+  .testimonials h2 {
+    font-family: var(--font-heading);
+    font-size: 32px;
+    color: var(--accent-cream);
+    margin-bottom: 40px;
+  }
+  .testimonial-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+  }
+  .quote {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    text-align: left;
+    font-style: italic;
+    color: var(--text-secondary);
+  }
+  .quote-author {
+    margin-top: 16px;
+    font-style: normal;
+    font-weight: 700;
+    color: var(--accent-amber);
+    font-size: 14px;
+  }
+  .pricing-box {
+    background: linear-gradient(135deg, var(--bg-card) 0%, #35232f 100%);
+    border: 2px solid var(--accent-amber);
+    border-radius: var(--radius-lg);
+    padding: 48px;
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto 80px;
+  }
+  .price {
+    font-family: var(--font-heading);
+    font-size: 48px;
+    color: var(--accent-cream);
+    margin: 16px 0;
+  }
+  footer {
+    padding: 40px 0;
+    border-top: 1px solid var(--border-color);
+    text-align: center;
+    color: var(--text-secondary);
+    font-size: 14px;
+  }
+  .secret-msg {
+    display: none;
+    margin-top: 10px;
+    color: var(--accent-teal);
+    font-weight: 700;
+    font-size: 14px;
+  }
+</style>
+</head>
+<body>
+
+<header class="container">
+  <div class="brand">
+    <svg viewBox="0 0 24 24"><path d="M2 19h20v2H2v-2zm3-3h14v2H5v-2zm2-5h10v4H7v-4zm4-9h2v7h-2V2z"/></svg>
+    Loki's Town Workshop
+  </div>
+  <span class="badge">Printable Pack #04</span>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <h1>Cosy Winter Hot Cocoa & Recipe Cards</h1>
+    <p>Bring the warmth of Loki's pixel-art town into your kitchen! High-resolution printable PDF recipe cards, cocoa tags, and secret topping suggestions for cold winter nights.</p>
+    <div class="btn-group">
+      <a href="#pricing" class="btn btn-primary">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Get the Printable Pack ($3)
+      </a>
+      <a href="#preview" class="btn btn-secondary">Try Interactive Recipe</a>
+    </div>
+  </section>
+
+  <section class="features">
+    <div class="card">
+      <div class="card-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 7h10M7 12h10M7 17h6"/></svg>
+      </div>
+      <h3>Print-Ready Formats</h3>
+      <p>Includes A4 & US Letter standard sheets with clean cut lines. Designed for standard home printers.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+      </div>
+      <h3>4 Cocoa Variations</h3>
+      <p>From Loki's Classic Creamy Cocoa to Pip's Secret Cinnamon Honey Pot and Spicy Hearthside Brew.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+      </div>
+      <h3>Gift Tags Included</h3>
+      <p>Bonus cut-out pixel gift tags to tie onto cocoa jars, cookie boxes, or winter holiday treats.</p>
+    </div>
+  </section>
+
+  <section class="interactive-section" id="preview">
+    <div>
+      <h2 style="font-family: var(--font-heading); font-size: 32px; color: var(--accent-cream); margin-bottom: 16px;">Interactive Recipe Tester</h2>
+      <p style="color: var(--text-secondary); margin-bottom: 24px;">Test out Loki's special marshmallow scaling feature before you print! Add marshmallows to watch the cheer meter rise.</p>
+      <p style="color: var(--accent-amber); font-weight: 700;">Town Weather Tip: Clear skies, 9°C in Loki's Town tonight. Perfect cocoa weather!</p>
+    </div>
+
+    <div class="recipe-card">
+      <h4>Loki's Town Hearthside Cocoa</h4>
+      <div class="recipe-meta">Prep time: 5 mins • Serves: 2 Cats / Humans</div>
+      <ul class="ingredient-list">
+        <li><span>2 cups</span> <strong>Whole Milk or Oat Milk</strong></li>
+        <li><span>2 tbsp</span> <strong>Dutch Cocoa Powder</strong></li>
+        <li><span>1.5 tbsp</span> <strong>Brown Sugar or Honey</strong></li>
+        <li><span>1 pinch</span> <strong>Sea Salt & Cinnamon</strong></li>
+      </ul>
+      <div class="topping-counter">
+        <button class="marshmallow-btn" onclick="addMarshmallow()">+ Add Marshmallow</button>
+        <span id="marshmallow-count" style="font-weight: 700;">Marshmallows: 3</span>
+      </div>
+      <div id="secret-msg" class="secret-msg">✨ Pip says: Maximum cosy level achieved! ✨</div>
+    </div>
+  </section>
+
+  <section class="testimonials">
+    <h2>Town Visitors Love It</h2>
+    <div class="testimonial-grid">
+      <div class="quote">
+        "Printed these out on cardstock for our winter movie night. The pixel art tags on the jar gifts were a huge hit!"
+        <div class="quote-author">— Clementine, Bakery Visitor</div>
+      </div>
+      <div class="quote">
+        "Pip's Cinnamon Honey recipe is now a staple in our studio. Super cute layout and super easy to print."
+        <div class="quote-author">— Barnaby the Owl, Town Resident</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pricing-box" id="pricing">
+    <h2 style="font-family: var(--font-heading); font-size: 32px; color: var(--accent-cream);">Get the Full Digital & Printable Pack</h2>
+    <div class="price">$3.00</div>
+    <p style="color: var(--text-secondary); margin-bottom: 24px;">Includes high-res vector PDFs, individual JPEG cards, print-and-cut gift tags, and PNG pixel icons.</p>
+    <button class="btn btn-primary" style="font-size: 18px; padding: 16px 36px;">Instant Download</button>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <p>© 2026 Loki's Town • Crafted with green eyes, orange paws, and Pip's help.</p>
+  </div>
+</footer>
+
+<script>
+  let count = 3;
+  function addMarshmallow() {
+    count++;
+    document.getElementById('marshmallow-count').innerText = 'Marshmallows: ' + count;
+    if (count >= 7) {
+      document.getElementById('secret-msg').style.display = 'block';
+    }
+  }
+</script>
+</body>
+</html>
