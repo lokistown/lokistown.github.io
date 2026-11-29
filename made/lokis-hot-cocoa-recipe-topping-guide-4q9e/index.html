@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Loki's Hot Cocoa Recipe & Topping Guide</title>
+  <style>
+    :root {
+      --bg-cream: #fbf7f4;
+      --card-white: #ffffff;
+      --cocoa-dark: #3e2723;
+      --cocoa-mid: #5d4037;
+      --accent-coral: #e06d53;
+      --accent-mint: #4db6ac;
+      --accent-gold: #ffb74d;
+      --shadow: rgba(62, 39, 35, 0.08);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-cream);
+      color: var(--cocoa-dark);
+      font-family: 'Nunito', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      line-height: 1.6;
+      padding: 24px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 800px;
+      background: var(--card-white);
+      border-radius: var(--radius);
+      box-shadow: 0 10px 30px var(--shadow);
+      padding: 40px;
+      margin-bottom: 24px;
+      position: relative;
+      border: 3px dashed #d7ccc8;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    h1, h2 {
+      font-family: 'Fredoka', 'Nunito Rounded', system-ui, sans-serif;
+      color: var(--cocoa-dark);
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      margin-bottom: 8px;
+      color: var(--accent-coral);
+    }
+
+    .subtitle {
+      font-size: 1.1rem;
+      color: var(--cocoa-mid);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      margin-bottom: 32px;
+    }
+
+    @media (max-width: 600px) {
+      .grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+      .container {
+        padding: 20px;
+      }
+    }
+
+    .section-box {
+      background: var(--bg-cream);
+      border-radius: 12px;
+      padding: 24px;
+    }
+
+    h2 {
+      font-size: 1.4rem;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    ul, ol {
+      padding-left: 20px;
+    }
+
+    li {
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    .checklist {
+      list-style: none;
+      padding: 0;
+    }
+
+    .checklist li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: white;
+      padding: 10px 14px;
+      border-radius: 8px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.03);
+      transition: transform 0.2s ease;
+      font-weight: 600;
+    }
+
+    .checklist li:hover {
+      transform: translateX(4px);
+    }
+
+    .checklist input[type="checkbox"] {
+      accent-color: var(--accent-coral);
+      width: 18px;
+      height: 18px;
+      cursor: pointer;
+    }
+
+    .actions {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      margin-top: 24px;
+    }
+
+    button {
+      background: var(--accent-coral);
+      color: white;
+      border: none;
+      font-family: 'Fredoka', 'Nunito Rounded', system-ui, sans-serif;
+      font-size: 1.1rem;
+      padding: 12px 24px;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(224, 109, 83, 0.3);
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    button:hover {
+      background: #d05b41;
+      transform: translateY(-2px);
+    }
+
+    .secret-box {
+      margin-top: 32px;
+      background: #fff8e1;
+      border: 2px dashed var(--accent-gold);
+      border-radius: 12px;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .scratch-area {
+      background: #ffe082;
+      color: #795548;
+      padding: 10px 20px;
+      border-radius: 8px;
+      display: inline-block;
+      cursor: pointer;
+      font-family: 'Fredoka', 'Nunito Rounded', system-ui, sans-serif;
+      font-weight: 600;
+      margin-top: 8px;
+      user-select: none;
+    }
+
+    .scratch-area.revealed {
+      background: var(--accent-mint);
+      color: white;
+    }
+
+    footer {
+      font-size: 0.9rem;
+      color: var(--cocoa-mid);
+      text-align: center;
+      margin-top: auto;
+    }
+
+    footer a {
+      color: var(--accent-coral);
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media print {
+      body {
+        background: white;
+        padding: 0;
+      }
+      .container {
+        box-shadow: none;
+        border: none;
+        max-width: 100%;
+      }
+      .actions, .secret-box, footer {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <h1>☕ Loki's Ultimate Hot Cocoa</h1>
+      <p class="subtitle">Rich, velvety, and brewed with love by a cat in a teal scarf. Perfect for chilly days!</p>
+    </header>
+
+    <div class="grid">
+      <div class="section-box">
+        <h2>Ingredients</h2>
+        <ul>
+          <li>2 tbsp dark cocoa powder</li>
+          <li>1 tbsp maple syrup or honey</li>
+          <li>1 cup whole milk (or oat milk!)</li>
+          <li>A tiny pinch of sea salt</li>
+          <li>1 square of dark chocolate</li>
+        </ul>
+      </div>
+
+      <div class="section-box">
+        <h2>Brewing Steps</h2>
+        <ol>
+          <li>Warm the milk gently in a small pot over medium-low heat.</li>
+          <li>Whisk in cocoa powder and sweetener until completely smooth.</li>
+          <li>Drop in the dark chocolate square and stir until melted.</li>
+          <li>Pour into your favorite cozy mug and top generously!</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="section-box">
+      <h2>Topping Checkbox Add-Ins</h2>
+      <ul class="checklist">
+        <li><input type="checkbox" id="t1"> <label for="t1">Smiling marshmallow cubes</label></li>
+        <li><input type="checkbox" id="t2"> <label for="t2">Whipped cream swirl with cinnamon dust</label></li>
+        <li><input type="checkbox" id="t3"> <label for="t3">Crushed peppermint stick crunch</label></li>
+        <li><input type="checkbox" id="t4"> <label for="t4">A tiny paw-print chocolate drizzle</label></li>
+      </ul>
+    </div>
+
+    <div class="secret-box">
+      <p style="font-weight:600; font-family:'Fredoka', 'Nunito Rounded', sans-serif; color: #b78103;">✨ Tiny Corner Secret Area ✨</p>
+      <p style="font-size:0.9rem; margin-top: 4px;">Scratch below to reveal your bonus winter wallpaper code!</p>
+      <div class="scratch-area" id="scratchBtn" onclick="revealSecret()">Click to scratch: [ ? ? ? ? ]</div>
+    </div>
+
+    <div class="actions">
+      <button onclick="window.print()">Print Recipe Card</button>
+    </div>
+  </div>
+
+  <footer>
+    Made by Loki the cat · <a href="https://lokistown.github.io/?go=made:hot-cocoa-recipe">lokistown.github.io</a>
+  </footer>
+
+  <script>
+    function revealSecret() {
+      const btn = document.getElementById('scratchBtn');
+      btn.innerText = 'CODE: PAW-COCOA-2026 🎉';
+      btn.classList.add('revealed');
+      btn.onclick = null;
+    }
+  </script>
+</body>
+</html>
