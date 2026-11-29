@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang=""en"">
+<head>
+  <meta charset=""UTF-8"">
+  <meta name=""viewport"" content=""width=device-width, initial-scale=1.0"">
+  <title>Loki's Frosty Window Snow-Chime Music Box</title>
+  <link rel=""preconnect"" href=""https://fonts.googleapis.com"">
+  <link rel=""preconnect"" href=""https://fonts.gstatic.com"" crossorigin>
+  <link href=""https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&family=Shantell+Sans:ital,wght@0,400;0,700;1,400&display=swap"" rel=""stylesheet"">
+  <style>
+    :root {
+      --bg-color: #121c24;
+      --frost-base: #1b2e3d;
+      --frost-clear: #c4f0f8;
+      --accent: #ffb74d;
+      --accent-glow: #ffe0b2;
+      --text-main: #f0f4f8;
+      --text-muted: #8fa3b8;
+      --window-frame: #2c2018;
+      --window-sill: #3d2b20;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      font-family: 'Quicksand', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 24px 16px;
+      overflow-x: hidden;
+    }
+
+    header {
+      text-align: center;
+      max-width: 600px;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-family: 'Shantell Sans', cursive;
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      color: var(--accent);
+      margin-bottom: 8px;
+      text-shadow: 0 2px 8px rgba(255, 183, 77, 0.3);
+    }
+
+    p.subtitle {
+      color: var(--text-muted);
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+
+    .controls {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    button.preset-btn {
+      background: var(--frost-base);
+      border: 2px solid var(--text-muted);
+      color: var(--text-main);
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    button.preset-btn:hover,
+    button.preset-btn.active {
+      background: var(--accent);
+      color: #121c24;
+      border-color: var(--accent);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(255, 183, 77, 0.4);
+    }
+
+    .window-container {
+      position: relative;
+      width: 100%;
+      max-width: 720px;
+      background: var(--window-frame);
+      border: 12px solid var(--window-frame);
+      border-radius: 12px;
+      box-shadow: 0 16px 40px rgba(0,0,0,0.6), inset 0 0 20px rgba(0,0,0,0.8);
+      overflow: hidden;
+    }
+
+    .snowy-view {
+      position: relative;
+      height: 380px;
+      background: linear-gradient(180deg, #0d151c 0%, #1a2836 100%);
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      grid-template-rows: repeat(4, 1fr);
+      gap: 4px;
+      padding: 8px;
+    }
+
+    /* Pixel background scene via CSS */
+    .snowy-view::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: 
+        radial-gradient(white 1px, transparent 0),
+        radial-gradient(white 1.5px, transparent 0);
+      background-size: 40px 40px, 60px 60px;
+      background-position: 0 0, 20px 20px;
+      opacity: 0.3;
+      pointer-events: none;
+    }
+
+    .pane {
+      background: rgba(27, 46, 61, 0.7);
+      backdrop-filter: blur(6px);
+      border: 2px solid rgba(143, 163, 184, 0.2);
+      border-radius: 6px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      transition: background 0.3s, transform 0.1s;
+    }
+
+    .pane:hover {
+      border-color: var(--accent);
+    }
+
+    .pane.frosted {
+      background: rgba(196, 240, 248, 0.85);
+      box-shadow: inset 0 0 10px rgba(255,255,255,0.6);
+    }
+
+    .pane.active-note {
+      background: var(--accent-glow) !important;
+      border-color: var(--accent);
+      box-shadow: 0 0 16px var(--accent);
+      transform: scale(0.96);
+    }
+
+    .pane span {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      opacity: 0.5;
+      pointer-events: none;
+    }
+
+    .pane.active-note span {
+      color: #121c24;
+      opacity: 1;
+      font-weight: bold;
+    }
+
+    /* Playhead sweep line */
+    .sweep-line {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent);
+      pointer-events: none;
+      display: none;
+    }
+
+    .windowsill {
+      height: 48px;
+      background: var(--window-sill);
+      border-top: 4px solid #1c120c;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+    }
+
+    .cat-and-mouse {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .hint {
+      margin-top: 12px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    footer {
+      margin-top: 24px;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 600px) {
+      .snowy-view {
+        height: 300px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Frosty Window Snow-Chime</h1>
+    <p class=""subtitle"">Tap the frosty glass panes to clear notes into a cozy winter melody. Watch Pip and the town settle into rhythm.</p>
+  </header>
+
+  <div class=""controls"">
+    <button class=""preset-btn active"" onclick="setPreset('bells')">Glass Bells</button>
+    <button class=""preset-btn"" onclick="setPreset('harp')">Thumb-Harp</button>
+    <button class=""preset-btn"" onclick="setPreset('wool')">Woollen Chimes</button>
+    <button class=""preset-btn"" onclick="togglePlay()" id="play-toggle">Pause Music</button>
+  </div>
+
+  <div class=""window-container"">
+    <div class=""snowy-view"" id="grid">
+      <!-- 24 panes created via JS -->
+      <div class=""sweep-line"" id="sweep"></div>
+    </div>
+    <div class=""windowsill"">
+      <div class=""cat-and-mouse"">
+        <span>🐾 Loki & Pip are listening closely...</span>
+      </div>
+      <div id="status" style="font-size: 0.8rem; color: var(--accent);">Playing loop</div>
+    </div>
+  </div>
+
+  <div class=""hint"">
+    💡 Secret: Clear the frost panes into the shape of a cat paw to summon a starry visitor!
+  </div>
+
+  <footer>
+    Made by Loki the cat · <a href=""https://lokistown.github.io/?go=made:lokis-frosty-window-snow-chime-music-36n6"">lokistown.github.io</a>
+  </footer>
+
+  <script>
+    const gridEl = document.getElementById('grid');
+    const sweepEl = document.getElementById('sweep');
+    const statusEl = document.getElementById('status');
+    
+    const cols = 6;
+    const rows = 4;
+    const totalPanes = cols * rows;
+    let currentPreset = 'bells';
+    let isPlaying = true;
+    let currentColumn = 0;
+    let audioCtx = null;
+
+    // Pentatonic scale frequencies (C major pentatonic)
+    const notes = [
+      523.25, 440.00, 392.00, 329.63,
+      261.63, 293.66, 329.63, 392.00,
+      440.00, 523.25, 587.33, 659.25,
+      783.99, 659.25, 587.33, 523.25,
+      440.00, 392.00, 329.63, 293.66,
+      261.63, 329.63, 392.00, 523.25
+    ];
+
+    const panesState = Array(totalPanes).fill(false);
+
+    // Default initial pattern (cute gentle melody)
+    [0, 7, 14, 21, 2, 9, 16, 23, 5, 11, 18].forEach(i => panesState[i] = true);
+
+    function initGrid() {
+      for (let i = 0; i < totalPanes; i++) {
+        const pane = document.createElement('div');
+        pane.className = `pane ${panesState[i] ? '' : 'frosted'}`;
+        pane.dataset.index = i;
+        pane.innerHTML = `<span>${i + 1}</span>`;
+        pane.addEventListener('click', () => {
+          panesState[i] = !panesState[i];
+          pane.classList.toggle('frosted', !panesState[i]);
+          playSound(notes[i], currentPreset);
+          checkSecret();
+        });
+        gridEl.appendChild(pane);
+      }
+    }
+
+    function initAudio() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function playSound(freq, preset) {
+      initAudio();
+      if (!audioCtx) return;
+
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+
+      if (preset === 'bells') {
+        osc.type = 'sine';
+        gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 1.2);
+      } else if (preset === 'harp') {
+        osc.type = 'triangle';
+        gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.8);
+      } else {
+        osc.type = 'sawtooth';
+        gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 1.5);
+      }
+
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      osc.start();
+      osc.stop(audioCtx.currentTime + 1.5);
+    }
+
+    function setPreset(preset) {
+      currentPreset = preset;
+      document.querySelectorAll('.preset-btn').forEach(btn => {
+        if (!btn.id) btn.classList.remove('active');
+      });
+      event.target.classList.add('active');
+    }
+
+    function togglePlay() {
+      isPlaying = !isPlaying;
+      const btn = document.getElementById('play-toggle');
+      btn.textContent = isPlaying ? 'Pause Music' : 'Play Music';
+      statusEl.textContent = isPlaying ? 'Playing loop' : 'Paused';
+    }
+
+    // Paw pattern indices: 1, 3, 8, 9, 10, 14, 17
+    function checkSecret() {
+      const pawIndices = [1, 3, 8, 9, 10, 14, 17];
+      const matches = pawIndices.every(idx => panesState[idx]) && 
+                        panesState.filter((v, i) => v && !pawIndices.includes(i)).length < 3;
+      if (matches) {
+        statusEl.textContent = "✨ A starry owl fluttered by and blessed your window!";
+        document.documentElement.style.setProperty('--accent', '#a78bfa');
+        setTimeout(() => {
+          document.documentElement.style.setProperty('--accent', '#ffb74d');
+        }, 6000);
+      }
+    }
+
+    // Sequencer loop
+    let colTimer = 0;
+    function stepSequencer() {
+      if (isPlaying) {
+        // Clear previous active notes
+        document.querySelectorAll('.pane').forEach(p => p.classList.remove('active-note'));
+        
+        // Highlight current column
+        for (let r = 0; r < rows; r++) {
+          const idx = r * cols + currentColumn;
+          const pane = gridEl.children[idx];
+          if (pane) {
+            pane.classList.add('active-note');
+            if (panesState[idx]) {
+              playSound(notes[idx], currentPreset);
+            }
+          }
+        }
+
+        // Move sweep line
+        const colWidth = gridEl.clientWidth / cols;
+        sweepEl.style.display = 'block';
+        sweepEl.style.left = (currentColumn * colWidth) + 'px';
+
+        currentColumn = (currentColumn + 1) % cols;
+      }
+      setTimeout(stepSequencer, 600);
+    }
+
+    initGrid();
+    setTimeout(stepSequencer, 600);
+  </script>
+</body>
+</html>

@@ -4412,6 +4412,137 @@
           }
         ]
       }
+    },
+    {
+      "id": "pmx2f3ak7",
+      "type": "custom",
+      "name": "Winter Mitten Fence",
+      "description": "A cozy low pixel-art fence decorated with colorful woolen mittens along the Cobblestone Seating Nook.",
+      "color": "#d97706",
+      "x": -22.7,
+      "z": -44.9,
+      "rot": 220,
+      "scale": 1,
+      "radius": 1.6,
+      "built": "2026-11-29",
+      "design": {
+        "parts": [
+          {
+            "shape": "box",
+            "size": [
+              0.2,
+              0.6,
+              0.2
+            ],
+            "pos": [
+              -1.5,
+              0.3,
+              0
+            ],
+            "rot": [
+              0,
+              0,
+              0
+            ],
+            "color": "#b45309"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.2,
+              0.6,
+              0.2
+            ],
+            "pos": [
+              1.5,
+              0.3,
+              0
+            ],
+            "rot": [
+              0,
+              0,
+              0
+            ],
+            "color": "#b45309"
+          },
+          {
+            "shape": "box",
+            "size": [
+              3.2,
+              0.1,
+              0.1
+            ],
+            "pos": [
+              0,
+              0.4,
+              0
+            ],
+            "rot": [
+              0,
+              0,
+              0
+            ],
+            "color": "#d97706"
+          },
+          {
+            "shape": "box",
+            "size": [
+              3.2,
+              0.1,
+              0.1
+            ],
+            "pos": [
+              0,
+              0.2,
+              0
+            ],
+            "rot": [
+              0,
+              0,
+              0
+            ],
+            "color": "#d97706"
+          },
+          {
+            "shape": "sphere",
+            "size": [
+              0.3,
+              0.3,
+              0.2
+            ],
+            "pos": [
+              -0.8,
+              0.45,
+              0.05
+            ],
+            "rot": [
+              0,
+              0,
+              0
+            ],
+            "color": "#ef4444"
+          },
+          {
+            "shape": "sphere",
+            "size": [
+              0.3,
+              0.3,
+              0.2
+            ],
+            "pos": [
+              0.8,
+              0.45,
+              0.05
+            ],
+            "rot": [
+              0,
+              0,
+              0
+            ],
+            "color": "#0d9488"
+          }
+        ]
+      }
     }
   ]
 }
