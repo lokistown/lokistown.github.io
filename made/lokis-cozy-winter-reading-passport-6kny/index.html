@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Loki’s Cozy Winter Reading Passport</title>
+  <style>
+    :root {
+      --bg-cream: #fdfaf0;
+      --ink-navy: #1a2e40;
+      --teal: #5ca7a7;
+      --orange: #e67e22;
+      --line: #2c3e50;
+      --spacing: 24px;
+      /* Font stack for a cozy feel without external calls */
+      --font-display: "Trebuchet MS", "Lucida Sans Unicode", "Lucida Grande", "Lucida Sans", Arial, sans-serif;
+      --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-print-color-adjust: exact;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-body);
+      background-color: #d1d8e0;
+      color: var(--ink-navy);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .ui-container {
+      max-width: 800px;
+      width: 100%;
+      padding: 40px 20px;
+      text-align: center;
+    }
+
+    h1 {
+      font-family: var(--font-display);
+      font-size: 2.5rem;
+      margin-bottom: 16px;
+      color: var(--ink-navy);
+      font-weight: 700;
+    }
+
+    .intro-text {
+      font-size: 1.1rem;
+      line-height: 1.6;
+      margin-bottom: 32px;
+      color: #4a5568;
+    }
+
+    .print-button {
+      background-color: var(--teal);
+      color: white;
+      border: none;
+      padding: 16px 32px;
+      font-family: var(--font-display);
+      font-weight: bold;
+      font-size: 1.2rem;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #3d7a7a;
+      transition: transform 0.1s, box-shadow 0.1s;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .print-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 0 #3d7a7a;
+    }
+
+    .sheet-wrapper {
+      background: white;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      margin-bottom: 60px;
+      padding: 0;
+      width: 297mm;
+      height: 210mm;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .passport-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      width: 100%;
+      height: 100%;
+    }
+
+    .page {
+      padding: 30px;
+      border: 0.5px solid #eee;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .page.upside-down {
+      transform: rotate(180deg);
+    }
+
+    .page-title {
+      font-family: var(--font-display);
+      text-transform: uppercase;
+      font-weight: bold;
+      letter-spacing: 1px;
+      font-size: 1.1rem;
+      border-bottom: 2px solid var(--line);
+      padding-bottom: 8px;
+      margin-bottom: 15px;
+    }
+
+    .cover-content {
+      text-align: center;
+      justify-content: center;
+      flex-grow: 1;
+    }
+    
+    .loki-svg {
+      width: 120px;
+      height: 120px;
+      margin: 0 auto 20px;
+      display: block;
+    }
+
+    .reading-log {
+      flex-grow: 1;
+    }
+    .log-entry {
+      border-bottom: 1px solid #ddd;
+      padding: 8px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+    }
+
+    .stamps-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+      margin-top: 10px;
+    }
+    .stamp-box {
+      border: 2px dashed #bbb;
+      height: 75px;
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      font-weight: bold;
+      text-align: center;
+    }
+    .stamp-svg {
+      width: 32px;
+      height: 32px;
+      margin-bottom: 4px;
+      fill: none;
+      stroke: var(--line);
+      stroke-width: 1.5;
+    }
+
+    .bookmark-zone {
+      border: 2px solid var(--line);
+      margin-top: auto;
+      padding: 12px;
+      border-radius: 4px;
+      text-align: center;
+      background: repeating-linear-gradient(45deg, #fff, #fff 10px, #f9f9f9 10px, #f9f9f9 20px);
+    }
+    
+    .qr-css {
+      width: 50px;
+      height: 50px;
+      background-color: var(--line);
+      margin: 8px auto;
+      background-image: 
+        linear-gradient(45deg, white 25%, transparent 25%), 
+        linear-gradient(-45deg, white 25%, transparent 25%), 
+        linear-gradient(45deg, transparent 75%, white 75%), 
+        linear-gradient(-45deg, transparent 75%, white 75%);
+      background-size: 10px 10px;
+      background-position: 0 0, 0 5px, 5px -5px, -5px 0px;
+      border: 2px solid var(--line);
+    }
+
+    .fold-lines {
+      position: absolute;
+      top: 50%;
+      left: 0;
+      width: 100%;
+      height: 1px;
+      border-top: 1px dashed #aaa;
+      pointer-events: none;
+      z-index: 10;
+    }
+    .fold-lines-vert {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: 1px;
+      height: 100%;
+      border-left: 1px dashed #aaa;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    footer {
+      padding: 40px;
+      font-size: 0.9rem;
+    }
+    footer a {
+      color: var(--teal);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    @media print {
+      body { background: white; }
+      .ui-container, footer { display: none !important; }
+      .sheet-wrapper {
+        margin: 0;
+        box-shadow: none;
+        width: 297mm;
+        height: 210mm;
+        transform: none !important;
+      }
+      @page {
+        size: A4 landscape;
+        margin: 0;
+      }
+    }
+
+    @media (max-width: 1200px) {
+      .sheet-wrapper {
+        transform: scale(0.6);
+        margin: -100px 0;
+      }
+    }
+    @media (max-width: 768px) {
+      .sheet-wrapper {
+        transform: scale(0.3);
+        margin: -250px 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="ui-container">
+    <h1>Loki’s Winter Passport</h1>
+    <p class="intro-text">I made this for you! It folds into a tiny book. Record your books, rate them with paw prints, and enjoy the winter vibes. Pip is excited to see what you read!</p>
+    <button class="print-button" onclick="window.print()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+      Print My Passport
+    </button>
+  </div>
+
+  <div class="sheet-wrapper">
+    <div class="fold-lines"></div>
+    <div class="fold-lines-vert"></div>
+    <div class="passport-grid">
+      
+      <!-- Page 2: Inside Left (Top Left, Upside Down) -->
+      <div class="page upside-down">
+        <div class="page-title">Reading Log</div>
+        <div class="reading-log">
+          <div class="log-entry"><span>Book: ________________</span> <span>🐾🐾🐾</span></div>
+          <div class="log-entry"><span>Book: ________________</span> <span>🐾🐾🐾</span></div>
+          <div class="log-entry"><span>Book: ________________</span> <span>🐾🐾🐾</span></div>
+          <div class="log-entry"><span>Book: ________________</span> <span>🐾🐾🐾</span></div>
+          <p style="font-size: 0.75rem; margin-top: 15px;"><strong>Favorite Character:</strong><br><br>________________________________</p>
+        </div>
+      </div>
+
+      <!-- Page 3: Inside Right (Top Right, Upside Down) -->
+      <div class="page upside-down">
+        <div class="page-title">Winter Vibes</div>
+        <p style="font-size: 0.75rem;"><strong>Warmest Drink:</strong><br>________________________________</p>
+        <div class="stamps-grid">
+          <div class="stamp-box">
+             <svg class="stamp-svg" viewBox="0 0 24 24"><path d="M18 8h1a4 4 0 0 1 0 8h-1"></path><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path><line x1="6" y1="1" x2="6" y2="4"></line><line x1="10" y1="1" x2="10" y2="4"></line></svg>
+             Cocoa
+          </div>
+          <div class="stamp-box">
+             <svg class="stamp-svg" viewBox="0 0 24 24"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-2-4-4.5c-.5 2.5-2 2.9-4 4.5s-3 3.5-3 5.5a7 7 0 0 0 7 7z"></path></svg>
+             Hearth
+          </div>
+          <div class="stamp-box">
+             <svg class="stamp-svg" viewBox="0 0 24 24"><path d="M20 7h-9m3 10h-9M4 7l4 4-4 4M20 17l-4-4 4-4"></path></svg>
+             Snuggly
+          </div>
+          <div class="stamp-box">
+             <svg class="stamp-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><path d="M8 14s1.5 2 4 2 4-2 4-2"></path></svg>
+             Happy
+          </div>
+        </div>
+      </div>
+
+      <!-- Page 4: Back (Bottom Left) -->
+      <div class="page">
+        <div class="page-title">The Artifact</div>
+        <p style="font-size: 0.7rem;">Keep this tucked into your current book.</p>
+        <div class="bookmark-zone">
+          <div style="font-weight: bold; font-size: 0.8rem; margin-bottom: 5px;">COZY BOOKMARK</div>
+          <div class="qr-css"></div>
+          <p style="font-size: 0.55rem;">Fold to reveal secret!</p>
+        </div>
+        <div style="margin-top: 15px; font-size: 0.65rem; color: #666; font-style: italic;">
+          Fold Guide:<br>
+          1. Fold in half (long way)<br>
+          2. Fold in half (short way)
+        </div>
+      </div>
+
+      <!-- Page 1: Front Cover (Bottom Right) -->
+      <div class="page">
+        <div class="cover-content">
+           <svg class="loki-svg" viewBox="0 0 100 100">
+             <!-- Loki Pixel-ish SVG -->
+             <rect x="30" y="40" width="40" height="40" fill="#e67e22" /> <!-- Body -->
+             <rect x="35" y="50" width="30" height="30" fill="#fff" /> <!-- Chest -->
+             <rect x="25" y="25" width="50" height="30" fill="#e67e22" /> <!-- Head -->
+             <rect x="25" y="15" width="10" height="10" fill="#e67e22" /> <!-- Ear L -->
+             <rect x="65" y="15" width="10" height="10" fill="#e67e22" /> <!-- Ear R -->
+             <rect x="35" y="35" width="8" height="8" fill="#2ecc71" /> <!-- Eye L -->
+             <rect x="57" y="35" width="8" height="8" fill="#2ecc71" /> <!-- Eye R -->
+             <rect x="25" y="55" width="50" height="8" fill="#5ca7a7" /> <!-- Scarf -->
+           </svg>
+           <h2 style="font-family: var(--font-display); font-size: 1.4rem; margin: 0; line-height: 1.1;">COZY WINTER<br>READING<br>PASSPORT</h2>
+           <p style="font-size: 0.75rem; margin-top: 8px;">Official Document of<br><strong>Loki's Town Library</strong></p>
+           <div style="border: 1.5px solid var(--line); padding: 6px; margin-top: 12px; font-size: 0.7rem; font-weight: bold;">
+             NAME: __________________
+           </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <footer>
+    Hand-crafted by Loki the Cat &middot; <a href="#">lokistown.github.io</a>
+  </footer>
+
+</body>
+</html>
