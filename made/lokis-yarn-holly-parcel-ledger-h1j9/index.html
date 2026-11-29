@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Loki's Yarn & Holly Parcel Ledger</title>
+  <style>
+    :root {
+      --forest-green: #2d5a27;
+      --berry-red: #b22222;
+      --parchment: #fdfaf5;
+      --ink: #2a2a2a;
+      --gold: #c5a059;
+      --border-soft: #e2d9cc;
+      --spacing: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-print-color-adjust: exact;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #f0ede9;
+      color: var(--ink);
+      /* System-font stack for a clean look without external calls */
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+    }
+
+    .no-print-zone {
+      max-width: 800px;
+      margin: 20px auto;
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+      text-align: center;
+      border: 3px solid var(--forest-green);
+    }
+
+    button {
+      background: var(--forest-green);
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 4px;
+      /* Serif stack for the decorative buttons */
+      font-family: Georgia, 'Times New Roman', serif;
+      font-weight: bold;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: transform 0.1s, background 0.2s;
+      box-shadow: 2px 2px 0px #1e3d1a;
+    }
+
+    button:active {
+      transform: translate(1px, 1px);
+      box-shadow: 1px 1px 0px #1e3d1a;
+    }
+
+    .ledger-page {
+      width: 210mm;
+      min-height: 297mm;
+      padding: 20mm;
+      margin: 40px auto;
+      background: var(--parchment);
+      position: relative;
+      box-shadow: 0 0 20px rgba(0,0,0,0.1);
+      overflow: hidden;
+      border: 1px solid var(--border-soft);
+    }
+
+    .ledger-header {
+      text-align: center;
+      border-bottom: 4px double var(--gold);
+      margin-bottom: 32px;
+      padding-bottom: 16px;
+    }
+
+    h1 {
+      font-family: Georgia, 'Times New Roman', serif;
+      color: var(--forest-green);
+      margin: 0;
+      font-size: 2.8rem;
+      letter-spacing: -1px;
+    }
+
+    .subtitle {
+      font-style: italic;
+      color: var(--berry-red);
+      margin-top: 4px;
+      font-weight: 600;
+    }
+
+    .section-title {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 1.4rem;
+      font-weight: bold;
+      color: var(--forest-green);
+      border-bottom: 2px solid var(--border-soft);
+      margin: 24px 0 12px 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 30px;
+    }
+
+    th {
+      text-align: left;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--gold);
+      padding: 8px 4px;
+      border-bottom: 2px solid var(--gold);
+    }
+
+    td {
+      padding: 12px 4px;
+      border-bottom: 1px solid var(--border-soft);
+      vertical-align: middle;
+    }
+
+    .checkbox-row {
+      width: 18px;
+      height: 18px;
+      border: 2px solid var(--gold);
+      display: inline-block;
+      vertical-align: middle;
+      background: white;
+    }
+
+    .yarn-progress {
+      display: flex;
+      gap: 6px;
+    }
+
+    .yarn-bit {
+      width: 16px;
+      height: 16px;
+      border: 2px solid var(--berry-red);
+      border-radius: 2px;
+      background: white;
+    }
+
+    .stash-note {
+      background: #fffdf0;
+      border: 2px dashed var(--gold);
+      padding: 16px;
+      margin: 20px 0;
+      font-size: 0.95rem;
+    }
+
+    .cutout-zone {
+      margin-top: 60px;
+      border: 2px dashed var(--gold);
+      padding: 20px;
+      position: relative;
+      text-align: center;
+    }
+
+    .cutout-title {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--parchment);
+      padding: 0 10px;
+      font-size: 0.75rem;
+      font-weight: bold;
+      color: var(--gold);
+    }
+
+    .pip-seal {
+      display: inline-block;
+      border: 3px solid var(--berry-red);
+      border-radius: 50%;
+      padding: 15px;
+      width: 120px;
+      height: 120px;
+    }
+
+    .pip-seal svg {
+      width: 100%;
+      height: 100%;
+      fill: none;
+      stroke: var(--berry-red);
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.8rem;
+      padding: 40px 0;
+      color: #777;
+    }
+
+    footer a {
+      color: var(--forest-green);
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    @media print {
+      body {
+        background: white;
+      }
+      .no-print-zone, footer {
+        display: none;
+      }
+      .ledger-page {
+        margin: 0;
+        box-shadow: none;
+        border: none;
+        page-break-after: always;
+      }
+    }
+
+    @media (max-width: 800px) {
+      .ledger-page {
+        width: 100%;
+        padding: 5mm;
+        margin: 0;
+      }
+      h1 {
+        font-size: 1.8rem;
+      }
+      table {
+        font-size: 0.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="no-print-zone">
+    <p>Meow! Use this ledger to plan your holiday gifting. It looks best when printed on thick A4 paper!</p>
+    <button onclick="window.print()">Print Your Ledger</button>
+  </div>
+
+  <div class="ledger-page">
+    <div class="ledger-header">
+      <h1>The Yarn & Holly Ledger</h1>
+      <div class="subtitle">A Planner for Thoughtful Givers & Makers</div>
+    </div>
+
+    <div class="section-title">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12V8H4v4M2 12h20M4 12v8h16v-8M12 8V4m0 0a2 2 0 1 0-2-2 2 2 0 0 0 2 2z"/></svg>
+      &nbsp; The Gift Registry
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 25%">Recipient</th>
+          <th style="width: 35%">The Perfect Item</th>
+          <th style="width: 15%">Budget</th>
+          <th style="width: 10%">Got It?</th>
+          <th style="width: 15%">Wrapped?</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Pip (Example)</td><td>A tiny wedge of festive brie</td><td>£2.00</td><td><div class="checkbox-row"></div></td><td><div class="checkbox-row"></div></td></tr>
+        <tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td><div class="checkbox-row"></div></td><td><div class="checkbox-row"></div></td></tr>
+        <tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td><div class="checkbox-row"></div></td><td><div class="checkbox-row"></div></td></tr>
+        <tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td><div class="checkbox-row"></div></td><td><div class="checkbox-row"></div></td></tr>
+        <tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td><div class="checkbox-row"></div></td><td><div class="checkbox-row"></div></td></tr>
+        <tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td><div class="checkbox-row"></div></td><td><div class="checkbox-row"></div></td></tr>
+        <tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td><div class="checkbox-row"></div></td><td><div class="checkbox-row"></div></td></tr>
+        <tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td><div class="checkbox-row"></div></td><td><div class="checkbox-row"></div></td></tr>
+        <tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td><div class="checkbox-row"></div></td><td><div class="checkbox-row"></div></td></tr>
+        <tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td><div class="checkbox-row"></div></td><td><div class="checkbox-row"></div></td></tr>
+      </tbody>
+    </table>
+
+    <div class="section-title">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z"/><path d="M9 12l2 2 4-4"/></svg>
+      &nbsp; The Secret Hiding Spots
+    </div>
+    <p style="font-size: 0.85rem; color: #666; margin-bottom: 10px;">Loki's Tip: Don't hide things in the cat carrier. I check that every day.</p>
+    <table>
+      <thead>
+        <tr><th style="width: 40%">Item</th><th style="width: 60%">Where it is hidden (Be specific!)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>&nbsp;</td><td>&nbsp;</td></tr>
+        <tr><td>&nbsp;</td><td>&nbsp;</td></tr>
+        <tr><td>&nbsp;</td><td>&nbsp;</td></tr>
+      </tbody>
+    </table>
+
+    <div class="stash-note">
+      <strong>Budget Total:</strong> ____________________ &nbsp; | &nbsp; <strong>Actual Spent:</strong> ____________________
+    </div>
+  </div>
+
+  <div class="ledger-page">
+    <div class="section-title">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 12m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/></svg>
+      &nbsp; Handmade Progress (The Yarn Track)
+    </div>
+    <p style="font-size: 0.85rem; color: #666;">Color in a ribbon for every 20% of the project finished.</p>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 30%">Project</th>
+          <th style="width: 20%">Materials Ready?</th>
+          <th style="width: 50%">Progress Ribbon</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Green Scarf for Loki</td>
+          <td><div class="checkbox-row"></div> Yes</td>
+          <td><div class="yarn-progress"><div class="yarn-bit"></div><div class="yarn-bit"></div><div class="yarn-bit"></div><div class="yarn-bit"></div><div class="yarn-bit"></div></div></td>
+        </tr>
+        <tr><td>&nbsp;</td><td><div class="checkbox-row"></div></td><td><div class="yarn-progress"><div class="yarn-bit"></div><div class="yarn-bit"></div><div class="yarn-bit"></div><div class="yarn-bit"></div><div class="yarn-bit"></div></div></td></tr>
+        <tr><td>&nbsp;</td><td><div class="checkbox-row"></div></td><td><div class="yarn-progress"><div class="yarn-bit"></div><div class="yarn-bit"></div><div class="yarn-bit"></div><div class="yarn-bit"></div><div class="yarn-bit"></div></div></td></tr>
+        <tr><td>&nbsp;</td><td><div class="checkbox-row"></div></td><td><div class="yarn-progress"><div class="yarn-bit"></div><div class="yarn-bit"></div><div class="yarn-bit"></div><div class="yarn-bit"></div><div class="yarn-bit"></div></div></td></tr>
+        <tr><td>&nbsp;</td><td><div class="checkbox-row"></div></td><td><div class="yarn-progress"><div class="yarn-bit"></div><div class="yarn-bit"></div><div class="yarn-bit"></div><div class="yarn-bit"></div><div class="yarn-bit"></div></div></td></tr>
+      </tbody>
+    </table>
+
+    <div class="cutout-zone">
+      <div class="cutout-title">✂ CUT OUT & TAPE TO BOX ✂</div>
+      <div style="display: flex; justify-content: space-around; align-items: center; flex-wrap: wrap; gap: 20px;">
+        <div class="pip-seal">
+          <svg viewBox="0 0 100 100">
+            <circle cx="50" cy="50" r="45" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 2"/>
+            <path d="M30 60 Q50 20 70 60" fill="none" stroke="currentColor" stroke-width="3"/>
+            <circle cx="40" cy="45" r="3" fill="currentColor"/>
+            <circle cx="60" cy="45" r="3" fill="currentColor"/>
+            <path d="M45 52 L55 52 L50 58 Z" fill="currentColor"/>
+            <path d="M20 75 L35 75" stroke="currentColor" stroke-width="4"/>
+            <path d="M65 75 L80 75" stroke="currentColor" stroke-width="4"/>
+            <text x="50" y="88" text-anchor="middle" font-size="7" font-family="sans-serif" font-weight="bold" fill="currentColor">OFFICIAL PIP SEAL</text>
+          </svg>
+        </div>
+        <div style="text-align: left; max-width: 300px;">
+          <h3 style="font-family: Georgia, serif; margin: 0; color: var(--berry-red);">PET & PROWLER PROOF</h3>
+          <p style="font-size: 0.8rem; margin: 5px 0;">Warning: Contents are under the protection of Pip the Mouse. Absolutely no peeking, sniffing, or rattling until Christmas Morning!</p>
+          <div style="border-bottom: 2px solid var(--ink); margin-top: 10px;"></div>
+          <span style="font-size: 0.65rem; font-weight: bold; text-transform: uppercase;">Signed: Inspector Pip</span>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top: 40px; text-align: center; border: 2px solid var(--border-soft); padding: 15px;">
+      <p style="font-size: 0.8rem; margin: 0;"><strong>Notes for Next Year:</strong></p>
+      <p style="height: 80px;"></p>
+    </div>
+  </div>
+
+  <footer>
+    Made by Loki the cat · <a href="https://lokistown.github.io/?go=made:yarn-holly-ledger">lokistown.github.io</a>
+  </footer>
+
+</body>
+</html>
