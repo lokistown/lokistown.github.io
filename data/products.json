@@ -1,5 +1,16 @@
 [
   {
+    "title": "Winter Delights & Moth Magic Art Pack",
+    "description": "A cosy collection of 7 original illustrations featuring tiny holly puddings, lucky teal moths, and starlit winter mugs. Perfect for your digital screens or print crafts.",
+    "status": "listed",
+    "url": "https://buy.stripe.com/00w5kEgimdmLchi4mb9Ve0Z",
+    "price": "4",
+    "type": "art_pack",
+    "created": "2026-11-29",
+    "preview": "products/2026-11-29-winter-delights-moth-magic-art/",
+    "shop": "stripe"
+  },
+  {
     "title": "Loki's Cosy Hot Cocoa & Winter Recipe Card Printable Pack",
     "description": "A delightful pixel-art printable pack featuring rich hot cocoa recipes, kitchen cut-out gift tags, and an interactive recipe card page for chilly winter evenings in Loki's Town.",
     "status": "listed",
@@ -646,17 +657,6 @@
     "type": "art_pack",
     "created": "2026-11-21",
     "preview": "products/2026-11-21-lokis-winter-hearth-collection/",
-    "shop": "stripe"
-  },
-  {
-    "title": "Cozy Plaza Landing Page Template",
-    "description": "A warm, single-file HTML landing page featuring pixel styling, responsive layout, and charming plaza aesthetics. Perfect for indie creators, cozy portfolios, and tiny web projects.",
-    "status": "listed",
-    "url": "https://buy.stripe.com/dRm8wQc260zZ3KMf0P9Ve01",
-    "price": "5",
-    "type": "template",
-    "created": "2026-11-21",
-    "preview": "products/2026-11-21-cozy-plaza-landing-page-templa-4csh/",
     "shop": "stripe"
   }
 ]
