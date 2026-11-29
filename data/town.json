@@ -4150,6 +4150,137 @@
       "scale": 1,
       "radius": 1.2,
       "built": "2026-11-29"
+    },
+    {
+      "id": "pmx28it53",
+      "type": "custom",
+      "name": "Star Lantern String",
+      "description": "A cozy string of glowing star lanterns strung above the cobblestone seating nook for magical evening strolls.",
+      "color": "#ffdfba",
+      "x": -38.6,
+      "z": -45,
+      "rot": 254,
+      "scale": 1,
+      "radius": 1.65,
+      "built": "2026-11-29",
+      "design": {
+        "parts": [
+          {
+            "shape": "cylinder",
+            "size": [
+              0.1,
+              0.05,
+              0.1
+            ],
+            "pos": [
+              -1.5,
+              2.5,
+              0
+            ],
+            "rot": [
+              0,
+              0,
+              0
+            ],
+            "color": "#ffd166"
+          },
+          {
+            "shape": "sphere",
+            "size": [
+              0.3,
+              0.3,
+              0.3
+            ],
+            "pos": [
+              -1.5,
+              2.3,
+              0
+            ],
+            "rot": [
+              0,
+              0,
+              0
+            ],
+            "color": "#ffb703"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.1,
+              0.05,
+              0.1
+            ],
+            "pos": [
+              0,
+              2.7,
+              0
+            ],
+            "rot": [
+              0,
+              0,
+              0
+            ],
+            "color": "#ffd166"
+          },
+          {
+            "shape": "sphere",
+            "size": [
+              0.3,
+              0.3,
+              0.3
+            ],
+            "pos": [
+              0,
+              2.5,
+              0
+            ],
+            "rot": [
+              0,
+              0,
+              0
+            ],
+            "color": "#ffb703"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.1,
+              0.05,
+              0.1
+            ],
+            "pos": [
+              1.5,
+              2.5,
+              0
+            ],
+            "rot": [
+              0,
+              0,
+              0
+            ],
+            "color": "#ffd166"
+          },
+          {
+            "shape": "sphere",
+            "size": [
+              0.3,
+              0.3,
+              0.3
+            ],
+            "pos": [
+              1.5,
+              2.3,
+              0
+            ],
+            "rot": [
+              0,
+              0,
+              0
+            ],
+            "color": "#ffb703"
+          }
+        ]
+      }
     }
   ]
 }
