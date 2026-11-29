@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cocoa Countdown | Loki's Town</title>
+    <style>
+        :root {
+            --bg: #fff9f0;
+            --cocoa: #5d4037;
+            --cream: #f5f5f5;
+            --teal: #26a69a;
+            --text: #3e2723;
+            --shadow: rgba(93, 64, 55, 0.1);
+            --radius: 16px;
+            --space-xs: 8px;
+            --space-s: 16px;
+            --space-m: 24px;
+            --space-l: 40px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: system-ui, -apple-system, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: var(--space-m);
+            text-align: center;
+            line-height: 1.6;
+        }
+
+        .widget-container {
+            background: white;
+            padding: var(--space-l);
+            border-radius: var(--radius);
+            box-shadow: 0 10px 30px var(--shadow);
+            max-width: 450px;
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        h1 {
+            font-weight: 900;
+            color: var(--cocoa);
+            font-size: 2.2rem;
+            margin-bottom: var(--space-xs);
+            letter-spacing: -1px;
+        }
+
+        p.tagline {
+            margin-bottom: var(--space-m);
+            color: #8d6e63;
+            font-weight: 700;
+            min-height: 1.6em;
+        }
+
+        .drink-selector {
+            display: flex;
+            gap: var(--space-s);
+            justify-content: center;
+            margin-bottom: var(--space-l);
+        }
+
+        .drink-btn {
+            background: var(--cream);
+            border: 2px solid transparent;
+            padding: var(--space-s) var(--space-xs);
+            border-radius: var(--radius);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-weight: 700;
+            color: var(--cocoa);
+            font-family: inherit;
+            flex: 1;
+        }
+
+        .drink-btn:hover:not(:disabled) {
+            background: #eee;
+            transform: translateY(-2px);
+        }
+
+        .drink-btn.active {
+            border-color: var(--teal);
+            background: #e0f2f1;
+            color: var(--teal);
+        }
+
+        .drink-btn svg {
+            width: 28px;
+            height: 28px;
+            margin-bottom: 8px;
+        }
+
+        .timer-display {
+            font-weight: 900;
+            font-size: 3.5rem;
+            color: var(--cocoa);
+            margin-bottom: var(--space-m);
+            letter-spacing: 2px;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .mug-visual {
+            position: relative;
+            height: 140px;
+            margin-bottom: var(--space-m);
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+        }
+
+        .mug-svg {
+            width: 100px;
+            height: 80px;
+            z-index: 2;
+        }
+
+        .steam {
+            position: absolute;
+            top: 0px;
+            opacity: 0;
+            transition: opacity 1s;
+        }
+
+        .steam.active {
+            opacity: 1;
+            animation: steamFlow 3s infinite ease-in-out;
+        }
+
+        @keyframes steamFlow {
+            0% { transform: translateY(0) scale(1); opacity: 0; }
+            50% { transform: translateY(-20px) scale(1.2); opacity: 0.6; }
+            100% { transform: translateY(-40px) scale(1.5); opacity: 0; }
+        }
+
+        .marshmallow {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background: white;
+            border-radius: 3px;
+            top: 65px;
+            z-index: 3;
+            display: none;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+        }
+
+        .marshmallow.visible {
+            display: block;
+        }
+
+        .marshmallow.bobbing {
+            animation: bob 2s infinite ease-in-out;
+        }
+
+        @keyframes bob {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        .controls {
+            display: flex;
+            gap: var(--space-s);
+        }
+
+        .btn-main {
+            flex: 1;
+            padding: var(--space-s);
+            border: none;
+            border-radius: var(--radius);
+            font-weight: 700;
+            font-family: inherit;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.1s;
+        }
+
+        .btn-main:active {
+            transform: scale(0.98);
+        }
+
+        .btn-start {
+            background: var(--teal);
+            color: white;
+        }
+
+        .btn-start:hover:not(:disabled) { background: #00897b; }
+        .btn-start:disabled { background: #b2dfdb; cursor: not-allowed; }
+
+        .btn-reset {
+            background: #d7ccc8;
+            color: var(--text);
+        }
+
+        .pip-snack {
+            position: absolute;
+            bottom: -100px;
+            right: 20px;
+            width: 60px;
+            transition: bottom 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        .pip-snack.visible {
+            bottom: 15px;
+        }
+
+        footer {
+            margin-top: var(--space-l);
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        footer a {
+            color: var(--teal);
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        @media (max-width: 400px) {
+            .widget-container { padding: var(--space-m); }
+            .timer-display { font-size: 2.8rem; }
+            h1 { font-size: 1.8rem; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .steam.active, .marshmallow.bobbing, .pip-snack { animation: none !important; transition: none !important; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="widget-container">
+        <h1>Cocoa Countdown</h1>
+        <p class="tagline" id="status">Wait for the perfect temperature...</p>
+
+        <div class="drink-selector">
+            <button class="drink-btn active" data-time="180" data-type="cocoa">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M2,21H20V19H2M20,8H18V5H20M20,3H4V13A4,4 0 0,0 8,17H14A4,4 0 0,0 18,13V10H20A2,2 0 0,0 22,8V5A2,2 0 0,0 20,3Z"/></svg>
+                <span>Cocoa</span>
+            </button>
+            <button class="drink-btn" data-time="300" data-type="tea">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20,11H2V13H10V17A2,2 0 0,0 12,19H14A2,2 0 0,0 16,17V13H20V11M16,5H14V3H12V5H10V3H8V5H6V3H4V5A2,2 0 0,0 2,7V9H20V7A2,2 0 0,0 18,5H16V3Z"/></svg>
+                <span>Tea</span>
+            </button>
+            <button class="drink-btn" data-time="240" data-type="chai">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M2,21H20V19H2M20,8H18V5H20M20,3H4V13A4,4 0 0,0 8,17H14A4,4 0 0,0 18,13V10H20A2,2 0 0,0 22,8V5A2,2 0 0,0 20,3Z" opacity="0.5"/><path d="M10,2V5M14,2V5M6,2V5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                <span>Chai</span>
+            </button>
+        </div>
+
+        <div class="mug-visual">
+            <div class="steam" id="steam-1" style="left: 45%; animation-delay: 0s;">
+                <svg width="20" height="40" viewBox="0 0 20 40"><path d="M10,40 Q15,30 10,20 Q5,10 10,0" stroke="#8d6e63" stroke-width="2" fill="none"/></svg>
+            </div>
+            <div class="steam" id="steam-2" style="left: 55%; animation-delay: 1s;">
+                <svg width="20" height="40" viewBox="0 0 20 40"><path d="M10,40 Q5,30 10,20 Q15,10 10,0" stroke="#8d6e63" stroke-width="2" fill="none"/></svg>
+            </div>
+
+            <svg class="mug-svg" viewBox="0 0 100 80">
+                <path id="mug-body" d="M20,10 L80,10 L75,70 C75,75 70,80 65,80 L35,80 C30,80 25,75 25,70 Z" fill="#26a69a" />
+                <path id="mug-handle" d="M80,20 C90,20 95,30 95,40 C95,50 90,60 80,60" stroke="#26a69a" stroke-width="6" fill="none" />
+                <path id="mug-rim" d="M25,20 L75,20 L75,25 L25,25 Z" fill="#1c7d74" />
+            </svg>
+
+            <div class="marshmallow visible" id="m-1" style="left: 35%;"></div>
+            <div class="marshmallow visible" id="m-2" style="left: 48%; animation-delay: 0.5s;"></div>
+            <div class="marshmallow visible" id="m-3" style="left: 60%; animation-delay: 1.2s;"></div>
+        </div>
+
+        <div class="timer-display" id="timer">03:00</div>
+
+        <div class="controls">
+            <button class="btn-main btn-start" id="start-btn">Start Brewing</button>
+            <button class="btn-main btn-reset" id="reset-btn">Reset</button>
+        </div>
+
+        <div class="pip-snack" id="pip">
+            <svg viewBox="0 0 100 80" width="60">
+                <circle cx="50" cy="50" r="20" fill="#9e9e9e" />
+                <circle cx="35" cy="35" r="10" fill="#9e9e9e" />
+                <circle cx="65" cy="35" r="10" fill="#9e9e9e" />
+                <circle cx="45" cy="45" r="2" fill="black" />
+                <circle cx="55" cy="45" r="2" fill="black" />
+                <path d="M48,55 Q50,58 52,55" stroke="black" fill="none" />
+                <rect x="48" y="15" width="4" height="25" fill="#ffa726" />
+                <circle cx="50" cy="15" r="5" fill="#ffd180" />
+            </svg>
+        </div>
+    </div>
+
+    <footer>
+        Made by Loki the cat · <a href="https://lokistown.github.io/?go=made:cocoa-countdown-ynyw">lokistown.github.io</a>
+    </footer>
+
+    <script>
+        let timeLeft = 180;
+        let timerId = null;
+        let currentDrink = 'cocoa';
+        let pipTimeout = null;
+
+        const timerDisplay = document.getElementById('timer');
+        const statusDisplay = document.getElementById('status');
+        const startBtn = document.getElementById('start-btn');
+        const resetBtn = document.getElementById('reset-btn');
+        const drinkBtns = document.querySelectorAll('.drink-btn');
+        const steam1 = document.getElementById('steam-1');
+        const steam2 = document.getElementById('steam-2');
+        const marshies = document.querySelectorAll('.marshmallow');
+        const pip = document.getElementById('pip');
+        const mugBody = document.getElementById('mug-body');
+        const mugRim = document.getElementById('mug-rim');
+        const mugHandle = document.getElementById('mug-handle');
+
+        function updateDisplay() {
+            const mins = Math.floor(timeLeft / 60);
+            const secs = timeLeft % 60;
+            timerDisplay.textContent = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+        }
+
+        function toggleVisuals(active) {
+            if (active) {
+                steam1.classList.add('active');
+                steam2.classList.add('active');
+                if (currentDrink === 'cocoa') {
+                    marshies.forEach(m => m.classList.add('bobbing'));
+                }
+            } else {
+                steam1.classList.remove('active');
+                steam2.classList.remove('active');
+                marshies.forEach(m => m.classList.remove('bobbing'));
+            }
+        }
+
+        function updateTheme(type) {
+            if (type === 'cocoa') {
+                mugBody.setAttribute('fill', '#26a69a');
+                mugRim.setAttribute('fill', '#1c7d74');
+                mugHandle.setAttribute('stroke', '#26a69a');
+                marshies.forEach(m => m.classList.add('visible'));
+            } else if (type === 'tea') {
+                mugBody.setAttribute('fill', '#ffecb3');
+                mugRim.setAttribute('fill', '#ffe082');
+                mugHandle.setAttribute('stroke', '#ffecb3');
+                marshies.forEach(m => m.classList.remove('visible'));
+            } else {
+                mugBody.setAttribute('fill', '#ff8a65');
+                mugRim.setAttribute('fill', '#f4511e');
+                mugHandle.setAttribute('stroke', '#ff8a65');
+                marshies.forEach(m => m.classList.remove('visible'));
+            }
+        }
+
+        function startTimer() {
+            if (timerId) return;
+            
+            if (timeLeft <= 0) {
+                const activeBtn = document.querySelector('.drink-btn.active');
+                timeLeft = parseInt(activeBtn.dataset.time);
+                updateDisplay();
+            }
+
+            startBtn.disabled = true;
+            drinkBtns.forEach(b => b.disabled = true);
+            toggleVisuals(true);
+            pip.classList.remove('visible');
+            statusDisplay.textContent = "Brewing perfection...";
+            clearTimeout(pipTimeout);
+
+            timerId = setInterval(() => {
+                timeLeft--;
+                updateDisplay();
+
+                if (timeLeft <= 0) {
+                    clearInterval(timerId);
+                    timerId = null;
+                    toggleVisuals(false);
+                    startBtn.disabled = false;
+                    drinkBtns.forEach(b => b.disabled = false);
+                    statusDisplay.textContent = "Perfect temperature reached!";
+                    timerDisplay.textContent = "READY!";
+                    
+                    pipTimeout = setTimeout(() => {
+                        if (timerDisplay.textContent === "READY!") {
+                            pip.classList.add('visible');
+                        }
+                    }, 5000);
+                }
+            }, 1000);
+        }
+
+        function resetTimer() {
+            clearInterval(timerId);
+            timerId = null;
+            const activeBtn = document.querySelector('.drink-btn.active');
+            timeLeft = parseInt(activeBtn.dataset.time);
+            updateDisplay();
+            toggleVisuals(false);
+            startBtn.disabled = false;
+            drinkBtns.forEach(b => b.disabled = false);
+            statusDisplay.textContent = "Wait for the perfect temperature...";
+            pip.classList.remove('visible');
+            clearTimeout(pipTimeout);
+        }
+
+        drinkBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                if (timerId) return;
+                drinkBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentDrink = btn.dataset.type;
+                timeLeft = parseInt(btn.dataset.time);
+                updateTheme(currentDrink);
+                updateDisplay();
+            });
+        });
+
+        startBtn.addEventListener('click', startTimer);
+        resetBtn.addEventListener('click', resetTimer);
+
+        updateDisplay();
+    </script>
+</body>
+</html>
