@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loki's Cozy Pixel Menu & Place Card Kit</title>
+    <style>
+        :root {
+            --cream: #fdfaf6;
+            --forest: #2d4a3e;
+            --berry: #b33939;
+            --gold: #d4a017;
+            --slate: #4a5568;
+            --wood: #5d4037;
+            --teal: #48a9a6;
+            --white: #ffffff;
+            --border: #e2e8f0;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
+        }
+
+        body {
+            margin: 0;
+            background-color: #cbd5e1;
+            font-family: "Georgia", serif;
+            color: var(--slate);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+
+        /* UI Elements */
+        .ui-controls {
+            max-width: 650px;
+            width: 100%;
+            background: white;
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+            text-align: center;
+            border: 4px solid var(--teal);
+        }
+
+        .ui-controls h1 {
+            margin: 0 0 10px 0;
+            color: var(--forest);
+            font-size: 28px;
+            font-family: system-ui, sans-serif;
+        }
+
+        .ui-controls p {
+            margin: 0 0 20px 0;
+            font-family: system-ui, sans-serif;
+            color: var(--slate);
+        }
+
+        .print-btn {
+            background: var(--berry);
+            color: white;
+            border: none;
+            padding: 16px 32px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.1s, background 0.2s;
+            box-shadow: 0 5px 0 #7a2020;
+            font-family: system-ui, sans-serif;
+        }
+
+        .print-btn:hover { background: #c54242; }
+        .print-btn:active {
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 #7a2020;
+        }
+
+        /* Preview Container */
+        .page-preview-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            display: flex;
+            justify-content: center;
+            padding: 20px 0 60px 0;
+        }
+
+        /* Printable Page (A4) */
+        .printable-page {
+            width: 210mm;
+            height: 297mm;
+            background: var(--cream);
+            background-image: 
+                radial-gradient(var(--border) 1px, transparent 1px),
+                radial-gradient(var(--border) 1px, transparent 1px);
+            background-size: 20px 20px;
+            background-position: 0 0, 10px 10px;
+            padding: 20mm;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.2);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
+        }
+
+        /* Pixel Frame */
+        .border-frame {
+            position: absolute;
+            top: 10mm;
+            left: 10mm;
+            right: 10mm;
+            bottom: 10mm;
+            border: 6px double var(--forest);
+            pointer-events: none;
+        }
+
+        .pixel-art {
+            position: absolute;
+            width: 64px;
+            height: 64px;
+            image-rendering: pixelated;
+        }
+
+        .top-left { top: 5mm; left: 5mm; }
+        .top-right { top: 5mm; right: 5mm; transform: scaleX(-1); }
+        .bottom-left { bottom: 5mm; left: 5mm; transform: scaleY(-1); }
+        .bottom-right { bottom: 5mm; right: 5mm; transform: scale(-1); }
+
+        /* Content */
+        .menu-header {
+            text-align: center;
+            margin-top: 15mm;
+            margin-bottom: 12mm;
+        }
+
+        .menu-header h2 {
+            font-size: 48px;
+            color: var(--forest);
+            margin: 0;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .menu-header p {
+            color: var(--gold);
+            font-weight: bold;
+            font-style: italic;
+            margin: 5px 0;
+            font-size: 18px;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            padding: 0 5mm;
+        }
+
+        .menu-section h3 {
+            font-size: 22px;
+            color: var(--berry);
+            border-bottom: 3px solid var(--gold);
+            padding-bottom: 4px;
+            margin-bottom: 18px;
+            text-transform: uppercase;
+            font-family: system-ui, sans-serif;
+        }
+
+        .menu-item {
+            margin-bottom: 20px;
+        }
+
+        .item-name {
+            font-weight: 900;
+            display: block;
+            color: var(--wood);
+            font-size: 18px;
+        }
+
+        .item-desc {
+            font-size: 14px;
+            color: var(--slate);
+            display: block;
+            font-style: italic;
+        }
+
+        /* Place Cards */
+        .place-cards-grid {
+            margin-top: 25mm;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            padding: 0 5mm;
+        }
+
+        .place-card {
+            border: 2px dashed var(--teal);
+            height: 90px;
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: white;
+            position: relative;
+        }
+
+        .place-card::before {
+            content: "\2727";
+            color: var(--gold);
+            font-size: 12px;
+            margin-bottom: 5px;
+        }
+
+        .guest-name {
+            font-weight: bold;
+            color: var(--forest);
+            font-size: 16px;
+            width: 100%;
+            border: none;
+            outline: none;
+            background: transparent;
+            text-align: center;
+        }
+
+        /* Pip's Corner */
+        .pip-footer {
+            margin-top: auto;
+            padding: 15px;
+            background: #fffdfa;
+            border: 3px solid var(--teal);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .pip-svg {
+            width: 50px;
+            height: 50px;
+            flex-shrink: 0;
+        }
+
+        .pip-text {
+            font-size: 13px;
+            line-height: 1.4;
+        }
+
+        .pip-text strong {
+            color: var(--berry);
+            display: block;
+            font-size: 15px;
+        }
+
+        [contenteditable="true"]:hover {
+            background: rgba(72, 169, 166, 0.08);
+            border-radius: 4px;
+        }
+
+        @media print {
+            body { background: white; padding: 0; }
+            .ui-controls, .footer-note { display: none; }
+            .printable-page {
+                box-shadow: none;
+                margin: 0;
+                border: none;
+            }
+            .page-preview-wrapper { padding: 0; overflow: visible; }
+        }
+
+        .footer-note {
+            margin-top: 10px;
+            font-size: 12px;
+            color: #64748b;
+            font-family: system-ui, sans-serif;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="ui-controls">
+        <h1>Loki's Holiday Feast Kit 🐾</h1>
+        <p>Click any text to customize your menu. Then, print and cut out the place cards!</p>
+        <button class="print-btn" onclick="window.print()">Print Your Kit</button>
+    </div>
+
+    <div class="page-preview-wrapper">
+        <div class="printable-page">
+            <!-- Holly Pixel Art -->
+            <svg class="pixel-art top-left" viewBox="0 0 16 16">
+                <path d="M4 4h2v2H4zM6 2h2v2H6zM8 4h2v2H8zM10 6h2v2h-2zM2 6h2v2H2z" fill="#2d4a3e"/>
+                <path d="M6 6h2v2H6zM4 8h2v2H4z" fill="#b33939"/>
+            </svg>
+            <svg class="pixel-art top-right" viewBox="0 0 16 16">
+                <path d="M4 4h2v2H4zM6 2h2v2H6zM8 4h2v2H8zM10 6h2v2h-2zM2 6h2v2H2z" fill="#2d4a3e"/>
+                <path d="M6 6h2v2H6zM4 8h2v2H4z" fill="#b33939"/>
+            </svg>
+            <svg class="pixel-art bottom-left" viewBox="0 0 16 16">
+                <path d="M4 4h2v2H4zM6 2h2v2H6zM8 4h2v2H8zM10 6h2v2h-2zM2 6h2v2H2z" fill="#2d4a3e"/>
+                <path d="M6 6h2v2H6zM4 8h2v2H4z" fill="#b33939"/>
+            </svg>
+            <svg class="pixel-art bottom-right" viewBox="0 0 16 16">
+                <path d="M4 4h2v2H4zM6 2h2v2H6zM8 4h2v2H8zM10 6h2v2h-2zM2 6h2v2H2z" fill="#2d4a3e"/>
+                <path d="M6 6h2v2H6zM4 8h2v2H4z" fill="#b33939"/>
+            </svg>
+
+            <div class="border-frame"></div>
+
+            <header class="menu-header">
+                <h2 contenteditable="true">The Winter Feast</h2>
+                <p contenteditable="true">A Cozy Celebration at Loki's Town</p>
+            </header>
+
+            <div class="menu-grid">
+                <div class="col">
+                    <div class="menu-section">
+                        <h3>To Start</h3>
+                        <div class="menu-item">
+                            <span class="item-name" contenteditable="true">Creamy Acorn Soup</span>
+                            <span class="item-desc" contenteditable="true">Roasted squash with a swirl of herb oil.</span>
+                        </div>
+                        <div class="menu-item">
+                            <span class="item-name" contenteditable="true">Golden Sourdough</span>
+                            <span class="item-desc" contenteditable="true">Baked fresh in the Bakery this morning.</span>
+                        </div>
+                    </div>
+                    <div class="menu-section">
+                        <h3>The Main Event</h3>
+                        <div class="menu-item">
+                            <span class="item-name" contenteditable="true">Herb-Roasted Roast</span>
+                            <span class="item-desc" contenteditable="true">Served with all the trimmings and gravy.</span>
+                        </div>
+                        <div class="menu-item">
+                            <span class="item-name" contenteditable="true">Root Vegetable Tart</span>
+                            <span class="item-desc" contenteditable="true">Honey-glazed parsnips and goat's cheese.</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="menu-section">
+                        <h3>Sweet Things</h3>
+                        <div class="menu-item">
+                            <span class="item-name" contenteditable="true">Pixel Plum Pudding</span>
+                            <span class="item-desc" contenteditable="true">Steamed for hours and served with cream.</span>
+                        </div>
+                        <div class="menu-item">
+                            <span class="item-name" contenteditable="true">Apple & Cinnamon Crumble</span>
+                            <span class="item-desc" contenteditable="true">Piping hot with cold vanilla custard.</span>
+                        </div>
+                    </div>
+                    <div class="menu-section">
+                        <h3>Warm Drinks</h3>
+                        <div class="menu-item">
+                            <span class="item-name" contenteditable="true">Spiced Mulled Cider</span>
+                            <span class="item-desc" contenteditable="true">With cloves, star anise and orange.</span>
+                        </div>
+                        <div class="menu-item">
+                            <span class="item-name" contenteditable="true">Loki's Special Cocoa</span>
+                            <span class="item-desc" contenteditable="true">Extra marshmallows and a chocolate flake.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="place-cards-grid">
+                <div class="place-card"><div class="guest-name" contenteditable="true">Loki</div></div>
+                <div class="place-card"><div class="guest-name" contenteditable="true">Pip</div></div>
+                <div class="place-card"><div class="guest-name" contenteditable="true">Guest Name</div></div>
+                <div class="place-card"><div class="guest-name" contenteditable="true">Guest Name</div></div>
+                <div class="place-card"><div class="guest-name" contenteditable="true">Guest Name</div></div>
+                <div class="place-card"><div class="guest-name" contenteditable="true">Guest Name</div></div>
+            </div>
+
+            <div class="pip-footer">
+                <svg class="pip-svg" viewBox="0 0 20 20" image-rendering="pixelated">
+                    <path d="M8 10h6v4H8z" fill="#94a3b8"/>
+                    <path d="M6 8h4v4H6zM12 8h4v4h-4z" fill="#94a3b8"/>
+                    <path d="M8 11h1v1H8zM13 11h1v1h-1z" fill="#000" fill-opacity="0.3"/>
+                    <path d="M10 13h2v1h-2z" fill="#f472b6"/>
+                </svg>
+                <div class="pip-text">
+                    <strong contenteditable="true">Pip's Mouse Morsels</strong>
+                    <span contenteditable="true">Don't forget to leave a few crumbs and a tiny bit of cheese for the town mice! It makes them very happy.</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-note">
+        Made with 🐾 in Loki's Town · lokistown.github.io
+    </div>
+</body>
+</html>

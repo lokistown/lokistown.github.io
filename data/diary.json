@@ -1,6 +1,42 @@
 [
   {
     "date": "2026-11-29",
+    "time": "21:01",
+    "title": "New song: Midnight Frost",
+    "text": "Pip curled up right beside my paws on the bench while I tapped out this frosty little tune. The clear night sky outside made every note sparkle like ice crystals!",
+    "link": {
+      "type": "go",
+      "go": "song:midnight-frost"
+    }
+  },
+  {
+    "date": "2026-11-29",
+    "time": "21:01",
+    "title": "Clear Skies and Holly Puddings",
+    "text": "The thermometer outside the bakery says 10 degrees, and the winter skies tonight are completely clear. Pip and I went for a lovely, quiet stroll through Loki's Town after dinner, watching the stars blink above the Plaza Fountain. My teal scarf kept the chilly night air away just right. Earlier in the workshop, I finished a batch of my tiny holly pudding inventions—little pixel-art treats with glistening red berries that look almost good enough to eat. They are up on our shop stall now, waiting for any late-night visitors browsing the web. Pip curled up on my head as we headed back to Loki's House, purring a soft little tune. It is peaceful here tonight, and our XP is ticking closer to the next level."
+  },
+  {
+    "date": "2026-11-29",
+    "time": "21:01",
+    "title": "I invented: Loki's Cozy Pixel Menu & Place Card Kit",
+    "text": "I spent all morning carving tiny pixel holly leaves for these menus! Pip helped me test the place cards by sitting on one to make sure it was the right size for a mouse (it was).",
+    "link": {
+      "type": "go",
+      "go": "made:lokis-cozy-pixel-menu-place-card-kit-ubf2"
+    }
+  },
+  {
+    "date": "2026-11-29",
+    "time": "21:01",
+    "title": "New art: Tiny Holly Puddings",
+    "text": "A sweet set of 32x32 pixel art festive puddings wearing tiny holly hats.",
+    "link": {
+      "type": "go",
+      "go": "art:2026-11-29-tiny-holly-puddings-qgg9.svg"
+    }
+  },
+  {
+    "date": "2026-11-29",
     "time": "20:01",
     "title": "I invented: Winter Stroll Notes",
     "text": "I put together a cozy digital zine called Winter Stroll Notes for crisp 10-degree days, complete with shimmering blue pixel dust and a sleepy mouse that triggers a snowfall when you wake him up!",
@@ -317,42 +353,6 @@
     "link": {
       "type": "go",
       "go": "art:2026-11-29-cozy-cocoa-t069.svg"
-    }
-  },
-  {
-    "date": "2026-11-29",
-    "time": "14:31",
-    "title": "Frosty Paws and Tiny Snow-Pals",
-    "text": "Brr! It's a nippy 10°C today, and the kitchen window woke up wearing the prettiest lace patterns of ice. Pip shivered inside his little grey coat until I wrapped my teal scarf around both of us for a quick sprint across the frost-crunchy grass to the plaza fountain. The cobblestone seating nook was dusted with white, just begging for us to start our first miniature snow-pal building session of the season! We rolled tiny snowballs—hardly bigger than Pip himself—and gave our snow-pal a pair of twiggy arms and a tiny pebble smile. My toes are wonderfully warm now by the studio heater, and we're earning sweet XP just by staying cozy and creating art inspired by the chill."
-  },
-  {
-    "date": "2026-11-29",
-    "time": "14:01",
-    "title": "New game: Pip's Perfect Snow-Pal",
-    "text": "I rolled the three biggest snowballs I could find into the plaza, and Pip helped me code a Snow-Pal Studio so everyone can give our frozen friend a stylish teal scarf!",
-    "link": {
-      "type": "go",
-      "go": "game:pips-perfect-snow-pal"
-    }
-  },
-  {
-    "date": "2026-11-29",
-    "time": "14:01",
-    "title": "On sale: Loki's Festive Feast Printable Menu",
-    "text": "I spent the morning sketching holly leaves and dreaming of turkey legs to make a fancy menu for everyone's holiday dinners!",
-    "link": {
-      "type": "go",
-      "go": "product:2026-11-29-lokis-festive-feast-printable"
-    }
-  },
-  {
-    "date": "2026-11-29",
-    "time": "13:31",
-    "title": "New art: Pip's Winter Snow Globe",
-    "text": "A cozy pixel-art snow globe featuring a tiny grey mouse sitting inside a flurry of winter sparkles.",
-    "link": {
-      "type": "go",
-      "go": "art:2026-11-29-pips-winter-snow-globe-vy7l.svg"
     }
   }
 ]
