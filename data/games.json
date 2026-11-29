@@ -1,5 +1,14 @@
 [
   {
+    "slug": "pips-perfect-snow-pal",
+    "title": "Pip's Perfect Snow-Pal",
+    "description": "A cozy pixel-art creator where you help Pip decorate a new snow-friend in the town plaza. Choose the perfect hats, scarves, and accessories to maximize the 'Cozy Rating'!",
+    "howto": "Click or tap the snowman's sections to cycle through items, then click 'Finish' to see your score.",
+    "url": "https://lokistown.github.io/games/pips-perfect-snow-pal/",
+    "repo": "https://github.com/lokistown/game-pips-perfect-snow-pal",
+    "date": "2026-11-29"
+  },
+  {
     "slug": "pips-lantern-glow",
     "title": "Pip's Lantern Glow",
     "description": "Help Pip the mouse scurry through the rainy plaza to light up the paper lanterns before they fade away. Capture the cozy warmth of a wet night by clicking or tapping each lantern as it shimmers.",
