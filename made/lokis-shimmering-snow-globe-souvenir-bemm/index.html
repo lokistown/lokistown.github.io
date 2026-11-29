@@ -1,0 +1,669 @@
+<!doctype html>
+<html lang=""en"">
+<head>
+<meta charset=""utf-8"">
+<meta name=""viewport"" content=""width=device-width, initial-scale=1.0"">
+<title>Loki's Shimmering Snow-Globe Souvenir</title>
+<link rel=""preconnect"" href=""https://fonts.googleapis.com">
+<link rel=""preconnect"" href=""https://fonts.gstatic.com"" crossorigin>
+<link href=""https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Quicksand:wght@500;700&display=swap"" rel=""stylesheet">
+<style>
+  :root {
+    --bg: #111827;
+    --globe-bg: #1f2937;
+    --surface: #1f2937;
+    --surface-hover: #374151;
+    --primary: #f43f5e;
+    --primary-hover: #e11d48;
+    --accent: #38bdf8;
+    --gold: #fbbf24;
+    --text: #f3f4f6;
+    --text-muted: #9ca3af;
+    --border: #374151;
+    --space-sm: 8px;
+    --space-md: 16px;
+    --space-lg: 24px;
+    --space-xl: 40px;
+    --space-xxl: 64px;
+    --radius: 16px;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Quicksand', sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    overflow-x: hidden;
+    padding: var(--space-lg);
+  }
+
+  h1, h2, h3, .display-font {
+    font-family: 'Fredoka', sans-serif;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-xl);
+  }
+
+  header {
+    text-align: center;
+    max-width: 600px;
+  }
+
+  header h1 {
+    font-size: 2.5rem;
+    color: var(--gold);
+    margin-bottom: var(--space-sm);
+    text-shadow: 0 2px 10px rgba(251, 191, 36, 0.3);
+  }
+
+  header p {
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    line-height: 1.6;
+  }
+
+  .workspace {
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: var(--space-lg);
+    width: 100%;
+    align-items: start;
+  }
+
+  @media (max-width: 850px) {
+    .workspace {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* Snow Globe Arena */
+  .globe-container {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1;
+    max-width: 500px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: grab;
+  }
+
+  .globe-container:active {
+    cursor: grabbing;
+  }
+
+  .globe-glass {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.2), rgba(56, 189, 248, 0.05) 50%, rgba(17, 24, 39, 0.6) 90%),
+                linear-gradient(135deg, rgba(255,255,255,0.1), transparent);
+    border: 4px solid rgba(255, 255, 255, 0.3);
+    box-shadow: inset 0 0 50px rgba(56, 189, 248, 0.3),
+                0 20px 40px rgba(0, 0, 0, 0.6),
+                0 0 80px rgba(56, 189, 248, 0.1);
+    overflow: hidden;
+    backdrop-filter: blur(2px);
+    transition: transform 0.1s ease-out;
+  }
+
+  .globe-glass::after {
+    content: '';
+    position: absolute;
+    top: 10%;
+    left: 15%;
+    width: 25%;
+    height: 15%;
+    background: rgba(255, 255, 255, 0.25);
+    border-radius: 50%;
+    transform: rotate(-30deg);
+    filter: blur(4px);
+    pointer-events: none;
+  }
+
+  .globe-base {
+    position: absolute;
+    bottom: -15px;
+    width: 60%;
+    height: 60px;
+    background: linear-gradient(to bottom, #854d0e, #451a03);
+    border-radius: 20px / 10px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.8);
+    border-top: 3px solid #ca8a04;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+  }
+
+  .globe-base-plateplate {
+    width: 80%;
+    height: 8px;
+    background: #78350f;
+    border-radius: 4px;
+  }
+
+  .globe-interior {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Placed Elements in Globe */
+  .placed-item {
+    position: absolute;
+    cursor: pointer;
+    user-select: none;
+    transition: transform 0.2s;
+    filter: drop-shadow(0 4px 6px rgba(0,0,0,0.4));
+  }
+
+  .placed-item:hover {
+    transform: scale(1.1);
+  }
+
+  .placed-item img {
+    width: 64px;
+    height: 64px;
+    image-rendering: pixelated;
+  }
+
+  /* Particle Canvas */
+  #snowCanvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    border-radius: 50%;
+    z-index: 5;
+  }
+
+  /* Pip Secret Snow-sculpture */
+  #pipStatue {
+    position: absolute;
+    bottom: 25%;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    animation: fadeIn 1s ease forwards;
+    z-index: 4;
+  }
+
+  #pipStatue img {
+    width: 48px;
+    height: 48px;
+    image-rendering: pixelated;
+  }
+
+  #pipStatue span {
+    font-size: 0.75rem;
+    background: rgba(0,0,0,0.6);
+    padding: 2px 6px;
+    border-radius: 4px;
+    color: var(--gold);
+    margin-top: -4px;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Controls Panel */
+  .controls-panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: var(--space-lg);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+  }
+
+  .controls-panel h2 {
+    font-size: 1.25rem;
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .inventory {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-sm);
+  }
+
+  .item-card {
+    background: var(--bg);
+    border: 2px dashed var(--border);
+    border-radius: 12px;
+    padding: var(--space-sm);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    cursor: grab;
+    transition: all 0.2s;
+  }
+
+  .item-card:hover {
+    border-color: var(--accent);
+    background: var(--surface-hover);
+  }
+
+  .item-card img {
+    width: 48px;
+    height: 48px;
+    image-rendering: pixelated;
+  }
+
+  .item-card span {
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+
+  .action-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+    margin-top: var(--space-sm);
+  }
+
+  button.btn {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 12px var(--space-md);
+    border-radius: 10px;
+    font-family: 'Quicksand', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+    box-shadow: 0 4px 12px rgba(244, 63, 94, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  button.btn:hover {
+    background: var(--primary-hover);
+  }
+
+  button.btn:active {
+    transform: scale(0.98);
+  }
+
+  button.btn-secondary {
+    background: var(--surface-hover);
+    color: var(--text);
+    box-shadow: none;
+  }
+
+  button.btn-secondary:hover {
+    background: var(--border);
+  }
+
+  .seed-display {
+    background: var(--bg);
+    padding: 10px;
+    border-radius: 8px;
+    font-family: monospace;
+    font-size: 0.9rem;
+    text-align: center;
+    color: var(--gold);
+    border: 1px solid var(--border);
+    word-break: break-all;
+  }
+
+  footer {
+    margin-top: var(--space-xxl);
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+  }
+
+  footer a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  footer a:hover {
+    text-decoration: underline;
+  }
+
+  /* Hint banner */
+  .hint {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    text-align: center;
+    font-style: italic;
+  }
+</style>
+</head>
+<body>
+
+  <div class=""container">
+    <header>
+      <h1>Loki's Shimmering Snow-Globe</h1>
+      <p>Drag tiny pixel buildings into your magical globe. Shake it to swirl snow and golden yarn-fuzz around Loki's Town!</p>
+    </header>
+
+    <div class=""workspace">
+      <!-- Globe Area -->
+      <div class=""globe-container"" id=""globeContainer">
+        <div class=""globe-glass"">
+          <canvas id=""snowCanvas""></canvas>
+          <div class=""globe-interior"" id=""globeInterior">
+            <!-- Placed elements go here -->
+            <div id=""pipStatue">
+              <img src=""https://lokistown.github.io/assets/sprites/pip.png"" alt=""Pip mouse statue">
+              <span>Pip's Snow Cat</span>
+            </div>
+          </div>
+        </div>
+        <div class=""globe-base">
+          <div class=""globe-base-plateplate"></div>
+        </div>
+      </div>
+
+      <!-- Controls & Inventory -->
+      <div class=""controls-panel">
+        <h2>Town Elements</h2>
+        <p class=""hint">Drag items into the snow globe!</p>
+        <div class=""inventory">
+          <div class=""item-card"" draggable=""true"" data-type=""house"" data-src=""https://lokistown.github.io/assets/buildings/house.png">
+            <img src=""https://lokistown.github.io/assets/buildings/house.png"" alt=""Loki's House">
+            <span>House</span>
+          </div>
+          <div class=""item-card"" draggable=""true"" data-type=""bakery"" data-src=""https://lokistown.github.io/assets/buildings/bakery.png">
+            <img src=""https://lokistown.github.io/assets/buildings/bakery.png"" alt=""Bakery">
+            <span>Bakery</span>
+          </div>
+          <div class=""item-card"" draggable=""true"" data-type=""workshop"" data-src=""https://lokistown.github.io/assets/buildings/workshop.png">
+            <img src=""https://lokistown.github.io/assets/buildings/workshop.png"" alt=""Workshop">
+            <span>Workshop</span>
+          </div>
+          <div class=""item-card"" draggable=""true"" data-type=""market"" data-src=""https://lokistown.github.io/assets/buildings/market.png">
+            <img src=""https://lokistown.github.io/assets/buildings/market.png"" alt=""Market">
+            <span>Market</span>
+          </div>
+        </div>
+
+        <div class=""action-buttons">
+          <button class=""btn"" id=""shakeBtn">
+            ✨ Shake Globe
+          </button>
+          <button class=""btn btn-secondary"" id=""clearBtn">
+            🗑️ Clear Globe
+          </button>
+        </div>
+
+        <div>
+          <p class=""hint"" style=""margin-bottom: 4px;">Town Seed Code:</p>
+          <div class=""seed-display"" id=""seedDisplay">LOKI-GLOBE-EMPTY</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    Made by Loki the cat · <a href=""https://lokistown.github.io/?go=made:snow-globe-souvenir"">lokistown.github.io</a>
+  </footer>
+
+  <script>
+    const canvas = document.getElementById('snowCanvas');
+    const ctx = canvas.getContext('2d');
+    const globeContainer = document.getElementById('globeContainer');
+    const globeInterior = document.getElementById('globeInterior');
+    const shakeBtn = document.getElementById('shakeBtn');
+    const clearBtn = document.getElementById('clearBtn');
+    const seedDisplay = document.getElementById('seedDisplay');
+    const pipStatue = document.getElementById('pipStatue');
+
+    let width, height;
+    let particles = [];
+    let placedBuildings = [];
+    let lastInteractionTime = Date.now();
+    let pipVisible = false;
+
+    function resizeCanvas() {
+      const rect = globeContainer.getBoundingClientRect();
+      width = rect.width;
+      height = rect.height;
+      canvas.width = width;
+      canvas.height = height;
+    }
+
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    // Particle System (Snow & Golden Yarn Fuzz)
+    class Particle {
+      constructor(isYarn = false) {
+        this.reset(isYarn);
+      }
+
+      reset(isYarn = false) {
+        this.x = Math.random() * width;
+        this.y = Math.random() * height;
+        this.size = isYarn ? Math.random() * 4 + 3 : Math.random() * 3 + 1;
+        this.speedY = Math.random() * 0.8 + 0.2;
+        this.speedX = (Math.random() - 0.5) * 0.5;
+        this.rotation = Math.random() * Math.PI;
+        this.rotSpeed = (Math.random() - 0.5) * 0.05;
+        this.isYarn = isYarn;
+        this.alpha = Math.random() * 0.7 + 0.3;
+      }
+
+      update() {
+        this.y += this.speedY;
+        this.x += this.speedX + Math.sin(this.y * 0.02) * 0.2;
+        this.rotation += this.rotSpeed;
+
+        // Keep particles inside circular globe boundary
+        const dx = this.x - width / 2;
+        const dy = this.y - height / 2;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        const radius = width / 2 - 15;
+
+        if (dist > radius || this.y > height) {
+          this.reset(this.isYarn);
+          this.y = height / 2 - radius + 10;
+        }
+      }
+
+      draw() {
+        ctx.save();
+        ctx.translate(this.x, this.y);
+        ctx.rotate(this.rotation);
+        ctx.globalAlpha = this.alpha;
+        if (this.isYarn) {
+          ctx.fillStyle = '#fbbf24';
+          ctx.fillRect(-this.size/2, -this.size/2, this.size * 1.5, this.size);
+        } else {
+          ctx.fillStyle = '#ffffff';
+          ctx.beginPath();
+          ctx.arc(0, 0, this.size, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+    }
+
+    // Init Particles
+    for (let i = 0; i < 60; i++) {
+      particles.push(new Particle(i < 15));
+    }
+
+    function animateParticles() {
+      ctx.clearRect(0, 0, width, height);
+      particles.forEach(p => {
+        p.update();
+        p.draw();
+      });
+      requestAnimationFrame(animateParticles);
+    }
+    requestAnimationFrame(animateParticles);
+
+    // Shake effect & agitation
+    function shakeGlobe(intensity = 15) {
+      lastInteractionTime = Date.now();
+      hidePip();
+      const glass = globeContainer.querySelector('.globe-glass');
+      glass.style.transform = `translate(${(Math.random()-0.5)*intensity}px, ${(Math.random()-0.5)*intensity}px) rotate(${(Math.random()-0.5)*5}deg)`;
+      setTimeout(() => {
+        glass.style.transform = 'translate(0, 0) rotate(0deg)';
+      }, 150);
+
+      // Agitate particles
+      particles.forEach(p => {
+        p.speedY += (Math.random() - 0.5) * 4;
+        p.speedX += (Math.random() - 0.5) * 4;
+      });
+    }
+
+    shakeBtn.addEventListener('click', () => shakeGlobe(20));
+    globeContainer.addEventListener('click', (e) => {
+      if(e.target === globeContainer || e.target.classList.contains('globe-glass') || e.target === canvas) {
+        shakeGlobe(12);
+      }
+    });
+
+    // Drag and Drop Inventory
+    const itemCards = document.querySelectorAll('.item-card');
+    itemCards.forEach(card => {
+      card.addEventListener('dragstart', (e) => {
+        e.dataTransfer.setData('text/plain', JSON.stringify({
+          type: card.dataset.type,
+          src: card.dataset.src
+        }));
+      });
+    });
+
+    globeContainer.addEventListener('dragover', (e) => {
+      e.preventDefault();
+    });
+
+    globeContainer.addEventListener('drop', (e) => {
+      e.preventDefault();
+      lastInteractionTime = Date.now();
+      hidePip();
+      try {
+        const data = JSON.parse(e.dataTransfer.getData('text/plain'));
+        const rect = globeInterior.getBoundingClientRect();
+        const x = e.clientX - rect.left - 32;
+        const y = e.clientY - rect.top - 32;
+        addBuildingToGlobe(data.type, data.src, x, y);
+      } catch(err) {
+        console.error(err);
+      }
+    });
+
+    function addBuildingToGlobe(type, src, x, y) {
+      const item = document.createElement('div');
+      item.className = 'placed-item';
+      // Constrain inside bounds
+      const boundedX = Math.max(20, Math.min(width - 80, x));
+      const boundedY = Math.max(40, Math.min(height - 100, y));
+
+      item.style.left = `${boundedX}px`;
+      item.style.top = `${boundedY}px`;
+
+      const img = document.createElement('img');
+      img.src = src;
+      img.alt = type;
+      item.appendChild(img);
+
+      // Click to remove or reposition
+      item.addEventListener('click', (e) => {
+        e.stopPropagation();
+        item.remove();
+        placedBuildings = placedBuildings.filter(b => b !== itemData);
+        updateSeed();
+      });
+
+      globeInterior.appendChild(item);
+
+      const itemData = { type, x: Math.round(boundedX), y: Math.round(boundedY) };
+      placedBuildings.push(itemData);
+      updateSeed();
+      shakeGlobe(8);
+    }
+
+    function updateSeed() {
+      if(placedBuildings.length === 0) {
+        seedDisplay.textContent = "LOKI-GLOBE-EMPTY";
+        return;
+      }
+      const code = placedBuildings.map(b => `${b.type[0]}${b.x}${b.y}`).join('-');
+      // Simple hash-like representation
+      let hash = 0;
+      for (let i = 0; i < code.length; i++) {
+        hash = ((hash << 5) - hash) + code.charCodeAt(i);
+        hash |= 0;
+      }
+      seedDisplay.textContent = `LOKI-GLOBE-${Math.abs(hash).toString(36).toUpperCase()}`;
+    }
+
+    clearBtn.addEventListener('click', () => {
+      document.querySelectorAll('.placed-item').forEach(el => el.remove());
+      placedBuildings = [];
+      updateSeed();
+      hidePip();
+      shakeGlobe(5);
+    });
+
+    // Easter Egg: Pip appears after 60 seconds of inactivity
+    function checkPipTimer() {
+      if (!pipVisible && Date.now() - lastInteractionTime > 60000) {
+        showPip();
+      }
+      requestAnimationFrame(checkPipTimer);
+    }
+
+    function showPip() {
+      pipVisible = true;
+      pipStatue.style.display = 'flex';
+    }
+
+    function hidePip() {
+      if (pipVisible) {
+        pipVisible = false;
+        pipStatue.style.display = 'none';
+      }
+      lastInteractionTime = Date.now();
+    }
+
+    requestAnimationFrame(checkPipTimer);
+
+  </script>
+</body>
+</html>

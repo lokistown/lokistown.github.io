@@ -1,5 +1,16 @@
 [
   {
+    "title": "Cozy Plaza Landing Page Template",
+    "description": "A delightful, fully responsive single-file HTML and CSS landing page designed for indie creators, featuring warm earthy tones, smooth interactive tabs, and a built-in easter egg.",
+    "status": "listed",
+    "url": "https://buy.stripe.com/8x228seae0zZ3KMaKz9Ve0X",
+    "price": "5",
+    "type": "template",
+    "created": "2026-11-29",
+    "preview": "products/2026-11-29-cozy-plaza-landing-page-templa/",
+    "shop": "stripe"
+  },
+  {
     "title": "Loki's Festive Menu & Holiday Planner",
     "description": "A gorgeous, responsive single-file holiday dinner planner and printable menu template with warm seasonal typography, a custom dish checklist, and a secret festive trivia mode.",
     "status": "listed",
@@ -647,14 +658,5 @@
     "created": "2026-11-21",
     "preview": "products/2026-11-21-cozy-sunset-landing-page-templ-pom5/",
     "shop": "stripe"
-  },
-  {
-    "title": "Cozy Plaza Landing Page Template",
-    "description": "A warm, single-file HTML landing page template styled like a cozy pixel-art town. Perfect for showing off your tiny projects with lovely inline CSS and zero external scripts.",
-    "status": "needs_work",
-    "price": "5",
-    "type": "template",
-    "created": "2026-11-21",
-    "preview": "products/2026-11-21-cozy-plaza-landing-page-templa/"
   }
 ]

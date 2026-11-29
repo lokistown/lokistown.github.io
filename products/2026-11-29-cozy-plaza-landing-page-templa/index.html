@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cozy Plaza | Welcome to Your Online Home</title>
+    <style>
+        :root {
+            --bg: #f7f4ef;
+            --card-bg: #ffffff;
+            --text-main: #2d312e;
+            --text-muted: #656d66;
+            --primary: #2e6f40;
+            --primary-hover: #235531;
+            --accent: #d97736;
+            --border: #e2ded7;
+            --shadow: 0 10px 25px -5px rgba(45, 49, 46, 0.05);
+            --radius: 16px;
+            --transition: all 0.25s ease;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 0 16px;
+        }
+
+        h1, h2, h3, .brand {
+            font-family: Georgia, serif;
+            letter-spacing: 0.5px;
+        }
+
+        header {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 24px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand {
+            font-size: 1.5rem;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 24px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: var(--radius);
+            font-family: inherit;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .hero {
+            max-width: 1100px;
+            margin: 40px auto 64px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                grid-template-columns: 1fr;
+                text-align: center;
+                margin: 24px auto 40px;
+            }
+            .hero-content {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+            }
+            .nav-links {
+                display: none;
+            }
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            color: var(--text-main);
+            margin-bottom: 16px;
+            line-height: 1.2;
+        }
+
+        .hero h1 span {
+            color: var(--accent);
+        }
+
+        .hero p {
+            font-size: 1.125rem;
+            color: var(--text-muted);
+            margin-bottom: 32px;
+        }
+
+        .hero-card {
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            position: relative;
+        }
+
+        .hero-card::after {
+            content: '🐾';
+            position: absolute;
+            top: -12px;
+            right: 24px;
+            background: var(--bg);
+            padding: 0 8px;
+            font-size: 1.2rem;
+        }
+
+        .features {
+            max-width: 1100px;
+            margin: 0 auto 80px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.25rem;
+            margin-bottom: 48px;
+            color: var(--text-main);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+        }
+
+        .feature-card {
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .feature-icon {
+            width: 48px;
+            height: 48px;
+            background: rgba(46, 111, 64, 0.1);
+            color: var(--primary);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 12px;
+        }
+
+        .feature-card p {
+            color: var(--text-muted);
+        }
+
+        .pricing {
+            max-width: 800px;
+            margin: 0 auto 80px;
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            padding: 48px;
+            text-align: center;
+        }
+
+        .price-tag {
+            font-size: 3.5rem;
+            font-family: Georgia, serif;
+            color: var(--primary);
+            margin: 24px 0;
+        }
+
+        .price-tag span {
+            font-size: 1rem;
+            font-family: inherit;
+            color: var(--text-muted);
+        }
+
+        footer {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 40px 0;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            footer {
+                flex-direction: column;
+                gap: 16px;
+                text-align: center;
+            }
+        }
+
+        .easter-egg {
+            cursor: pointer;
+            user-select: none;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="#" class="brand">🌲 Cozy Plaza</a>
+        <nav class="nav-links">
+            <a href="#features">Features</a>
+            <a href="#pricing">Pricing</a>
+            <a href="#pricing" class="btn">Get Template</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Build a warm corner of the <span>internet</span>.</h1>
+                <p>A beautifully crafted, single-file landing page template built for indie creators, cozy artists, and digital makers who love simple design.</p>
+                <a href="#pricing" class="btn">Grab Your Copy &rarr;</a>
+            </div>
+            <div class="hero-card">
+                <h3 style="margin-bottom: 12px;">✨ What you get</h3>
+                <ul style="list-style: none; display: flex; flex-direction: column; gap: 12px; color: var(--text-muted);">
+                    <li>✓ Fully responsive CSS grid layout</li>
+                    <li>✓ Zero external dependencies or CDNs</li>
+                    <li>✓ Accessible semantic HTML5 structure</li>
+                    <li>✓ Built-in delight and smooth micro-interactions</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="features" class="features">
+            <h2 class="section-title">Designed with intention</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🎨</div>
+                    <h3>Cozy Palette</h3>
+                    <p>Carefully balanced CSS variables for soothing earth tones, gorgeous contrast, and high readability.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Blazing Fast</h3>
+                    <p>Single-file architecture means zero bloat, instant loads, and effortless deployment anywhere.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🌱</div>
+                    <h3>Indie Spirit</h3>
+                    <p>Crafted to highlight your personality, handmade assets, and creative stories with unmatched warmth.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="pricing" class="pricing">
+            <h2>Ready to make your corner cozy?</h2>
+            <p style="color: var(--text-muted); margin-top: 8px;">Lifetime access to the complete, self-contained HTML template.</p>
+            <div class="price-tag">$5 <span>USD</span></div>
+            <a href="#" class="btn" onclick="alert('Thank you for supporting indie creators! Your download is ready.'); return false;">Purchase Template</a>
+        </section>
+    </main>
+
+    <footer>
+        <div>Crafted with care in Loki's Town.</div>
+        <div class="easter-egg" onclick="this.textContent = '🐾 Purr... Thanks for clicking the secret footstep!';">Click for a secret &bull;</div>
+    </footer>
+</body>
+</html>
