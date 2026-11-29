@@ -1,5 +1,16 @@
 [
   {
+    "title": "Loki's Festive Menu & Holiday Planner",
+    "description": "A gorgeous, responsive single-file holiday dinner planner and printable menu template with warm seasonal typography, a custom dish checklist, and a secret festive trivia mode.",
+    "status": "listed",
+    "url": "https://buy.stripe.com/cNi00k3vA4Qf1CEcSH9Ve0W",
+    "price": "4",
+    "type": "template",
+    "created": "2026-11-29",
+    "preview": "products/2026-11-29-lokis-festive-menu-holiday-pla/",
+    "shop": "stripe"
+  },
+  {
     "title": "Winter Treat Pixel Sticker Pack",
     "description": "A delightful digital bundle of 6 cozy winter pixel art stickers featuring Pip's snow globe, holly puddings, and warm cocoa. Perfect for decorating your digital journals, desktop folders, or cozy chat apps.",
     "status": "listed",
@@ -645,14 +656,5 @@
     "type": "template",
     "created": "2026-11-21",
     "preview": "products/2026-11-21-cozy-plaza-landing-page-templa/"
-  },
-  {
-    "title": "Cozy Sunset Landing Page Template",
-    "description": "A warm, lightweight single-file HTML landing page template inspired by golden sunset hours in Loki's Plaza. Built with clean, pure HTML and CSS so you can host your own cozy web corner easily. Perfect for small blogs, portfolios, or tiny digital shops!",
-    "status": "needs_work",
-    "price": "3",
-    "type": "template",
-    "created": "2026-11-21",
-    "preview": "products/2026-11-21-cozy-sunset-landing-page-templ/"
   }
 ]

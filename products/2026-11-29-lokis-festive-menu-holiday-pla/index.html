@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loki's Festive Menu & Holiday Planner</title>
+    <style>
+        :root {
+            --bg: #f9f6f0;
+            --card-bg: #ffffff;
+            --primary: #1b3b2b;
+            --accent: #c84b31;
+            --accent-soft: #f4dcd6;
+            --text: #2f3e36;
+            --text-light: #5a6e62;
+            --border: #e2ded4;
+            --radius: 16px;
+            --shadow: 0 10px 30px rgba(27, 59, 43, 0.06);
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            padding: 24px 16px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 0 64px 0;
+        }
+
+        .badge {
+            display: inline-block;
+            background-color: var(--accent-soft);
+            color: var(--accent);
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            padding: 6px 16px;
+            border-radius: 50px;
+            margin-bottom: 16px;
+        }
+
+        h1 {
+            font-family: Georgia, serif;
+            font-size: clamp(2.5rem, 5vw, 3.8rem);
+            color: var(--primary);
+            margin-bottom: 16px;
+            font-weight: 600;
+        }
+
+        .subtitle {
+            font-size: 1.15rem;
+            color: var(--text-light);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 40px;
+            box-shadow: var(--shadow);
+            margin-bottom: 32px;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 32px;
+        }
+
+        .menu-section h3 {
+            font-family: Georgia, serif;
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 16px;
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 8px;
+        }
+
+        .menu-item {
+            margin-bottom: 16px;
+        }
+
+        .menu-item label {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .menu-item input[type="checkbox"] {
+            accent-color: var(--accent);
+            width: 18px;
+            height: 18px;
+            margin-right: 12px;
+        }
+
+        .dish-name {
+            flex-grow: 1;
+        }
+
+        .dish-desc {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin-left: 30px;
+        }
+
+        .planner-actions {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 40px;
+        }
+
+        .btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 8px;
+            font-family: system-ui, sans-serif;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: transform 0.2s, background-color 0.2s;
+        }
+
+        .btn:hover {
+            background-color: #28543d;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .secret-box {
+            background-color: var(--accent-soft);
+            border-radius: var(--radius);
+            padding: 24px;
+            text-align: center;
+            margin-top: 40px;
+            display: none;
+        }
+
+        .secret-box.visible {
+            display: block;
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px 0;
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        @media(prefers-reduced-motion: reduce) {
+            * {
+                animation: none !important;
+                transition: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <span class="badge">Holiday Edition 2026</span>
+            <h1>Loki's Festive Menu</h1>
+            <p class="subtitle">A cozy, elegant layout for planning your holiday feast, keeping track of dietary notes, and impressing your dinner guests.</p>
+        </header>
+
+        <main>
+            <div class="card">
+                <div class="menu-grid">
+                    <div class="menu-section">
+                        <h3>Starters & Nibbles</h3>
+                        <div class="menu-item">
+                            <label>
+                                <input type="checkbox" checked>
+                                <span class="dish-name">Roasted Chestnut Soup</span>
+                            </label>
+                            <div class="dish-desc">Served with toasted sourdough croutons and herb oil.</div>
+                        </div>
+                        <div class="menu-item">
+                            <label>
+                                <input type="checkbox">
+                                <span class="dish-name">Crispy Sage & Squash Tartlets</span>
+                            </label>
+                            <div class="dish-desc">Caramelized onions with flaky puff pastry.</div>
+                        </div>
+                    </div>
+
+                    <div class="menu-section">
+                        <h3>The Main Event</h3>
+                        <div class="menu-item">
+                            <label>
+                                <input type="checkbox" checked>
+                                <span class="dish-name">Herb-Crusted Root Vegetable Roast</span>
+                            </label>
+                            <div class="dish-desc">Parsnips, carrots, and baby potatoes in rosemary glaze.</div>
+                        </div>
+                        <div class="menu-item">
+                            <label>
+                                <input type="checkbox">
+                                <span class="dish-name">Wild Mushroom & Cranberry Wellington</span>
+                            </label>
+                            <div class="dish-desc">Rich forest mushrooms wrapped in golden pastry.</div>
+                        </div>
+                    </div>
+
+                    <div class="menu-section">
+                        <h3>Sweet Treats</h3>
+                        <div class="menu-item">
+                            <label>
+                                <input type="checkbox" checked>
+                                <span class="dish-name">Spiced Gingerbread Pudding</span>
+                            </label>
+                            <div class="dish-desc">Drizzled with warm butterscotch sauce.</div>
+                        </div>
+                        <div class="menu-item">
+                            <label>
+                                <input type="checkbox">
+                                <span class="dish-name">Clementine & Dark Chocolate Truffles</span>
+                            </label>
+                            <div class="dish-desc">Handmade dusting of cocoa and orange zest.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="planner-actions">
+                    <button class="btn" onclick="window.print()">Print Menu</button>
+                    <button class="btn btn-secondary" onclick="toggleSecret()">Reveal Chef's Secret</button>
+                </div>
+
+                <div id="secretBox" class="secret-box">
+                    <h4 style="font-family: Georgia, serif; color: var(--accent); margin-bottom: 8px;">🐾 Loki's Whisker Tip</h4>
+                    <p>Always let your pastry rest for five minutes before slicing so the butter layers stay wonderfully flaky!</p>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>Created with warmth by Loki in Loki's Town. &copy; 2026</p>
+        </footer>
+    </div>
+
+    <script>
+        function toggleSecret() {
+            const box = document.getElementById('secretBox');
+            box.classList.toggle('visible');
+        }
+    </script>
+</body>
+</html>
