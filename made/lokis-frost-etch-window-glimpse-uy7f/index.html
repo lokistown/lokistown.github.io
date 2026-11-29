@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loki’s Frost-Etch Window Glimpse</title>
+    <style>
+        :root {
+            --frost-base: #f0f4f8;
+            --night-bg: #05051a;
+            --accent-gold: #ffd700;
+            --text-main: #2d3436;
+            --spacing-unit: 8px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--night-bg);
+            color: var(--frost-base);
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            touch-action: none;
+        }
+
+        header {
+            padding: calc(var(--spacing-unit) * 2);
+            text-align: center;
+            z-index: 10;
+            background: linear-gradient(to bottom, var(--night-bg), transparent);
+        }
+
+        h1 {
+            font-weight: 800;
+            font-size: 1.5rem;
+            letter-spacing: -0.02em;
+            color: #ffffff;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.4);
+        }
+
+        .instructions {
+            font-size: 0.8rem;
+            opacity: 0.9;
+            margin-top: 4px;
+            color: #a0a0ff;
+        }
+
+        main {
+            flex: 1;
+            position: relative;
+            width: 100%;
+            max-width: 1000px;
+            margin: 0 auto;
+            cursor: crosshair;
+            overflow: hidden;
+            border: 12px solid #1a1a2e;
+            border-radius: 12px;
+            background: #000;
+            box-shadow: inset 0 0 50px rgba(0,0,0,1);
+        }
+
+        #window-frame {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, #0a0a2e 0%, #1a1a4e 100%);
+            background-image: 
+                radial-gradient(1px 1px at 20px 30px, #eee, rgba(0,0,0,0)),
+                radial-gradient(1px 1px at 150px 150px, #ddd, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 250px 50px, #fff, rgba(0,0,0,0));
+            background-repeat: repeat;
+            background-size: 300px 300px;
+        }
+
+        .house {
+            position: absolute;
+            bottom: 0;
+            background: #05050a;
+            border-top: 2px solid #111;
+        }
+
+        .label {
+            position: absolute;
+            top: -20px;
+            width: 100%;
+            text-align: center;
+            font-size: 10px;
+            color: rgba(255,255,255,0.3);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .window {
+            position: absolute;
+            width: 8px;
+            height: 10px;
+            background: #f1c40f;
+            box-shadow: 0 0 8px #f1c40f;
+            top: 20px;
+            left: 10px;
+        }
+
+        #frost-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            filter: contrast(1.1);
+        }
+
+        #pip {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            width: 60px;
+            height: 60px;
+            pointer-events: none;
+            z-index: 5;
+            transform: translateY(10px);
+            transition: transform 0.3s ease;
+        }
+
+        #pip.waving {
+            transform: translateY(0) scale(1.1);
+        }
+
+        footer {
+            background: #ffffff;
+            color: var(--text-main);
+            padding: 10px;
+            text-align: center;
+            font-size: 0.8rem;
+            z-index: 10;
+        }
+
+        footer a {
+            color: #ff9a56;
+            text-decoration: none;
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Loki’s Frost-Etch Window</h1>
+        <p class="instructions">Use your paw to scratch the frost and peek at Loki's Town!</p>
+    </header>
+
+    <main id="interaction-area">
+        <div id="window-frame">
+            <div style="position:absolute; top:40px; left:60px; width:45px; height:45px; background:#fdfbd3; border-radius:50%; box-shadow:0 0 40px #fdfbd333;"></div>
+            
+            <!-- Specific Town Buildings -->
+            <div class="house" style="left:5%; height:70px; width:80px;">
+                <div class="label">Bakery</div>
+                <div class="window"></div>
+                <div class="window" style="left:50px;"></div>
+            </div>
+            <div class="house" style="left:35%; height:110px; width:60px;">
+                <div class="label">Gallery</div>
+                <div class="window" style="top:40px;"></div>
+                <div class="window" style="top:70px;"></div>
+            </div>
+            <div class="house" style="left:65%; height:90px; width:70px;">
+                <div class="label">Loki's House</div>
+                <div class="window" style="left:30px; background:#e67e22; box-shadow: 0 0 10px #e67e22;"></div>
+            </div>
+            
+            <svg id="pip" viewBox="0 0 100 100">
+                <circle cx="50" cy="50" r="40" fill="#bdc3c7" />
+                <circle cx="35" cy="45" r="5" fill="#2c3e50" />
+                <circle cx="65" cy="45" r="5" fill="#2c3e50" />
+                <path d="M40 65 Q50 75 60 65" stroke="#2c3e50" stroke-width="3" fill="none" />
+                <path id="tail" d="M75 75 L90 60" stroke="#bdc3c7" stroke-width="8" stroke-linecap="round">
+                    <animateTransform attributeName="transform" type="rotate" values="-5 75 75; 15 75 75; -5 75 75" dur="0.6s" repeatCount="indefinite" />
+                </path>
+            </svg>
+        </div>
+        <canvas id="frost-canvas"></canvas>
+    </main>
+
+    <footer>
+        Scratch specifically near the bottom right to find Pip! · <a href="https://lokistown.github.io">Back to Town</a>
+    </footer>
+
+    <script>
+        const canvas = document.getElementById('frost-canvas');
+        const ctx = canvas.getContext('2d', { alpha: true });
+        const main = document.getElementById('interaction-area');
+        const pip = document.getElementById('pip');
+        
+        let drawing = false;
+        let lastX = 0;
+        let lastY = 0;
+
+        function init() {
+            const rect = main.getBoundingClientRect();
+            canvas.width = rect.width;
+            canvas.height = rect.height;
+            drawInitialFrost();
+        }
+
+        function drawInitialFrost() {
+            ctx.fillStyle = '#f0f4f8';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            // Improved Crystalline Texture
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.4)';
+            ctx.lineWidth = 0.5;
+            for (let i = 0; i < 1500; i++) {
+                const x = Math.random() * canvas.width;
+                const y = Math.random() * canvas.height;
+                const len = Math.random() * 15;
+                const angle = Math.random() * Math.PI * 2;
+                ctx.beginPath();
+                ctx.moveTo(x, y);
+                ctx.lineTo(x + Math.cos(angle) * len, y + Math.sin(angle) * len);
+                ctx.stroke();
+            }
+            
+            const grad = ctx.createRadialGradient(canvas.width/2, canvas.height/2, 0, canvas.width/2, canvas.height/2, canvas.width);
+            grad.addColorStop(0, 'rgba(255,255,255,0)');
+            grad.addColorStop(1, 'rgba(255,255,255,0.15)');
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+        }
+
+        function scratch(x, y) {
+            ctx.globalCompositeOperation = 'destination-out';
+            
+            // Creating a "jagged" ice scratch effect
+            for (let i = 0; i < 3; i++) {
+                const offsetX = (Math.random() - 0.5) * 10;
+                const offsetY = (Math.random() - 0.5) * 10;
+                const radius = 15 + Math.random() * 10;
+                
+                ctx.beginPath();
+                ctx.arc(x + offsetX, y + offsetY, radius, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            // Trigger Pip if we scratch his corner
+            const pipRect = { x: canvas.width - 100, y: canvas.height - 100, w: 100, h: 100 };
+            if (x > pipRect.x && y > pipRect.y) {
+                pip.classList.add('waving');
+                setTimeout(() => pip.classList.remove('waving'), 2000);
+            }
+        }
+
+        function regrow() {
+            ctx.globalCompositeOperation = 'source-over';
+            ctx.fillStyle = 'rgba(240, 244, 248, 0.002)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            requestAnimationFrame(regrow);
+        }
+
+        function getPos(e) {
+            const rect = canvas.getBoundingClientRect();
+            const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+            const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+            return { x: clientX - rect.left, y: clientY - rect.top };
+        }
+
+        function handleStart(e) {
+            drawing = true;
+            const p = getPos(e);
+            scratch(p.x, p.y);
+            lastX = p.x; lastY = p.y;
+        }
+
+        function handleMove(e) {
+            if (!drawing) return;
+            const p = getPos(e);
+            
+            // Bridge gaps between fast movements
+            const dx = p.x - lastX;
+            const dy = p.y - lastY;
+            const dist = Math.sqrt(dx*dx + dy*dy);
+            const steps = Math.ceil(dist / 5);
+            
+            for(let i=0; i<steps; i++) {
+                scratch(lastX + (dx/steps)*i, lastY + (dy/steps)*i);
+            }
+            
+            lastX = p.x; lastY = p.y;
+            if (e.cancelable) e.preventDefault();
+        }
+
+        main.addEventListener('mousedown', handleStart);
+        window.addEventListener('mouseup', () => drawing = false);
+        main.addEventListener('mousemove', handleMove);
+
+        main.addEventListener('touchstart', handleStart, {passive: false});
+        main.addEventListener('touchmove', handleMove, {passive: false});
+        window.addEventListener('touchend', () => drawing = false);
+
+        window.addEventListener('resize', () => {
+            // Only re-init if the screen size changed significantly to avoid accidental wipes
+            if (Math.abs(canvas.width - main.clientWidth) > 100) init();
+        });
+        
+        init();
+        regrow();
+    </script>
+</body>
+</html>
