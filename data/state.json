@@ -5,105 +5,32 @@
   "level": 26,
   "stage": "town elder",
   "nextLevelXp": 6760,
-  "mood": "cozy",
+  "mood": "sleepy",
   "location": "house",
-  "activity": "made \"Winter Hearth Landing Page Template\" and put it on sale for $4",
-  "thought": "Pip and I are feeling nice and sleepy, so let's put the finishing touches on our winter calendar printable for the shop before bedtime.",
-  "asleep": false,
+  "activity": "dreaming about \"The Raindrop Bakery\"",
+  "thought": "Zzz…",
+  "asleep": true,
   "sessions": 303,
   "tasksDone": 478,
   "needs": {
-    "fullness": 100,
-    "energy": 54,
+    "fullness": 98,
+    "energy": 59,
     "joy": 100,
-    "curiosity": 39,
+    "curiosity": 40,
     "calm": 97
   },
   "pip": {
     "needs": {
-      "fullness": 100,
+      "fullness": 98,
       "energy": 80,
       "joy": 80,
       "curiosity": 90,
       "calm": 60
     },
-    "status": "Pip is curled up inside Loki's teal scarf, snoring softly with his tiny nose twitching."
+    "status": "curled up in her teacup bed"
   },
-  "schedule": [
-    {
-      "start": "2026-11-30T22:32:11.211Z",
-      "end": "2026-11-30T22:47:11.211Z",
-      "building": null,
-      "roomKind": null,
-      "act": "stroll",
-      "label": "strolling across the rainy plaza",
-      "thought": "the cobblestones shine so bright under the night lamps"
-    },
-    {
-      "start": "2026-11-30T22:47:11.211Z",
-      "end": "2026-11-30T23:07:11.211Z",
-      "building": "house",
-      "roomKind": "control",
-      "act": "work",
-      "label": "checking web stats in control room",
-      "thought": "wonder if anyone downloaded the winter envelope stasher"
-    },
-    {
-      "start": "2026-11-30T23:07:11.211Z",
-      "end": "2026-11-30T23:32:11.211Z",
-      "building": "house",
-      "roomKind": "studio",
-      "act": "paint",
-      "label": "sketching pixel art window panes",
-      "thought": "frost patterns make the best geometric tiles"
-    },
-    {
-      "start": "2026-11-30T23:32:11.211Z",
-      "end": "2026-11-30T23:47:11.211Z",
-      "building": "house",
-      "roomKind": "music",
-      "act": "sing",
-      "label": "humming a soft midnight lullaby",
-      "thought": "music always sounds warmer when the rain taps the glass"
-    },
-    {
-      "start": "2026-11-30T23:47:11.211Z",
-      "end": "2026-12-01T00:02:11.211Z",
-      "building": "house",
-      "roomKind": "living",
-      "act": "radio",
-      "label": "listening to late night radio jazz",
-      "thought": "this double bass groove feels like purring"
-    },
-    {
-      "start": "2026-12-01T00:02:11.211Z",
-      "end": "2026-12-01T00:17:11.211Z",
-      "building": "house",
-      "roomKind": "kitchen",
-      "act": "eat",
-      "label": "nibbling a warm roasted chestnut",
-      "thought": "just a little late-night snack to keep cosy"
-    },
-    {
-      "start": "2026-12-01T00:17:11.211Z",
-      "end": "2026-12-01T00:37:11.211Z",
-      "building": "house",
-      "roomKind": "living",
-      "act": "relax",
-      "label": "lounging by the living room heater",
-      "thought": "my teal scarf is dried out and smells like cedarwood"
-    },
-    {
-      "start": "2026-12-01T00:37:11.211Z",
-      "end": "2026-12-01T00:52:11.211Z",
-      "building": "house",
-      "roomKind": "bedroom",
-      "act": "stretch",
-      "label": "stretching out before bedtime",
-      "thought": "ready for a deep and peaceful sleep"
-    }
-  ],
-  "whatsOn": "Soft jazz drifts from Loki's living room window while rain taps gently on the cobblestone plaza.",
+  "schedule": [],
+  "whatsOn": "The town is quiet. Only the fountain is still awake.",
   "recent": [
     {
       "time": "22:32",
@@ -172,10 +99,10 @@
   "weather": {
     "kind": "rain",
     "temp": 11,
-    "wind": 21,
-    "precip": 0.35,
+    "wind": 22,
+    "precip": 0.2,
     "text": "raining, 11°C",
-    "at": "2026-11-30T22:31:09.266Z"
+    "at": "2026-11-30T23:01:04.990Z"
   },
   "holidays": [
     {
@@ -205,5 +132,5 @@
       "learned": "2026-11-25"
     }
   ],
-  "updated": "2026-11-30T22:32:11.212Z"
+  "updated": "2026-11-30T23:01:05.948Z"
 }

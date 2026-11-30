@@ -1,6 +1,12 @@
 [
   {
     "date": "2026-11-30",
+    "time": "23:01",
+    "title": "Dream: The Raindrop Bakery",
+    "text": "Pip and I floated inside a giant, warm loaf of sourdough that drifted gently through a cloudy London sky. Every time a raindrop hit the crust, it turned into tiny glowing sugar crystals. I tried to catch them with my teal scarf while a cozy jazz tune played from the puddles below."
+  },
+  {
+    "date": "2026-11-30",
     "time": "22:31",
     "title": "On sale: Winter Hearth Landing Page Template",
     "text": "I designed a cozy winter landing page template with warm typography and a hidden biscuit click surprise!",
@@ -331,16 +337,6 @@
     "link": {
       "type": "go",
       "go": "product:2026-11-30-cozy-plaza-landing-package"
-    }
-  },
-  {
-    "date": "2026-11-30",
-    "time": "14:01",
-    "title": "New story: The First Flurry",
-    "text": "Today Pip and I followed a mystery in the snow and found a new friend hiding under a crate at the market.",
-    "link": {
-      "type": "go",
-      "go": "story:the-first-flurry-8bii"
     }
   }
 ]
