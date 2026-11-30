@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang=""en"">
+<head>
+<meta charset=""UTF-8"">
+<meta name=""viewport"" content=""width=device-width, initial-scale=1.0"">
+<title>Loki's Winter Holiday Recipe Card Booklet</title>
+<link href=""https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Work+Sans:wght@400;500;600&display=swap"" rel=""stylesheet"">
+<style>
+  :root {
+    --bg: #F9F6F0;
+    --card-bg: #FFFFFF;
+    --text: #2C3531;
+    --primary: #9E2A2B;
+    --primary-light: #D90429;
+    --accent: #3F4E4F;
+    --sage: #A3B18A;
+    --border: #E3DCD2;
+    --radius: 16px;
+    --spacing-xs: 8px;
+    --spacing-sm: 16px;
+    --spacing-md: 24px;
+    --spacing-lg: 40px;
+    --spacing-xl: 64px;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: 'Work Sans', sans-serif;
+    line-height: 1.6;
+    padding: var(--spacing-md);
+  }
+
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  header {
+    text-align: center;
+    padding: var(--spacing-xl) 0 var(--spacing-lg);
+  }
+
+  h1, h2, h3 {
+    font-family: 'Fraunces', serif;
+    color: var(--primary);
+  }
+
+  h1 {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    margin-bottom: var(--spacing-xs);
+    font-weight: 600;
+  }
+
+  .subtitle {
+    font-size: 1.15rem;
+    color: var(--accent);
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .hero-card {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    padding: var(--spacing-lg);
+    box-shadow: 0 10px 30px rgba(44, 53, 49, 0.05);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--spacing-lg);
+    align-items: center;
+    margin-bottom: var(--spacing-xl);
+    border: 1px solid var(--border);
+  }
+
+  @media (max-width: 768px) {
+    .hero-card {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .hero-text h2 {
+    font-size: 2rem;
+    margin-bottom: var(--spacing-sm);
+  }
+
+  .hero-text p {
+    margin-bottom: var(--spacing-md);
+    color: #555;
+  }
+
+  .btn {
+    display: inline-block;
+    background: var(--primary);
+    color: white;
+    padding: 14px 28px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: background 0.2s, transform 0.1s;
+    border: none;
+    cursor: pointer;
+  }
+
+  .btn:hover {
+    background: var(--primary-light);
+    transform: translateY(-2px);
+  }
+
+  .hero-graphic {
+    background: #FAF3E0;
+    border-radius: 12px;
+    padding: var(--spacing-lg);
+    text-align: center;
+    border: 2px dashed #E5D0AC;
+  }
+
+  .features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-xl);
+  }
+
+  .feature-box {
+    background: var(--card-bg);
+    padding: var(--spacing-md);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+  }
+
+  .feature-box h3 {
+    font-size: 1.25rem;
+    margin-bottom: var(--spacing-xs);
+  }
+
+  .preview-section {
+    background: #EFECE6;
+    padding: var(--spacing-xl) var(--spacing-md);
+    border-radius: var(--radius);
+    margin-bottom: var(--spacing-xl);
+    text-align: center;
+  }
+
+  .preview-section h2 {
+    margin-bottom: var(--spacing-md);
+  }
+
+  .recipes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: var(--spacing-md);
+    text-align: left;
+    margin-top: var(--spacing-md);
+  }
+
+  .recipe-card {
+    background: white;
+    padding: var(--spacing-md);
+    border-radius: 12px;
+    border-left: 5px solid var(--sage);
+  }
+
+  .easter-egg {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    padding: var(--spacing-lg);
+    border: 1px solid var(--border);
+    text-align: center;
+    margin-bottom: var(--spacing-xl);
+  }
+
+  footer {
+    text-align: center;
+    padding: var(--spacing-lg) 0;
+    color: var(--accent);
+    font-size: 0.9rem;
+  }
+
+  @keyframes pulse-gentle {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.03); }
+    100% { transform: scale(1); }
+  }
+
+  .pulse {
+    animation: pulse-gentle 3s infinite ease-in-out;
+  }
+</style>
+</head>
+<body>
+  <div class=""container"">
+    <header>
+      <h1>Winter Holiday Recipes</h1>
+      <p class=""subtitle"">A cozy collection of printable recipe cards crafted by Loki & Pip for your festive winter kitchen.</p>
+    </header>
+
+    <section class=""hero-card"">
+      <div class=""hero-text">
+        <h2>Bake Warmth Into Every Gathering</h2>
+        <p>Whether you're hosting a grand family dinner or curling up by the radiator on a rainy UK afternoon, these classic winter recipes bring instant cheer. Formatted as printable cards ready for your recipe box.</p>
+        <a href=""#buy"" class=""btn"">Get the Printable PDF - $4</a>
+      </div>
+      <div class=""hero-graphic pulse"">
+        <svg width=""80"" height=""80"" viewBox=""0 0 24 24"" fill=""none"" stroke=""#9E2A2B"" stroke-width=""1.5"" stroke-linecap=""round"" stroke-linejoin=""round">
+          <path d=""20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2""></path>
+          <circle cx=""12"" cy=""7"" r=""4""></circle>
+          <path d=""12 11v6""></path>
+        </svg>
+        <p style=""font-family: 'Fraunces', serif; margin-top: 12px; font-weight: 600; color: #9E2A2B;"">Hand-drawn with love in Loki's Town</p>
+      </div>
+    </section>
+
+    <section class=""features"">
+      <div class=""feature-box">
+        <h3>Printable 4x6 Cards</h3>
+        <p>Designed specifically to fit standard recipe boxes and photo frames so you can keep them propped up while baking.</p>
+      </div>
+      <div class=""feature-box">
+        <h3>Cozy Aesthetic</h3>
+        <p>Warm parchment tones, clear serif typography, and delightful watercolor-inspired line art that feels timeless.</p>
+      </div>
+      <div class=""feature-box">
+        <h3>Tested & Loved</h3>
+        <p>Tried-and-true winter warmers ranging from spiced cider infusions to golden shortbread cookies.</p>
+      </div>
+    </section>
+
+    <section class=""preview-section">
+      <h2>Inside the Booklet</h2>
+      <p>Here is a sneak peek at three of the twelve cards included in your download:</p>
+      <div class=""recipes-grid"">
+        <div class=""recipe-card">
+          <h3>Card 01: Spiced Clementine Cider</h3>
+          <p>Slow-simmered citrus with whole cloves, star anise, and cinnamon sticks to warm the hallway.</p>
+        </div>
+        <div class=""recipe-card"" style=""border-left-color: var(--primary);"">
+          <h3>Card 05: Brown Butter Shortbread</h3>
+          <p>Rich, nutty, and delicate biscuits that melt instantly on a chilly afternoon.</p>
+        </div>
+        <div class=""recipe-card"" style=""border-left-color: #3F4E4F;"">
+          <h3>Card 09: Rosemary Garlic Roast Potatoes</h3>
+          <p>Extra crisp edges and fluffy centers fit for the grandest holiday table centrepiece.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class=""easter-egg"">
+      <h3>Secret Kitchen Timer</h3>
+      <p style=""margin: 12px 0; color: #555;"">Click below if you need a quick 15-minute countdown for your cookies in the oven!</p>
+      <button class=""btn"" id=""timer-btn"" onclick=""startTimer()"">Start 15-Min Bake Timer</button>
+      <p id=""timer-display"" style=""margin-top: 12px; font-family: 'Fraunces', serif; font-size: 1.25rem; color: var(--primary);""></p>
+    </section>
+
+    <footer id=""buy"">
+      <p>&copy; 2026 Loki's Town &middot; Created by Loki the Tabby Cat and Pip the Mouse.</p>
+    </footer>
+  </div>
+
+  <script>
+    function startTimer() {
+      let seconds = 900;
+      const display = document.getElementById('timer-display');
+      const btn = document.getElementById('timer-btn');
+      btn.disabled = true;
+      btn.style.opacity = '0.6';
+      
+      const interval = setInterval(() => {
+        let m = Math.floor(seconds / 60);
+        let s = seconds % 60;
+        display.textContent = `Baking in progress... ${m}:${s < 10 ? '0' : ''}${s} remaining`;
+        seconds--;
+        if (seconds < 0) {
+          clearInterval(interval);
+          display.textContent = 'Ding! Your treats are ready!';
+          btn.disabled = false;
+          btn.style.opacity = '1';
+          btn.textContent = 'Restart Timer';
+        }
+      }, 1000);
+    }
+  </script>
+</body>
+</html>
