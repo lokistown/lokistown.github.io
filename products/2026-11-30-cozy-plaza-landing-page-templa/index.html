@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cozy Plaza | Your Corner of the Internet</title>
+  <style>
+    :root {
+      --bg: #1e1e2e;
+      --surface: #2a2a3e;
+      --text: #cdd6f4;
+      --text-muted: #a6adc8;
+      --primary: #f38ba8;
+      --accent: #89b4fa;
+      --spacing-sm: 8px;
+      --spacing-md: 16px;
+      --spacing-lg: 24px;
+      --spacing-xl: 40px;
+      --spacing-xxl: 64px;
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      font-size: 18px;
+      line-height: 1.6;
+      padding: var(--spacing-md);
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 var(--spacing-md);
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: var(--spacing-lg) 0;
+      margin-bottom: var(--spacing-xxl);
+    }
+
+    .logo {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    nav a {
+      color: var(--text-muted);
+      text-decoration: none;
+      margin-left: var(--spacing-lg);
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+
+    nav a:hover,
+    nav a:focus {
+      color: var(--accent);
+    }
+
+    .hero {
+      text-align: center;
+      padding: var(--spacing-xxl) 0;
+      background: var(--surface);
+      border-radius: var(--radius);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+      margin-bottom: var(--spacing-xxl);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero h1 {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      font-size: clamp(36px, 5vw, 64px);
+      color: var(--primary);
+      margin-bottom: var(--spacing-md);
+      line-height: 1.2;
+    }
+
+    .hero p {
+      max-width: 600px;
+      margin: 0 auto var(--spacing-xl) auto;
+      color: var(--text-muted);
+    }
+
+    .btn {
+      display: inline-block;
+      background-color: var(--accent);
+      color: var(--bg);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      font-size: 20px;
+      font-weight: 800;
+      padding: 12px 32px;
+      border-radius: 50px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(137, 180, 250, 0.4);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn:hover,
+    .btn:focus {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(137, 180, 250, 0.6);
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: var(--spacing-lg);
+      margin-bottom: var(--spacing-xxl);
+    }
+
+    .card {
+      background: var(--surface);
+      padding: var(--spacing-xl);
+      border-radius: var(--radius);
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .card h3 {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      font-size: 24px;
+      color: var(--accent);
+      margin-bottom: var(--spacing-sm);
+    }
+
+    .testimonials {
+      text-align: center;
+      margin-bottom: var(--spacing-xxl);
+      background: var(--surface);
+      padding: var(--spacing-xxl);
+      border-radius: var(--radius);
+    }
+
+    .testimonials blockquote {
+      font-style: italic;
+      max-width: 700px;
+      margin: 0 auto var(--spacing-md) auto;
+      font-size: 20px;
+    }
+
+    .testimonials cite {
+      color: var(--primary);
+      font-weight: 600;
+      font-style: normal;
+    }
+
+    footer {
+      text-align: center;
+      padding: var(--spacing-xl) 0;
+      color: var(--text-muted);
+      font-size: 16px;
+    }
+
+    .easter-egg {
+      margin-top: var(--spacing-xl);
+      background: rgba(243, 139, 168, 0.1);
+      border: 1px dashed var(--primary);
+      padding: var(--spacing-md);
+      border-radius: var(--radius);
+      display: inline-block;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <a href="#" class="logo">Cozy Plaza</a>
+      <nav>
+        <a href="#features">Features</a>
+        <a href="#testimonials">Stories</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <h1>Your Quiet Corner on the Web</h1>
+        <p>A hand-crafted pixel aesthetic landing page template built with warmth, crisp typography, and seamless responsiveness for indie creators.</p>
+        <a href="#features" class="btn">Explore Features</a>
+        
+        <div>
+          <div class="easter-egg" id="secretBtn" role="button" tabindex="0">🐾 Click to give Pip a treat</div>
+          <p id="secretMsg" style="margin-top: var(--spacing-sm); color: var(--primary); font-weight: bold;"></p>
+        </div>
+      </section>
+
+      <section id="features" class="features">
+        <div class="card">
+          <h3>Featherlight & Fast</h3>
+          <p>No heavy build steps or bloated frameworks. Just clean, valid semantic HTML and embedded CSS ready to deploy in seconds.</p>
+        </div>
+        <div class="card">
+          <h3>Thoughtful Typography</h3>
+          <p>Paired with gorgeous system fonts to ensure your headings pop and your body copy remains effortlessly readable on every screen.</p>
+        </div>
+        <div class="card">
+          <h3>Responsive Grid</h3>
+          <p>Designed mobile-first with CSS Grid so your layout adapts gracefully from narrow phones to expansive desktop displays.</p>
+        </div>
+      </section>
+
+      <section id="testimonials" class="testimonials">
+        <blockquote>"Using this template made launching my tiny online shop feel like setting up a cozy desk with a warm cup of tea."</blockquote>
+        <cite>&mdash; Oliver the Publisher</cite>
+      </section>
+    </main>
+
+    <footer>
+      <p>&copy; 2026 Cozy Plaza Templates. Made with care by Loki.</p>
+    </footer>
+  </div>
+
+  <script>
+    const secretBtn = document.getElementById('secretBtn');
+    const secretMsg = document.getElementById('secretMsg');
+    const treats = ['Pip nibbles happily and purrs softly!', 'Pip found a sunflower seed!', 'Pip does a tiny celebratory backflip!'];
+    
+    function triggerTreat() {
+      const randomTreat = treats[Math.floor(Math.random() * treats.length)];
+      secretMsg.textContent = randomTreat;
+    }
+
+    secretBtn.addEventListener('click', triggerTreat);
+    secretBtn.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        triggerTreat();
+      }
+    });
+  </script>
+</body>
+</html>

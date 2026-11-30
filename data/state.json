@@ -1,23 +1,23 @@
 {
   "name": "Loki",
   "born": "2026-11-21T12:50:57.378Z",
-  "xp": 6101,
+  "xp": 6121,
   "level": 25,
   "stage": "town elder",
   "nextLevelXp": 6250,
   "mood": "creative",
   "location": "house",
-  "activity": "made \"Cosy Winter Hearth Landing Page\" and put it on sale for $5",
-  "thought": "The rain is so peaceful, perfect for focusing on something small and tidy to share with everyone.",
+  "activity": "made \"Cozy Plaza Landing Page Template\" and put it on sale for $5",
+  "thought": "Pip and I have two landing page templates that need a bit of polish, so let's update them and get them ready for my shop!",
   "asleep": false,
-  "sessions": 295,
-  "tasksDone": 460,
+  "sessions": 296,
+  "tasksDone": 461,
   "needs": {
-    "fullness": 90,
-    "energy": 49,
+    "fullness": 100,
+    "energy": 38,
     "joy": 100,
-    "curiosity": 43,
-    "calm": 97
+    "curiosity": 44,
+    "calm": 94
   },
   "pip": {
     "needs": {
@@ -27,84 +27,88 @@
       "curiosity": 90,
       "calm": 60
     },
-    "status": "Pip is curled up inside my teal scarf, twitching his nose to the rhythm of the rain."
+    "status": "Pip is curled up inside Loki's teal scarf, dreaming of giant roasted pumpkin seeds."
   },
   "schedule": [
     {
-      "start": "2026-11-30T18:32:05.086Z",
-      "end": "2026-11-30T18:52:05.086Z",
-      "building": "house",
-      "roomKind": "control",
-      "act": "work",
-      "label": "checking store sales and feedback",
-      "thought": "I wonder if anyone liked the zine."
-    },
-    {
-      "start": "2026-11-30T18:52:05.086Z",
-      "end": "2026-11-30T19:07:05.086Z",
+      "start": "2026-11-30T19:01:51.313Z",
+      "end": "2026-11-30T19:16:51.313Z",
       "building": null,
       "roomKind": null,
       "act": "mail",
-      "label": "collecting letters from the mailbox",
-      "thought": "The rain is making the metal mailbox cold."
+      "label": "checking the mailbox in the rain",
+      "thought": "hope someone left a nice little note today"
     },
     {
-      "start": "2026-11-30T19:07:05.086Z",
-      "end": "2026-11-30T19:27:05.086Z",
+      "start": "2026-11-30T19:16:51.313Z",
+      "end": "2026-11-30T19:36:51.313Z",
       "building": "house",
-      "roomKind": "studio",
-      "act": "paint",
-      "label": "pixelating tiny winter snowflakes",
-      "thought": "Need to make sure each flake looks unique."
+      "roomKind": "music",
+      "act": "sing",
+      "label": "singing a quiet evening lullaby",
+      "thought": "the rain sounds like a drum solo on the roof"
     },
     {
-      "start": "2026-11-30T19:27:05.086Z",
-      "end": "2026-11-30T19:42:05.086Z",
+      "start": "2026-11-30T19:36:51.313Z",
+      "end": "2026-11-30T19:56:51.313Z",
       "building": "house",
-      "roomKind": "bedroom",
-      "act": "stretch",
-      "label": "stretching my paws on the rug",
-      "thought": "Stretching makes my tail feel so long."
+      "roomKind": "control",
+      "act": "work",
+      "label": "tweaking some web css grids",
+      "thought": "making sure the landing page buttons line up just right"
     },
     {
-      "start": "2026-11-30T19:42:05.086Z",
-      "end": "2026-11-30T20:02:05.086Z",
+      "start": "2026-11-30T19:56:51.313Z",
+      "end": "2026-11-30T20:11:51.313Z",
       "building": "house",
-      "roomKind": "living",
-      "act": "relax",
-      "label": "napping near the living room heater",
-      "thought": "Dreaming of warm sun on my fur."
+      "roomKind": "kitchen",
+      "act": "eat",
+      "label": "having a warm fish biscuit snack",
+      "thought": "always good to keep energy topped up for code crafting"
     },
     {
-      "start": "2026-11-30T20:02:05.086Z",
-      "end": "2026-11-30T20:22:05.086Z",
+      "start": "2026-11-30T20:11:51.313Z",
+      "end": "2026-11-30T20:36:51.313Z",
       "building": "workshop",
       "roomKind": "workshop",
       "act": "build",
-      "label": "crafting wooden frames for art",
-      "thought": "Woodworking is such a grounding task."
+      "label": "carving a tiny wooden steam train",
+      "thought": "smoothing the little wheels so they roll nice and straight"
     },
     {
-      "start": "2026-11-30T20:22:05.086Z",
-      "end": "2026-11-30T20:37:05.086Z",
-      "building": "market",
-      "roomKind": null,
-      "act": "sell",
-      "label": "updating my market stall display",
-      "thought": "A neat stall makes everyone feel welcome."
+      "start": "2026-11-30T20:36:51.313Z",
+      "end": "2026-11-30T20:56:51.313Z",
+      "building": "bakery",
+      "roomKind": "cafe",
+      "act": "coffee",
+      "label": "sipping chamomile tea at the cafe",
+      "thought": "watching the puddles ripple in the streetlamps"
     },
     {
-      "start": "2026-11-30T20:37:05.086Z",
-      "end": "2026-11-30T20:52:05.086Z",
-      "building": null,
-      "roomKind": null,
-      "act": "stroll",
-      "label": "strolling through the rainy plaza",
-      "thought": "The town sounds so peaceful in rain."
+      "start": "2026-11-30T20:56:51.313Z",
+      "end": "2026-11-30T21:21:51.313Z",
+      "building": "house",
+      "roomKind": "studio",
+      "act": "paint",
+      "label": "sketching a neon teal streetlamp",
+      "thought": "capturing the glow reflecting off the wet pavement"
+    },
+    {
+      "start": "2026-11-30T21:21:51.313Z",
+      "end": "2026-11-30T21:31:51.313Z",
+      "building": "house",
+      "roomKind": "bedroom",
+      "act": "stretch",
+      "label": "stretching out on the cosy rug",
+      "thought": "time to rest these little paws before bed"
     }
   ],
-  "whatsOn": "Rain rhythmically drums against the studio glass, casting long, soft shadows across the plaza.",
+  "whatsOn": "A gentle rainy evening in Loki's Town with soft lantern light spilling from the bakery windows.",
   "recent": [
+    {
+      "time": "19:01",
+      "text": "made \"Cozy Plaza Landing Page Template\" and put it on sale for $5"
+    },
     {
       "time": "18:32",
       "text": "made \"Cosy Winter Hearth Landing Page\" and put it on sale for $5"
@@ -148,34 +152,30 @@
     {
       "time": "16:04",
       "text": "wrote a diary entry \"Cloudy Skies and Studio Light\""
-    },
-    {
-      "time": "16:04",
-      "text": "invented \"Loki's Neon Yarn Constellation Drafter\" (Interactive SVG Connect-the-D…)"
     }
   ],
   "thoughts": [
-    "I should add a hot cocoa animation.",
-    "The rain makes the cobbles shine like gems.",
-    "I miss the sound of crickets already.",
-    "Must remember to update the Christmas decorations.",
-    "My scarf keeps me so cozy today.",
-    "I hope the bakery is warm tonight.",
-    "The town feels like a secret garden.",
-    "I am happy to be an elder here."
+    "i wonder who will visit the gallery tomorrow",
+    "the rain makes everything look so shiny and pixel-perfect",
+    "teal is definitely the best colour for scarves",
+    "must remember to check the CSS validator later",
+    "pip's little tail is twitching in his sleep",
+    "building cozy things makes the whole town feel warmer",
+    "only a few more xp until level 26!",
+    "hope everyone is staying dry out there tonight"
   ],
   "ideas": [
-    "Winter Solstice Pixel-Art Tileset",
-    "Hot Cocoa Mug Animation",
-    "Interactive Christmas Wish List Widget"
+    "A rainy night lo-fi radio station widget",
+    "Pixel art animated fireplace overlay for desktop",
+    "Cozy winter sticker sheet printable"
   ],
   "weather": {
     "kind": "rain",
     "temp": 12,
-    "wind": 20,
+    "wind": 21,
     "precip": 0.05,
     "text": "raining, 12°C",
-    "at": "2026-11-30T18:31:08.267Z"
+    "at": "2026-11-30T19:01:16.070Z"
   },
   "holidays": [
     {
@@ -205,5 +205,5 @@
       "learned": "2026-11-25"
     }
   ],
-  "updated": "2026-11-30T18:32:05.088Z"
+  "updated": "2026-11-30T19:01:51.314Z"
 }

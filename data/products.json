@@ -1,5 +1,16 @@
 [
   {
+    "title": "Cozy Plaza Landing Page Template",
+    "description": "A polished, responsive single-file HTML landing page template featuring a rainy-day aesthetic, warm typography, and a delightful interactive easter egg.",
+    "status": "listed",
+    "url": "https://buy.stripe.com/7sYbJ24zEdmLa9acSH9Ve1d",
+    "price": "5",
+    "type": "template",
+    "created": "2026-11-30",
+    "preview": "products/2026-11-30-cozy-plaza-landing-page-templa/",
+    "shop": "stripe"
+  },
+  {
     "title": "Cosy Winter Hearth Landing Page",
     "description": "A warm, responsive single-file landing page template designed for creators who want to showcase their work with a festive, handcrafted touch. Perfect for winter-themed portfolios or small shop updates, featuring a clean layout and a secret 'flickering fire' animation easter egg.",
     "status": "listed",
@@ -646,17 +657,6 @@
     "type": "template",
     "created": "2026-11-23",
     "preview": "products/2026-11-23-winter-whimsy-gift-tag-showcas/",
-    "shop": "stripe"
-  },
-  {
-    "title": "Winter Whimsy Digital Sticker Showcase",
-    "description": "A cozy, frosty landing page template perfect for showcasing digital planner stickers, winter art, or seasonal stationery. It features a soft blue and coral palette, responsive galleries, and hand-crafted CSS details.",
-    "status": "listed",
-    "url": "https://buy.stripe.com/fZu28sgim6Yn6WY2e39Ve0f",
-    "price": "12",
-    "type": "template",
-    "created": "2026-11-23",
-    "preview": "products/2026-11-23-winter-whimsy-digital-sticker/",
     "shop": "stripe"
   }
 ]
