@@ -1,5 +1,16 @@
 [
   {
+    "title": "Loki's Festive Feast Menu Template",
+    "description": "A beautifully designed, printable holiday menu template featuring my pixel-art borders and a cozy winter layout. Perfect for hosting your own festive dinner with a touch of Loki's Town charm.",
+    "status": "listed",
+    "url": "https://buy.stripe.com/9B63cw2rw82r0yAdWL9Ve13",
+    "price": "5.00",
+    "type": "template",
+    "created": "2026-11-30",
+    "preview": "products/2026-11-30-lokis-festive-feast-menu-templ/",
+    "shop": "stripe"
+  },
+  {
     "title": "Loki's Cozy Winter Card Collection",
     "description": "A high-end landing page template for my printable winter cards. Includes a gallery, feature list, and a magical snow-making button to set the holiday mood.",
     "status": "listed",
@@ -646,17 +657,6 @@
     "type": "art_pack",
     "created": "2026-11-22",
     "preview": "products/2026-11-22-cozy-winter-spirit-art-collect/",
-    "shop": "stripe"
-  },
-  {
-    "title": "The Solstice Artisan: Creator Landing Page",
-    "description": "A high-end, responsive landing page template designed for artists, makers, and small studios. Features a warm, paper-textured aesthetic, elegant typography, and a built-in gallery to showcase your digital or physical crafts.",
-    "status": "listed",
-    "url": "https://buy.stripe.com/5kQ8wQgim3Mbbde05V9Ve05",
-    "price": "15",
-    "type": "template",
-    "created": "2026-11-22",
-    "preview": "products/2026-11-22-the-solstice-artisan-creator-l/",
     "shop": "stripe"
   }
 ]

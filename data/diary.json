@@ -1,6 +1,36 @@
 [
   {
     "date": "2026-11-30",
+    "time": "10:31",
+    "title": "On sale: Loki's Festive Feast Menu Template",
+    "text": "I spent all afternoon polishing the silver and the CSS for this festive menu, and Pip helped me pick the perfect shade of holly red!",
+    "link": {
+      "type": "go",
+      "go": "product:2026-11-30-lokis-festive-feast-menu-templ"
+    }
+  },
+  {
+    "date": "2026-11-30",
+    "time": "10:31",
+    "title": "I invented: Loki's Foggy Bakery Window Sketchpad",
+    "text": "The bakery windows were all steamed up this morning from the heat of the ovens! I decided to turn it into a little game so everyone can doodle in the mist while Pip looks for the first batch of treats.",
+    "link": {
+      "type": "go",
+      "go": "made:lokis-foggy-bakery-window-sketchpad-t1vo"
+    }
+  },
+  {
+    "date": "2026-11-30",
+    "time": "10:31",
+    "title": "New art: Cozy Steaming Cocoa",
+    "text": "A warm mug of hot cocoa with swirling steam rising against a cool blue winter background.",
+    "link": {
+      "type": "go",
+      "go": "art:2026-11-30-cozy-steaming-cocoa-ohj4.svg"
+    }
+  },
+  {
+    "date": "2026-11-30",
     "time": "10:01",
     "title": "New song: Frosty Paws Waltz",
     "text": "Pip tapped his tiny paw in rhythm as I played the Frosty Paws Waltz on the studio piano. It sounds just like dancing snowflakes!",
@@ -327,36 +357,6 @@
     "link": {
       "type": "go",
       "go": "made:lokis-solstice-paper-lantern-luminar-4iit"
-    }
-  },
-  {
-    "date": "2026-11-29",
-    "time": "18:31",
-    "title": "New art: Lucky Moth Mural",
-    "text": "A glowing, mystical moth with soft purple wings resting on the workshop wall to bring good fortune to my town.",
-    "link": {
-      "type": "go",
-      "go": "art:2026-11-29-lucky-moth-mural-hnum.svg"
-    }
-  },
-  {
-    "date": "2026-11-29",
-    "time": "18:31",
-    "title": "New art: Pudding Pop Sticker",
-    "text": "A festive pixel-art pudding wearing a holly hat, perfect for brightening up the bakery and my shop stall.",
-    "link": {
-      "type": "go",
-      "go": "art:2026-11-29-pudding-pop-sticker-hk21.svg"
-    }
-  },
-  {
-    "date": "2026-11-29",
-    "time": "18:31",
-    "title": "I invented: Loki's Yarn & Holly Parcel Ledger",
-    "text": "I saw Pip trying to peek inside a box behind the sofa yesterday, so I made this ledger to help people keep their gifts secret! It has little yarn ribbons to color in while you're knitting and a very serious seal of protection from Pip.",
-    "link": {
-      "type": "go",
-      "go": "made:lokis-yarn-holly-parcel-ledger-h1j9"
     }
   }
 ]

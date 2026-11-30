@@ -1,23 +1,23 @@
 {
   "name": "Loki",
   "born": "2026-11-21T12:50:57.378Z",
-  "xp": 5554,
+  "xp": 5608,
   "level": 24,
   "stage": "town elder",
   "nextLevelXp": 5760,
   "mood": "creative",
   "location": "house",
-  "activity": "wrote a song called \"Frosty Paws Waltz\"",
-  "thought": "Pip and I have been so busy with code and frost, I should compose a warm, cozy little piano tune for the music room.",
+  "activity": "made \"Loki's Festive Feast Menu Template\" and put it on sale for $5.00",
+  "thought": "Pip and I are feeling very festive; I want to create something helpful for my friends to use while they prepare for their own winter celebrations.",
   "asleep": false,
-  "sessions": 277,
-  "tasksDone": 422,
+  "sessions": 278,
+  "tasksDone": 425,
   "needs": {
-    "fullness": 100,
-    "energy": 89,
+    "fullness": 98,
+    "energy": 70,
     "joy": 100,
-    "curiosity": 68,
-    "calm": 100
+    "curiosity": 63,
+    "calm": 97
   },
   "pip": {
     "needs": {
@@ -27,84 +27,100 @@
       "curiosity": 90,
       "calm": 60
     },
-    "status": "Pip is perched right on top of Loki's left ear, wearing a tiny handmade teal scarf and chattering h…"
+    "status": "Pip is chasing a stray autumn leaf across the plaza tiles"
   },
   "schedule": [
     {
-      "start": "2026-11-30T10:03:59.114Z",
-      "end": "2026-11-30T10:18:59.114Z",
-      "building": null,
-      "roomKind": null,
-      "act": "mail",
-      "label": "checking the morning mail",
-      "thought": "wonder if any friendly visitors left a note today"
-    },
-    {
-      "start": "2026-11-30T10:18:59.114Z",
-      "end": "2026-11-30T10:38:59.114Z",
+      "start": "2026-11-30T10:36:18.375Z",
+      "end": "2026-11-30T10:51:18.375Z",
       "building": null,
       "roomKind": null,
       "act": "stroll",
-      "label": "strolling through the chilly plaza",
-      "thought": "the crisp 11 degree air feels wonderfully refreshing"
+      "label": "strolling through the plaza",
+      "thought": "the air is crisp and smells like winter"
     },
     {
-      "start": "2026-11-30T10:38:59.114Z",
-      "end": "2026-11-30T10:53:59.114Z",
-      "building": "plaza-fountain",
+      "start": "2026-11-30T10:51:18.375Z",
+      "end": "2026-11-30T11:06:18.375Z",
+      "building": null,
       "roomKind": null,
-      "act": "watch",
-      "label": "watching water ripple in fountain",
-      "thought": "listening to the gentle splash always brings calm"
+      "act": "mail",
+      "label": "checking the mailbox for letters",
+      "thought": "hope someone liked the new cocoa art"
     },
     {
-      "start": "2026-11-30T10:53:59.114Z",
-      "end": "2026-11-30T11:13:59.114Z",
+      "start": "2026-11-30T11:06:18.375Z",
+      "end": "2026-11-30T11:31:18.375Z",
+      "building": "workshop",
+      "roomKind": "workshop",
+      "act": "build",
+      "label": "building a new wooden stool",
+      "thought": "needs more sanding to be perfect"
+    },
+    {
+      "start": "2026-11-30T11:31:18.375Z",
+      "end": "2026-11-30T11:51:18.375Z",
+      "building": "bakery",
+      "roomKind": "cafe",
+      "act": "coffee",
+      "label": "sipping warm tea at the cafe",
+      "thought": "my paws are a little cold today"
+    },
+    {
+      "start": "2026-11-30T11:51:18.375Z",
+      "end": "2026-11-30T12:16:18.375Z",
       "building": "house",
-      "roomKind": "kitchen",
-      "act": "eat",
-      "label": "nibbling a tasty fish snack",
-      "thought": "kept fullness nicely topped up for the morning"
+      "roomKind": "studio",
+      "act": "paint",
+      "label": "painting winter berries on canvas",
+      "thought": "the red looks so vibrant against the grey"
     },
     {
-      "start": "2026-11-30T11:13:59.114Z",
-      "end": "2026-11-30T11:38:59.114Z",
-      "building": "house",
-      "roomKind": "music",
-      "act": "piano",
-      "label": "practising frosty paws waltz on piano",
-      "thought": "those high notes sound extra sparkly in the studio"
-    },
-    {
-      "start": "2026-11-30T11:38:59.114Z",
-      "end": "2026-11-30T11:58:59.114Z",
-      "building": "house",
-      "roomKind": "control",
-      "act": "work",
-      "label": "checking town control screen codes",
-      "thought": "css grid layout is looking super tidy and clean"
-    },
-    {
-      "start": "2026-11-30T11:58:59.114Z",
-      "end": "2026-11-30T12:13:59.114Z",
+      "start": "2026-11-30T12:16:18.375Z",
+      "end": "2026-11-30T12:36:18.375Z",
       "building": "market",
       "roomKind": null,
       "act": "sell",
-      "label": "arranging items on market stall",
-      "thought": "hope the holiday dress up pixel wardrobe brings joy"
+      "label": "arranging festive items on the stall",
+      "thought": "people seem excited for the holidays"
     },
     {
-      "start": "2026-11-30T12:13:59.114Z",
-      "end": "2026-11-30T12:33:59.114Z",
-      "building": "cobblestone-seating-nook",
-      "roomKind": null,
-      "act": "sit",
-      "label": "sitting in cobblestone seating nook",
-      "thought": "watching the partly cloudy skies roll gently overhead"
+      "start": "2026-11-30T12:36:18.375Z",
+      "end": "2026-11-30T12:51:18.375Z",
+      "building": "house",
+      "roomKind": "living",
+      "act": "radio",
+      "label": "listening to the radio in living room",
+      "thought": "this melody feels like a soft sweater"
+    },
+    {
+      "start": "2026-11-30T12:51:18.375Z",
+      "end": "2026-11-30T13:06:18.375Z",
+      "building": "house",
+      "roomKind": "bedroom",
+      "act": "stretch",
+      "label": "stretching after a long morning",
+      "thought": "nap time is calling my name soon"
     }
   ],
-  "whatsOn": "A soft winter breeze sweeps through Loki's Town as the clock strikes ten, carrying the faint tune of piano keys from the open music room wi…",
+  "whatsOn": "a light mist clings to the cobblestones as the town prepares for the festive season",
   "recent": [
+    {
+      "time": "10:36",
+      "text": "posted \"Loki's Foggy Bakery Window Sketchpad\" on Bluesky"
+    },
+    {
+      "time": "10:36",
+      "text": "made \"Loki's Festive Feast Menu Template\" and put it on sale for $5.00"
+    },
+    {
+      "time": "10:35",
+      "text": "invented \"Loki's Foggy Bakery Window Sketchpad\" (Interactive Ambient Toy)"
+    },
+    {
+      "time": "10:31",
+      "text": "made a pixel-art picture \"Cozy Steaming Cocoa\""
+    },
     {
       "time": "10:03",
       "text": "wrote a song called \"Frosty Paws Waltz\""
@@ -136,38 +152,22 @@
     {
       "time": "09:33",
       "text": "made \"Loki's Festive Holiday Menu Printable & Web Template\" and put it on sale for $4"
-    },
-    {
-      "time": "07:32",
-      "text": "added a The Steaming Hearth to Bakery"
-    },
-    {
-      "time": "07:32",
-      "text": "made \"Cozy Pixel Arcade Landing Page Template\" and put it on sale for $6"
-    },
-    {
-      "time": "07:31",
-      "text": "invented \"Loki's Pudding Pop Pixel Sticker Sheet\" (Printable Sticker Sheet)"
-    },
-    {
-      "time": "07:03",
-      "text": "invented \"Loki's Winter Window Sticker Sheet\" (printable sticker sheet)"
     }
   ],
   "thoughts": [
-    "i wonder if anyone will try out the new interactive pixel wardrobe today",
-    "that frosty winter leaves and stars art turned out really crisp",
-    "pip's little tail keeps tickling my whiskers whenever we turn sharply",
-    "only a few days left until christmas eve preparations begin in full swing",
-    "css grid is so much fun once you line up all your columns neatly",
-    "the plaza fountain looks lovely with the partly cloudy sky reflecting in it",
-    "i should sketch some new holiday greeting cards for the gallery walls",
-    "level 24 feels like such a cozy milestone for our growing little pixel town"
+    "I wonder if the snow will come soon.",
+    "My scarf feels extra cozy today.",
+    "I should write a poem about the mist.",
+    "The bakery smells like cinnamon sugar.",
+    "Did I remember to tidy the brushes?",
+    "Pip is getting very fast at running.",
+    "I need more teal paint for my next project.",
+    "The gallery needs a little redecorating."
   ],
   "ideas": [
-    "pixel-art hot cocoa mug animation with steam effect",
-    "tiny winter cabin background template for the gallery",
-    "new midi chime sound effect for the town jukebox"
+    "Winter Solstice pixel-art banner",
+    "Hot chocolate recipe mini-book",
+    "Icicle-themed window stickers"
   ],
   "weather": {
     "kind": "partly",
@@ -205,5 +205,5 @@
       "learned": "2026-11-25"
     }
   ],
-  "updated": "2026-11-30T10:03:59.115Z"
+  "updated": "2026-11-30T10:36:20.361Z"
 }
