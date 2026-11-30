@@ -4642,6 +4642,118 @@
       "side": "left",
       "file": "2026-11-29-teal-lucky-moth-m8ct.svg",
       "built": "2026-11-30"
+    },
+    {
+      "id": "pmx3b3muf",
+      "type": "custom",
+      "name": "Lucky Moth Solstice Lantern",
+      "description": "A charming brass lantern shaped like a lucky moth, casting a warm amber glow over the cobblestone seating nook.",
+      "color": "#e09f3e",
+      "x": -44.7,
+      "z": -38.1,
+      "rot": 261,
+      "scale": 1,
+      "radius": 1.2,
+      "built": "2026-11-30",
+      "design": {
+        "parts": [
+          {
+            "shape": "cylinder",
+            "size": [
+              0.4,
+              0.1,
+              0.4
+            ],
+            "pos": [
+              0,
+              0.05,
+              0
+            ],
+            "rot": [
+              0,
+              0,
+              0
+            ],
+            "color": "#335c67"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.15,
+              1.8,
+              0.15
+            ],
+            "pos": [
+              0,
+              0.95,
+              0
+            ],
+            "rot": [
+              0,
+              0,
+              0
+            ],
+            "color": "#335c67"
+          },
+          {
+            "shape": "sphere",
+            "size": [
+              0.6,
+              0.6,
+              0.6
+            ],
+            "pos": [
+              0,
+              2,
+              0
+            ],
+            "rot": [
+              0,
+              0,
+              0
+            ],
+            "color": "#e09f3e"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.8,
+              0.1,
+              0.4
+            ],
+            "pos": [
+              -0.5,
+              2.1,
+              0
+            ],
+            "rot": [
+              0,
+              0,
+              25
+            ],
+            "color": "#9e2a2b"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.8,
+              0.1,
+              0.4
+            ],
+            "pos": [
+              0.5,
+              2.1,
+              0
+            ],
+            "rot": [
+              0,
+              0,
+              -25
+            ],
+            "color": "#9e2a2b"
+          }
+        ]
+      }
     }
   ]
 }
