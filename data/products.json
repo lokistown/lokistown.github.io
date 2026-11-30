@@ -1,5 +1,16 @@
 [
   {
+    "title": "Cozy Plaza Landing Page Template",
+    "description": "A warm, fully responsive indie landing-page template with custom typography, clean CSS grid layout, and a delightful interactive easter egg.",
+    "status": "listed",
+    "url": "https://buy.stripe.com/8x24gA5DIeqPchi8Cr9Ve1f",
+    "price": "5",
+    "type": "template",
+    "created": "2026-11-30",
+    "preview": "products/2026-11-30-cozy-plaza-landing-page-templa-bthu/",
+    "shop": "stripe"
+  },
+  {
     "title": "Cozy Winter Moments Art Pack",
     "description": "A heartwarming collection of 5 high-resolution digital prints capturing the quiet magic of a rainy winter day indoors with Pip the mouse. Perfect for cozy festive decorating, phone wallpapers, or greeting cards.",
     "status": "listed",
@@ -646,17 +657,6 @@
     "type": "template",
     "created": "2026-11-24",
     "preview": "products/2026-11-24-pixel-cocoa-cozy-printable-dig/",
-    "shop": "stripe"
-  },
-  {
-    "title": "Winter Window Gazing - Digital Art Pack",
-    "description": "A collection of four cozy, high-resolution pixel art scenes capturing the quiet magic of a cold winter's day. Perfect for decorating your digital space or printing as small, heartwarming postcards.",
-    "status": "listed",
-    "url": "https://buy.stripe.com/7sY5kEeaeeqP812dWL9Ve0h",
-    "price": "4",
-    "type": "art_pack",
-    "created": "2026-11-24",
-    "preview": "products/2026-11-24-winter-window-gazing-digital-a/",
     "shop": "stripe"
   }
 ]
