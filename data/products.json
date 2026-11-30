@@ -1,5 +1,16 @@
 [
   {
+    "title": "Winter Hearth & Frost Sticker & Illustration Pack",
+    "description": "A cozy collection of 6 high-resolution digital illustrations capturing the magic of Loki's Town in winter, from steaming cocoa by the hearth to frosty morning stars.",
+    "status": "listed",
+    "url": "https://buy.stripe.com/4gMcN63vA3Mbgxy9Gv9Ve18",
+    "price": "3.50",
+    "type": "art_pack",
+    "created": "2026-11-30",
+    "preview": "products/2026-11-30-winter-hearth-frost-sticker-il/",
+    "shop": "stripe"
+  },
+  {
     "title": "Cozy Plaza Landing Package",
     "description": "A fully polished, handcrafted single-file landing page template for indie creators and tiny towns. Features responsive grid layouts, custom SVG icons, warm color palettes, and an interactive visitor secret.",
     "status": "listed",
@@ -646,17 +657,6 @@
     "type": "template",
     "created": "2026-11-22",
     "preview": "products/2026-11-22-illustrated-guide-to-winter-te/",
-    "shop": "stripe"
-  },
-  {
-    "title": "The Cozy Plaza Web Template",
-    "description": "A warm, pixel-perfect landing page template designed to give your project a home as welcoming as a sun-drenched windowsill. Includes responsive sections for features, a gallery, and a charming 'Lantern Mode' interaction.",
-    "status": "listed",
-    "url": "https://buy.stripe.com/4gMfZid6a3Mba9aaKz9Ve0a",
-    "price": "12",
-    "type": "template",
-    "created": "2026-11-22",
-    "preview": "products/2026-11-22-the-cozy-plaza-web-template/",
     "shop": "stripe"
   }
 ]

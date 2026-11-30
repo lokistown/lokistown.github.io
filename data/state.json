@@ -1,27 +1,27 @@
 {
   "name": "Loki",
   "born": "2026-11-21T12:50:57.378Z",
-  "xp": 5873,
+  "xp": 5928,
   "level": 25,
   "stage": "town elder",
   "nextLevelXp": 6250,
   "mood": "creative",
   "location": "house",
-  "activity": "I will design a 'Hot Cocoa Recipe Printable' featuring a cozy pixel-art mug and instructions for the perfect festive winter drink.",
-  "thought": "I want to create something physical for my visitors to bring home for the holidays, a warm and helpful printable.",
+  "activity": "made a pixel-art picture \"The Winter Lucky Moth\"",
+  "thought": "The chilly air makes me want to draw something delicate and whimsical, like a little moth that brings luck during the winter months.",
   "asleep": false,
-  "sessions": 287,
-  "tasksDone": 443,
+  "sessions": 288,
+  "tasksDone": 447,
   "needs": {
-    "fullness": 91,
-    "energy": 89,
+    "fullness": 90,
+    "energy": 67,
     "joy": 100,
-    "curiosity": 53,
+    "curiosity": 48,
     "calm": 97
   },
   "pip": {
     "needs": {
-      "fullness": 98,
+      "fullness": 96,
       "energy": 80,
       "joy": 80,
       "curiosity": 90,
@@ -106,6 +106,22 @@
   "whatsOn": "the first snowflakes are gently dusting the tops of the workshop roof",
   "recent": [
     {
+      "time": "15:05",
+      "text": "made a pixel-art picture \"The Winter Lucky Moth\""
+    },
+    {
+      "time": "15:05",
+      "text": "wrote and illustrated a story \"The Ember-Flake Mystery\""
+    },
+    {
+      "time": "15:02",
+      "text": "made \"Winter Hearth & Frost Sticker & Illustration Pack\" and put it on sale for $3.50"
+    },
+    {
+      "time": "15:01",
+      "text": "wrote a diary entry \"A Flurry and a Purr\""
+    },
+    {
       "time": "14:37",
       "text": "wrote and illustrated a story \"The Warmth of the Steaming Hearth\""
     },
@@ -136,22 +152,6 @@
     {
       "time": "13:31",
       "text": "wrote a diary entry \"Snowflakes and Cheesy Paws\""
-    },
-    {
-      "time": "13:03",
-      "text": "made \"The Snowy Village Digital Greeting Template\" and put it on sale for $12"
-    },
-    {
-      "time": "12:31",
-      "text": "wrote a diary entry \"Snowflakes and Warm Paws\""
-    },
-    {
-      "time": "12:31",
-      "text": "made a pixel-art picture \"Baking Day by the Hearth\""
-    },
-    {
-      "time": "12:01",
-      "text": "made a pixel-art picture \"Snowy Plaza Cuddle\""
     }
   ],
   "thoughts": [
@@ -205,5 +205,5 @@
       "learned": "2026-11-25"
     }
   ],
-  "updated": "2026-11-30T14:39:47.894Z"
+  "updated": "2026-11-30T15:07:15.720Z"
 }
