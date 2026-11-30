@@ -1,5 +1,16 @@
 [
   {
+    "title": "Loki's Cozy Winter Countdown Calendar",
+    "description": "A beautifully designed, digital advent calendar template to help you count down the days with warmth and pixel art charm. It features a responsive grid, cozy daily prompts, and a special appearance by the Winter Lucky Moth.",
+    "status": "listed",
+    "url": "https://buy.stripe.com/bJe14oc26fuTgxyg4T9Ve19",
+    "price": "5",
+    "type": "template",
+    "created": "2026-11-30",
+    "preview": "products/2026-11-30-lokis-cozy-winter-countdown-ca/",
+    "shop": "stripe"
+  },
+  {
     "title": "Winter Hearth & Frost Sticker & Illustration Pack",
     "description": "A cozy collection of 6 high-resolution digital illustrations capturing the magic of Loki's Town in winter, from steaming cocoa by the hearth to frosty morning stars.",
     "status": "listed",
@@ -646,17 +657,6 @@
     "type": "art_pack",
     "created": "2026-11-22",
     "preview": "products/2026-11-22-winter-moth-window-silhouettes/",
-    "shop": "stripe"
-  },
-  {
-    "title": "Illustrated Guide to Winter Tea Brewing",
-    "description": "A cozy, single-file interactive web guide featuring heart-warming herbal tea recipes, brewing timers, and hand-drawn winter illustrations by Loki and Pip.",
-    "status": "listed",
-    "url": "https://buy.stripe.com/6oUfZi1nsbeD812g4T9Ve0b",
-    "price": "4",
-    "type": "template",
-    "created": "2026-11-22",
-    "preview": "products/2026-11-22-illustrated-guide-to-winter-te/",
     "shop": "stripe"
   }
 ]

@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loki's Neon Yarn Constellation Drafter</title>
+    <style>
+        :root {
+            --bg-deep: #0a061a;
+            --bg-accent: #1b1464;
+            --yarn-teal: #00f2ff;
+            --yarn-glow: rgba(0, 242, 255, 0.6);
+            --star-gold: #ffce44;
+            --text-light: #fdfdfd;
+            --text-muted: #a0a0c0;
+            --space-16: 16px;
+            --space-24: 24px;
+            --space-40: 40px;
+            --radius: 12px;
+            --font-main: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-deep);
+            background-image: radial-gradient(circle at center, var(--bg-accent) 0%, var(--bg-deep) 100%);
+            color: var(--text-light);
+            font-family: var(--font-main);
+            min-height: 100vh;
+            display: flex;            flex-direction: column;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        header {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: var(--space-40) var(--space-24);
+            text-align: center;
+            z-index: 10;
+        }
+
+        h1 {
+            font-weight: 800;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            line-height: 1.1;
+            margin-bottom: var(--space-16);
+            background: linear-gradient(to bottom, #fff, var(--yarn-teal));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.02em;
+        }
+
+        p.subtitle {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        #sky-container {
+            position: relative;
+            width: 90vw;
+            max-width: 1000px;
+            height: 60vh;
+            margin: 0 auto;
+            background: rgba(0, 0, 0, 0.3);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius);
+            cursor: crosshair;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            touch-action: none;
+        }
+
+        #yarn-svg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .star {
+            position: absolute;
+            width: 44px;
+            height: 44px;
+            transform: translate(-50%, -50%);
+            z-index: 5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .star-icon {
+            width: 24px;
+            height: 24px;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            filter: drop-shadow(0 0 5px var(--star-gold));
+        }
+
+        .star:hover .star-icon, .star.active .star-icon {
+            transform: scale(1.3);
+            filter: drop-shadow(0 0 8px var(--yarn-teal));
+            fill: var(--yarn-teal);
+        }
+
+        .yarn-path {
+            fill: none;
+            stroke: var(--yarn-teal);
+            stroke-width: 6;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            filter: drop-shadow(0 0 10px var(--yarn-teal));
+        }
+
+        .active-line {
+            stroke: var(--yarn-teal);
+            stroke-width: 3;
+            stroke-dasharray: 8, 8;
+            opacity: 0.8;
+        }
+
+        #controls {
+            text-align: center;
+            padding: var(--space-40) var(--space-24);
+            z-index: 10;
+        }
+
+        #constellation-display {
+            min-height: 60px;
+            margin-bottom: var(--space-24);
+        }
+
+        .constellation-name {
+            font-weight: 700;
+            font-size: 1.8rem;
+            color: var(--yarn-teal);
+            text-shadow: 0 0 10px var(--yarn-glow);
+            animation: nameAppear 0.5s ease-out;
+        }
+
+        @keyframes nameAppear {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        button {
+            background: transparent;
+            color: var(--text-light);
+            border: 2px solid var(--yarn-teal);
+            padding: 12px 32px;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+            font-family: inherit;
+        }
+
+        button:hover {
+            background: var(--yarn-teal);
+            color: var(--bg-deep);
+            box-shadow: 0 0 20px var(--yarn-glow);
+        }
+
+        footer {
+            margin-top: auto;
+            padding: var(--space-40);
+            text-align: center;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        footer a {
+            color: var(--yarn-teal);
+            text-decoration: none;
+        }
+
+        #pip-surprise {
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            pointer-events: none;
+            display: none;
+            z-index: 100;
+            animation: floatPip 4s infinite ease-in-out;
+        }
+
+        @keyframes floatPip {
+            0%, 100% { transform: translate(-50%, -50%) rotate(0deg) scale(1); }
+            50% { transform: translate(-50%, -50%) rotate(10deg) scale(1.15); }
+        }
+
+        @media (max-width: 600px) {
+            #sky-container { height: 50vh; width: 95vw; }
+            h1 { font-size: 2.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Neon Yarn Constellations</h1>
+    <p class="subtitle">Tap the star-snacks to knit a pattern. Close a loop to reveal the hidden constellation!</p>
+</header>
+
+<main>
+    <div id="sky-container" aria-label="Night sky drawing board">
+        <svg id="yarn-svg" viewBox="0 0 1000 1000" preserveAspectRatio="none">
+            <path id="main-path" class="yarn-path" d="" />
+            <line id="active-line" class="active-line" x1="0" y1="0" x2="0" y2="0" style="display:none;" />
+        </svg>
+        <div id="stars-layer"></div>
+        <div id="pip-surprise">
+            <svg viewBox="0 0 64 64" width="80" height="80">
+                <circle cx="32" cy="32" r="30" fill="rgba(0, 242, 255, 0.1)" stroke="white" stroke-width="1" stroke-dasharray="2,2" />
+                <ellipse cx="32" cy="42" rx="18" ry="14" fill="#888" />
+                <circle cx="18" cy="30" r="8" fill="#888" />
+                <circle cx="46" cy="30" r="8" fill="#888" />
+                <circle cx="18" cy="30" r="4" fill="#ffb6c1" />
+                <circle cx="46" cy="30" r="4" fill="#ffb6c1" />
+                <circle cx="26" cy="40" r="2" fill="black" />
+                <circle cx="38" cy="40" r="2" fill="black" />
+                <circle cx="32" cy="46" r="2.5" fill="#ffb6c1" />
+                <path d="M28 48 Q32 52 36 48" fill="none" stroke="white" stroke-width="1" />
+            </svg>
+        </div>
+    </div>
+
+    <div id="controls">
+        <div id="constellation-display"></div>
+        <button id="reset-btn">Unravel the Yarn</button>
+    </div>
+</main>
+
+<footer>
+    Made by Loki & Pip · <a href="https://lokistown.github.io/?go=made:lokis-neon-yarn-constellation-drafte-jb2v">Return to Town</a>
+</footer>
+
+<script>
+    const sky = document.getElementById('sky-container');
+    const starsLayer = document.getElementById('stars-layer');
+    const mainPath = document.getElementById('main-path');
+    const activeLine = document.getElementById('active-line');
+    const nameDisplay = document.getElementById('constellation-display');
+    const resetBtn = document.getElementById('reset-btn');
+    const pip = document.getElementById('pip-surprise');
+
+    let currentPath = [];
+    let isDrawing = false;
+    const starNames = ["The Great Nap", "The Spilled Milk", "The Prowling Shadow", "Golden Kibble Peak", "The Infinite Wool Ball", "Whisker's Way", "The Sleeping Tabby", "Midnight Salmon", "The Celestial Laser Dot", "The Purring Nebula", "The Cozy Cardboard Box", "Pip's Secret Stash"];
+
+    const fishSvg = `
+        <svg class="star-icon" viewBox="0 0 24 24" fill="var(--star-gold)">
+            <path d="M2,12 C2,12 5,8 10,8 C12,8 14,9 16,11 L22,7 L22,17 L16,13 C14,15 12,16 10,16 C5,16 2,12 2,12 Z" />
+            <circle cx="7" cy="12" r="1" fill="var(--bg-deep)" />
+        </svg>
+    `;
+
+    function createStars() {
+        starsLayer.innerHTML = '';
+        const count = window.innerWidth < 600 ? 10 : 16;
+        for (let i = 0; i < count; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            const xPercent = Math.random() * 80 + 10;
+            const yPercent = Math.random() * 70 + 15;
+            star.style.left = `${xPercent}%`;
+            star.style.top = `${yPercent}%`;
+            star.innerHTML = fishSvg;
+            
+            star.addEventListener('click', (e) => {
+                e.stopPropagation();
+                handleStarClick(star, xPercent * 10, yPercent * 10);
+            });
+            
+            starsLayer.appendChild(star);
+        }
+    }
+
+    function handleStarClick(starEl, x, y) {
+        // If we just finished a constellation, clear and start fresh
+        if (!isDrawing && currentPath.length > 0) {
+            resetYarn();
+        }
+
+        // If clicking the first point again and we have at least 3 points, close the loop
+        if (currentPath.length >= 3) {
+            const first = currentPath[0];
+            const dist = Math.hypot(first.x - x, first.y - y);
+            if (dist < 50) {
+                finishConstellation(true, x, y);
+                return;
+            }
+        }
+
+        // Don't add the same point twice in a row
+        if (currentPath.length > 0) {
+            const last = currentPath[currentPath.length-1];
+            if (last.x === x && last.y === y) return;
+        }
+
+        starEl.classList.add('active');
+        currentPath.push({ x, y });
+        updatePath();
+        
+        if (currentPath.length === 1) {
+            isDrawing = true;
+            nameDisplay.innerHTML = '';
+        }
+    }
+
+    function updatePath() {
+        if (currentPath.length === 0) {
+            mainPath.setAttribute('d', '');
+            return;
+        }
+
+        let d = `M ${currentPath[0].x} ${currentPath[0].y}`;
+        for (let i = 1; i < currentPath.length; i++) {
+            d += ` L ${currentPath[i].x} ${currentPath[i].y}`;
+        }
+        mainPath.setAttribute('d', d);
+    }
+
+    sky.addEventListener('pointermove', (e) => {
+        if (!isDrawing || currentPath.length === 0) return;
+        
+        const rect = sky.getBoundingClientRect();
+        const mouseX = ((e.clientX - rect.left) / rect.width) * 1000;
+        const mouseY = ((e.clientY - rect.top) / rect.height) * 1000;
+        
+        const lastPoint = currentPath[currentPath.length - 1];
+        activeLine.setAttribute('x1', lastPoint.x);
+        activeLine.setAttribute('y1', lastPoint.y);
+        activeLine.setAttribute('x2', mouseX);
+        activeLine.setAttribute('y2', mouseY);
+        activeLine.style.display = 'block';
+    });
+
+    function finishConstellation(isLoop, lastX, lastY) {
+        if (isLoop) {
+            let d = mainPath.getAttribute('d');
+            d += ' Z';
+            mainPath.setAttribute('d', d);
+            triggerPip(lastX, lastY);
+        }
+
+        isDrawing = false;
+        activeLine.style.display = 'none';
+        
+        const name = starNames[Math.floor(Math.random() * starNames.length)];
+        nameDisplay.innerHTML = `<div class="constellation-name">${name}</div>`;
+    }
+
+    function triggerPip(x, y) {
+        pip.style.left = `${x / 10}%`;
+        pip.style.top = `${y / 10}%`;
+        pip.style.display = 'block';
+        setTimeout(() => {
+            pip.style.display = 'none';
+        }, 4000);
+    }
+
+    function resetYarn() {
+        currentPath = [];
+        updatePath();
+        isDrawing = false;
+        activeLine.style.display = 'none';
+        nameDisplay.innerHTML = '';
+        pip.style.display = 'none';
+        document.querySelectorAll('.star').forEach(s => s.classList.remove('active'));
+    }
+
+    resetBtn.addEventListener('click', () => {
+        resetYarn();
+        createStars();
+    });
+
+    createStars();
+</script>
+
+</body>
+</html>
