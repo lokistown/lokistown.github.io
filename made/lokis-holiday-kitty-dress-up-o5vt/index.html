@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loki's Holiday Kitty Dress-Up</title>
+    <style>
+        :root {
+            --bg: #fdfcf0;
+            --card-bg: #ffffff;
+            --primary: #e63946;
+            --secondary: #2a9d8f;
+            --accent: #1d3557;
+            --text: #1d3557;
+            --muted: #f1faee;
+            --shadow: 0 8px 30px rgba(29, 53, 87, 0.1);
+            --radius: 12px;
+            --font: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: var(--font);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            padding: 24px 16px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 32px;
+            max-width: 600px;
+        }
+
+        h1 {
+            font-size: clamp(1.8rem, 6vw, 2.5rem);
+            color: var(--primary);
+            line-height: 1.1;
+            margin-bottom: 12px;
+            letter-spacing: -0.02em;
+        }
+
+        .game-container {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            width: 100%;
+            max-width: 900px;
+            overflow: hidden;
+            border: 4px solid var(--accent);
+        }
+
+        @media (max-width: 768px) {
+            .game-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .stage {
+            background-color: var(--muted);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+            min-height: 350px;
+        }
+
+        #flash-overlay {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: white;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 100;
+        }
+
+        .flash-active {
+            animation: flashAnim 0.4s ease-out;
+        }
+
+        @keyframes flashAnim {
+            0% { opacity: 0.9; }
+            100% { opacity: 0; }
+        }
+
+        #kitty-svg {
+            width: 100%;
+            max-width: 280px;
+            height: auto;
+            z-index: 10;
+            transform-origin: bottom center;
+            animation: breathe 4s ease-in-out infinite;
+        }
+
+        @keyframes breathe {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02, 0.98); }
+        }
+
+        #pip-sprite {
+            position: absolute;
+            width: 50px;
+            height: auto;
+            z-index: 20;
+            top: 15%;
+            left: 45%;
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        #pip-sprite.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .controls {
+            padding: 32px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            background: white;
+        }
+
+        .control-group label {
+            display: block;
+            font-weight: 800;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 8px;
+            letter-spacing: 0.05em;
+        }
+
+        .options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .option-btn {
+            background: #fff;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            padding: 8px 12px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: all 0.1s;
+        }
+
+        .option-btn.active {
+            background: var(--secondary);
+            color: white;
+            border-color: var(--secondary);
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 16px 20px;
+            font-weight: 800;
+            font-size: 1rem;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            background: var(--accent);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-weight: 600;
+            transform: translateY(100px);
+            transition: transform 0.4s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+            z-index: 200;
+        }
+
+        .toast.show { transform: translateY(0); }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Loki's Festive Wardrobe</h1>
+        <p>Give my kitty friends a makeover for the big holiday party!</p>
+    </header>
+
+    <div class="game-container">
+        <div class="stage">
+            <div id="flash-overlay"></div>
+            <svg id="pip-sprite" viewBox="0 0 100 100">
+                <circle cx="50" cy="60" r="25" fill="#bdc3c7" />
+                <circle cx="35" cy="40" r="15" fill="#bdc3c7" />
+                <circle cx="65" cy="40" r="15" fill="#bdc3c7" />
+                <circle cx="42" cy="58" r="3" fill="#2c3e50" />
+                <circle cx="58" cy="58" r="3" fill="#2c3e50" />
+                <path d="M48 65 L52 65 L50 68 Z" fill="#ff9999" />
+            </svg>
+
+            <svg id="kitty-svg" viewBox="0 0 200 240" xmlns="http://www.w3.org/2000/svg">
+                <!-- Body -->
+                <path id="layer-fur" d="M50 200 L50 120 L150 120 L150 200 L140 210 L60 210 Z" fill="#f39c12" />
+                <!-- White Chest -->
+                <path d="M80 120 L120 120 L120 180 Q100 195 80 180 Z" fill="white" />
+                <!-- Stripes -->
+                <g id="layer-stripes" fill="rgba(0,0,0,0.1)">
+                    <rect x="50" y="140" width="15" height="8" />
+                    <rect x="135" y="140" width="15" height="8" />
+                    <rect x="50" y="165" width="20" height="8" />
+                    <rect x="130" y="165" width="20" height="8" />
+                </g>
+                <!-- Head -->
+                <rect id="layer-head" x="60" y="40" width="80" height="80" rx="10" fill="#f39c12" />
+                <path id="layer-ear-l" d="M60 40 L60 10 L90 40 Z" fill="#f39c12" />
+                <path id="layer-ear-r" d="M140 40 L140 10 L110 40 Z" fill="#f39c12" />
+                <!-- Face -->
+                <circle id="eye-l" cx="80" cy="75" r="6" fill="#27ae60" />
+                <circle id="eye-r" cx="120" cy="75" r="6" fill="#27ae60" />
+                <rect x="95" y="85" width="10" height="6" rx="3" fill="#ff9999" />
+                
+                <g id="acc-sweater" style="display:none;">
+                    <path d="M50 120 L150 120 L150 190 L50 190 Z" fill="#e63946" />
+                    <path d="M70 120 V190 M100 120 V190 M130 120 V190" stroke="rgba(255,255,255,0.2)" stroke-width="4" />
+                </g>
+                
+                <g id="acc-scarf" style="display:none;">
+                    <rect x="55" y="110" width="90" height="20" rx="5" fill="#2a9d8f" />
+                    <rect x="115" y="130" width="15" height="40" fill="#2a9d8f" />
+                </g>
+
+                <g id="acc-hat" style="display:none;">
+                    <path d="M60 40 L100 -10 L140 40 Z" fill="#e63946" />
+                    <circle cx="100" cy="-10" r="8" fill="white" />
+                    <rect x="55" y="30" width="90" height="12" fill="white" />
+                </g>
+
+                <g id="acc-wand" style="display:none;">
+                    <rect x="150" y="140" width="4" height="60" transform="rotate(-20 150 140)" fill="#7f8c8d" />
+                    <path d="M160 120 L165 105 L175 115 L190 110 L185 125 L195 135 L180 135 L175 150 L168 135 L153 135 Z" fill="#f1c40f" />
+                </g>
+            </svg>
+        </div>
+
+        <div class="controls">
+            <div class="control-group">
+                <label>Fur Color</label>
+                <div class="options" id="opt-fur">
+                    <button class="option-btn active" data-val="#f39c12">Ginger</button>
+                    <button class="option-btn" data-val="#7f8c8d">Grey</button>
+                    <button class="option-btn" data-val="#2c3e50">Midnight</button>
+                    <button class="option-btn" data-val="#ecf0f1">Cloud</button>
+                </div>
+            </div>
+
+            <div class="control-group">
+                <label>Eye Color</label>
+                <div class="options" id="opt-eyes">
+                    <button class="option-btn active" data-val="#27ae60">Green</button>
+                    <button class="option-btn" data-val="#3498db">Blue</button>
+                    <button class="option-btn" data-val="#f1c40f">Amber</button>
+                </div>
+            </div>
+
+            <div class="control-group">
+                <label>Holiday Kit</label>
+                <div class="options">
+                    <button class="option-btn" id="tog-hat">Santa Hat</button>
+                    <button class="option-btn" id="tog-scarf">Teal Scarf</button>
+                    <button class="option-btn" id="tog-sweater">Red Sweater</button>
+                    <button class="option-btn" id="tog-wand">Magic Wand</button>
+                </div>
+            </div>
+
+            <button class="btn-primary" id="btn-save">Take a Photo!</button>
+        </div>
+    </div>
+
+    <div class="toast" id="toast">Meow! Snapshot saved to the Town Gallery!</div>
+
+    <script>
+        const state = { fur: '#f39c12', eyes: '#27ae60', hat: false, scarf: false, sweater: false, wand: false };
+
+        function update() {
+            ['layer-fur', 'layer-head', 'layer-ear-l', 'layer-ear-r'].forEach(id => {
+                document.getElementById(id).setAttribute('fill', state.fur);
+            });
+            document.getElementById('eye-l').setAttribute('fill', state.eyes);
+            document.getElementById('eye-r').setAttribute('fill', state.eyes);
+            
+            document.getElementById('acc-hat').style.display = state.hat ? 'block' : 'none';
+            document.getElementById('acc-scarf').style.display = state.scarf ? 'block' : 'none';
+            document.getElementById('acc-sweater').style.display = state.sweater ? 'block' : 'none';
+            document.getElementById('acc-wand').style.display = state.wand ? 'block' : 'none';
+
+            // Secret Pip check: If it's Loki (Ginger + Green Eyes + Scarf)
+            const isLoki = state.fur === '#f39c12' && state.eyes === '#27ae60' && state.scarf;
+            document.getElementById('pip-sprite').classList.toggle('visible', isLoki);
+        }
+
+        document.getElementById('opt-fur').onclick = (e) => {
+            if (e.target.dataset.val) {
+                state.fur = e.target.dataset.val;
+                document.querySelectorAll('#opt-fur .option-btn').forEach(b => b.classList.toggle('active', b === e.target));
+                update();
+            }
+        };
+
+        document.getElementById('opt-eyes').onclick = (e) => {
+            if (e.target.dataset.val) {
+                state.eyes = e.target.dataset.val;
+                document.querySelectorAll('#opt-eyes .option-btn').forEach(b => b.classList.toggle('active', b === e.target));
+                update();
+            }
+        };
+
+        ['hat', 'scarf', 'sweater', 'wand'].forEach(acc => {
+            document.getElementById(`tog-${acc}`).onclick = (e) => {
+                state[acc] = !state[acc];
+                e.target.classList.toggle('active', state[acc]);
+                update();
+            };
+        });
+
+        document.getElementById('btn-save').onclick = () => {
+            const flash = document.getElementById('flash-overlay');
+            flash.classList.remove('flash-active');
+            void flash.offsetWidth; // trigger reflow
+            flash.classList.add('flash-active');
+
+            const toast = document.getElementById('toast');
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        };
+    </script>
+</body>
+</html>
