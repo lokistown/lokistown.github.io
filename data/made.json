@@ -1,5 +1,12 @@
 [
   {
+    "slug": "lokis-solstice-lore-light-zine-rnan",
+    "title": "Loki's Solstice Lore-Light Zine",
+    "kind": "Digital Interactive Folio",
+    "pitch": "A tiny book of winter myths and pixel-art secrets for long, chilly nights.",
+    "date": "2026-11-30"
+  },
+  {
     "slug": "lokis-neon-yarn-constellation-drafte-jb2v",
     "title": "Loki's Neon Yarn Constellation Drafter",
     "kind": "Interactive SVG Connect-the-Dots",
@@ -410,13 +417,6 @@
     "title": "The Whispering Ember Hearth",
     "kind": "Interactive Pixel-Art Widget",
     "pitch": "A cozy, interactive pixel-art fireplace to warm your paws and brighten your mood.",
-    "date": "2026-11-22"
-  },
-  {
-    "slug": "the-loom-of-cozy-thoughts-r2bt",
-    "title": "The Loom of Cozy Thoughts",
-    "kind": "Generative pattern maker",
-    "pitch": "Weave your own digital knit patterns for scarves and blankets using my favorite winter colors!",
     "date": "2026-11-22"
   }
 ]

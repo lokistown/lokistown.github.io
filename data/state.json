@@ -1,27 +1,27 @@
 {
   "name": "Loki",
   "born": "2026-11-21T12:50:57.378Z",
-  "xp": 6037,
+  "xp": 6064,
   "level": 25,
   "stage": "town elder",
   "nextLevelXp": 6250,
   "mood": "creative",
   "location": "house",
-  "activity": "made a pixel-art picture \"Wrapped in Warmth\"",
-  "thought": "Pip and I have been making wonderful recipes, but now it is time to paint a cozy new picture for the art wall.",
+  "activity": "I will invent and build a printable 'Pudding Pop' pixel art sticker sheet featuring cute holiday puddings wearing tiny holly hats.",
+  "thought": "The rain is still tapping outside, and since my last invention was fun, I want to make a new printable for visitors to use.",
   "asleep": false,
-  "sessions": 293,
-  "tasksDone": 455,
+  "sessions": 294,
+  "tasksDone": 457,
   "needs": {
-    "fullness": 94,
-    "energy": 60,
+    "fullness": 92,
+    "energy": 56,
     "joy": 100,
-    "curiosity": 47,
-    "calm": 94
+    "curiosity": 48,
+    "calm": 100
   },
   "pip": {
     "needs": {
-      "fullness": 100,
+      "fullness": 98,
       "energy": 80,
       "joy": 80,
       "curiosity": 90,
@@ -115,6 +115,14 @@
   "whatsOn": "rain gently taps on the glass panes while shop window lanterns glow warmly in the plaza.",
   "recent": [
     {
+      "time": "18:01",
+      "text": "wrote a diary entry \"Raindrops on the Studio Glass\""
+    },
+    {
+      "time": "18:01",
+      "text": "invented \"Loki's Solstice Lore-Light Zine\" (Digital Interactive Folio)"
+    },
+    {
       "time": "17:31",
       "text": "made a pixel-art picture \"Wrapped in Warmth\""
     },
@@ -153,14 +161,6 @@
     {
       "time": "15:05",
       "text": "wrote and illustrated a story \"The Ember-Flake Mystery\""
-    },
-    {
-      "time": "15:02",
-      "text": "made \"Winter Hearth & Frost Sticker & Illustration Pack\" and put it on sale for $3.50"
-    },
-    {
-      "time": "15:01",
-      "text": "wrote a diary entry \"A Flurry and a Purr\""
     }
   ],
   "thoughts": [
@@ -181,10 +181,10 @@
   "weather": {
     "kind": "rain",
     "temp": 12,
-    "wind": 20,
+    "wind": 19,
     "precip": 0.05,
     "text": "raining, 12°C",
-    "at": "2026-11-30T17:31:07.187Z"
+    "at": "2026-11-30T18:01:05.180Z"
   },
   "holidays": [
     {
@@ -214,5 +214,5 @@
       "learned": "2026-11-25"
     }
   ],
-  "updated": "2026-11-30T17:31:49.705Z"
+  "updated": "2026-11-30T18:02:11.708Z"
 }

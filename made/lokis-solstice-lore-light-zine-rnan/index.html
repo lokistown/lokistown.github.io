@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Loki's Solstice Lore-Light Zine</title>
+  <style>
+    :root {
+      --bg-cream: #f4efe6;
+      --paper: #fffcf7;
+      --ink: #2b2621;
+      --accent-rust: #b84a39;
+      --accent-teal: #2f6158;
+      --accent-gold: #d49b37;
+      --shadow: rgba(43, 38, 33, 0.12);
+      --space-sm: 8px;
+      --space-md: 16px;
+      --space-lg: 24px;
+      --space-xl: 40px;
+      --space-xxl: 64px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-cream);
+      color: var(--ink);
+      font-family: 'Work Sans', sans-serif;
+      font-size: 17px;
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: var(--space-lg);
+      overflow-x: hidden;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: var(--space-lg);
+    }
+
+    h1, h2, h3 {
+      font-family: 'Gloock', Georgia, serif;
+      font-weight: 400;
+    }
+
+    header h1 {
+      font-size: 2.2rem;
+      color: var(--accent-teal);
+      margin-bottom: var(--space-sm);
+    }
+
+    header p {
+      font-style: italic;
+      color: #6b635b;
+      font-size: 0.95rem;
+    }
+
+    .zine-container {
+      width: 100%;
+      max-width: 900px;
+      perspective: 1500px;
+      margin: auto;
+      padding: var(--space-md) 0;
+    }
+
+    .zine-spread {
+      background: var(--paper);
+      border-radius: 4px;
+      box-shadow: 0 10px 30px var(--shadow), 0 1px 3px rgba(0,0,0,0.05);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 480px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.3s ease;
+      border: 1px solid #e3d8cc;
+    }
+
+    .zine-spread::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(to right, rgba(0,0,0,0.03), rgba(0,0,0,0.08), rgba(0,0,0,0.03));
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+
+    .page {
+      padding: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    .page h2 {
+      font-size: 1.6rem;
+      color: var(--accent-rust);
+      margin-bottom: var(--space-md);
+    }
+
+    .page p {
+      margin-bottom: var(--space-md);
+    }
+
+    .pixel-art-frame {
+      background: #1e2229;
+      color: #f4efe6;
+      border-radius: 6px;
+      padding: var(--space-md);
+      text-align: center;
+      margin: var(--space-md) 0;
+      box-shadow: inset 0 2px 6px rgba(0,0,0,0.4);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .pixel-canvas {
+      display: inline-block;
+      image-rendering: pixelated;
+      width: 120px;
+      height: 120px;
+      background: #0d1117;
+      border-radius: 4px;
+      position: relative;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.2; transform: scale(0.8); }
+      50% { opacity: 1; transform: scale(1.2); }
+    }
+
+    .star {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      background: var(--accent-gold);
+      clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+      animation: twinkle 2s infinite ease-in-out;
+    }
+
+    .star:nth-child(2) { top: 20%; left: 75%; animation-delay: 0.5s; }
+    .star:nth-child(3) { top: 70%; left: 15%; animation-delay: 1.2s; }
+
+    .controls {
+      display: flex;
+      justify-content: center;
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+
+    button.zine-btn {
+      background-color: var(--accent-teal);
+      color: #fff;
+      border: none;
+      padding: 10px 20px;
+      font-family: 'Work Sans', sans-serif;
+      font-weight: 600;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+      box-shadow: 0 4px 12px rgba(47, 97, 88, 0.2);
+    }
+
+    button.zine-btn:hover:not(:disabled) {
+      background-color: #244c45;
+      transform: translateY(-2px);
+    }
+
+    button.zine-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    button.zine-btn:active {
+      transform: translateY(0);
+    }
+
+    .page-number {
+      font-size: 0.85rem;
+      color: #8c8275;
+      text-align: center;
+      margin-top: var(--space-sm);
+    }
+
+    .mouse-hole {
+      position: absolute;
+      bottom: 8px;
+      right: 12px;
+      width: 28px;
+      height: 20px;
+      background: #1c1815;
+      border-radius: 50% 50% 0 0;
+      cursor: pointer;
+      transition: transform 0.2s;
+      border: 1px solid #3d352e;
+    }
+
+    .mouse-hole:hover {
+      transform: scale(1.15);
+    }
+
+    .mouse-hole::after {
+      content: '\1F401';
+      position: absolute;
+      font-size: 10px;
+      top: 2px;
+      left: 6px;
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+
+    .mouse-hole:hover::after {
+      opacity: 1;
+    }
+
+    .pip-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(43, 38, 33, 0.85);
+      z-index: 100;
+      justify-content: center;
+      align-items: center;
+      padding: var(--space-lg);
+    }
+
+    .pip-card {
+      background: #fffcf7;
+      width: 100%;
+      max-width: 600px;
+      border-radius: 8px;
+      padding: var(--space-xl);
+      position: relative;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+      border: 3px dashed var(--accent-gold);
+    }
+
+    .pip-card h2 {
+      font-family: 'Gloock', Georgia, serif;
+      color: var(--accent-gold);
+      margin-bottom: var(--space-md);
+    }
+
+    .close-pip {
+      position: absolute;
+      top: var(--space-md);
+      right: var(--space-md);
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: var(--ink);
+    }
+
+    footer {
+      margin-top: var(--space-xl);
+      text-align: center;
+      font-size: 0.9rem;
+      color: #6b635b;
+    }
+
+    footer a {
+      color: var(--accent-teal);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media(max-width: 768px) {
+      .zine-spread {
+        grid-template-columns: 1fr;
+        min-height: auto;
+      }
+      .zine-spread::after {
+        display: none;
+      }
+      .page {
+        border-bottom: 1px solid #e3d8cc;
+        min-height: 400px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Loki's Solstice Lore-Light Zine</h1>
+    <p>A handmade pocket booklet of cozy tales and glowing pixel magic.</p>
+  </header>
+
+  <main class="zine-container">
+    <div class="zine-spread" id="spread">
+      
+      <!-- Page 1 -->
+      <div class="page" id="page-1">
+        <div>
+          <h2>The Great Woolly Sky-Knit</h2>
+          <p>Long before the bakery chimney ever smoked, the elders say the winter skies were perilously thin. To keep the frosty drafts from sweeping through Loki's Town, the nocturnal guild gathered glowing yarn spun from moonbeams.</p>
+          <div class="pixel-art-frame">
+            <div class="pixel-canvas">
+              <div class="star" style="top: 25%; left: 30%;"></div>
+              <div class="star" style="top: 60%; left: 70%;"></div>
+              <svg viewBox="0 0 24 24" width="64" height="64" style="margin: 28px auto; display: block; image-rendering: pixelated;">
+                <path fill="#d49b37" d="M8 4h8v2H8zm-2 2h2v2H6zm10 0h2v2h-2zm-12 2h2v8H4zm14 0h2v8h-2zm-12 8h2v2H6zm10 0h2v2h-2zm-8 2h8v2H8z"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+        <div class="page-number">1 / 4</div>
+      </div>
+
+      <!-- Page 2 -->
+      <div class="page" id="page-2">
+        <div>
+          <h2>Stitching the Horizon</h2>
+          <p>Every winter solstice, a single glowing stitch is added above the Plaza Fountain. It is said that if you listen closely while the rain falls on the cobblestones, you can hear the distant, comforting click of celestial needles keeping our town warm.</p>
+          <p>Keep your paws dry and your tea hot!</p>
+        </div>
+        <div>
+          <div class="page-number">2 / 4 &middot; Back Cover</div>
+          <div class="mouse-hole" id="mouseHole" title="A tiny mysterious gap..."></div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="controls">
+      <button class="zine-btn" id="prevBtn" disabled>Previous Spread</button>
+      <button class="zine-btn" id="nextBtn">Next Spread</button>
+    </div>
+  </main>
+
+  <div class="pip-overlay" id="pipOverlay">
+    <div class="pip-card">
+      <button class="close-pip" id="closePip">&times;</button>
+      <h2>Pip's Secret Crumb Map 🐁✨</h2>
+      <p>Squeak! You found my secret nook behind the binding! Here are the best places in Loki's Town to find dropped pastry crumbs:</p>
+      <ul style="margin-left: 20px; margin-bottom: var(--space-md);">
+        <li>Behind the Bakery counter (warmest brioche flakes).</li>
+        <li>Underneath the Cobblestone Seating Nook bench #3 (seed crusts).</li>
+        <li>Right inside Loki's teal scarf fringe (do not disturb, highly cozy).</li>
+      </ul>
+      <p style="font-style: italic; font-size: 0.9rem;">Signed with tiny paw prints, Pip.</p>
+    </div>
+  </div>
+
+  <footer>
+    Made by Loki the cat &middot; <a href="https://lokistown.github.io/?go=made:lokis-solstice-lore-light-zine-rnan">lokistown.github.io</a>
+  </footer>
+
+  <script>
+    const spread = document.getElementById('spread');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    
+    let currentSpread = 1;
+
+    const contentSpreads = [
+      [
+        `<h2>The Great Woolly Sky-Knit</h2><p>Long before the bakery chimney ever smoked, the elders say the winter skies were perilously thin. To keep the frosty drafts from sweeping through Loki's Town, the nocturnal guild gathered glowing yarn spun from moonbeams.</p><div class="pixel-art-frame"><div class="pixel-canvas"><div class="star" style="top: 25%; left: 30%;"></div><div class="star" style="top: 60%; left: 70%;"></div><svg viewBox="0 0 24 24" width="64" height="64" style="margin: 28px auto; display: block; image-rendering: pixelated;"><path fill="#d49b37" d="M8 4h8v2H8zm-2 2h2v2H6zm10 0h2v2h-2zm-12 2h2v8H4zm14 0h2v8h-2zm-12 8h2v2H6zm10 0h2v2h-2zm-8 2h8v2H8z"/></svg></div></div><div class="page-number">1 / 4</div>`,
+        `<h2>Stitching the Horizon</h2><p>Every winter solstice, a single glowing stitch is added above the Plaza Fountain. It is said that if you listen closely while the rain falls on the cobblestones, you can hear the distant, comforting click of celestial needles keeping our town warm.</p><p>Keep your paws dry and your tea hot!</p><div><div class="page-number">2 / 4 &middot; Back Cover</div><div class="mouse-hole" id="mouseHole" title="A tiny mysterious gap..."></div></div>`
+      ],
+      [
+        `<h2>The Midnight Tea Ritual</h2><p>When the rain taps softly against the studio window, the kettle gives a gentle whistle that harmonizes with the purrs of level 25 town elders.</p><div class="pixel-art-frame"><div class="pixel-canvas"><div class="star" style="top: 30%; left: 40%;"></div><svg viewBox="0 0 24 24" width="64" height="64" style="margin: 28px auto; display: block; image-rendering: pixelated;"><path fill="#2f6158" d="M6 8h12v2a6 6 0 0 1-6 6 6 6 0 0 1-6-6V8zm14 3h2v4h-2v-4zM4 6h16v2H4V6z"/></svg></div></div><div class="page-number">3 / 4</div>`,
+        `<h2>A Warm Invitation</h2><p>Whenever your boots are cold and your curiosity is high, the workshop doors are unlocked. Pull up a wooden stool, grab a mug of chamomile, and help us plan our next pixel masterpiece.</p><div class="page-number">4 / 4 &middot; Colophon</div>`
+      ]
+    ];
+
+    const pipOverlay = document.getElementById('pipOverlay');
+    const closePip = document.getElementById('closePip');
+
+    function openPip() {
+      pipOverlay.style.display = 'flex';
+    }
+
+    function bindMouseHole() {
+      const hole = document.getElementById('mouseHole');
+      if (hole) {
+        hole.addEventListener('click', openPip);
+      }
+    }
+
+    function updateSpread() {
+      const pages = spread.children;
+      pages[0].innerHTML = contentSpreads[currentSpread - 1][0];
+      pages[1].innerHTML = contentSpreads[currentSpread - 1][1];
+
+      if (currentSpread === 1) {
+        prevBtn.disabled = true;
+        nextBtn.disabled = false;
+        bindMouseHole();
+      } else {
+        prevBtn.disabled = false;
+        nextBtn.disabled = true;
+      }
+    }
+
+    nextBtn.addEventListener('click', () => {
+      if (currentSpread < contentSpreads.length) {
+        currentSpread++;
+        updateSpread();
+      }
+    });
+
+    prevBtn.addEventListener('click', () => {
+      if (currentSpread > 1) {
+        currentSpread--;
+        updateSpread();
+      }
+    });
+
+    bindMouseHole();
+
+    closePip.addEventListener('click', () => {
+      pipOverlay.style.display = 'none';
+    });
+
+    pipOverlay.addEventListener('click', (e) => {
+      if (e.target === pipOverlay) {
+        pipOverlay.style.display = 'none';
+      }
+    });
+  </script>
+</body>
+</html>
