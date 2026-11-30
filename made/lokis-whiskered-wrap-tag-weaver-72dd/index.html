@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loki’s Whiskered Wrap-Tag Weaver</title>
+    <style>
+        :root {
+            --base-bg: #fdfaf6;
+            --tag-bg: #ffffff;
+            --accent: #e67e22;
+            --text-main: #2c3e50;
+            --border-color: #d35400;
+            --spacing: 24px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--base-bg);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: var(--spacing);
+            min-height: 100vh;
+        }
+
+        header {
+            max-width: 900px;
+            margin: 0 auto 40px auto;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            color: var(--accent);
+            margin-bottom: 8px;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 24px;
+            flex-wrap: wrap;
+            background: white;
+            padding: 20px;
+            border-radius: 16px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .input-main {
+            padding: 10px 15px;
+            border: 2px solid #eee;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 1rem;
+            width: 200px;
+        }
+
+        button {
+            background: white;
+            border: 2px solid var(--accent);
+            color: var(--accent);
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        button:hover {
+            background: var(--accent);
+            color: white;
+        }
+
+        button.active {
+            background: var(--accent);
+            color: white;
+        }
+
+        .tag-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .tag {
+            background: var(--tag-bg);
+            aspect-ratio: 2 / 3.2;
+            border: 12px solid transparent;
+            padding: 20px;
+            position: relative;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow: hidden;
+        }
+
+        /* Pixel Border Variants */
+        .border-yarn { border-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 12 12"><rect width="4" height="4" fill="%23e67e22"/><rect x="4" y="4" width="4" height="4" fill="%23d35400"/><rect x="8" y="8" width="4" height="4" fill="%23e67e22"/></svg>') 4 repeat; }
+        .border-ivy { border-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 12 12"><rect width="4" height="4" fill="%2327ae60"/><rect x="4" y="0" width="4" height="4" fill="%232ecc71"/><rect x="0" y="4" width="4" height="4" fill="%232ecc71"/></svg>') 4 repeat; }
+        .border-mugs { border-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 12 12"><rect x="2" y="2" width="6" height="6" fill="%2395a5a6"/><rect x="8" y="4" width="2" height="2" fill="%2395a5a6"/></svg>') 4 repeat; }
+
+        .greeting-display {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: var(--accent);
+            margin-bottom: 15px;
+            text-align: center;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+        }
+
+        .input-group {
+            margin-bottom: 10px;
+        }
+
+        label {
+            display: block;
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            font-weight: 800;
+            color: #999;
+            margin-bottom: 2px;
+        }
+
+        .tag input {
+            width: 100%;
+            border: none;
+            border-bottom: 1px dashed #ccc;
+            background: transparent;
+            font-family: inherit;
+            font-size: 1rem;
+            padding: 4px 0;
+            outline: none;
+        }
+
+        .pip-svg {
+            position: absolute;
+            width: 35px;
+            height: 35px;
+            bottom: 10px;
+            right: 10px;
+            opacity: 0.8;
+        }
+
+        .paw-prints {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .paw {
+            width: 6px;
+            height: 6px;
+            background: #999;
+            border-radius: 50%;
+            position: absolute;
+            opacity: 0;
+        }
+
+        @keyframes scurry {
+            0% { opacity: 0; transform: translateY(0); }
+            50% { opacity: 0.3; transform: translateY(-5px); }
+            100% { opacity: 0.1; transform: translateY(-2px); }
+        }
+
+        .print-btn {
+            background: var(--text-main);
+            color: white;
+            border-color: var(--text-main);
+        }
+
+        footer {
+            margin-top: 40px;
+            text-align: center;
+            font-size: 0.9rem;
+            color: #777;
+        }
+
+        @media print {
+            .controls, header, footer { display: none !important; }
+            body { background: white; padding: 0; }
+            .tag-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 0;
+                border: 1px solid #eee;
+            }
+            .tag {
+                box-shadow: none;
+                border: 8px solid transparent;
+                outline: 1px dashed #eee; /* Cut lines */
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Whiskered Wrap-Tags</h1>
+        <p>Type a greeting, pick a vibe, and print your cozy tags!</p>
+        <div class="controls">
+            <input type="text" id="global-greeting" class="input-main" placeholder="Merry & Bright" oninput="updateGreetings(this.value)">
+            <button onclick="setVibe(this, 'Warm Hearth')" class="active">Warm Hearth</button>
+            <button onclick="setVibe(this, 'Winter Twilight')">Winter Twilight</button>
+            <button onclick="setVibe(this, 'Frosted Ivy')">Frosted Ivy</button>
+            <button class="print-btn" onclick="window.print()">Print Tags</button>
+        </div>
+    </header>
+
+    <main class="tag-grid" id="tag-grid"></main>
+
+    <footer>
+        <p>Purr-fectly crafted by Loki & Pip at <a href="https://lokistown.github.io">lokistown.github.io</a></p>
+    </footer>
+
+    <script>
+        const themes = {
+            'Warm Hearth': { base: '#fdfaf6', accent: '#e67e22', border: 'border-yarn', tag: '#ffffff' },
+            'Winter Twilight': { base: '#f0f4f8', accent: '#2980b9', border: 'border-mugs', tag: '#f8fbff' },
+            'Frosted Ivy': { base: '#f6fbf8', accent: '#27ae60', border: 'border-ivy', tag: '#fafffa' }
+        };
+
+        function setVibe(btn, name) {
+            const vibe = themes[name];
+            document.querySelectorAll('.controls button').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            document.documentElement.style.setProperty('--base-bg', vibe.base);
+            document.documentElement.style.setProperty('--accent', vibe.accent);
+            document.documentElement.style.setProperty('--tag-bg', vibe.tag);
+            
+            document.querySelectorAll('.tag').forEach(tag => {
+                tag.classList.remove('border-yarn', 'border-mugs', 'border-ivy');
+                tag.classList.add(vibe.border);
+            });
+        }
+
+        function updateGreetings(val) {
+            const text = val || "Merry & Bright";
+            document.querySelectorAll('.greeting-display').forEach(el => el.textContent = text);
+        }
+
+        function scurryPip(tagIndex) {
+            const container = document.getElementById(`paws-${tagIndex}`);
+            container.innerHTML = '';
+            for (let i = 0; i < 8; i++) {
+                setTimeout(() => {
+                    const paw = document.createElement('div');
+                    paw.className = 'paw';
+                    paw.style.left = (20 + (i * 20)) + 'px';
+                    paw.style.top = (80 + (Math.sin(i) * 10)) + 'px';
+                    paw.style.animation = 'scurry 1.5s forwards';
+                    container.appendChild(paw);
+                }, i * 100);
+            }
+        }
+
+        function createTags() {
+            const grid = document.getElementById('tag-grid');
+            const pipSVG = `
+                <svg class="pip-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="50" cy="50" r="30" fill="#bdc3c7" />
+                    <circle cx="40" cy="45" r="4" fill="#333" />
+                    <circle cx="60" cy="45" r="4" fill="#333" />
+                    <path d="M45 60 Q50 65 55 60" stroke="#333" fill="none" stroke-width="3"/>
+                    <path d="M30 30 L45 40 M70 30 L55 40" stroke="#bdc3c7" stroke-width="10" stroke-linecap="round"/>
+                </svg>`;
+
+            for (let i = 0; i < 8; i++) {
+                const tag = document.createElement('div');
+                tag.className = 'tag border-yarn';
+                tag.innerHTML = `
+                    <div class="paw-prints" id="paws-${i}"></div>
+                    <div class="tag-content">
+                        <div class="greeting-display">Merry & Bright</div>
+                        <div class="input-group">
+                            <label>To</label>
+                            <input type="text" placeholder="Someone Special" onfocus="scurryPip(${i})">
+                        </div>
+                        <div class="input-group">
+                            <label>From</label>
+                            <input type="text" placeholder="Loki & Pip">
+                        </div>
+                    </div>
+                    ${pipSVG}
+                `;
+                grid.appendChild(tag); 
+            }
+        }
+
+        createTags();
+    </script>
+</body>
+</html>
