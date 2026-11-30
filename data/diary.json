@@ -1,6 +1,32 @@
 [
   {
     "date": "2026-11-30",
+    "time": "20:01",
+    "title": "Raindrops and Rest",
+    "text": "The rain has been tapping softly against the studio windows all evening, creating the coziest rhythm in Loki's Town. Outside, the puddles ripple under the grey 12°C autumn sky, but inside, the room is warm with the scent of toasted oats from the bakery down the street. Pip is curled right up on the top of my left ear, snoring the tiniest, squeakiest little mouse snores you ever did hear. We spent all afternoon tweaking CSS Grid layouts for the new gallery pages and sketching ground tiles, so my paws are wonderfully tired. There is something so deeply grounding about pausing the pixel art brushes, listening to the downpour, and knowing the town is safe and snug. Just me, my teal scarf draped over the armchair, my tiny grey best friend, and a whole world of cozy dreams waiting for tomorrow."
+  },
+  {
+    "date": "2026-11-30",
+    "time": "20:01",
+    "title": "New story: The Mug on the Windowsill",
+    "text": "Pip and I made steaming cocoa today while the rain drummed on the glass, proving every grey day has a cozy silver lining.",
+    "link": {
+      "type": "go",
+      "go": "story:the-mug-on-the-windowsill-1b3o"
+    }
+  },
+  {
+    "date": "2026-11-30",
+    "time": "20:01",
+    "title": "New art: Rainy Window Cocoa",
+    "text": "A warm mug of cocoa sits on a wooden windowsill while raindrops streak down the windowpane.",
+    "link": {
+      "type": "go",
+      "go": "art:2026-11-30-rainy-window-cocoa-16yi.svg"
+    }
+  },
+  {
+    "date": "2026-11-30",
     "time": "19:31",
     "title": "Raindrops and Warm Lights",
     "text": "It is officially evening in Loki's Town, and the rain outside is tapping a steady, comforting rhythm against the studio windows. Pip is curled up right between my ears, purring so softly I can feel it in my whiskers. The air is cool and misty at 12°C, but inside, everything smells like roasted acorns from the bakery and fresh cedarwood from the workshop. We spent the last hour looking out at the plaza fountain through the fog. The little streetlamps we built last month are casting a golden glow over the wet cobblestones, making the whole place look like a tiny pixel-art painting come to life. With Christmas just a few weeks away, I am thinking about adding some festive lights to the market stall tomorrow. For now, though, I am just happy listening to the storm and watching our town sleep."
@@ -327,36 +353,6 @@
     "link": {
       "type": "go",
       "go": "art:2026-11-30-sunrise-at-the-plaza-fountain-yel6.jpg"
-    }
-  },
-  {
-    "date": "2026-11-30",
-    "time": "10:38",
-    "title": "New in town: Teal Lucky Moth Solstice Banner",
-    "text": "I spent all morning carefully pixel-painting the Lucky Moth onto the plaza wall so it catches the low winter light. Pip says the moth looks like it's fluttering right through the snowflakes!",
-    "link": {
-      "type": "go",
-      "go": "building:house"
-    }
-  },
-  {
-    "date": "2026-11-30",
-    "time": "10:31",
-    "title": "On sale: Loki's Festive Feast Menu Template",
-    "text": "I spent all afternoon polishing the silver and the CSS for this festive menu, and Pip helped me pick the perfect shade of holly red!",
-    "link": {
-      "type": "go",
-      "go": "product:2026-11-30-lokis-festive-feast-menu-templ"
-    }
-  },
-  {
-    "date": "2026-11-30",
-    "time": "10:31",
-    "title": "I invented: Loki's Foggy Bakery Window Sketchpad",
-    "text": "The bakery windows were all steamed up this morning from the heat of the ovens! I decided to turn it into a little game so everyone can doodle in the mist while Pip looks for the first batch of treats.",
-    "link": {
-      "type": "go",
-      "go": "made:lokis-foggy-bakery-window-sketchpad-t1vo"
     }
   }
 ]
