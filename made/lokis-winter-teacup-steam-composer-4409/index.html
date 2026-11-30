@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang=""en"">
+<head>
+<meta charset=""utf-8"">
+<meta name=""viewport"" content=""width=device-width, initial-scale=1"">
+<title>Loki's Winter Teacup Steam Composer</title>
+<link rel=""preconnect"" href=""https://fonts.googleapis.com"">
+<link rel=""preconnect"" href=""https://fonts.gstatic.com"" crossorigin>
+<link href=""https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Quicksand:wght@500;700&display=swap"" rel=""stylesheet"">
+<style>
+  :root {
+    --bg-color: #1a2332;
+    --card-bg: #243049;
+    --text-main: #f0f4f8;
+    --text-muted: #94a3b8;
+    --accent-teal: #2dd4bf;
+    --accent-orange: #fb923c;
+    --accent-pink: #f43f5e;
+    --frost-white: rgba(255, 255, 255, 0.08);
+    --spacing-xs: 8px;
+    --spacing-sm: 16px;
+    --spacing-md: 24px;
+    --spacing-lg: 40px;
+    --spacing-xl: 64px;
+    --radius-lg: 24px;
+    --radius-md: 16px;
+    --radius-sm: 12px;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Quicksand', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--spacing-md);
+    overflow-x: hidden;
+    background-image: radial-gradient(circle at 50% 20%, rgba(45, 212, 191, 0.05) 0%, transparent 50%);
+  }
+
+  header {
+    text-align: center;
+    max-width: 600px;
+    margin-bottom: var(--spacing-sm);
+  }
+
+  h1 {
+    font-family: 'Fredoka', sans-serif;
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    color: var(--accent-teal);
+    margin-bottom: var(--spacing-xs);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  p.subtitle {
+    color: var(--text-muted);
+    font-size: 1.05rem;
+    line-height: 1.6;
+  }
+
+  .app-container {
+    width: 100%;
+    max-width: 700px;
+    background: var(--card-bg);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-md);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-sm);
+  }
+
+  .canvas-wrapper {
+    position: relative;
+    width: 100%;
+    height: 380px;
+    background: linear-gradient(180deg, #111827 0%, #1f2937 100%);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    cursor: crosshair;
+    border: 2px solid rgba(255, 255, 255, 0.03);
+  }
+
+  canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .controls {
+    display: flex;
+    gap: var(--spacing-sm);
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  button.btn {
+    font-family: 'Fredoka', sans-serif;
+    background: var(--frost-white);
+    color: var(--text-main);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 10px 20px;
+    border-radius: var(--radius-sm);
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  button.btn:hover {
+    background: var(--accent-teal);
+    color: #111827;
+    border-color: var(--accent-teal);
+    transform: translateY(-2px);
+  }
+
+  button.btn:active {
+    transform: translateY(0);
+  }
+
+  .status-bar {
+    font-size: 0.9rem;
+    color: var(--accent-orange);
+    min-height: 1.4em;
+    text-align: center;
+    font-weight: 700;
+  }
+
+  footer {
+    margin-top: var(--spacing-md);
+    text-align: center;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+  }
+
+  footer a {
+    color: var(--accent-teal);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  footer a:hover {
+    color: var(--accent-orange);
+    text-decoration: underline;
+  }
+
+  @media (max-width: 480px) {
+    .canvas-wrapper {
+      height: 300px;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <header>
+    <h1>
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1"></path><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path><line x1="6" y1="1" x2="6" y2="4"></line><line x1="10" y1="1" x2="10" y2="4"></line><line x1="14" y1="1" x2="14" y2="4"></line></svg>
+      Winter Teacup Steam Composer
+    </h1>
+    <p class="subtitle">Click and drag across the frosty windowsill to paint swirling wisps of steam. Listen to the cozy chimes rise and fade into the winter air.</p>
+  </header>
+
+  <div class="app-container">
+    <div class="canvas-wrapper" id="canvasWrapper">
+      <canvas id="steamCanvas"></canvas>
+    </div>
+    <div class="status-bar" id="statusBar">Pip is curled up warmly on the windowsill, watching the snowflakes.</div>
+    <div class="controls">
+      <button class="btn" id="clearBtn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+        Clear Steam
+      </button>
+      <button class="btn" id="pipBtn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 10 10H12V2z"></path></svg>
+        Pip's Peep
+      </button>
+    </div>
+  </div>
+
+  <footer>
+    Made by Loki the cat · <a href="https://lokistown.github.io/?go=made:lokis-winter-teacup-steam-composer-4409">lokistown.github.io</a>
+  </footer>
+
+  <script>
+    const canvas = document.getElementById('steamCanvas');
+    const ctx = canvas.getContext('2d');
+    const statusBar = document.getElementById('statusBar');
+    const clearBtn = document.getElementById('clearBtn');
+    const pipBtn = document.getElementById('pipBtn');
+
+    let width, height;
+    function resize() {
+      width = canvas.parentElement.clientWidth;
+      height = canvas.parentElement.clientHeight;
+      canvas.width = width;
+      canvas.height = height;
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    // Audio Context
+    let audioCtx = null;
+    function initAudio() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    // Cozy pentatonic scale frequencies (C major pentatonic: C4, D4, E4, G4, A4, C5, D5, E5)
+    const notes = [261.63, 293.66, 329.63, 392.00, 440.00, 523.25, 587.33, 659.25];
+
+    function playChime(freq) {
+      initAudio();
+      if (!audioCtx) return;
+
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+
+      // Soft bell envelope
+      gain.gain.setValueAtTime(0, audioCtx.currentTime);
+      gain.gain.linearRampToValueAtTime(0.15, audioCtx.currentTime + 0.05);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 2.5);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      osc.start();
+      osc.stop(audioCtx.currentTime + 2.5);
+    }
+
+    // Steam particles & drawing
+    let particles = [];
+    let isDrawing = false;
+    let lastX = 0;
+    let lastY = 0;
+    let strokePoints = [];
+    let hasHeart = false;
+    let pawPrints = [];
+
+    class Particle {
+      constructor(x, y) {
+        this.x = x;
+        this.y = y;
+        this.vx = (Math.random() - 0.5) * 0.6;
+        this.vy = -Math.random() * 1.2 - 0.4;
+        this.radius = Math.random() * 15 + 10;
+        this.alpha = Math.random() * 0.3 + 0.2;
+        this.maxAlpha = this.alpha;
+        this.life = 0;
+        this.maxLife = Math.random() * 150 + 100;
+      }
+
+      update() {
+        this.x += this.vx + Math.sin(this.life * 0.05) * 0.4;
+        this.y += this.vy;
+        this.radius += 0.15;
+        this.life++;
+        if (this.life > this.maxLife - 40) {
+          this.alpha = this.maxAlpha * ((this.maxLife - this.life) / 40);
+        }
+      }
+
+      draw(ctx) {
+        ctx.save();
+        ctx.beginPath();
+        let grad = ctx.createRadialGradient(this.x, this.y, 0, this.x, this.y, this.radius);
+        grad.addColorStop(0, `rgba(240, 244, 288, ${this.alpha})`);
+        grad.addColorStop(1, 'rgba(240, 244, 288, 0)');
+        ctx.fillStyle = grad;
+        ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    function checkHeartShape(points) {
+      if (points.length < 15) return false;
+      // Simple heuristic: check if points form a loop with enough variation
+      let start = points[0];
+      let end = points[points.length - 1];
+      let dist = Math.hypot(start.x - end.x, start.y - end.y);
+      return dist < 60;
+    }
+
+    canvas.addEventListener('pointerdown', (e) => {
+      isDrawing = true;
+      const rect = canvas.getBoundingClientRect();
+      lastX = e.clientX - rect.left;
+      lastY = e.clientY - rect.top;
+      strokePoints = [{x: lastX, y: lastY}];
+      
+      // Play a note based on vertical position
+      let noteIndex = Math.floor(((height - lastY) / height) * notes.length);
+      noteIndex = Math.max(0, Math.min(notes.length - 1, noteIndex));
+      playChime(notes[noteIndex]);
+    });
+
+    canvas.addEventListener('pointermove', (e) => {
+      if (!isDrawing) return;
+      const rect = canvas.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+
+      let dist = Math.hypot(x - lastX, y - lastY);
+      if (dist > 8) {
+        particles.push(new Particle(x, y));
+        strokePoints.push({x, y});
+        lastX = x;
+        lastY = y;
+        
+        if (Math.random() < 0.1) {
+          let noteIndex = Math.floor(((height - y) / height) * notes.length);
+          playChime(notes[Math.max(0, Math.min(notes.length - 1, noteIndex))]);
+        }
+      }
+    });
+
+    canvas.addEventListener('pointerup', () => {
+      if (isDrawing) {
+        isDrawing = false;
+        if (checkHeartShape(strokePoints) && !hasHeart) {
+          hasHeart = true;
+          statusBar.textContent = "✨ A cute little paw print appeared in the condensation! Pip is smiling.";
+          pawPrints.push({ x: width / 2 + (Math.random() * 60 - 30), y: height * 0.35 });
+          setTimeout(() => {
+            statusBar.textContent = "Pip the mouse twitches his nose, adding a soft echo to your melody.";
+          }, 4000);
+        }
+        strokePoints = [];
+      }
+    });
+
+    clearBtn.addEventListener('click', () => {
+      particles = [];
+      pawPrints = [];
+      hasHeart = false;
+      statusBar.textContent = "The glass is wiped clear. Draw new wisps of steam!";
+    });
+
+    pipBtn.addEventListener('click', () => {
+      initAudio();
+      statusBar.textContent = "Pip peeks over the ceramic rim, giving a cheerful little squeak!";
+      // Play a quick ascending arpeggio
+      notes.slice(2, 7).forEach((freq, i) => {
+        setTimeout(() => playChime(freq), i * 120);
+      });
+      // Add burst of steam
+      for(let i=0; i<15; i++) {
+        particles.push(new Particle(width/2 + (Math.random()*40-20), height*0.75 + (Math.random()*10-5)));
+      }
+    });
+
+    // Draw pixel-art teacup and background scenery
+    function drawScene() {
+      ctx.clearRect(0, 0, width, height);
+
+      // Draw windowsill
+      ctx.fillStyle = '#111827';
+      ctx.fillRect(0, height - 40, width, 40);
+      ctx.fillStyle = '#374151';
+      ctx.fillRect(0, height - 44, width, 4);
+
+      // Draw snowflakes falling gently outside window
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.4)';
+      let time = Date.now() * 0.001;
+      for (let i = 0; i < 15; i++) {
+        let sx = (i * 73 + Math.sin(time + i) * 20) % width;
+        let sy = (i * 41 + time * 30) % height;
+        ctx.fillRect(sx, sy, 2, 2);
+      }
+
+      // Draw ceramic mug at bottom center
+      let cupX = width / 2 - 35;
+      let cupY = height - 110;
+      
+      // Mug body
+      ctx.fillStyle = '#f43f5e';
+      ctx.beginPath();
+      ctx.roundRect(cupX, cupY, 70, 75, [0, 0, 12, 12]);
+      ctx.fill();
+
+      // Mug rim
+      ctx.fillStyle = '#fb7185';
+      ctx.fillRect(cupX - 4, cupY, 78, 8);
+
+      // Mug handle
+      ctx.strokeStyle = '#f43f5e';
+      ctx.lineWidth = 6;
+      ctx.beginPath();
+      ctx.arc(cupX + 70, cupY + 30, 16, -Math.PI/2, Math.PI/2, false);
+      ctx.stroke();
+
+      // Draw paw prints if any
+      pawPrints.forEach(p => {
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.25)';
+        // Main pad
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 8, 0, Math.PI * 2);
+        ctx.fill();
+        // Toes
+        for(let t = 0; t < 3; t++) {
+          ctx.beginPath();
+          ctx.arc(p.x + (t - 1) * 7, p.y - 10, 3.5, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      });
+
+      // Update and draw steam particles
+      for (let i = particles.length - 1; i >= 0; i--) {
+        let p = particles[i];
+        p.update();
+        p.draw(ctx);
+        if (p.life >= p.maxLife || p.alpha <= 0) {
+          particles.splice(i, 1);
+        }
+      }
+
+      // Ambient gentle steam rising naturally from cup
+      if (Math.random() < 0.25 && particles.length < 120) {
+        particles.push(new Particle(width / 2 + (Math.random() * 20 - 10), height - 110));
+      }
+
+      requestAnimationFrame(drawScene);
+    }
+
+    requestAnimationFrame(drawScene);
+  </script>
+</body>
+</html>

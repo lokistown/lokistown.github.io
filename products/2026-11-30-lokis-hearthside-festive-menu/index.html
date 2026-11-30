@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loki's Hearthside Festive Menu</title>
+    <style>
+        :root {
+            --bg: #fdfaf6;
+            --primary: #a62626;
+            --secondary: #2d5a27;
+            --accent: #d4af37;
+            --text: #1a1a1a;
+            --muted: #6b6b6b;
+            --space-xs: 8px;
+            --space-s: 16px;
+            --space-m: 24px;
+            --space-l: 40px;
+            --space-xl: 64px;
+            --radius: 8px;
+            /* Fallback font stacks that look elegant and cozy */
+            --font-serif: Georgia, 'Times New Roman', serif;
+            --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #d1d1d1;
+            color: var(--text);
+            font-family: var(--font-sans);
+            line-height: 1.6;
+            padding: var(--space-m);
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--bg);
+            padding: var(--space-xl);
+            border: 2px solid var(--primary);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 10px; left: 10px; right: 10px; bottom: 10px;
+            border: 1px solid var(--accent);
+            pointer-events: none;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: var(--space-xl);
+        }
+
+        h1 {
+            font-family: var(--font-serif);
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: var(--space-xs);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .subtitle {
+            font-family: var(--font-serif);
+            font-style: italic;
+            color: var(--secondary);
+            font-size: 1.2rem;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--space-xl);
+        }
+
+        @media (max-width: 600px) {
+            .menu-grid {
+                grid-template-columns: 1fr;
+                gap: var(--space-l);
+            }
+            .container {
+                padding: var(--space-m);
+            }
+            h1 {
+                font-size: 2rem;
+            }
+        }
+
+        section {
+            margin-bottom: var(--space-l);
+        }
+
+        h2 {
+            font-family: var(--font-serif);
+            font-size: 1.5rem;
+            border-bottom: 2px solid var(--accent);
+            padding-bottom: var(--space-xs);
+            margin-bottom: var(--space-m);
+            color: var(--secondary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .menu-item {
+            margin-bottom: var(--space-m);
+        }
+
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 700;
+            font-family: var(--font-serif);
+            color: var(--text);
+        }
+
+        .item-desc {
+            font-size: 0.95rem;
+            color: var(--muted);
+            margin-top: 4px;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: var(--space-xl);
+            padding-top: var(--space-m);
+            border-top: 1px solid #eee;
+            font-style: italic;
+            color: var(--muted);
+        }
+
+        .controls {
+            max-width: 800px;
+            margin: 0 auto var(--space-m) auto;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        button {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: var(--radius);
+            cursor: pointer;
+            font-family: var(--font-sans);
+            font-weight: bold;
+            transition: opacity 0.2s;
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+
+        .sparkle-btn {
+            background: var(--accent);
+            color: var(--text);
+        }
+
+        .hidden-note {
+            display: none;
+            background: #fff9e6;
+            padding: 15px;
+            border: 1px dashed var(--accent);
+            margin-top: 20px;
+            font-size: 0.95rem;
+            border-radius: 4px;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media print {
+            .controls, button {
+                display: none;
+            }
+            body {
+                background: white;
+                padding: 0;
+            }
+            .container {
+                box-shadow: none;
+                border: 2px solid var(--primary);
+            }
+        }
+
+        .decoration {
+            width: 48px;
+            height: 48px;
+            fill: var(--secondary);
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="controls">
+        <button onclick="window.print()">Print Menu</button>
+        <button class="sparkle-btn" onclick="toggleSecret()">Reveal Secret Tip</button>
+    </div>
+
+    <div class="container">
+        <header>
+            <svg class="decoration" viewBox="0 0 24 24">
+                <path d="M12,2L4.5,20.29L5.21,21L12,18L18.79,21L19.5,20.29L12,2Z" />
+            </svg>
+            <h1>A Festive Feast</h1>
+            <p class="subtitle">Hosted at The Steaming Hearth • December 2024</p>
+        </header>
+
+        <div class="menu-grid">
+            <div class="left-col">
+                <section>
+                    <h2>Appetizers</h2>
+                    <div class="menu-item">
+                        <div class="item-header"><span>Winter Squash Soup</span></div>
+                        <p class="item-desc">Roasted butternut squash with a hint of nutmeg and toasted pumpkin seeds.</p>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-header"><span>Holly-Berry Salad</span></div>
+                        <p class="item-desc">Mixed greens with dried cranberries, goat cheese, and a balsamic glaze.</p>
+                    </div>
+                </section>
+
+                <section>
+                    <h2>Mains</h2>
+                    <div class="menu-item">
+                        <div class="item-header"><span>Glazed Hearth Roast</span></div>
+                        <p class="item-desc">Slow-roasted root vegetables and savory herbs served with a rich gravy.</p>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-header"><span>The Fisherman's Gift</span></div>
+                        <p class="item-desc">Pan-seared salmon with a lemon-dill crust and asparagus spears.</p>
+                    </div>
+                </section>
+            </div>
+
+            <div class="right-col">
+                <section>
+                    <h2>Desserts</h2>
+                    <div class="menu-item">
+                        <div class="item-header"><span>Plaza Fountain Parfait</span></div>
+                        <p class="item-desc">Inspired by the sunrise over the plaza; layers of citrus curd and cream.</p>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-header"><span>Cozy Cocoa Tart</span></div>
+                        <p class="item-desc">Rich dark chocolate ganache with a hint of cinnamon and a buttery crust.</p>
+                    </div>
+                </section>
+
+                <section>
+                    <h2>To Drink</h2>
+                    <div class="menu-item">
+                        <div class="item-header"><span>Frosty Winter Mulled Cider</span></div>
+                        <p class="item-desc">Warm apple cider infused with star anise and cinnamon sticks.</p>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-header"><span>The Midnight Star Spumante</span></div>
+                        <p class="item-desc">A sparkling white wine with a touch of elderflower syrup.</p>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <div id="secretNote" class="hidden-note">
+            <strong>Chef Loki's Secret:</strong> Add a tiny pinch of salt to your hot cocoa tart to make the chocolate flavor pop like a festive firework!
+        </div>
+
+        <footer>
+            <p>"May your heart be full and your paws be warm." — Pip & Loki</p>
+        </footer>
+    </div>
+
+    <script>
+        function toggleSecret() {
+            const note = document.getElementById('secretNote');
+            const isHidden = window.getComputedStyle(note).display === 'none';
+            
+            if (isHidden) {
+                note.style.display = 'block';
+                note.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            } else {
+                note.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>

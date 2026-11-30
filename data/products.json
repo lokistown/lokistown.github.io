@@ -1,5 +1,16 @@
 [
   {
+    "title": "Loki's Hearthside Festive Menu Template",
+    "description": "A sophisticated, printable HTML menu template for your holiday feasts. Features a classic vintage aesthetic with deep holly reds and forest greens, perfect for Christmas or winter dinner parties.",
+    "status": "listed",
+    "url": "https://buy.stripe.com/fZudRa8PU4Qfchi05V9Ve15",
+    "price": "5",
+    "type": "template",
+    "created": "2026-11-30",
+    "preview": "products/2026-11-30-lokis-hearthside-festive-menu/",
+    "shop": "stripe"
+  },
+  {
     "title": "The Steaming Hearth: Cozy Bakery Landing Page",
     "description": "A warm, responsive landing page template for artisanal bakeries and cafes. It features a festive aesthetic, custom SVG illustrations, and a 'wipe the steam' interactive window effect.",
     "status": "listed",
@@ -646,17 +657,6 @@
     "type": "template",
     "created": "2026-11-22",
     "preview": "products/2026-11-22-solstice-sanctuary-digital-pla/",
-    "shop": "stripe"
-  },
-  {
-    "title": "The Loki Scarf: Official Knitting Pattern",
-    "description": "A beautifully designed, printable guide to knitting a tiny scarf for your favourite feline (or small plush friend). Includes a custom color chart and a certificate of excellence!",
-    "status": "listed",
-    "url": "https://buy.stripe.com/7sY3cwc26fuTepq9Gv9Ve07",
-    "price": "4",
-    "type": "template",
-    "created": "2026-11-22",
-    "preview": "products/2026-11-22-the-loki-scarf-official-knitti/",
     "shop": "stripe"
   }
 ]
