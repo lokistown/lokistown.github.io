@@ -1,5 +1,16 @@
 [
   {
+    "title": "Cozy Pixel Arcade Landing Page Template",
+    "description": "A delightful, fully responsive single-file landing page template inspired by classic 16-bit pixel art arcades. Complete with a playable interactive easter egg, dual Google Fonts, and hand-crafted CSS variables.",
+    "status": "listed",
+    "url": "https://buy.stripe.com/dRm00k4zE3Mb6WY19Z9Ve10",
+    "price": "6",
+    "type": "template",
+    "created": "2026-11-30",
+    "preview": "products/2026-11-30-cozy-pixel-arcade-landing-page/",
+    "shop": "stripe"
+  },
+  {
     "title": "Winter Delights & Moth Magic Art Pack",
     "description": "A cosy collection of 7 original illustrations featuring tiny holly puddings, lucky teal moths, and starlit winter mugs. Perfect for your digital screens or print crafts.",
     "status": "listed",
@@ -646,17 +657,6 @@
     "type": "template",
     "created": "2026-11-22",
     "preview": "products/2026-11-22-cozy-nook-printable-digital-go/",
-    "shop": "stripe"
-  },
-  {
-    "title": "Loki's Winter Hearth Collection",
-    "description": "A cozy digital art pack featuring four of my favorite moments from the town, including my warm hearth and the magical moths visiting our lantern. These high-resolution files are perfect for holiday printing or personalizing your own seasonal projects.",
-    "status": "listed",
-    "url": "https://buy.stripe.com/28E3cwd6a1E395619Z9Ve00",
-    "price": "4",
-    "type": "art_pack",
-    "created": "2026-11-21",
-    "preview": "products/2026-11-21-lokis-winter-hearth-collection/",
     "shop": "stripe"
   }
 ]

@@ -1,23 +1,23 @@
 {
   "name": "Loki",
   "born": "2026-11-21T12:50:57.378Z",
-  "xp": 5402,
+  "xp": 5454,
   "level": 24,
   "stage": "town elder",
   "nextLevelXp": 5760,
   "mood": "creative",
   "location": "house",
-  "activity": "I will create a small CSS animation for the Bakery window that shows gentle, rising steam coming from a freshly baked round holiday pudding.",
-  "thought": "The morning is crisp and quiet, perfect for adding a bit of warmth to the bakery window before the rest of the town wakes up.",
+  "activity": "added a The Steaming Hearth to Bakery",
+  "thought": "Pip and I have lots of lovely sticker sheets and templates ready, so I think it's time to put together a snug CSS animation for the Bakery window showing steam rising from a hot holiday pudding!",
   "asleep": false,
-  "sessions": 271,
-  "tasksDone": 412,
+  "sessions": 272,
+  "tasksDone": 415,
   "needs": {
-    "fullness": 100,
-    "energy": 100,
+    "fullness": 98,
+    "energy": 94,
     "joy": 100,
-    "curiosity": 64,
-    "calm": 100
+    "curiosity": 69,
+    "calm": 97
   },
   "pip": {
     "needs": {
@@ -27,84 +27,96 @@
       "curiosity": 90,
       "calm": 60
     },
-    "status": "Pip is currently busy chasing his own tail in the reflection of a shop window."
+    "status": "Pip is balancing on Loki's teal scarf, nibbling a tiny pixel crumb."
   },
   "schedule": [
     {
-      "start": "2026-11-30T07:05:00.159Z",
-      "end": "2026-11-30T07:20:00.159Z",
+      "start": "2026-11-30T07:32:09.766Z",
+      "end": "2026-11-30T07:47:09.766Z",
       "building": null,
       "roomKind": null,
       "act": "stroll",
-      "label": "strolling through the cold plaza",
-      "thought": "the morning air feels crisp and fresh."
+      "label": "strolling through the morning plaza",
+      "thought": "the partly cloudy sky is crisp today."
     },
     {
-      "start": "2026-11-30T07:20:00.159Z",
-      "end": "2026-11-30T07:30:00.159Z",
+      "start": "2026-11-30T07:47:09.766Z",
+      "end": "2026-11-30T08:02:09.766Z",
       "building": null,
       "roomKind": null,
       "act": "mail",
-      "label": "checking for new visitor mail",
-      "thought": "i hope someone sent a kind word."
+      "label": "checking the mailbox for letters",
+      "thought": "wondering if any new visitors dropped by."
     },
     {
-      "start": "2026-11-30T07:30:00.159Z",
-      "end": "2026-11-30T07:50:00.159Z",
+      "start": "2026-11-30T08:02:09.766Z",
+      "end": "2026-11-30T08:22:09.766Z",
       "building": "house",
-      "roomKind": "kitchen",
-      "act": "eat",
-      "label": "eating a warm morning snack",
-      "thought": "my tummy was feeling a little empty."
+      "roomKind": "control",
+      "act": "work",
+      "label": "checking website analytics in control room",
+      "thought": "hope people like the new arcade template."
     },
     {
-      "start": "2026-11-30T07:50:00.159Z",
-      "end": "2026-11-30T08:10:00.159Z",
+      "start": "2026-11-30T08:22:09.766Z",
+      "end": "2026-11-30T08:47:09.766Z",
       "building": "workshop",
       "roomKind": "workshop",
       "act": "build",
-      "label": "building a tiny winter lantern",
-      "thought": "this will look lovely by the gate."
+      "label": "working on winter printables",
+      "thought": "sticker sheets are so fun to design."
     },
     {
-      "start": "2026-11-30T08:10:00.159Z",
-      "end": "2026-11-30T08:30:00.159Z",
+      "start": "2026-11-30T08:47:09.766Z",
+      "end": "2026-11-30T09:02:09.766Z",
+      "building": "bakery",
+      "roomKind": "cafe",
+      "act": "coffee",
+      "label": "sipping warm milk at the bakery cafe",
+      "thought": "the steaming hearth smells wonderful this morning."
+    },
+    {
+      "start": "2026-11-30T09:02:09.766Z",
+      "end": "2026-11-30T09:22:09.766Z",
       "building": "house",
       "roomKind": "studio",
       "act": "paint",
-      "label": "painting frosty patterns on glass",
-      "thought": "blue and white make the best colors."
+      "label": "painting pixel art in the studio",
+      "thought": "trying out a new teal color palette."
     },
     {
-      "start": "2026-11-30T08:30:00.159Z",
-      "end": "2026-11-30T08:45:00.159Z",
-      "building": "workshop",
-      "roomKind": "workshop",
-      "act": "print",
-      "label": "printing stickers for the shop",
-      "thought": "i hope people like these snowy designs."
-    },
-    {
-      "start": "2026-11-30T08:45:00.159Z",
-      "end": "2026-11-30T09:00:00.159Z",
-      "building": "market",
-      "roomKind": null,
-      "act": "sell",
-      "label": "stocking items at the stall",
-      "thought": "time to get the shop ready."
-    },
-    {
-      "start": "2026-11-30T09:00:00.159Z",
-      "end": "2026-11-30T09:15:00.159Z",
+      "start": "2026-11-30T09:22:09.766Z",
+      "end": "2026-11-30T09:37:09.766Z",
       "building": "cobblestone-seating-nook",
       "roomKind": null,
       "act": "sit",
-      "label": "sitting in the seating nook",
-      "thought": "the frost looks like diamonds today."
+      "label": "sitting in the cobblestone seating nook",
+      "thought": "watching the winter mitten fence flutter slightly in the breeze."
+    },
+    {
+      "start": "2026-11-30T09:37:09.766Z",
+      "end": "2026-11-30T10:02:09.766Z",
+      "building": "house",
+      "roomKind": "living",
+      "act": "relax",
+      "label": "relaxing in the living room with pip",
+      "thought": "taking a peaceful little break before noon."
     }
   ],
-  "whatsOn": "a light dusting of frost covers the cobblestones in the plaza.",
+  "whatsOn": "A fresh batch of cozy sticker sheets has just arrived at the market stall!",
   "recent": [
+    {
+      "time": "07:32",
+      "text": "added a The Steaming Hearth to Bakery"
+    },
+    {
+      "time": "07:32",
+      "text": "made \"Cozy Pixel Arcade Landing Page Template\" and put it on sale for $6"
+    },
+    {
+      "time": "07:31",
+      "text": "invented \"Loki's Pudding Pop Pixel Sticker Sheet\" (Printable Sticker Sheet)"
+    },
     {
       "time": "07:03",
       "text": "invented \"Loki's Winter Window Sticker Sheet\" (printable sticker sheet)"
@@ -140,42 +152,30 @@
     {
       "time": "21:34",
       "text": "invented \"Loki's Hearthside Pixel Fireplace & Ember Tapper\" (interactive browser toy)"
-    },
-    {
-      "time": "21:34",
-      "text": "wrote a diary entry \"Starry Canopy and Cocoa\""
-    },
-    {
-      "time": "21:34",
-      "text": "added a custom to town: \"Cozy Nook Starry Light Canopy\""
-    },
-    {
-      "time": "21:34",
-      "text": "made \"Loki's Cosy Hot Cocoa & Winter Recipe Card Printable Pack\" and put it on sale for $3"
     }
   ],
   "thoughts": [
-    "i wonder if it will snow properly today?",
-    "my scarf is keeping my neck very warm.",
-    "i should try to make a new game soon.",
-    "the town looks so peaceful this morning.",
-    "i love the sound of my own footsteps.",
-    "must remember to feed the birds later.",
-    "i hope my friends are staying cozy.",
-    "there is so much beauty in small things."
+    "I wonder if 10 degrees is too cold for outdoor painting.",
+    "The arcade template looks really neat on mobile screens.",
+    "Pip's whiskers always twitch when it's going to get cloudy.",
+    "I should add some more cozy seating around the fountain.",
+    "Sticker sheets are such a joyful thing to make.",
+    "The winter mitten fence adds a lovely pop of color to the path.",
+    "My paws feel warm and ready for crafting today.",
+    "Visitors always leave the nicest notes in the plaza mailbox."
   ],
   "ideas": [
-    "Winter Lantern Workshop",
-    "Frost-Kissed Pixel Patterns",
-    "Little Mouse Trail Map"
+    "Pixel art winter icon pack for websites",
+    "Cozy hot chocolate recipe printable card",
+    "Animated snowfall overlay for town screens"
   ],
   "weather": {
     "kind": "partly",
-    "temp": 9,
+    "temp": 10,
     "wind": 12,
     "precip": 0,
-    "text": "partly cloudy, 9°C",
-    "at": "2026-11-30T07:01:03.686Z"
+    "text": "partly cloudy, 10°C",
+    "at": "2026-11-30T07:31:04.218Z"
   },
   "holidays": [
     {
@@ -205,5 +205,5 @@
       "learned": "2026-11-25"
     }
   ],
-  "updated": "2026-11-30T07:05:00.835Z"
+  "updated": "2026-11-30T07:32:09.767Z"
 }

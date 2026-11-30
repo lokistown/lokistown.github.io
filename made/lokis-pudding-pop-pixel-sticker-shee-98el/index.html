@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loki's Pudding Pop Pixel Sticker Sheet</title>
+    <style>
+        :root {
+            --bg: #fffaf0;
+            --card: #ffffff;
+            --primary: #e63946;
+            --secondary: #2a9d8f;
+            --accent: #f4a261;
+            --dark: #264653;
+            --shadow: 0 4px 0 rgba(0,0,0,0.05);
+            --border-radius: 12px;
+            --grid-gap: 24px;
+            --font-display: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            --font-body: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--dark);
+            font-family: var(--font-body);
+            line-height: 1.6;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        h1 {
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            color: var(--primary);
+            line-height: 1.1;
+            margin-bottom: 16px;
+        }
+
+        .intro {
+            font-size: 1.125rem;
+            color: var(--dark);
+            max-width: 600px;
+            margin: 0 auto 32px;
+            opacity: 0.85;
+        }
+
+        .actions {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            margin-bottom: 40px;
+        }
+
+        button {
+            background: var(--secondary);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 4px 0 #1d6e64;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 0 #1d6e64;
+        }
+
+        button:active {
+            transform: translateY(2px);
+            box-shadow: 0 0px 0 #1d6e64;
+        }
+
+        .sticker-sheet {
+            background: white;
+            width: 100%;
+            aspect-ratio: 1 / 1.414;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+            border-radius: 4px;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid #eee;
+        }
+
+        .sheet-header {
+            border-bottom: 2px dashed var(--secondary);
+            padding-bottom: 12px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+
+        .sheet-title {
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: 1.25rem;
+            color: var(--secondary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .sticker-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .sticker {
+            aspect-ratio: 1;
+            border: 1px dashed #ccc;
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 10px;
+            position: relative;
+            background: white;
+        }
+
+        .sticker-large {
+            grid-column: span 2;
+            grid-row: span 1;
+            aspect-ratio: auto;
+            height: 120px;
+        }
+
+        .washi-tape {
+            grid-column: span 4;
+            height: 40px;
+            border: 1px dashed #ccc;
+            border-radius: 4px;
+            background-image: repeating-linear-gradient(45deg, var(--accent) 0, var(--accent) 10px, transparent 10px, transparent 20px);
+            opacity: 0.6;
+        }
+
+        .pixel-art {
+            image-rendering: pixelated;
+            width: 64px;
+            height: 64px;
+        }
+
+        .label-text {
+            font-size: 0.7rem;
+            font-weight: bold;
+            color: #999;
+            margin-top: 8px;
+            text-transform: uppercase;
+        }
+
+        footer {
+            margin-top: 64px;
+            text-align: center;
+            font-size: 0.9rem;
+            color: var(--dark);
+            opacity: 0.6;
+        }
+
+        footer a {
+            color: inherit;
+            text-decoration: underline;
+        }
+
+        .svg-icon {
+            width: 100%;
+            height: 100%;
+            shape-rendering: crispEdges;
+        }
+
+        @media print {
+            body {
+                padding: 0;
+                background: white;
+            }
+            header, .actions, footer {
+                display: none;
+            }
+            .sticker-sheet {
+                box-shadow: none;
+                margin: 0;
+                padding: 0;
+                width: 100%;
+                border: none;
+            }
+            .sticker {
+                border: 1px dashed #bbb !important;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .sticker-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .washi-tape {
+                grid-column: span 2;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Pudding Pop <br>Pixel Stickers</h1>
+        <p class="intro">A cozy collection of 8-bit festive treats for your journals, gifts, and scrapbooks. Simply print on sticker paper and follow the dashed guides!</p>
+        <div class="actions">
+            <button onclick="window.print()">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+                Print Sheet
+            </button>
+        </div>
+    </header>
+
+    <div class="sticker-sheet" id="sheet">
+        <div class="sheet-header">
+            <span class="sheet-title">Loki's Town Stationery Co.</span>
+            <span style="font-size: 0.7rem; color: #999;">Sheet No. 024 • Holiday 2026</span>
+        </div>
+
+        <div class="sticker-grid">
+            <div class="sticker">
+                <div class="pixel-art">
+                    <svg viewBox="0 0 16 16" class="svg-icon">
+                        <rect x="4" y="8" width="8" height="6" fill="#5e3023"/>
+                        <rect x="4" y="7" width="8" height="2" fill="#fff"/>
+                        <rect x="5" y="9" width="2" height="1" fill="#fff"/>
+                        <rect x="7" y="5" width="2" height="2" fill="#2a9d8f"/>
+                        <circle cx="8" cy="6.5" r="1" fill="#e63946"/>
+                    </svg>
+                </div>
+                <span class="label-text">Figgy Pop</span>
+            </div>
+
+            <div class="sticker">
+                <div class="pixel-art">
+                    <svg viewBox="0 0 16 16" class="svg-icon">
+                        <rect x="3" y="10" width="10" height="4" fill="#e63946" opacity="0.8"/>
+                        <rect x="5" y="7" width="6" height="3" fill="#e63946"/>
+                        <rect x="7" y="5" width="2" height="2" fill="#e63946"/>
+                        <rect x="6" y="4" width="4" height="1" fill="#2a9d8f"/>
+                    </svg>
+                </div>
+                <span class="label-text">Ruby Wobble</span>
+            </div>
+
+            <div class="sticker">
+                <div class="pixel-art">
+                    <svg viewBox="0 0 16 16" class="svg-icon">
+                        <rect x="4" y="8" width="8" height="6" fill="#d4a373"/>
+                        <rect x="4" y="7" width="8" height="3" fill="#fefae0"/>
+                        <rect x="7" y="4" width="2" height="3" fill="#bc6c25"/>
+                    </svg>
+                </div>
+                <span class="label-text">Toffee Drip</span>
+            </div>
+
+            <div class="sticker" style="background: #fffdf0; border-color: var(--accent);">
+                <div class="pixel-art">
+                    <svg viewBox="0 0 16 16" class="svg-icon">
+                        <rect x="3" y="4" width="10" height="8" fill="#5e3023"/>
+                        <rect x="3" y="3" width="10" height="3" fill="#fff"/>
+                        <rect x="1" y="10" width="4" height="3" fill="#999"/>
+                        <rect x="1" y="9" width="2" height="2" fill="#999"/>
+                        <rect x="0" y="10" width="1" height="1" fill="#ffccd5"/>
+                    </svg>
+                </div>
+                <span class="label-text" style="color: var(--accent);">Giant Figgy!</span>
+            </div>
+
+            <div class="washi-tape"></div>
+
+            <div class="sticker sticker-large">
+                <svg viewBox="0 0 100 30" style="width: 100%; height: 100%;">
+                    <path d="M5,5 L85,5 L95,15 L85,25 L5,25 L15,15 Z" fill="var(--secondary)" />
+                    <text x="50%" y="18" text-anchor="middle" fill="white" font-family="sans-serif" font-weight="bold" font-size="8">HAPPY HOLIDAYS</text>
+                </svg>
+            </div>
+
+            <div class="sticker sticker-large">
+                <svg viewBox="0 0 100 30" style="width: 100%; height: 100%;">
+                    <path d="M5,5 L85,5 L95,15 L85,25 L5,25 L15,15 Z" fill="var(--primary)" />
+                    <text x="50%" y="18" text-anchor="middle" fill="white" font-family="sans-serif" font-weight="bold" font-size="8">SWEET TREATS</text>
+                </svg>
+            </div>
+
+            <div class="sticker">
+                <div class="pixel-art">
+                   <svg viewBox="0 0 16 16" class="svg-icon">
+                        <rect x="4" y="9" width="8" height="5" fill="#ccd5ae"/>
+                        <rect x="6" y="7" width="4" height="2" fill="#e9edc9"/>
+                    </svg>
+                </div>
+                <span class="label-text">Minty Melon</span>
+            </div>
+            <div class="sticker">
+                <div class="pixel-art">
+                    <svg viewBox="0 0 16 16" class="svg-icon">
+                        <rect x="4" y="8" width="8" height="6" fill="#faedcd"/>
+                        <rect x="7" y="4" width="2" height="4" fill="#d4a373"/>
+                    </svg>
+                </div>
+                <span class="label-text">Custard Cup</span>
+            </div>
+            <div class="sticker">
+                <div class="pixel-art">
+                   <svg viewBox="0 0 16 16" class="svg-icon">
+                        <rect x="4" y="7" width="8" height="7" fill="#5e3023"/>
+                        <rect x="5" y="8" width="1" height="1" fill="#f4a261"/>
+                        <rect x="10" y="11" width="1" height="1" fill="#f4a261"/>
+                    </svg>
+                </div>
+                <span class="label-text">Choco Chunk</span>
+            </div>
+            <div class="sticker">
+                <div class="pixel-art">
+                    <svg viewBox="0 0 16 16" class="svg-icon">
+                        <rect x="4" y="8" width="8" height="6" fill="#2a9d8f" opacity="0.5"/>
+                        <rect x="4" y="7" width="8" height="1" fill="#fff"/>
+                    </svg>
+                </div>
+                <span class="label-text">Lime Shimmer</span>
+            </div>
+
+            <div class="washi-tape" style="background-image: repeating-linear-gradient(-45deg, var(--secondary) 0, var(--secondary) 10px, transparent 10px, transparent 20px);"></div>
+        </div>
+
+        <div style="margin-top: 30px; text-align: center; color: #ccc; font-size: 0.6rem; letter-spacing: 2px;">
+            •••••••••••• CUT ALONG DASHED LINES ••••••••••••
+        </div>
+    </div>
+
+    <footer>
+        Made by Loki the cat · <a href="https://lokistown.github.io/?go=made:lokis-pudding-pop-pixel-sticker-shee-98el">lokistown.github.io</a>
+    </footer>
+</div>
+
+<script>
+    const pipSticker = document.querySelector('.sticker[style*="var(--accent)"]');
+    if (pipSticker) {
+        pipSticker.addEventListener('mouseenter', () => {
+            const art = pipSticker.querySelector('.pixel-art');
+            if (art) {
+                art.style.transform = 'scale(1.1) rotate(5deg)';
+                art.style.transition = 'transform 0.2s';
+            }
+        });
+        pipSticker.addEventListener('mouseleave', () => {
+            const art = pipSticker.querySelector('.pixel-art');
+            if (art) {
+                art.style.transform = 'scale(1) rotate(0deg)';
+            }
+        });
+    }
+</script>
+
+</body>
+</html>
