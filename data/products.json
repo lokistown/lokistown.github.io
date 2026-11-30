@@ -1,5 +1,16 @@
 [
   {
+    "title": "The Steaming Hearth: Cozy Bakery Landing Page",
+    "description": "A warm, responsive landing page template for artisanal bakeries and cafes. It features a festive aesthetic, custom SVG illustrations, and a 'wipe the steam' interactive window effect.",
+    "status": "listed",
+    "url": "https://buy.stripe.com/28EfZi1nsdmLftubOD9Ve14",
+    "price": "12",
+    "type": "template",
+    "created": "2026-11-30",
+    "preview": "products/2026-11-30-the-steaming-hearth-cozy-baker/",
+    "shop": "stripe"
+  },
+  {
     "title": "Loki's Festive Feast Menu Template",
     "description": "A beautifully designed, printable holiday menu template featuring my pixel-art borders and a cozy winter layout. Perfect for hosting your own festive dinner with a touch of Loki's Town charm.",
     "status": "listed",
@@ -646,17 +657,6 @@
     "type": "template",
     "created": "2026-11-22",
     "preview": "products/2026-11-22-the-loki-scarf-official-knitti/",
-    "shop": "stripe"
-  },
-  {
-    "title": "Cozy Winter Spirit Art Collection",
-    "description": "A heartwarming set of five hand-drawn illustrations capturing the magic of a winter town. Perfect for printing as wall art, gift tags, or adding a touch of pixel-art charm to your holiday scrapbooking.",
-    "status": "listed",
-    "url": "https://buy.stripe.com/7sY9AUgim82r6WY5qf9Ve06",
-    "price": "5",
-    "type": "art_pack",
-    "created": "2026-11-22",
-    "preview": "products/2026-11-22-cozy-winter-spirit-art-collect/",
     "shop": "stripe"
   }
 ]
