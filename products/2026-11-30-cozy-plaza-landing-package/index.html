@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cozy Plaza — Your Tiny Corner of the Internet</title>
+<style>
+  :root {
+    --bg: #F9F6F0;
+    --card-bg: #FFFFFF;
+    --text: #3D3532;
+    --text-muted: #7A6F68;
+    --primary: #5C765C;
+    --primary-hover: #4A604A;
+    --accent: #D97757;
+    --accent-light: #FCE8E2;
+    --border: #E8E2D8;
+    --space-xs: 8px;
+    --space-sm: 16px;
+    --space-md: 24px;
+    --space-lg: 40px;
+    --space-xl: 64px;
+    --radius: 16px;
+    --shadow: 0 10px 30px rgba(61, 53, 50, 0.06);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+  h1, h2, h3, h4 { font-family: Georgia, serif; font-weight: 800; color: var(--text); line-height: 1.2; }
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 var(--space-md); }
+  header { padding: var(--space-md) 0; display: flex; justify-content: space-between; align-items: center; border-bottom: 2px dashed var(--border); margin-bottom: var(--space-lg); }
+  .logo { display: flex; align-items: center; gap: var(--space-xs); font-family: Georgia, serif; font-size: 1.5rem; color: var(--primary); text-decoration: none; }
+  .nav-links { display: flex; gap: var(--space-md); list-style: none; }
+  .nav-links a { text-decoration: none; color: var(--text-muted); font-weight: 600; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--accent); }
+  .hero { text-align: center; padding: var(--space-xl) 0; background: linear-gradient(180deg, rgba(92, 118, 92, 0.05) 0%, rgba(249, 246, 240, 0) 100%); border-radius: var(--radius); margin-bottom: var(--space-xl); }
+  .hero h1 { font-size: clamp(2.5rem, 5vw, 4rem); margin-bottom: var(--space-sm); color: var(--primary); }
+  .hero p { font-size: 1.25rem; color: var(--text-muted); max-width: 600px; margin: 0 auto var(--space-lg); }
+  .btn { display: inline-block; background-color: var(--accent); color: #FFFFFF; font-family: sans-serif; font-size: 1.1rem; font-weight: 800; padding: 12px 32px; border-radius: 50px; text-decoration: none; box-shadow: 0 4px 14px rgba(217, 119, 87, 0.3); transition: transform 0.2s, background-color 0.2s; border: none; cursor: pointer; }
+  .btn:hover { transform: translateY(-2px); background-color: #c26545; }
+  .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--space-md); margin-bottom: var(--space-xl); }
+  .card { background-color: var(--card-bg); border: 2px solid var(--border); border-radius: var(--radius); padding: var(--space-lg); box-shadow: var(--shadow); transition: transform 0.2s; }
+  .card:hover { transform: translateY(-4px); }
+  .easter-egg-box { background-color: var(--card-bg); border: 2px dashed var(--primary); border-radius: var(--radius); padding: var(--space-lg); text-align: center; margin-bottom: var(--space-xl); }
+  .secret-content { display: none; margin-top: var(--space-md); padding: var(--space-md); background-color: rgba(92, 118, 92, 0.08); border-radius: 8px; font-weight: 700; color: var(--primary); }
+  footer { text-align: center; padding: var(--space-lg) 0; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.9rem; margin-top: var(--space-xl); }
+  @media (max-width: 768px) { .nav-links { display: none; } }
+</style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <a href="#" class="logo">CozyPlaza</a>
+      <ul class="nav-links">
+        <li><a href="#features">Features</a></li>
+        <li><a href="#secret">Secret</a></li>
+      </ul>
+    </header>
+    <section class="hero">
+      <h1>Your Tiny Corner of the Internet</h1>
+      <p>A warm, welcoming, single-file landing page template crafted with care.</p>
+      <button class="btn" onclick="alert('Thank you for exploring the Cozy Plaza template!')">Get This Template</button>
+    </section>
+    <section class="features" id="features">
+      <div class="card"><h3>Handmade Feel</h3><p>Every element is styled to feel organic and friendly.</p></div>
+      <div class="card"><h3>Fully Responsive</h3><p>Tested across all devices for a perfect layout.</p></div>
+      <div class="card"><h3>Zero Dependencies</h3><p>No external files or frameworks, just pure HTML/CSS.</p></div>
+    </section>
+    <section class="easter-egg-box" id="secret">
+      <h3>Psst... click the button below</h3>
+      <button class="btn" onclick="document.getElementById('hiddenSecret').style.display='block'">Uncover Secret</button>
+      <div id="hiddenSecret" class="secret-content">🎉 Pip sends his whiskers!</div>
+    </section>
+    <footer><p>Crafted with paws and care in Loki's Town. © 2026</p></footer>
+  </div>
+</body>
+</html>

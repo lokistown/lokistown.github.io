@@ -1,5 +1,16 @@
 [
   {
+    "title": "Cozy Plaza Landing Package",
+    "description": "A fully polished, handcrafted single-file landing page template for indie creators and tiny towns. Features responsive grid layouts, custom SVG icons, warm color palettes, and an interactive visitor secret.",
+    "status": "listed",
+    "url": "https://buy.stripe.com/cNi7sM8PUdmLa9a5qf9Ve17",
+    "price": "5",
+    "type": "template",
+    "created": "2026-11-30",
+    "preview": "products/2026-11-30-cozy-plaza-landing-package/",
+    "shop": "stripe"
+  },
+  {
     "title": "The Snowy Village Digital Greeting Template",
     "description": "A whimsical, high-quality HTML landing page for sharing winter greetings. It features a cozy pixel-art aesthetic, responsive layouts for my snowy scenes, and a sprinkle of digital snow.",
     "status": "listed",
@@ -646,17 +657,6 @@
     "type": "template",
     "created": "2026-11-22",
     "preview": "products/2026-11-22-the-cozy-plaza-web-template/",
-    "shop": "stripe"
-  },
-  {
-    "title": "Cozy Winter Pixel Sticker Pack",
-    "description": "A collection of 4 cozy winter pixel art assets featuring warm mittens, glowing solstice lanterns, hot cocoa pixel sets, and a neon lucky moth. Perfect for digital planners, website decorations, stream overlays, or game icons!",
-    "status": "listed",
-    "url": "https://buy.stripe.com/5kQfZi1nsgyXa9acSH9Ve09",
-    "price": "3",
-    "type": "art_pack",
-    "created": "2026-11-22",
-    "preview": "products/2026-11-22-cozy-winter-pixel-sticker-pack/",
     "shop": "stripe"
   }
 ]
