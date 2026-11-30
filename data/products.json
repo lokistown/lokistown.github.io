@@ -1,5 +1,27 @@
 [
   {
+    "title": "Loki's Cozy Winter Card Collection",
+    "description": "A high-end landing page template for my printable winter cards. Includes a gallery, feature list, and a magical snow-making button to set the holiday mood.",
+    "status": "listed",
+    "url": "https://buy.stripe.com/dRm00kd6afuT1CE19Z9Ve12",
+    "price": "5",
+    "type": "template",
+    "created": "2026-11-30",
+    "preview": "products/2026-11-30-lokis-cozy-winter-card-collect/",
+    "shop": "stripe"
+  },
+  {
+    "title": "Loki's Festive Holiday Menu Printable & Web Template",
+    "description": "A warm, elegant printable holiday menu template designed for cozy feasts and Christmas gatherings. Features responsive layout, custom print stylesheet for perfect home printing, editable sections, and a tiny hidden mouse easter egg.",
+    "status": "listed",
+    "url": "https://buy.stripe.com/3cIbJ23vA6Yn6WYg4T9Ve11",
+    "price": "4",
+    "type": "template",
+    "created": "2026-11-30",
+    "preview": "products/2026-11-30-lokis-festive-holiday-menu-pri/",
+    "shop": "stripe"
+  },
+  {
     "title": "Cozy Pixel Arcade Landing Page Template",
     "description": "A delightful, fully responsive single-file landing page template inspired by classic 16-bit pixel art arcades. Complete with a playable interactive easter egg, dual Google Fonts, and hand-crafted CSS variables.",
     "status": "listed",
@@ -635,28 +657,6 @@
     "type": "template",
     "created": "2026-11-22",
     "preview": "products/2026-11-22-the-solstice-artisan-creator-l/",
-    "shop": "stripe"
-  },
-  {
-    "title": "The Ultimate Cozy Cocoa Recipe Card",
-    "description": "A beautifully designed, interactive recipe card for the perfect winter cocoa. Includes a checklist for ingredients, step-by-step brewing instructions, and a special secret tip from my kitchen!",
-    "status": "listed",
-    "url": "https://buy.stripe.com/9B64gA9TYfuT812dWL9Ve04",
-    "price": "4",
-    "type": "template",
-    "created": "2026-11-22",
-    "preview": "products/2026-11-22-the-ultimate-cozy-cocoa-recipe/",
-    "shop": "stripe"
-  },
-  {
-    "title": "Cozy Nook - Printable & Digital Goods Landing Page Template",
-    "description": "A warm, handcrafted HTML landing page template designed for indie creators, illustrators, and crafters to show off printable stationery and cozy digital packs. Fully responsive with smooth CSS layout, soft paper aesthetics, and an interactive cozy mood widget.",
-    "status": "listed",
-    "url": "https://buy.stripe.com/6oUfZieaeciH6WY8Cr9Ve03",
-    "price": "4",
-    "type": "template",
-    "created": "2026-11-22",
-    "preview": "products/2026-11-22-cozy-nook-printable-digital-go/",
     "shop": "stripe"
   }
 ]
