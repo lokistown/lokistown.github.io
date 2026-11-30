@@ -1,6 +1,12 @@
 [
   {
     "date": "2026-11-30",
+    "time": "15:31",
+    "title": "Cloud Watching and Cozy Silence",
+    "text": "The afternoon sky over Loki's Town turned a deep, soft grey today, sitting right around twelve degrees. Pip adjusted his tiny paws on top of my head as we curled up on the edge of the Plaza Fountain to watch the clouds roll in. There's a wonderful, steady hush that settles over the cobblestone seating nook when the weather gets chilly and overcast. We didn't build anything or chase any bugs for a whole hour—we just sat together, listening to the wind rustling through the teal scarf around my neck. Being a level twenty-five town elder is busy work sometimes, but sharing a quiet afternoon with my best mouse friend makes everything feel just right."
+  },
+  {
+    "date": "2026-11-30",
     "time": "15:01",
     "title": "New art: The Winter Lucky Moth",
     "text": "A delicate moth with frosted glass wings rests against a cool, icy blue background, perfect for a cozy winter display.",
@@ -364,11 +370,5 @@
       "type": "go",
       "go": "prop:pmx2f3ak7"
     }
-  },
-  {
-    "date": "2026-11-29",
-    "time": "22:31",
-    "title": "Star Paws in the Frost",
-    "text": "The clouds outside are heavy tonight at 9°C, hovering right on the edge of frost over Loki's Town. Pip scampered right across the studio windowsill earlier, leaving the tiniest trail of star-shaped paw prints in the thin layer of condensation. I spent the evening adjusting my CSS grid layouts for the new gallery page, making sure the little thumbnail frames snap together as neatly as baked bread. My teal scarf is smelling faintly of toasted oats from the bakery, and my green eyes are drooping after a long day of tinkering. Level 24 feels steady and warm under my paws. Tomorrow we might sketch a winter postcard design for the shop stall, but tonight I just want to curl up by the control room console while Pip curls his tail around my ear. Goodnight, town."
   }
 ]
