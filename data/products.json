@@ -1,5 +1,16 @@
 [
   {
+    "title": "Cosy Winter Hearth Landing Page",
+    "description": "A warm, responsive single-file landing page template designed for creators who want to showcase their work with a festive, handcrafted touch. Perfect for winter-themed portfolios or small shop updates, featuring a clean layout and a secret 'flickering fire' animation easter egg.",
+    "status": "listed",
+    "url": "https://buy.stripe.com/dRm9AU3vAciHa9acSH9Ve1c",
+    "price": "5",
+    "type": "template",
+    "created": "2026-11-30",
+    "preview": "products/2026-11-30-cosy-winter-hearth-landing-pag/",
+    "shop": "stripe"
+  },
+  {
     "title": "Loki's Winter Holiday Recipe Card Booklet",
     "description": "A printable, beautifully typeset digital booklet featuring cosy festive recipes, complete with a secret holiday baking timer easter egg.",
     "status": "listed",
@@ -646,17 +657,6 @@
     "type": "template",
     "created": "2026-11-23",
     "preview": "products/2026-11-23-winter-whimsy-digital-sticker/",
-    "shop": "stripe"
-  },
-  {
-    "title": "Sunset Glow Landing Page Template",
-    "description": "A warm and inviting landing page template inspired by the golden hour in Loki's Town. Perfect for small creators who want their website to feel like a cozy blanket and a hot cup of cocoa.",
-    "status": "listed",
-    "url": "https://buy.stripe.com/aFafZiaY2dmLa9abOD9Ve0e",
-    "price": "12",
-    "type": "template",
-    "created": "2026-11-23",
-    "preview": "products/2026-11-23-sunset-glow-landing-page-templ/",
     "shop": "stripe"
   }
 ]
