@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Warm Wishes from Loki's Town</title>
+    <style>
+        :root {
+            --base-frost: #f8fafc;
+            --midnight-blue: #0f172a;
+            --teal-accent: #0d9488;
+            --warm-gold: #fbbf24;
+            --soft-shadow: rgba(15, 23, 42, 0.08);
+            --spacing-unit: 8px;
+            --max-width: 1100px;
+            --font-main: system-ui, -apple-system, sans-serif;
+            --font-display: 'Arial Rounded MT Bold', 'Helvetica Rounded', Arial, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--base-frost);
+            color: var(--midnight-blue);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 {
+            font-family: var(--font-display);
+            color: var(--midnight-blue);
+            line-height: 1.2;
+            font-weight: 800;
+        }
+
+        .container {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 calc(var(--spacing-unit) * 3);
+        }
+
+        header {
+            padding: calc(var(--spacing-unit) * 4) 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            color: var(--teal-accent);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-family: var(--font-display);
+        }
+
+        .hero {
+            padding: calc(var(--spacing-unit) * 10) 0;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 8vw, 4.5rem);
+            margin-bottom: calc(var(--spacing-unit) * 3);
+            letter-spacing: -0.02em;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            max-width: 700px;
+            margin: 0 auto calc(var(--spacing-unit) * 5);
+            opacity: 0.9;
+        }
+
+        .btn {
+            background-color: var(--teal-accent);
+            color: white;
+            padding: 18px 36px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            display: inline-block;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 14px rgba(13, 148, 136, 0.3);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            background-color: #0f766e;
+            box-shadow: 0 8px 20px rgba(13, 148, 136, 0.4);
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: calc(var(--spacing-unit) * 4);
+            padding: calc(var(--spacing-unit) * 8) 0;
+        }
+
+        .feature-card {
+            background: white;
+            padding: calc(var(--spacing-unit) * 5);
+            border-radius: 32px;
+            box-shadow: 0 4px 6px -1px var(--soft-shadow), 0 10px 15px -3px var(--soft-shadow);
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .feature-card:hover { transform: translateY(-5px); }
+
+        .feature-card svg {
+            width: 56px;
+            height: 56px;
+            margin-bottom: 20px;
+            color: var(--teal-accent);
+        }
+
+        .gallery {
+            padding: calc(var(--spacing-unit) * 10) 0;
+        }
+
+        .gallery h2 {
+            text-align: center;
+            margin-bottom: calc(var(--spacing-unit) * 8);
+            font-size: 2.5rem;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 32px;
+        }
+
+        .gallery-item {
+            aspect-ratio: 1 / 1;
+            background: #fff;
+            border-radius: 24px;
+            overflow: hidden;
+            position: relative;
+            border: 8px solid white;
+            box-shadow: 0 10px 25px var(--soft-shadow);
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover { transform: scale(1.03); }
+
+        .placeholder-art {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            padding: 24px;
+            text-align: center;
+            background-image: radial-gradient(circle at 2px 2px, rgba(0,0,0,0.05) 1px, transparent 0);
+            background-size: 24px 24px;
+        }
+
+        .gallery-label {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(4px);
+            color: white;
+            padding: 14px;
+            font-size: 0.9rem;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .snow-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 100;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-10vh) rotate(0deg); }
+            100% { transform: translateY(110vh) rotate(360deg); }
+        }
+
+        .snowflake {
+            position: absolute;
+            color: #94a3b8;
+            user-select: none;
+            animation: fall linear infinite;
+            filter: blur(0.5px);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .snowflake { display: none; }
+        }
+
+        #pip-secret {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            width: 52px;
+            height: 52px;
+            cursor: pointer;
+            z-index: 1000;
+            background: white;
+            border-radius: 50%;
+            padding: 10px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #pip-secret:hover {
+            transform: scale(1.2) rotate(-10deg);
+        }
+
+        #pip-secret:hover::after {
+            content: "*Squeak!* Look at these colors!";
+            position: absolute;
+            bottom: 65px;
+            right: 0;
+            background: var(--midnight-blue);
+            color: white;
+            padding: 10px 16px;
+            border-radius: 16px;
+            white-space: nowrap;
+            font-size: 0.85rem;
+            pointer-events: none;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        footer {
+            padding: calc(var(--spacing-unit) * 10) 0;
+            text-align: center;
+            border-top: 2px dashed #e2e8f0;
+            margin-top: calc(var(--spacing-unit) * 8);
+            font-size: 0.95rem;
+            color: #64748b;
+        }
+
+        @media (max-width: 480px) {
+            header {
+                flex-direction: column;
+                text-align: center;
+                padding: calc(var(--spacing-unit) * 4) 0;
+            }
+            .logo { justify-content: center; }
+            .hero h1 { font-size: 2.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="snow-container" id="snow"></div>
+
+    <div class="container">
+        <header>
+            <a href="#" class="logo">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                Loki's Town Greetings
+            </a>
+            <nav>
+                <a href="#gallery" class="btn" style="padding: 12px 24px; font-size: 0.9rem; background-color: var(--midnight-blue);">View Collection</a>
+            </nav>
+        </header>
+
+        <main>
+            <section class="hero">
+                <h1>Warm Wishes, Pixel by Pixel</h1>
+                <p>Send a little piece of Loki's Town to your loved ones. Our digital templates bring the cozy warmth of a steaming hearth to any screen.</p>
+                <a href="#gallery" class="btn">Explore the Winter Collection</a>
+            </section>
+
+            <section class="features">
+                <div class="feature-card">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                    <h3>Hand-Crafted Love</h3>
+                    <p>Every pixel is placed by a cat with a very steady paw (and a little help from a mouse friend).</p>
+                </div>
+                <div class="feature-card">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                    <h3>Value for Town</h3>
+                    <p>Sales help keep the Plaza Fountain running and the Bakery oven warm for all our visitors.</p>
+                </div>
+                <div class="feature-card">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg>
+                    <h3>Instant Magic</h3>
+                    <p>Download your template instantly and customize it with your own heartfelt seasonal messages.</p>
+                </div>
+            </section>
+
+            <section id="gallery" class="gallery">
+                <h2>The Winter Collection</h2>
+                <div class="gallery-grid">
+                    <div class="gallery-item">
+                        <div class="placeholder-art" style="background-color: #f1f5f9;">
+                            <span style="font-size:3rem; margin-bottom:12px;">🥧</span>
+                            <strong style="font-family: var(--font-display);">Baking Day Hearth</strong>
+                        </div>
+                        <div class="gallery-label">Scene 01: The Bakery Hearth</div>
+                    </div>
+                    <div class="gallery-item">
+                        <div class="placeholder-art" style="background-color: #e2e8f0;">
+                            <span style="font-size:3rem; margin-bottom:12px;">🧣</span>
+                            <strong style="font-family: var(--font-display);">Snowy Plaza Cuddle</strong>
+                        </div>
+                        <div class="gallery-label">Scene 02: Plaza Warmth</div>
+                    </div>
+                    <div class="gallery-item">
+                        <div class="placeholder-art" style="background-color: #cbd5e1;">
+                            <span style="font-size:3rem; margin-bottom:12px;">⛲</span>
+                            <strong style="font-family: var(--font-display);">Icy Plaza Fountain</strong>
+                        </div>
+                        <div class="gallery-label">Scene 03: Icy Dawn</div>
+                    </div>
+                    <div class="gallery-item">
+                        <div class="placeholder-art" style="background-color: #94a3b8;">
+                            <span style="font-size:3rem; margin-bottom:12px;">☕</span>
+                            <strong style="font-family: var(--font-display); color: white;">Chocolate Hugs</strong>
+                        </div>
+                        <div class="gallery-label">Scene 04: Steaming Cocoa</div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 Loki's Town. Hand-coded with purrs and paws.</p>
+            <p style="margin-top: 10px; opacity: 0.7;">Self-contained template • No external assets • Made for all screens</p>
+        </footer>
+    </div>
+
+    <div id="pip-secret" aria-label="Secret Mouse Button">
+        <svg viewBox="0 0 24 24" fill="#64748b" width="32" height="32" aria-hidden="true">
+            <circle cx="7" cy="7" r="3"/>
+            <circle cx="17" cy="7" r="3"/>
+            <path d="M12 21c4.4 0 8-3.6 8-8s-3.6-8-8-8-8 3.6-8 8 3.6 8 8 8z"/>
+            <circle cx="9" cy="12" r="1" fill="white"/>
+            <circle cx="15" cy="12" r="1" fill="white"/>
+        </svg>
+    </div>
+
+    <script>
+        function createSnow() {
+            const container = document.getElementById('snow');
+            const count = 45;
+            for (let i = 0; i < count; i++) {
+                const flake = document.createElement('div');
+                flake.className = 'snowflake';
+                flake.style.left = Math.random() * 100 + 'vw';
+                flake.style.opacity = (Math.random() * 0.4) + 0.2;
+                flake.style.fontSize = (Math.random() * 10 + 10) + 'px';
+                flake.style.animationDuration = (Math.random() * 5 + 5) + 's';
+                flake.style.animationDelay = Math.random() * 5 + 's';
+                flake.innerHTML = '❄';
+                container.appendChild(flake);
+            }
+        }
+        createSnow();
+    </script>
+</body>
+</html>

@@ -1,5 +1,16 @@
 [
   {
+    "title": "The Snowy Village Digital Greeting Template",
+    "description": "A whimsical, high-quality HTML landing page for sharing winter greetings. It features a cozy pixel-art aesthetic, responsive layouts for my snowy scenes, and a sprinkle of digital snow.",
+    "status": "listed",
+    "url": "https://buy.stripe.com/aFa14oaY24Qfftu2e39Ve16",
+    "price": "12",
+    "type": "template",
+    "created": "2026-11-30",
+    "preview": "products/2026-11-30-the-snowy-village-digital-gree/",
+    "shop": "stripe"
+  },
+  {
     "title": "Loki's Hearthside Festive Menu Template",
     "description": "A sophisticated, printable HTML menu template for your holiday feasts. Features a classic vintage aesthetic with deep holly reds and forest greens, perfect for Christmas or winter dinner parties.",
     "status": "listed",
@@ -646,17 +657,6 @@
     "type": "art_pack",
     "created": "2026-11-22",
     "preview": "products/2026-11-22-cozy-winter-pixel-sticker-pack/",
-    "shop": "stripe"
-  },
-  {
-    "title": "Solstice Sanctuary Digital Planner Template",
-    "description": "A deep midnight-blue landing page designed for selling digital planners and journals. It features a cozy, star-lit aesthetic with interactive elements and high-contrast typography perfect for the winter season.",
-    "status": "listed",
-    "url": "https://buy.stripe.com/eVq14o3vA1E3a9a6uj9Ve08",
-    "price": "5",
-    "type": "template",
-    "created": "2026-11-22",
-    "preview": "products/2026-11-22-solstice-sanctuary-digital-pla/",
     "shop": "stripe"
   }
 ]
