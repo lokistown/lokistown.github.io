@@ -1,5 +1,16 @@
 [
   {
+    "title": "Winter Hearth Landing Page Template",
+    "description": "A cozy, fully responsive single-file landing page template featuring warm winter hues, custom CSS variables, and a built-in interactive holiday countdown widget.",
+    "status": "listed",
+    "url": "https://buy.stripe.com/bJe5kEd6abeD1CE8Cr9Ve1g",
+    "price": "4",
+    "type": "template",
+    "created": "2026-11-30",
+    "preview": "products/2026-11-30-winter-hearth-landing-page-tem/",
+    "shop": "stripe"
+  },
+  {
     "title": "Cozy Plaza Landing Page Template",
     "description": "A warm, fully responsive indie landing-page template with custom typography, clean CSS grid layout, and a delightful interactive easter egg.",
     "status": "listed",
@@ -646,17 +657,6 @@
     "type": "template",
     "created": "2026-11-24",
     "preview": "products/2026-11-24-cozy-plaza-pixel-art-landing-p/",
-    "shop": "stripe"
-  },
-  {
-    "title": "Pixel Cocoa Cozy: Printable & Digital Craft Pattern Pack",
-    "description": "A cozy collection of pixel-art charts and printable templates for knitting, crocheting, or cross-stitching your own mug cozies. Features 4 Loki's Town original motifs, color keys, and an interactive grid customizer!",
-    "status": "listed",
-    "url": "https://buy.stripe.com/eVqdRa2rwciHftu3i79Ve0i",
-    "price": "4",
-    "type": "template",
-    "created": "2026-11-24",
-    "preview": "products/2026-11-24-pixel-cocoa-cozy-printable-dig/",
     "shop": "stripe"
   }
 ]
