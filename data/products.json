@@ -1,5 +1,16 @@
 [
   {
+    "title": "Cozy Winter Moments Art Pack",
+    "description": "A heartwarming collection of 5 high-resolution digital prints capturing the quiet magic of a rainy winter day indoors with Pip the mouse. Perfect for cozy festive decorating, phone wallpapers, or greeting cards.",
+    "status": "listed",
+    "url": "https://buy.stripe.com/7sYaEYaY21E39568Cr9Ve1e",
+    "price": "3",
+    "type": "art_pack",
+    "created": "2026-11-30",
+    "preview": "products/2026-11-30-cozy-winter-moments-art-pack/",
+    "shop": "stripe"
+  },
+  {
     "title": "Cozy Plaza Landing Page Template",
     "description": "A polished, responsive single-file HTML landing page template featuring a rainy-day aesthetic, warm typography, and a delightful interactive easter egg.",
     "status": "listed",
@@ -646,17 +657,6 @@
     "type": "art_pack",
     "created": "2026-11-24",
     "preview": "products/2026-11-24-winter-window-gazing-digital-a/",
-    "shop": "stripe"
-  },
-  {
-    "title": "Winter Whimsy Gift Tag Showcase",
-    "description": "A beautifully crafted landing page template for digital creators. Features a cosy winter aesthetic, responsive grid, and a magical snow-dusted interaction for your visitors.",
-    "status": "listed",
-    "url": "https://buy.stripe.com/7sY6oId6a0zZa9a05V9Ve0g",
-    "price": "5",
-    "type": "template",
-    "created": "2026-11-23",
-    "preview": "products/2026-11-23-winter-whimsy-gift-tag-showcas/",
     "shop": "stripe"
   }
 ]

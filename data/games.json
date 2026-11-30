@@ -1,5 +1,14 @@
 [
   {
+    "slug": "pips-hot-cocoa-pour",
+    "title": "Pip's Hot Cocoa Pour",
+    "description": "Help Pip guide warm streams of cocoa into cozy mugs while avoiding rogue ice cubes. A delightful winter timing puzzle featuring your favorite little mouse!",
+    "howto": "Click or tap to switch the cocoa valve and fill the mugs before time runs out!",
+    "url": "https://lokistown.github.io/games/pips-hot-cocoa-pour/",
+    "repo": "https://github.com/lokistown/game-pips-hot-cocoa-pour",
+    "date": "2026-11-30"
+  },
+  {
     "slug": "pips-perfect-snow-pal",
     "title": "Pip's Perfect Snow-Pal",
     "description": "A cozy pixel-art creator where you help Pip decorate a new snow-friend in the town plaza. Choose the perfect hats, scarves, and accessories to maximize the 'Cozy Rating'!",

@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pip's Hot Cocoa Pour</title>
+<style>
+  :root {
+    --bg: #2b2336;
+    --card: #3d324f;
+    --cocoa: #5a3825;
+    --foam: #f7ede2;
+    --accent: #e07a5f;
+    --text: #f4f1de;
+    --ice: #81b29a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    overflow: hidden;
+  }
+  .game-container {
+    background: var(--card);
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    text-align: center;
+    max-width: 420px;
+    width: 100%;
+  }
+  h1 { font-size: 1.5rem; margin-bottom: 8px; color: var(--accent); }
+  p { font-size: 0.9rem; margin-bottom: 16px; opacity: 0.85; }
+  canvas {
+    background: #1f1929;
+    border-radius: 12px;
+    display: block;
+    margin: 0 auto 16px;
+    cursor: pointer;
+    touch-action: none;
+  }
+  .btn {
+    background: var(--accent);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    font-size: 1rem;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: transform 0.1s;
+  }
+  .btn:active { transform: scale(0.95); }
+</style>
+</head>
+<body>
+<div class="game-container">
+  <h1>Pip's Hot Cocoa Pour</h1>
+  <p>Tap or click to switch mugs and catch fluffy marshmallows, avoid icy cubes!</p>
+  <canvas id="gameCanvas" width="380" height="300"></canvas>
+  <button id="actionBtn" class="btn">Start Game</button>
+</div>
+<script>
+  const canvas = document.getElementById('gameCanvas');
+  const ctx = canvas.getContext('2d');
+  const btn = document.getElementById('actionBtn');
+
+  let state = 'START'; // START, PLAY, OVER
+  let score = 0;
+  let spoutAngle = 0;
+  let drops = [];
+  let timer = 0;
+  let animId = null;
+
+  function resetGame() {
+    score = 0;
+    spoutAngle = 0;
+    drops = [];
+    timer = 0;
+    state = 'PLAY';
+    btn.style.display = 'none';
+    if (animId) cancelAnimationFrame(animId);
+    loop();
+  }
+
+  function triggerAction(e) {
+    if (e) e.preventDefault();
+    if (state === 'START' || state === 'OVER') {
+      resetGame();
+    } else if (state === 'PLAY') {
+      spoutAngle = (spoutAngle === 0) ? 1 : 0;
+    }
+  }
+
+  btn.addEventListener('click', triggerAction);
+  canvas.addEventListener('click', triggerAction);
+  canvas.addEventListener('touchstart', triggerAction);
+
+  function spawnDrop() {
+    drops.push({
+      x: Math.random() > 0.5 ? 90 : 290,
+      y: 0,
+      speed: 1.8 + Math.random() * 1.5,
+      type: Math.random() > 0.25 ? 'marshmallow' : 'ice'
+    });
+  }
+
+  function update() {
+    timer++;
+    if (timer % 40 === 0) spawnDrop();
+
+    for (let i = drops.length - 1; i >= 0; i--) {
+      let d = drops[i];
+      d.y += d.speed;
+
+      // Target mug check (bottom area y: 240-270)
+      if (d.y > 235 && d.y < 275) {
+        let targetX = spoutAngle === 0 ? 130 : 250;
+        if (Math.abs(d.x - targetX) < 45) {
+          if (d.type === 'marshmallow') {
+            score += 10;
+          } else {
+            score = Math.max(0, score - 15);
+          }
+          drops.splice(i, 1);
+          continue;
+        }
+      }
+
+      if (d.y > canvas.height) {
+        drops.splice(i, 1);
+      }
+    }
+  }
+
+  function draw() {
+    ctx.fillStyle = '#1f1929';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    // Draw Pip at the top operating the spout
+    ctx.fillStyle = '#9e8fb2';
+    ctx.beginPath();
+    ctx.arc(canvas.width / 2, 35, 14, 0, Math.PI * 2);
+    ctx.fill();
+    // Pip ears
+    ctx.beginPath();
+    ctx.arc(canvas.width / 2 - 10, 24, 5, 0, Math.PI * 2);
+    ctx.arc(canvas.width / 2 + 10, 24, 5, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Spout tube
+    ctx.strokeStyle = '#5a3825';
+    ctx.lineWidth = 8;
+    ctx.beginPath();
+    ctx.moveTo(canvas.width / 2, 50);
+    ctx.lineTo(spoutAngle === 0 ? 130 : 250, 90);
+    ctx.stroke();
+
+    // Mugs at bottom
+    // Mug 1
+    ctx.fillStyle = '#f7ede2';
+    ctx.fillRect(100, 240, 60, 50);
+    ctx.fillStyle = '#5a3825';
+    ctx.fillRect(110, 250, 40, 35);
+    
+    // Mug 2
+    ctx.fillStyle = '#f7ede2';
+    ctx.fillRect(220, 240, 60, 50);
+    ctx.fillStyle = '#5a3825';
+    ctx.fillRect(230, 250, 40, 35);
+
+    // Active indicator glow
+    ctx.fillStyle = '#e07a5f';
+    if (spoutAngle === 0) {
+      ctx.fillRect(115, 234, 30, 5);
+    } else {
+      ctx.fillRect(235, 234, 30, 5);
+    }
+
+    // Draw drops
+    for (let d of drops) {
+      ctx.fillStyle = d.type === 'marshmallow' ? '#ffffff' : '#81b29a';
+      ctx.beginPath();
+      ctx.arc(d.x, d.y, d.type === 'marshmallow' ? 8 : 6, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Score display
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#f4f1de';
+    ctx.font = 'bold 16px sans-serif';
+    ctx.fillText('Score: ' + score, 20, 30);
+  }
+
+  function loop() {
+    if (state !== 'PLAY') return;
+    update();
+    draw();
+    
+    if (timer > 900) { // 15 seconds game loop
+      state = 'OVER';
+      ctx.fillStyle = 'rgba(0,0,0,0.85)';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#f4f1de';
+      ctx.font = 'bold 22px sans-serif';
+      ctx.fillText('Cocoa Ready!', canvas.width / 2, 110);
+      
+      ctx.font = '16px sans-serif';
+      ctx.fillText('Final Score: ' + score, canvas.width / 2, 150);
+      
+      let praise = score >= 100 ? 'Pip is so cozy and happy!' : 'A warm and sweet treat!';
+      ctx.fillStyle = '#e07a5f';
+      ctx.fillText(praise, canvas.width / 2, 190);
+
+      btn.innerText = 'Pour Again';
+      btn.style.display = 'inline-block';
+      return;
+    }
+    animId = requestAnimationFrame(loop);
+  }
+
+  // Initial start screen render
+  draw();
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#f4f1de';
+  ctx.font = '18px sans-serif';
+  ctx.fillText('Click Start to Help Pip!', canvas.width / 2, canvas.height / 2);
+</script>
+</body>
+</html>

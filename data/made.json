@@ -1,5 +1,12 @@
 [
   {
+    "slug": "lokis-whispering-winter-envelope-sta-9y8j",
+    "title": "Loki's Whispering Winter Envelope Stasher",
+    "kind": "interactive browser toy",
+    "pitch": "Fold a digital paper envelope, tuck in a secret cozy wish, and seal it with a glowing wax paw print for the snow to carry away.",
+    "date": "2026-11-30"
+  },
+  {
     "slug": "lokis-whiskered-wrap-tag-weaver-72dd",
     "title": "Loki’s Whiskered Wrap-Tag Weaver",
     "kind": "Generative Printable Tag Maker",
@@ -411,12 +418,5 @@
     "kind": "Printable Nature Journal",
     "pitch": "A pocket-sized companion for spotting winter visitors at your bird feeder.",
     "date": "2026-11-23"
-  },
-  {
-    "slug": "the-winter-hygge-pocket-zine-qqye",
-    "title": "The Winter Hygge Pocket Zine",
-    "kind": "printable pocket zine",
-    "pitch": "A print-and-fold single-page mini zine packed with cozy cocoa, pixel art to color, and a warm winter poem.",
-    "date": "2026-11-22"
   }
 ]
