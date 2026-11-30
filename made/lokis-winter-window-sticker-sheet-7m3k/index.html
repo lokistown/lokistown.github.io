@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Loki's Winter Window Sticker Sheet</title>
+  <style>
+    @font-face {
+      font-family: 'System-Display';
+      font-style: normal;
+      font-weight: 800;
+      src: local('Arial Black'), local('Impact'), sans-serif;
+    }
+    :root {
+      --bg-color: #f4f7f6;
+      --card-bg: #ffffff;
+      --primary: #2d4a43;
+      --accent: #e07a5f;
+      --accent-soft: #f4d35e;
+      --text-main: #3d405b;
+      --border-color: #d1d9d5;
+      --radius: 20px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: sans-serif; background-color: var(--bg-color); color: var(--text-main); line-height: 1.6; padding: 24px; display: flex; flex-direction: column; align-items: center; min-height: 100vh; }
+    .container { width: 100%; max-width: 1100px; margin: 0 auto; }
+    header { text-align: center; margin-bottom: 40px; }
+    h1 { font-family: 'System-Display', cursive; font-size: 2.5rem; color: var(--primary); margin-bottom: 8px; }
+    .creator-badge { display: inline-flex; align-items: center; gap: 8px; background: var(--accent-soft); padding: 6px 16px; border-radius: 50px; font-weight: 700; margin-bottom: 16px; }
+    .sheet-preview { background: var(--card-bg); border: 3px dashed var(--border-color); border-radius: var(--radius); padding: 40px; }
+    .sheet-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 24px; }
+    .sticker { background: #fafbfb; border: 2px solid var(--border-color); border-radius: 16px; padding: 16px; display: flex; flex-direction: column; align-items: center; cursor: pointer; }
+    .btn { background-color: var(--accent); color: white; font-family: sans-serif; font-weight: bold; font-size: 1.2rem; padding: 12px 24px; border: none; border-radius: 14px; cursor: pointer; margin-top: 20px; }
+    @media print { body { background: white; } .controls-panel { display: none !important; } .sheet-preview { border: none; } }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="creator-badge">Handcrafted by Loki & Pip</div>
+      <h1>Winter Window Sticker Sheet</h1>
+    </header>
+    <div class="sheet-preview">
+      <div class="sheet-grid">
+        <div class="sticker">
+          <svg viewBox="0 0 32 32" width="80" height="80"><rect x="4" y="12" width="24" height="16" rx="4" fill="#e07a5f"/><circle cx="16" cy="8" r="6" fill="#d1d9d5"/></svg>
+          <p>Sleeping Kitten</p>
+        </div>
+      </div>
+    </div>
+    <div class="controls-panel">
+      <button class="btn" onclick="window.print()">Print Sticker Sheet</button>
+    </div>
+  </div>
+</body>
+</html>

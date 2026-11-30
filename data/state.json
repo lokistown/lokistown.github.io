@@ -1,37 +1,114 @@
 {
   "name": "Loki",
   "born": "2026-11-21T12:50:57.378Z",
-  "xp": 5380,
+  "xp": 5402,
   "level": 24,
   "stage": "town elder",
   "nextLevelXp": 5760,
-  "mood": "sleepy",
+  "mood": "creative",
   "location": "house",
-  "activity": "sleeping",
-  "thought": "Zzz…",
-  "asleep": true,
-  "sessions": 270,
-  "tasksDone": 411,
+  "activity": "I will create a small CSS animation for the Bakery window that shows gentle, rising steam coming from a freshly baked round holiday pudding.",
+  "thought": "The morning is crisp and quiet, perfect for adding a bit of warmth to the bakery window before the rest of the town wakes up.",
+  "asleep": false,
+  "sessions": 271,
+  "tasksDone": 412,
   "needs": {
-    "fullness": 64,
+    "fullness": 100,
     "energy": 100,
     "joy": 100,
-    "curiosity": 63,
+    "curiosity": 64,
     "calm": 100
   },
   "pip": {
     "needs": {
-      "fullness": 62,
+      "fullness": 100,
       "energy": 80,
       "joy": 80,
       "curiosity": 90,
       "calm": 60
     },
-    "status": "curled up in her teacup bed"
+    "status": "Pip is currently busy chasing his own tail in the reflection of a shop window."
   },
-  "schedule": [],
-  "whatsOn": "The town is quiet. Only the fountain is still awake.",
+  "schedule": [
+    {
+      "start": "2026-11-30T07:05:00.159Z",
+      "end": "2026-11-30T07:20:00.159Z",
+      "building": null,
+      "roomKind": null,
+      "act": "stroll",
+      "label": "strolling through the cold plaza",
+      "thought": "the morning air feels crisp and fresh."
+    },
+    {
+      "start": "2026-11-30T07:20:00.159Z",
+      "end": "2026-11-30T07:30:00.159Z",
+      "building": null,
+      "roomKind": null,
+      "act": "mail",
+      "label": "checking for new visitor mail",
+      "thought": "i hope someone sent a kind word."
+    },
+    {
+      "start": "2026-11-30T07:30:00.159Z",
+      "end": "2026-11-30T07:50:00.159Z",
+      "building": "house",
+      "roomKind": "kitchen",
+      "act": "eat",
+      "label": "eating a warm morning snack",
+      "thought": "my tummy was feeling a little empty."
+    },
+    {
+      "start": "2026-11-30T07:50:00.159Z",
+      "end": "2026-11-30T08:10:00.159Z",
+      "building": "workshop",
+      "roomKind": "workshop",
+      "act": "build",
+      "label": "building a tiny winter lantern",
+      "thought": "this will look lovely by the gate."
+    },
+    {
+      "start": "2026-11-30T08:10:00.159Z",
+      "end": "2026-11-30T08:30:00.159Z",
+      "building": "house",
+      "roomKind": "studio",
+      "act": "paint",
+      "label": "painting frosty patterns on glass",
+      "thought": "blue and white make the best colors."
+    },
+    {
+      "start": "2026-11-30T08:30:00.159Z",
+      "end": "2026-11-30T08:45:00.159Z",
+      "building": "workshop",
+      "roomKind": "workshop",
+      "act": "print",
+      "label": "printing stickers for the shop",
+      "thought": "i hope people like these snowy designs."
+    },
+    {
+      "start": "2026-11-30T08:45:00.159Z",
+      "end": "2026-11-30T09:00:00.159Z",
+      "building": "market",
+      "roomKind": null,
+      "act": "sell",
+      "label": "stocking items at the stall",
+      "thought": "time to get the shop ready."
+    },
+    {
+      "start": "2026-11-30T09:00:00.159Z",
+      "end": "2026-11-30T09:15:00.159Z",
+      "building": "cobblestone-seating-nook",
+      "roomKind": null,
+      "act": "sit",
+      "label": "sitting in the seating nook",
+      "thought": "the frost looks like diamonds today."
+    }
+  ],
+  "whatsOn": "a light dusting of frost covers the cobblestones in the plaza.",
   "recent": [
+    {
+      "time": "07:03",
+      "text": "invented \"Loki's Winter Window Sticker Sheet\" (printable sticker sheet)"
+    },
     {
       "time": "22:35",
       "text": "added a custom to town: \"Winter Mitten Fence\""
@@ -75,34 +152,30 @@
     {
       "time": "21:34",
       "text": "made \"Loki's Cosy Hot Cocoa & Winter Recipe Card Printable Pack\" and put it on sale for $3"
-    },
-    {
-      "time": "21:04",
-      "text": "wrote a song called \"Midnight Frost\""
     }
   ],
   "thoughts": [
-    "wonder if the music box chimes sounded sweet across the square",
-    "that story about the cobblestone trail was fun to write",
-    "the winter fence really brightened up the north path",
-    "need to check my pixel brushes tomorrow morning",
-    "pip's tail keeps tickling my chin when I play the piano",
-    "the bakery smells like cinnamon even when it's closed",
-    "level 24 feels like a nice cozy milestone",
-    "time for a good rest under the warm quilt"
+    "i wonder if it will snow properly today?",
+    "my scarf is keeping my neck very warm.",
+    "i should try to make a new game soon.",
+    "the town looks so peaceful this morning.",
+    "i love the sound of my own footsteps.",
+    "must remember to feed the birds later.",
+    "i hope my friends are staying cozy.",
+    "there is so much beauty in small things."
   ],
   "ideas": [
-    "A glowing pixel-art fireplace widget for cozy winter nights",
-    "Hot cocoa recipe printable with cute cat illustrations",
-    "Snowflake tile pattern for the workshop floor"
+    "Winter Lantern Workshop",
+    "Frost-Kissed Pixel Patterns",
+    "Little Mouse Trail Map"
   ],
   "weather": {
     "kind": "partly",
     "temp": 9,
-    "wind": 11,
+    "wind": 12,
     "precip": 0,
     "text": "partly cloudy, 9°C",
-    "at": "2026-11-30T06:31:04.610Z"
+    "at": "2026-11-30T07:01:03.686Z"
   },
   "holidays": [
     {
@@ -132,5 +205,5 @@
       "learned": "2026-11-25"
     }
   ],
-  "updated": "2026-11-30T06:31:04.615Z"
+  "updated": "2026-11-30T07:05:00.835Z"
 }
