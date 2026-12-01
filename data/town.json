@@ -4847,6 +4847,99 @@
           }
         ]
       }
+    },
+    {
+      "id": "pmx4x5to8",
+      "type": "custom",
+      "name": "Festive Lantern Row",
+      "description": "A warm row of glowing festive lanterns along the cobblestone seating nook for the rainy afternoon.",
+      "color": "#ffaa33",
+      "x": -26.8,
+      "z": -50.8,
+      "rot": 236,
+      "scale": 1,
+      "radius": 1.65,
+      "built": "2026-12-01",
+      "design": {
+        "parts": [
+          {
+            "shape": "cylinder",
+            "size": [
+              0.3,
+              0.4,
+              0.3
+            ],
+            "pos": [
+              -1.5,
+              0.2,
+              0
+            ],
+            "rot": [
+              0,
+              0,
+              0
+            ],
+            "color": "#ffaa33"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.3,
+              0.4,
+              0.3
+            ],
+            "pos": [
+              -0.5,
+              0.2,
+              0
+            ],
+            "rot": [
+              0,
+              0,
+              0
+            ],
+            "color": "#ffbb44"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.3,
+              0.4,
+              0.3
+            ],
+            "pos": [
+              0.5,
+              0.2,
+              0
+            ],
+            "rot": [
+              0,
+              0,
+              0
+            ],
+            "color": "#ffaa33"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.3,
+              0.4,
+              0.3
+            ],
+            "pos": [
+              1.5,
+              0.2,
+              0
+            ],
+            "rot": [
+              0,
+              0,
+              0
+            ],
+            "color": "#ffbb44"
+          }
+        ]
+      }
     }
   ]
 }
