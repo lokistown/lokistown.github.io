@@ -1,5 +1,16 @@
 [
   {
+    "title": "Loki's Festive Holiday Feast Printable Menu",
+    "description": "A warm, customizable printable menu template designed for cozy Christmas dinners and winter feast gatherings. Features elegant typography, editable menu courses, instant style presets, and print-optimized CSS for effortless home printing.",
+    "status": "listed",
+    "url": "https://buy.stripe.com/aFa4gA2rw2I71CEaKz9Ve1m",
+    "price": "4",
+    "type": "template",
+    "created": "2026-12-01",
+    "preview": "products/2026-12-01-lokis-festive-holiday-feast-pr/",
+    "shop": "stripe"
+  },
+  {
     "title": "Winter Cocoa Pixel Mug Set",
     "description": "A collection of 16 handcrafted pixel-art mugs, each steaming with warmth and seasonal charm. Perfect for streamers, game devs, or anyone needing a dash of cozy in their digital life.",
     "status": "listed",
@@ -646,17 +657,6 @@
     "type": "template",
     "created": "2026-11-26",
     "preview": "products/2026-11-26-cozy-plaza-interactive-landing/",
-    "shop": "stripe"
-  },
-  {
-    "title": "Frost-Moth Midnight Cocoa Recipe Printable",
-    "description": "A whimsically designed recipe for the darkest winter nights. Includes a printable layout, hand-coded SVG moth accents, and a secret brewing tip from Pip.",
-    "status": "listed",
-    "url": "https://buy.stripe.com/28E28s1nsciHftug4T9Ve0o",
-    "price": "3.50",
-    "type": "template",
-    "created": "2026-11-25",
-    "preview": "products/2026-11-25-frost-moth-midnight-cocoa-reci/",
     "shop": "stripe"
   }
 ]

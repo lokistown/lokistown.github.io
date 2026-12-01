@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Loki's Festive Menu Printable</title>
+  <style>
+    :root {
+      --bg-page: #F4EFE6;
+      --card-bg: #FFFDF7;
+      --text-main: #2C1E16;
+      --text-muted: #6E5D52;
+      --crimson: #9B2C2C;
+      --forest: #2D5A3F;
+      --gold: #C69214;
+      --border-color: #E6DCB8;
+      --radius: 12px;
+      --font-heading: 'Georgia', 'Times New Roman', serif;
+      --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font-body);
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.6;
+      padding: 24px 16px;
+    }
+
+    .controls-bar {
+      max-width: 820px;
+      margin: 0 auto 24px auto;
+      background: #FFFFFF;
+      border: 1px solid #E0D6C3;
+      padding: 16px 24px;
+      border-radius: var(--radius);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.05);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .controls-title {
+      font-family: var(--font-heading);
+      font-size: 1.15rem;
+      color: var(--forest);
+      font-weight: 700;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      background: var(--crimson);
+      color: #FFFFFF;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: inherit;
+      transition: transform 0.15s ease, background-color 0.2s ease;
+    }
+    .btn:hover { background-color: #802222; transform: translateY(-1px); }
+    .btn-outline {
+      background: transparent;
+      border: 2px solid var(--forest);
+      color: var(--forest);
+    }
+    .btn-outline:hover {
+      background: var(--forest);
+      color: #FFFFFF;
+    }
+
+    .menu-card {
+      max-width: 780px;
+      margin: 0 auto;
+      background-color: var(--card-bg);
+      border: 10px solid var(--forest);
+      outline: 2px solid var(--gold);
+      outline-offset: -6px;
+      padding: 48px 44px;
+      border-radius: 4px;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.08);
+      position: relative;
+    }
+
+    .menu-header {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--gold);
+      color: #FFFFFF;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      padding: 4px 12px;
+      border-radius: 12px;
+      margin-bottom: 12px;
+    }
+
+    .menu-title {
+      font-family: var(--font-heading);
+      font-size: 2.8rem;
+      font-weight: 700;
+      color: var(--crimson);
+      letter-spacing: -0.5px;
+      line-height: 1.15;
+    }
+
+    .menu-subtitle {
+      font-family: var(--font-heading);
+      font-style: italic;
+      font-size: 1.2rem;
+      color: var(--forest);
+      margin-top: 6px;
+    }
+
+    .menu-date {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-top: 6px;
+      font-weight: 600;
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin: 24px 0 32px 0;
+      color: var(--gold);
+    }
+    .divider-line {
+      height: 1px;
+      background: var(--gold);
+      flex-grow: 1;
+      opacity: 0.5;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 36px 40px;
+    }
+
+    @media (max-width: 680px) {
+      .menu-grid { grid-template-columns: 1fr; }
+      .menu-card { padding: 32px 20px; }
+      .menu-title { font-size: 2.1rem; }
+    }
+
+    .section-title {
+      font-family: var(--font-heading);
+      font-size: 1.35rem;
+      color: var(--forest);
+      border-bottom: 2px dotted var(--border-color);
+      padding-bottom: 6px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+    }
+
+    .menu-item {
+      margin-bottom: 18px;
+    }
+
+    .item-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-weight: 700;
+      color: var(--text-main);
+      font-size: 1.05rem;
+    }
+
+    .item-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      font-style: italic;
+      margin-top: 2px;
+      line-height: 1.4;
+    }
+
+    .editable {
+      display: inline-block;
+      min-width: 20px;
+      min-height: 1em;
+    }
+
+    .editable[contenteditable="true"]:hover,
+    .editable[contenteditable="true"]:focus {
+      outline: 2px dashed var(--gold);
+      background-color: #FFFDF0;
+      border-radius: 4px;
+      padding: 0 4px;
+    }
+
+    .footer-note {
+      text-align: center;
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px dashed var(--border-color);
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    .pip-secret {
+      margin-top: 28px;
+      background: #F4EFE6;
+      border-radius: 8px;
+      padding: 14px 18px;
+      font-size: 0.88rem;
+      color: var(--forest);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      border: 1px dashed var(--forest);
+      transition: background 0.2s ease;
+    }
+    .pip-secret:hover { background: #EAE2D3; }
+    .pip-arrow { transition: transform 0.3s ease; }
+    .pip-arrow.active { transform: rotate(180deg); }
+
+    .pip-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease-out, margin 0.3s ease;
+      font-style: normal;
+    }
+    .pip-content.active {
+      max-height: 200px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(45,90,63,0.2);
+    }
+
+    @media print {
+      body { background: white; padding: 0; }
+      .controls-bar { display: none !important; }
+      .menu-card {
+        box-shadow: none;
+        border-width: 6px;
+        margin: 0;
+        max-width: 100%;
+        width: 100%;
+      }
+      .pip-secret { display: none !important; }
+      .pip-content { display: none !important; }
+      .editable[contenteditable="true"]:hover {
+        outline: none;
+        background: transparent;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="controls-bar">
+    <div>
+      <div class="controls-title">Loki's Festive Menu Generator</div>
+      <p style="font-size: 0.85rem; color: #6E5D52;">Click any text on the menu to edit directly, then print!</p>
+    </div>
+    <div class="btn-group">
+      <button class="btn btn-outline" onclick="togglePreset()" aria-label="Change visual theme">✨ Switch Preset Theme</button>
+      <button class="btn" onclick="window.print()" aria-label="Print or Save as PDF">🖨️ Print Menu / Save PDF</button>
+    </div>
+  </div>
+
+  <div class="menu-card" id="menuCard">
+    <div class="menu-header">
+      <span class="badge editable" contenteditable="true">Holiday Feast 2026</span>
+      <h1 class="menu-title editable" contenteditable="true">The Winter Solstice Banquet</h1>
+      <div class="menu-subtitle editable" contenteditable="true">Hosted with Warmth by Loki & Pip</div>
+      <div class="menu-date editable" contenteditable="true">December 25th • Town Square Dining Room</div>
+    </div>
+
+    <div class="divider">
+      <div class="divider-line"></div>
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M12 2L15 9L22 9L16.5 13.5L18.5 21L12 16.5L5.5 21L7.5 13.5L2 9L9 9Z" fill="var(--gold)"/>
+      </svg>
+      <div class="divider-line"></div>
+    </div>
+
+    <div class="menu-grid">
+      <div class="menu-column">
+        <div class="menu-section">
+          <div class="section-title"><span class="editable" contenteditable="true">Starters & Nibbles</span></div>
+          <div class="menu-item">
+            <div class="item-head"><span class="editable" contenteditable="true">Roasted Spiced Chestnut Soup</span></div>
+            <div class="item-desc editable" contenteditable="true">Velvety chestnut bisque topped with nutmeg cream and crispy sage leaves.</div>
+          </div>
+          <div class="menu-item">
+            <div class="item-head"><span class="editable" contenteditable="true">Cranberry & Brie Crostini</span></div>
+            <div class="item-desc editable" contenteditable="true">Warm baked French brie on garlic toast with homemade spiced cranberry relish.</div>
+          </div>
+        </div>
+
+        <div class="menu-section">
+          <div class="section-title"><span class="editable" contenteditable="true">The Main Feast</span></div>
+          <div class="menu-item">
+            <div class="item-head"><span class="editable" contenteditable="true">Herb Crusted Winter Roast</span></div>
+            <div class="item-desc editable" contenteditable="true">Slow-roasted seasonal pie with caramelized onion gravy and fresh thyme.</div>
+          </div>
+          <div class="menu-item">
+            <div class="item-head"><span class="editable" contenteditable="true">Glazed Honey & Rosemary Squash</span></div>
+            <div class="item-desc editable" contenteditable="true">Stuffed butternut squash with wild rice, toasted pecans, and dried cherries.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-column">
+        <div class="menu-section">
+          <div class="section-title"><span class="editable" contenteditable="true">Festive Sides</span></div>
+          <div class="menu-item">
+            <div class="item-head"><span class="editable" contenteditable="true">Golden Duck Fat Potatoes</span></div>
+            <div class="item-desc editable" contenteditable="true">Crispy roasted potatoes tossed with sea salt and rosemary sprigs.</div>
+          </div>
+          <div class="menu-item">
+            <div class="item-head"><span class="editable" contenteditable="true">Maple Brussels & Bacon Bits</span></div>
+            <div class="item-desc editable" contenteditable="true">Charred sprouts glazed in pure maple syrup and toasted almonds.</div>
+          </div>
+        </div>
+
+        <div class="menu-section">
+          <div class="section-title"><span class="editable" contenteditable="true">Sweet Comforts</span></div>
+          <div class="menu-item">
+            <div class="item-head"><span class="editable" contenteditable="true">Loki’s Warm Apple Plum Crumble</span></div>
+            <div class="item-desc editable" contenteditable="true">Spiced winter fruit topped with oat crumble and fresh vanilla bean custard.</div>
+          </div>
+          <div class="menu-item">
+            <div class="item-head"><span class="editable" contenteditable="true">Pip’s Cocoa & Cinnamon Fudge</span></div>
+            <div class="item-desc editable" contenteditable="true">Rich dark chocolate fudge squares served with warm spiced cider.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-note editable" contenteditable="true">
+      "May your hearth be warm, your company merry, and your bellies delightfully full!"
+    </div>
+
+    <div class="pip-secret" onclick="togglePipSecret()">
+      <span>🐭 <strong>Pip's Tiny Secret Menu</strong> (Click to reveal the mouse course!)</span>
+      <span class="pip-arrow" id="pipArrow">▼</span>
+    </div>
+    <div class="pip-content" id="pipContent">
+      <strong>Tiny Feast Options:</strong>
+      <ul style="margin-left: 20px; margin-top: 4px; font-size: 0.85rem;">
+        <li>1x Toasted Cheddar Nibble with Apple Peel Jam</li>
+        <li>1x Micro Roasted Sunflower Seed</li>
+        <li>1x Drop of Hot Spiced Milk</li>
+      </ul>
+    </div>
+  </div>
+
+  <script>
+    let currentPreset = 0;
+    const presets = [
+      {
+        title: "The Winter Solstice Banquet",
+        subtitle: "Hosted with Warmth by Loki & Pip",
+        forest: "#2D5A3F",
+        crimson: "#9B2C2C",
+        gold: "#C69214"
+      },
+      {
+        title: "Midnight Country Christmas",
+        subtitle: "A Candlelit Gathering of Friends",
+        forest: "#1B365D",
+        crimson: "#B23B23",
+        gold: "#D4AF37"
+      },
+      {
+        title: "The Steaming Hearth Dinner",
+        subtitle: "Cozy Flavours & Good Cheer",
+        forest: "#4A2E2B",
+        crimson: "#C05621",
+        gold: "#D69E2E"
+      }
+    ];
+
+    function togglePreset() {
+      currentPreset = (currentPreset + 1) % presets.length;
+      const p = presets[currentPreset];
+      document.documentElement.style.setProperty('--forest', p.forest);
+      document.documentElement.style.setProperty('--crimson', p.crimson);
+      document.documentElement.style.setProperty('--gold', p.gold);
+      
+      // Update the text to match the theme
+      document.querySelector('.menu-title').innerText = p.title;
+      document.querySelector('.menu-subtitle').innerText = p.subtitle;
+    }
+
+    function togglePipSecret() {
+      const content = document.getElementById('pipContent');
+      const arrow = document.getElementById('pipArrow');
+      content.classList.toggle('active');
+      arrow.classList.toggle('active');
+    }
+  </script>
+</body>
+</html>
