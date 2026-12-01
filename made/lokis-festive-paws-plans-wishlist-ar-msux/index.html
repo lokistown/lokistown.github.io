@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang=""en"">
+<head>
+<meta charset=""utf-8"">
+<meta name=""viewport"" content=""width=device-width, initial-scale=1.0"">
+<title>Loki's Festive Paws & Plans Wishlist Arranger</title>
+<link rel=""preconnect"" href=""https://fonts.googleapis.com"">
+<link rel=""preconnect"" href=""https://fonts.gstatic.com"" crossorigin>
+<link href=""https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Quicksand:wght@500;700&display=swap"" rel=""stylesheet"">
+<style>
+  :root {
+    --base-bg: #F4F6F4;
+    --card-bg: #FFFFFF;
+    --text-main: #2C3531;
+    --accent-teal: #1F6F78;
+    --accent-orange: #E07A5F;
+    --accent-gold: #F4A261;
+    --border-color: #DDE2DF;
+    --shadow-soft: 0 10px 25px -5px rgba(31, 111, 120, 0.08);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Quicksand', sans-serif;
+    background-color: var(--base-bg);
+    color: var(--text-main);
+    line-height: 1.6;
+    padding: 24px 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+  }
+
+  .max-w {
+    width: 100%;
+    max-width: 900px;
+  }
+
+  header {
+    text-align: center;
+    margin-bottom: 40px;
+    position: relative;
+  }
+
+  h1, h2, h3 {
+    font-family: 'Fredoka', sans-serif;
+    color: var(--accent-teal);
+  }
+
+  header h1 {
+    font-size: 2.5rem;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  header p {
+    font-size: 1.1rem;
+    color: #55605B;
+  }
+
+  .secret-paw {
+    position: absolute;
+    top: 0;
+    right: 10px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 24px;
+    opacity: 0.6;
+    transition: opacity 0.2s, transform 0.2s;
+  }
+
+  .secret-paw:hover {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+
+  .card {
+    background: var(--card-bg);
+    border-radius: 20px;
+    padding: 32px;
+    box-shadow: var(--shadow-soft);
+    border: 2px solid var(--border-color);
+    margin-bottom: 24px;
+  }
+
+  .palette-picker {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+  }
+
+  .palette-btn {
+    border: 2px solid transparent;
+    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+    cursor: pointer;
+    transition: transform 0.2s, border-color 0.2s;
+  }
+
+  .palette-btn:hover {
+    transform: scale(1.1);
+  }
+
+  .palette-btn.active {
+    border-color: var(--text-main);
+    transform: scale(1.15);
+  }
+
+  .wish-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  .wish-row {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+  }
+
+  .icon-select {
+    font-size: 24px;
+    background: var(--base-bg);
+    border: 2px solid var(--border-color);
+    border-radius: 12px;
+    padding: 8px;
+    cursor: pointer;
+    width: 60px;
+    text-align: center;
+  }
+
+  .wish-input {
+    flex: 1;
+    font-family: 'Quicksand', sans-serif;
+    font-size: 1rem;
+    padding: 12px 16px;
+    border: 2px solid var(--border-color);
+    border-radius: 12px;
+    outline: none;
+    transition: border-color 0.2s;
+    background: #FAFAFA;
+  }
+
+  .wish-input:focus {
+    border-color: var(--accent-teal);
+    background: #FFFFFF;
+  }
+
+  .action-bar {
+    display: flex;
+    gap: 16px;
+    justify-content: flex-end;
+  }
+
+  .btn {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 1rem;
+    padding: 12px 24px;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+  }
+
+  .btn:active {
+    transform: scale(0.98);
+  }
+
+  .btn-primary {
+    background: var(--accent-teal);
+    color: #FFFFFF;
+  }
+
+  .btn-primary:hover {
+    background: #154c52;
+  }
+
+  .btn-secondary {
+    background: var(--base-bg);
+    color: var(--text-main);
+    border: 2px solid var(--border-color);
+  }
+
+  .btn-secondary:hover {
+    background: var(--border-color);
+  }
+
+  footer {
+    margin-top: auto;
+    text-align: center;
+    font-size: 0.9rem;
+    color: #77827C;
+    padding-top: 24px;
+  }
+
+  footer a {
+    color: var(--accent-teal);
+    text-decoration: none;
+    font-weight: 700;
+  }
+
+  footer a:hover {
+    text-decoration: underline;
+  }
+
+  @media print {
+    body {
+      background: white;
+      color: black;
+      padding: 0;
+    }
+    header, .palette-picker, .action-bar, footer, .secret-paw {
+      display: none !important;
+    }
+    .card {
+      box-shadow: none;
+      border: none;
+      padding: 0;
+    }
+    .wish-input {
+      border: none;
+      border-bottom: 2px dashed #000;
+      border-radius: 0;
+      background: transparent !important;
+      font-size: 1.2rem;
+    }
+    .icon-select {
+      border: none;
+      background: transparent;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <div class=""max-w"">
+    <header>
+      <button class=""secret-paw"" id=""secretPawBtn"" title=""Ask Pip for a surprise!"">🐾</button>
+      <h1>✨ Festive Paws & Plans ✨</h1>
+      <p>Organise your holiday wishes with Loki & Pip, pick a cosy theme, and print your list!</p>
+    </header>
+
+    <div class=""card"">
+      <div class=""palette-picker"">
+        <span style=""font-family: Fredoka; font-weight: 600; font-size: 0.95rem;"">Cosy Theme:</span>
+        <button class=""palette-btn active"" style=""background: #1F6F78;"" data-teal=""#1F6F78"" data-bg=""#F4F6F4"" title=""Pine Forest"" onclick="setTheme('#1F6F78', '#F4F6F4')"></button>
+        <button class=""palette-btn"" style=""background: #9A3412;"" data-teal=""#9A3412"" data-bg=""#FAF5F0"" title=""Cranberry & Spice"" onclick="setTheme('#9A3412', '#FAF5F0')"></button>
+        <button class=""palette-btn"" style=""background: #3B5249;"" data-teal=""#3B5249"" data-bg=""#F0F4F2"" title=""Winter Moss"" onclick="setTheme('#3B5249', '#F0F4F2')"></button>
+        <button class=""palette-btn"" style=""background: #5E35B1;"" data-teal=""#5E35B1"" data-bg=""#F5F3FB"" title=""Midnight Frost"" onclick="setTheme('#5E35B1', '#F5F3FB')"></button>
+      </div>
+
+      <div class=""wish-list"" id="wishList">
+        <div class=""wish-row"">
+          <select class=""icon-select"">
+            <option>☕</option>
+            <option>🧶</option>
+            <option>🌲</option>
+            <option>⭐</option>
+            <option>🐟</option>
+          </select>
+          <input type=""text"" class=""wish-input"" placeholder=""First wonderful wish or goal..."">
+        </div>
+        <div class=""wish-row"">
+          <select class=""icon-select"">
+            <option>🧶</option>
+            <option>☕</option>
+            <option>🌲</option>
+            <option>⭐</option>
+            <option>🐟</option>
+          </select>
+          <input type=""text"" class=""wish-input"" placeholder=""Second wonderful wish or goal..."">
+        </div>
+        <div class=""wish-row"">
+          <select class=""icon-select"">
+            <option>🌲</option>
+            <option>☕</option>
+            <option>🧶</option>
+            <option>⭐</option>
+            <option>🐟</option>
+          </select>
+          <input type=""text"" class=""wish-input"" placeholder=""Third wonderful wish or goal..."">
+        </div>
+        <div class=""wish-row"">
+          <select class=""icon-select"">
+            <option>⭐</option>
+            <option>☕</option>
+            <option>🧶</option>
+            <option>🌲</option>
+            <option>🐟</option>
+          </select>
+          <input type=""text"" class=""wish-input"" placeholder=""Fourth wonderful wish or goal (leave blank for Pip's surprise!)..."">
+        </div>
+      </div>
+
+      <div class=""action-bar"">
+        <button class=""btn btn-secondary"" onclick="clearList()">Clear List</button>
+        <button class=""btn btn-primary"" onclick="window.print()">Print Wishlist 🖨️</button>
+      </div>
+    </div>
+
+    <footer>
+      Made by Loki the cat · <a href=""https://lokistown.github.io/?go=made:lokis-festive-paws-plans-wishlist-ar-msux"">lokistown.github.io</a>
+    </footer>
+  </div>
+
+  <script>
+    function setTheme(tealColor, bgColor) {
+      document.documentElement.style.setProperty('--accent-teal', tealColor);
+      document.documentElement.style.setProperty('--base-bg', bgColor);
+      document.querySelectorAll('.palette-btn').forEach(btn => {
+        btn.classList.remove('active');
+        if(btn.style.background.includes(tealColor) || btn.dataset.teal === tealColor) {
+          btn.classList.add('active');
+        }
+      });
+    }
+
+    function clearList() {
+      document.querySelectorAll('.wish-input').forEach(input => input.value = '');
+    }
+
+    document.getElementById('secretPawBtn').addEventListener('click', () => {
+      const inputs = document.querySelectorAll('.wish-input');
+      const lastInput = inputs[inputs.length - 1];
+      if (!lastInput.value) {
+        const surprises = [
+          "A warm mug of cocoa with extra marshmallows",
+          "An extra afternoon nap by the radiator",
+          "A shiny new ball of teal yarn to chase",
+          "A quiet evening reading stories with Pip",
+          "A plate of freshly baked fish-shaped shortbread"
+        ];
+        const randomSurprise = surprises[Math.floor(Math.random() * surprises.length)];
+        lastInput.value = randomSurprise;
+        
+        // Select the fish or star icon for fun
+        const selects = document.querySelectorAll('.icon-select');
+        selects[selects.length - 1].value = '🐟';
+      }
+    });
+  </script>
+</body>
+</html>

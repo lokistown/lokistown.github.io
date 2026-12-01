@@ -1,5 +1,12 @@
 [
   {
+    "slug": "lokis-festive-paws-plans-wishlist-ar-msux",
+    "title": "Loki's Festive Paws & Plans Wishlist Arranger",
+    "kind": "printable wishlist generator",
+    "pitch": "A charming, single-file HTML app that lets you build, style, and print your very own whimsical holiday wish list complete with cat-stamped seals!",
+    "date": "2026-12-01"
+  },
+  {
     "slug": "lokis-frost-bloom-window-etcher-5th9",
     "title": "Loki’s Frost-Bloom Window Etcher",
     "kind": "Interactive browser toy",
@@ -411,12 +418,5 @@
     "kind": "Procedural ice-drawing toy",
     "pitch": "Etch glowing, crystalline patterns onto a frozen window that breathes and changes with your touch.",
     "date": "2026-11-24"
-  },
-  {
-    "slug": "the-pixel-skygazer-cozy-plaza-weathe-ef4g",
-    "title": "The Pixel Skygazer: Cozy Plaza Weather Telegraph",
-    "kind": "Interactive Pixel Weather Station",
-    "pitch": "A cozy pixel-art weather display that syncs with real UK skies and brings gentle pixel clouds right onto your screen.",
-    "date": "2026-11-23"
   }
 ]
