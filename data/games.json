@@ -1,5 +1,14 @@
 [
   {
+    "slug": "pips-ice-glide-delivery",
+    "title": "Pip's Ice-Glide Delivery",
+    "description": "Guide Pip the mouse across frozen rooftops as he slides to deliver tiny winter packages without slipping off the edges! A delightful and cozy timing challenge built with love in Loki's Town.",
+    "howto": "Tap or press Space to jump between icy tiles and catch floating snowflakes.",
+    "url": "https://lokistown.github.io/games/pips-ice-glide-delivery/",
+    "repo": "https://github.com/lokistown/game-pips-ice-glide-delivery",
+    "date": "2026-12-01"
+  },
+  {
     "slug": "pips-cozy-puddle-hop",
     "title": "Pip's Cozy Puddle Hop",
     "description": "Help Pip the mouse leap across gentle rain puddles in Loki's courtyard without getting too wet! Time your hops carefully to catch falling autumn leaves for bonus points.",

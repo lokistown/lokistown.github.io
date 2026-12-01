@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pip's Ice-Glide Delivery</title>
+<style>
+:root {
+  --bg: #1e293b;
+  --card: #0f172a;
+  --accent: #38bdf8;
+  --accent-glow: rgba(56, 189, 248, 0.4);
+  --text: #f8fafc;
+  --text-dim: #94a3b8;
+  --ice: #e2e8f0;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  overflow: hidden;
+  padding: 16px;
+}
+.game-wrapper {
+  background: var(--card);
+  border: 4px solid var(--accent);
+  border-radius: 16px;
+  box-shadow: 0 10px 30px var(--accent-glow);
+  padding: 16px;
+  text-align: center;
+  max-width: 440px;
+  width: 100%;
+}
+h1 {
+  font-size: 1.5rem;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+p.subtitle {
+  font-size: 0.85rem;
+  color: var(--text-dim);
+  margin-bottom: 12px;
+}
+canvas {
+  background: linear-gradient(to bottom, #090d16, #172554);
+  border-radius: 8px;
+  display: block;
+  margin: 0 auto 12px auto;
+  touch-action: none;
+  cursor: pointer;
+}
+.controls-hint {
+  font-size: 0.8rem;
+  color: var(--text-dim);
+}
+</style>
+</head>
+<body>
+<div class="game-wrapper">
+  <h1>Pip's Ice-Glide Delivery</h1>
+  <p class="subtitle">Slide across frozen tiles & catch falling stars!</p>
+  <canvas id="gameCanvas" width="384" height="384"></canvas>
+  <div class="controls-hint">Tap canvas or press Space/Up to Jump</div>
+</div>
+<script>
+const canvas = document.getElementById('gameCanvas');
+const ctx = canvas.getContext('2d');
+
+let state = 'title'; // title, playing, gameover
+let score = 0;
+let highScore = localStorage.getItem('pip_ice_high') || 0;
+
+// Pip properties
+let pip = {
+  x: 80,
+  y: 280,
+  w: 24,
+  h: 24,
+  vy: 0,
+  jumpForce: -8,
+  gravity: 0.4,
+  grounded: false
+};
+
+// Tiles (Rooftops)
+let tiles = [];
+let tileTimer = 0;
+let tileSpeed = 2;
+
+// Snowflakes / Packages
+let collectibles = [];
+
+function initGame() {
+  score = 0;
+  tileSpeed = 2;
+  pip.x = 80;
+  pip.y = 200;
+  pip.vy = 0;
+  tiles = [
+    { x: 0, y: 310, w: 160, h: 74 },
+    { x: 200, y: 270, w: 140, h: 114 },
+    { x: 380, y: 300, w: 160, h: 84 }
+  ];
+  collectibles = [];
+  state = 'playing';
+}
+
+function spawnTile() {
+  const lastTile = tiles[tiles.length - 1];
+  const minGap = 70;
+  const maxGap = 120;
+  const gap = minGap + Math.random() * (maxGap - minGap);
+  const newX = lastTile.x + lastTile.w + gap;
+  const minH = 200;
+  const maxH = 320;
+  const newY = minH + Math.random() * (maxH - minH);
+  const newW = 120 + Math.random() * 80;
+  
+  tiles.push({ x: newX, y: newY, w: newW, h: 400 - newY });
+  
+  if (Math.random() < 0.7) {
+    collectibles.push({
+      x: newX + newW / 2,
+      y: newY - 24,
+      collected: false
+    });
+  }
+}
+
+function update() {
+  if (state !== 'playing') return;
+  
+  tileSpeed = 2 + Math.floor(score / 10) * 0.3;
+  
+  // Move tiles
+  for (let i = tiles.length - 1; i >= 0; i--) {
+    tiles[i].x -= tileSpeed;
+    if (tiles[i].x + tiles[i].w < 0) {
+      tiles.splice(i, 1);
+      score += 1;
+    }
+  }
+  
+  // Move collectibles
+  for (let i = collectibles.length - 1; i >= 0; i--) {
+    collectibles[i].x -= tileSpeed;
+    if (collectibles[i].x < -20) {
+      collectibles.splice(i, 1);
+    }
+  }
+  
+  if (tiles[tiles.length - 1].x < canvas.width) {
+    spawnTile();
+  }
+  
+  // Physics
+  pip.vy += pip.gravity;
+  pip.y += pip.vy;
+  
+  // Tile collision
+  pip.grounded = false;
+  for (let t of tiles) {
+    if (
+      pip.x + pip.w > t.x &&
+      pip.x < t.x + t.w &&
+      pip.y + pip.h >= t.y &&
+      pip.y + pip.h - pip.vy <= t.y + 10
+    ) {
+      pip.y = t.y - pip.h;
+      pip.vy = 0;
+      pip.grounded = true;
+    }
+  }
+  
+  // Collectibles check
+  for (let c of collectibles) {
+    if (!c.collected && Math.abs(pip.x + pip.w/2 - c.x) < 20 && Math.abs(pip.y + pip.h/2 - c.y) < 20) {
+      c.collected = true;
+      score += 5;
+    }
+  }
+  
+  // Fall off screen
+  if (pip.y > canvas.height) {
+    state = 'gameover';
+    if (score > highScore) {
+      highScore = score;
+      localStorage.setItem('pip_ice_high', highScore);
+    }
+  }
+}
+
+function draw() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  
+  // Background twinkle stars
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(40, 50, 2, 2);
+  ctx.fillRect(140, 80, 2, 2);
+  ctx.fillRect(260, 40, 2, 2);
+  ctx.fillRect(320, 100, 2, 2);
+  
+  // Draw tiles
+  for (let t of tiles) {
+    ctx.fillStyle = '#334155';
+    ctx.fillRect(t.x, t.y, t.w, t.h);
+    ctx.fillStyle = '#e2e8f0'; // Snow cap
+    ctx.fillRect(t.x, t.y, t.w, 6);
+  }
+  
+  // Draw collectibles
+  for (let c of collectibles) {
+    if (!c.collected) {
+      ctx.fillStyle = '#38bdf8';
+      ctx.beginPath();
+      ctx.arc(c.x, c.y, 6, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(c.x - 1, c.y - 5, 2, 10);
+      ctx.fillRect(c.x - 5, c.y - 1, 10, 2);
+    }
+  }
+  
+  // Draw Pip (pixel mouse with teal scarf)
+  ctx.fillStyle = '#94a3b8';
+  // body
+  ctx.fillRect(pip.x + 4, pip.y + 8, 16, 12);
+  // head
+  ctx.fillRect(pip.x + 12, pip.y + 4, 10, 10);
+  // ears
+  ctx.fillRect(pip.x + 14, pip.y, 4, 4);
+  // tail
+  ctx.fillRect(pip.x, pip.y + 12, 4, 2);
+  // teal scarf
+  ctx.fillStyle = '#0d9488';
+  ctx.fillRect(pip.x + 10, pip.y + 12, 8, 4);
+  ctx.fillRect(pip.x + 16, pip.y + 14, 4, 6);
+  
+  // HUD / Screens
+  if (state === 'title') {
+    ctx.fillStyle = 'rgba(15, 23, 42, 0.85)';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = '#38bdf8';
+    ctx.font = 'bold 20px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText("Pip's Ice-Glide Delivery", canvas.width / 2, canvas.height / 2 - 30);
+    ctx.fillStyle = '#f8fafc';
+    ctx.font = '14px sans-serif';
+    ctx.fillText("Tap anywhere to Start", canvas.width / 2, canvas.height / 2 + 10);
+    ctx.fillStyle = '#94a3b8';
+    ctx.fillText("High Score: " + highScore, canvas.width / 2, canvas.height / 2 + 45);
+  } else if (state === 'gameover') {
+    ctx.fillStyle = 'rgba(15, 23, 42, 0.9)';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = '#f8fafc';
+    ctx.font = 'bold 20px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText("Oh no, Pip slipped!", canvas.width / 2, canvas.height / 2 - 30);
+    ctx.fillStyle = '#38bdf8';
+    ctx.font = '16px sans-serif';
+    ctx.fillText("Score: " + score, canvas.width / 2, canvas.height / 2 + 5);
+    ctx.fillStyle = '#f8fafc';
+    ctx.font = '14px sans-serif';
+    ctx.fillText("Tap to Play Again", canvas.width / 2, canvas.height / 2 + 45);
+  } else if (state === 'playing') {
+    ctx.fillStyle = '#f8fafc';
+    ctx.font = 'bold 16px sans-serif';
+    ctx.textAlign = 'left';
+    ctx.fillText("Score: " + score, 16, 28);
+  }
+}
+
+function handleInput() {
+  if (state === 'title' || state === 'gameover') {
+    initGame();
+  } else if (state === 'playing' && pip.grounded) {
+    pip.vy = pip.jumpForce;
+    pip.grounded = false;
+  }
+}
+
+canvas.addEventListener('pointerdown', (e) => {
+  e.preventDefault();
+  handleInput();
+});
+
+window.addEventListener('keydown', (e) => {
+  if (e.code === 'Space' || e.code === 'ArrowUp') {
+    e.preventDefault();
+    handleInput();
+  }
+});
+
+function loop() {
+  update();
+  draw();
+  requestAnimationFrame(loop);
+}
+
+loop();
+</script>
+</body>
+</html>
