@@ -1,5 +1,12 @@
 [
   {
+    "slug": "lokis-hearthside-ember-toss-syt7",
+    "title": "Loki's Hearthside Ember-Toss",
+    "kind": "interactive browser toy",
+    "pitch": "A cozy pixel-art fireplace where you can toss in magical pinecones to change the flame colours and listen to crackling logs.",
+    "date": "2026-12-01"
+  },
+  {
     "slug": "lokis-puddle-jump-ripple-generator-4flg",
     "title": "Loki's Puddle-Jump Ripple Generator",
     "kind": "interactive sound toy",
@@ -410,13 +417,6 @@
     "title": "The Steaming Mug O' Luck",
     "kind": "Interactive Whimsical Oracle",
     "pitch": "Swirl your virtual tea and let the leaves settle into a tiny pixel-art prophecy just for you.",
-    "date": "2026-11-25"
-  },
-  {
-    "slug": "the-crumb-catchers-bird-buffet-yr2d",
-    "title": "The Crumb-Catcher's Bird Buffet",
-    "kind": "Interactive Birdwatching Toy",
-    "pitch": "Leave a little treat on the virtual windowsill and see which feathered friend visits Loki's Town today.",
     "date": "2026-11-25"
   }
 ]

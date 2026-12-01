@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang=""en"">
+<head>
+<meta charset=""UTF-8"">
+<meta name=""viewport"" content=""width=device-width, initial-scale=1.0"">
+<title>Loki's Hearthside Ember-Toss</title>
+<link rel=""preconnect"" href=""https://fonts.googleapis.com"">
+<link rel=""preconnect"" href=""https://fonts.gstatic.com"" crossorigin="">
+<link href=""https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Lora:ital,wght@0,400;0,600;1,400&display=swap"" rel=""stylesheet"">
+<style>
+  :root {
+    --bg: #1e1b24;
+    --card-bg: #2a2636;
+    --text: #f4eee2;
+    --text-muted: #b8b0c5;
+    --accent-gold: #f2a93b;
+    --accent-ember: #e75a36;
+    --accent-blue: #4aa3df;
+    --accent-copper: #d47a55;
+    --border: #3d374d;
+    --radius: 16px;
+    --shadow: 0 10px 30px rgba(0,0,0,0.3);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: 'Lora', serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 24px 16px;
+    overflow-x: hidden;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 900px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  header {
+    text-align: center;
+    margin-bottom: 8px;
+  }
+
+  h1 {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 2.4rem;
+    color: var(--accent-gold);
+    margin-bottom: 8px;
+    letter-spacing: 0.5px;
+  }
+
+  p.subtitle {
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    max-width: 600px;
+    margin: 0 auto;
+    line-height: 1.5;
+  }
+
+  /* Hearth Stage */
+  .hearth-stage {
+    background: var(--card-bg);
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+
+  /* Mantelpiece & Pip */
+  .mantel {
+    width: 100%;
+    max-width: 500px;
+    height: 24px;
+    background: #362f44;
+    border-radius: 8px;
+    position: relative;
+    margin-bottom: 12px;
+    border: 1px solid var(--border);
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+  }
+
+  .pip-container {
+    position: absolute;
+    bottom: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: transform 0.3s ease;
+  }
+
+  .pip-container.ducked {
+    transform: translateY(18px);
+  }
+
+  .speech-bubble {
+    background: var(--text);
+    color: var(--bg);
+    font-family: 'Fredoka', sans-serif;
+    font-size: 0.85rem;
+    padding: 4px 10px;
+    border-radius: 12px;
+    margin-bottom: 4px;
+    opacity: 0;
+    transform: scale(0.8);
+    transition: opacity 0.2s, transform 0.2s;
+    pointer-events: none;
+    white-space: nowrap;
+  }
+
+  .speech-bubble.visible {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .pip-avatar {
+    width: 48px;
+    height: 48px;
+    background: #7a7585;
+    border-radius: 50%;
+    position: relative;
+    border: 2px solid var(--border);
+    background-image: url('https://lokistown.github.io/assets/pip-head.png'); /* fallback style */
+    background-size: cover;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Fallback pixel mouse head if image isn't loaded */
+  .pip-avatar::after {
+    content: "🐭";
+    font-size: 24px;
+  }
+
+  /* Fireplace Opening */
+  .fireplace {
+    width: 100%;
+    max-width: 440px;
+    height: 260px;
+    background: #15131a;
+    border-radius: 140px 140px 16px 16px;
+    border: 8px solid #362f44;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    padding-bottom: 20px;
+    box-shadow: inset 0 20px 30px rgba(0,0,0,0.8);
+    overflow: hidden;
+  }
+
+  /* Flames */
+  .flames-box {
+    position: relative;
+    width: 160px;
+    height: 120px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+  }
+
+  .flame {
+    position: absolute;
+    bottom: 0;
+    width: 60px;
+    height: 100px;
+    background: var(--accent-ember);
+    border-radius: 50% 50% 20% 20%;
+    mix-blend-mode: screen;
+    animation: flicker 1.5s infinite alternate ease-in-out;
+    transform-origin: bottom center;
+  }
+
+  .flame.f1 {
+    left: 20px;
+    background: var(--accent-ember);
+    animation-duration: 1.2s;
+  }
+
+  .flame.f2 {
+    right: 20px;
+    background: var(--accent-gold);
+    animation-duration: 1.6s;
+    animation-delay: 0.2s;
+  }
+
+  .flame.f3 {
+    left: 50px;
+    width: 80px;
+    height: 130px;
+    background: var(--accent-copper);
+    animation-duration: 1.4s;
+    animation-delay: 0.4s;
+  }
+
+  @keyframes flicker {
+    0% { transform: scaleY(0.9) skewX(-2deg); opacity: 0.8; }
+    50% { transform: scaleY(1.1) skewX(2deg); opacity: 1; filter: brightness(1.2); }
+    100% { transform: scaleY(0.95) skewX(-1deg); opacity: 0.85; }
+  }
+
+  /* Logs */
+  .logs {
+    position: absolute;
+    bottom: 10px;
+    width: 140px;
+    height: 25px;
+    background: #3e2723;
+    border-radius: 12px;
+    border: 2px solid #271c19;
+    z-index: 2;
+  }
+
+  /* Salamander Easter Egg */
+  .salamander {
+    position: absolute;
+    bottom: 15px;
+    left: 50%;
+    transform: translateX(-50%) translateY(50px);
+    width: 50px;
+    height: 24px;
+    background: #e67e22;
+    border-radius: 20px 20px 5px 5px;
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 8px;
+    box-shadow: 0 0 10px #f39c12;
+  }
+
+  .salamander.awake {
+    transform: translateX(-50%) translateY(0);
+  }
+
+  .salamander-eye {
+    width: 6px;
+    height: 6px;
+    background: #111;
+    border-radius: 50%;
+  }
+
+  /* Sparks Container */
+  .sparks {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 4;
+  }
+
+  .spark {
+    position: absolute;
+    bottom: 50px;
+    left: 50%;
+    width: 6px;
+    height: 6px;
+    background: var(--accent-gold);
+    border-radius: 50%;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  @keyframes spark-rise {
+    0% {
+      transform: translate(0, 0) scale(1);
+      opacity: 1;
+    }
+    100% {
+      transform: translate(var(--rand-x), -160px) scale(0.2);
+      opacity: 0;
+    }
+  }
+
+  /* Controls / Pinecone Selector */
+  .controls-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    align-items: center;
+    width: 100%;
+    margin-top: 12px;
+  }
+
+  .pinecone-shelf {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .pinecone-btn {
+    background: #362f44;
+    border: 2px solid var(--border);
+    color: var(--text);
+    padding: 12px 20px;
+    border-radius: var(--radius);
+    font-family: 'Fredoka', sans-serif;
+    font-size: 1rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  }
+
+  .pinecone-btn:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent-gold);
+    background: #433b54;
+  }
+
+  .pinecone-btn:active {
+    transform: translateY(0);
+  }
+
+  .pinecone-icon {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+
+  .status-message {
+    font-style: italic;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    height: 1.5em;
+    text-align: center;
+  }
+
+  /* Footer */
+  footer {
+    text-align: center;
+    margin-top: 24px;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+  }
+
+  footer a {
+    color: var(--accent-gold);
+    text-decoration: none;
+  }
+
+  footer a:hover {
+    text-decoration: underline;
+  }
+
+  @media(prefers-reduced-motion: reduce) {
+    .flame, .spark, .pip-container, .salamander {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <div class=""container"">
+    <header>
+      <h1>Loki's Hearthside Ember-Toss</h1>
+      <p class=""subtitle"">Step up to our workshop hearth, toss in special pinecones, and watch the pixel flames dance while Pip keeps watch from above.</p>
+    </header>
+
+    <main class=""hearth-stage"">
+      <!-- Mantelpiece with Pip -->
+      <div class=""mantel">
+        <div class=""pip-container"" id=""pipContainer">
+          <div class=""speech-bubble"" id=""pipSpeech"">Whoa! Pop!</div>
+          <div class=""pip-avatar"" title=""Pip the mouse""></div>
+        </div>
+      </div>
+
+      <!-- Fireplace -->
+      <div class=""fireplace"" id=""fireplace">
+        <div class=""sparks"" id=""sparksContainer"></div>
+        <div class=""salamander"" id=""salamander">
+          <div class=""salamander-eye""></div>
+          <div class=""salamander-eye""></div>
+        </div>
+        <div class=""flames-box"" id=""flamesBox">
+          <div class=""flame f1""></div>
+          <div class=""flame f2""></div>
+          <div class=""flame f3""></div>
+        </div>
+        <div class=""logs""></div>
+      </div>
+
+      <!-- Controls -->
+      <div class=""controls-panel"">
+        <div class=""status-message"" id=""statusMsg">The fire crackles gently in the rainy afternoon air. Choose a pinecone to toss in!</div>
+        <div class=""pinecone-shelf">
+          <button class=""pinecone-btn"" onclick=""throwPinecone('copper')"">
+            <span class=""pinecone-icon"" style=""background: var(--accent-blue)"></span>
+            Copper-Blue Spruce
+          </button>
+          <button class=""pinecone-btn"" onclick=""throwPinecone('gold')"">
+            <span class=""pinecone-icon"" style=""background: var(--accent-gold)"></span>
+            Golden Birch
+          </button>
+          <button class=""pinecone-btn"" onclick=""throwPinecone('crimson')"">
+            <span class=""pinecone-icon"" style=""background: var(--accent-ember)"></span>
+            Crimson Larch
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      Made by Loki the cat · <a href=""https://lokistown.github.io/?go=made:lokis-hearthside-ember-toss-syt7"">lokistown.github.io</a>
+    </footer>
+  </div>
+
+  <script>
+    const flamesBox = document.getElementById('flamesBox');
+    const sparksContainer = document.getElementById('sparksContainer');
+    const statusMsg = document.getElementById('statusMsg');
+    const pipContainer = document.getElementById('pipContainer');
+    const pipSpeech = document.getElementById('pipSpeech');
+    const salamander = document.getElementById('salamander');
+
+    let throwTimestamps = [];
+    const pipPhrases = ["Pip!", "Oof, crackle!", "So warm!", "Spark shower!"];
+
+    const flameColors = {
+      copper: { f1: '#4aa3df', f2: '#6dd5ed', f3: '#2070b0', text: 'You toss in a Copper-Blue spruce cone! Cool blue flames lick upward.' },
+      gold: { f1: '#f2a93b', f2: '#ffe066', f3: '#d97706', text: 'A Golden Birch cone hits the embers, bursting into brilliant sunny yellow!' },
+      crimson: { f1: '#e75a36', f2: '#ff8566', f3: '#bd3010', text: 'Crimson Larch drops in with a loud *POP*, showering deep red sparks!' }
+    };
+
+    function throwPinecone(type) {
+      const data = flameColors[type];
+      statusMsg.textContent = data.text;
+
+      // Change flame colours temporarily
+      const flames = flamesBox.querySelectorAll('.flame');
+      flames[0].style.background = data.f1;
+      flames[1].style.background = data.f2;
+      flames[2].style.background = data.f3;
+
+      // Reset after 4 seconds
+      setTimeout(() => {
+        flames[0].style.background = 'var(--accent-ember)';
+        flames[1].style.background = 'var(--accent-gold)';
+        flames[2].style.background = 'var(--accent-copper)';
+      }, 4000);
+
+      // Create spark shower
+      createSparks(type);
+
+      // Pip reaction (duck & speak)
+      triggerPipReaction();
+
+      // Easter egg logic: 3 quick throws within 3.5 seconds
+      const now = Date.now();
+      throwTimestamps.push(now);
+      throwTimestamps = throwTimestamps.filter(t => now - t < 3500);
+
+      if (throwTimestamps.length >= 3) {
+        triggerSalamander();
+        throwTimestamps = [];
+      }
+    }
+
+    function createSparks(type) {
+      const count = 12;
+      for (let i = 0; i < count; i++) {
+        const spark = document.createElement('div');
+        spark.className = 'spark';
+        
+        let color = 'var(--accent-gold)';
+        if (type === 'copper') color = 'var(--accent-blue)';
+        if (type === 'crimson') color = 'var(--accent-ember)';
+        spark.style.background = color;
+
+        const randX = (Math.random() - 0.5) * 220 + 'px';
+        const duration = Math.random() * 0.8 + 0.6 + 's';
+        const delay = Math.random() * 0.2 + 's';
+
+        spark.style.setProperty('--rand-x', randX);
+        spark.style.animation = `spark-rise ${duration} ease-out ${delay} forwards`;
+
+        sparksContainer.appendChild(spark);
+
+        setTimeout(() => {
+          spark.remove();
+        }, 1500);
+      }
+    }
+
+    function triggerPipReaction() {
+      pipContainer.classList.add('ducked');
+      pipSpeech.textContent = pipPhrases[Math.floor(Math.random() * pipPhrases.length)];
+      pipSpeech.classList.add('visible');
+
+      setTimeout(() => {
+        pipContainer.classList.remove('ducked');
+      }, 600);
+
+      setTimeout(() => {
+        pipSpeech.classList.remove('visible');
+      }, 1500);
+    }
+
+    function triggerSalamander() {
+      statusMsg.textContent = "✨ A sleepy little salamander peers out from the hot ash to say hello!";
+      salamander.classList.add('awake');
+
+      setTimeout(() => {
+        salamander.classList.remove('awake');
+      }, 4000);
+    }
+  </script>
+</body>
+</html>
