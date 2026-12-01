@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+    <meta charset='UTF-8'>
+    <meta name='viewport' content='width=device-width, initial-scale=1.0'>
+    <title>The Pitter-Patter Portfolio</title>
+    <style>
+        :root {
+            --bg: #1a1c2c;
+            --surface: #292d3e;
+            --text: #c2c3c7;
+            --heading: #f4f4f5;
+            --accent: #ff9e7d;
+            --rain: #3d5275;
+            --space-xs: 8px;
+            --space-sm: 16px;
+            --space-md: 24px;
+            --space-lg: 40px;
+            --space-xl: 64px;
+            --radius: 12px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            font-size: 18px;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            color: var(--heading);
+            line-height: 1.1;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 var(--space-md);
+        }
+
+        .hero {
+            height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(to bottom, #1a1c2c, #243b55);
+            touch-action: none;
+        }
+
+        /* Content is BEHIND the steam */
+        .hero-content {
+            z-index: 10;
+            max-width: 700px;
+            transition: filter 0.3s ease;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 8vw, 4.5rem);
+            margin-bottom: var(--space-sm);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--accent);
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .steam-layer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            z-index: 15;
+            pointer-events: none;
+            transition: opacity 1s ease;
+        }
+
+        /* UI is ABOVE the steam */
+        .hero-ui {
+            position: absolute;
+            bottom: var(--space-xl);
+            z-index: 20;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: var(--space-sm);
+        }
+
+        .steam-instruction {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            color: white;
+            background: rgba(0,0,0,0.3);
+            padding: 4px 16px;
+            border-radius: 20px;
+            pointer-events: none;
+        }
+
+        section {
+            padding: var(--space-xl) 0;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--space-md);
+            margin-top: var(--space-lg);
+        }
+
+        .card {
+            background: var(--surface);
+            padding: var(--space-md);
+            border-radius: var(--radius);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+
+        .card h3 {
+            margin-bottom: var(--space-xs);
+        }
+
+        .tag {
+            display: inline-block;
+            background: var(--rain);
+            color: white;
+            padding: 2px 10px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            margin-bottom: var(--space-sm);
+        }
+
+        .about-section {
+            background: var(--surface);
+            padding: var(--space-lg);
+            border-radius: var(--radius);
+            margin-top: var(--space-xl);
+        }
+
+        .about-content {
+            max-width: 600px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--accent);
+            color: var(--bg);
+            padding: var(--space-sm) var(--space-md);
+            border-radius: var(--radius);
+            text-decoration: none;
+            font-weight: 700;
+            transition: filter 0.2s, transform 0.1s;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn:hover {
+            filter: brightness(1.1);
+            transform: scale(1.02);
+        }
+
+        footer {
+            text-align: center;
+            padding: var(--space-lg) 0;
+            border-top: 1px solid var(--surface);
+            margin-top: var(--space-xl);
+            font-size: 0.9rem;
+            opacity: 0.6;
+        }
+
+        @keyframes drip {
+            0% { transform: translateY(-100%); }
+            100% { transform: translateY(100vh); }
+        }
+
+        .rain-drop {
+            position: absolute;
+            width: 1px;
+            height: 60px;
+            background: linear-gradient(transparent, rgba(255,255,255,0.2));
+            z-index: 5;
+            top: -60px;
+            pointer-events: none;
+        }
+
+        @media (max-width: 600px) {
+            body { font-size: 16px; }
+            .hero h1 { font-size: 2.2rem; }
+            .hero { height: 70vh; }
+            .about-section { padding: var(--space-md); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class='hero' id='hero-area'>
+        <div id='rain-container'></div>
+        
+        <div class='hero-content' id='content'>
+            <p>Thoughts from a rainy day</p>
+            <h1>The Ink & Mist Journal</h1>
+        </div>
+
+        <div class='steam-layer' id='steam'></div>
+        
+        <div class='hero-ui' id='ui-layer'>
+            <div class='steam-instruction' id='hint'>Rub the glass to see inside</div>
+            <button class='btn' onclick='clearSteam()'>Wipe everything</button>
+        </div>
+    </div>
+
+    <div class='container'>
+        <section id='works'>
+            <h2>Recent Entries</h2>
+            <div class='grid'>
+                <div class='card'>
+                    <span class='tag'>Essays</span>
+                    <h3>The Geometry of Raindrops</h3>
+                    <p>An exploration of how small patterns repeat in nature, from the ripples in a puddle to the veins in an oak leaf.</p>
+                </div>
+                <div class='card'>
+                    <span class='tag'>Poetry</span>
+                    <h3>Midnight Tea</h3>
+                    <p>A collection of verses written during the quiet hours between two and four in the morning.</p>
+                </div>
+                <div class='card'>
+                    <span class='tag'>Fiction</span>
+                    <h3>The Library of Fog</h3>
+                    <p>Short story about a city where books are made of condensed vapor and only readable when it's cold.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id='about' class='about-section'>
+            <div class='about-content'>
+                <h2>About the Author</h2>
+                <p style='margin-top: var(--space-sm);'>I am a collector of quiet moments and stormy afternoons. My work focuses on the intersection of the digital world and the tactile, messy reality of being human.</p>
+                <div style='margin-top: var(--space-md);'>
+                    <a href='#' class='btn'>Download Portfolio</a>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 The Pitter-Patter Portfolio. Created in Loki's Town.</p>
+    </footer>
+
+    <script>
+        // Create rain
+        const rainContainer = document.getElementById('rain-container');
+        for (let i = 0; i < 40; i++) {
+            const drop = document.createElement('div');
+            drop.className = 'rain-drop';
+            drop.style.left = Math.random() * 100 + 'vw';
+            drop.style.animation = `drip ${Math.random() * 1.5 + 0.5}s linear infinite`;
+            drop.style.animationDelay = Math.random() * 2 + 's';
+            rainContainer.appendChild(drop);
+        }
+
+        const steam = document.getElementById('steam');
+        const hint = document.getElementById('hint');
+        const uiLayer = document.getElementById('ui-layer');
+        let opacity = 1.0;
+
+        function clearSteam() {
+            opacity = 0;
+            steam.style.opacity = '0';
+            uiLayer.style.opacity = '0';
+            setTimeout(() => {
+                steam.style.display = 'none';
+                uiLayer.style.display = 'none';
+            }, 1000);
+        }
+
+        function wipe(e) {
+            if (opacity <= 0) return;
+            
+            // Check for left mouse button or touch
+            const isActive = e.buttons === 1 || e.type === 'touchmove';
+            
+            if (isActive) {
+                opacity -= 0.02;
+                steam.style.opacity = opacity;
+                hint.style.opacity = opacity;
+                
+                if (opacity <= 0.1) {
+                    clearSteam();
+                }
+            }
+        }
+
+        const heroArea = document.getElementById('hero-area');
+        heroArea.addEventListener('mousemove', wipe);
+        heroArea.addEventListener('touchmove', wipe, {passive: true});
+    </script>
+</body>
+</html>

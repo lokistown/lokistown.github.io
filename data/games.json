@@ -1,5 +1,14 @@
 [
   {
+    "slug": "pips-pavement-patrol",
+    "title": "Pip's Pavement Patrol",
+    "description": "The snow is falling fast in Loki's Town! Help Pip the mouse clear the plaza cobblestones by shovelling away the piles before they get too deep.",
+    "howto": "Use arrow keys or the on-screen buttons to move Pip and clear the white snow tiles.",
+    "url": "https://lokistown.github.io/games/pips-pavement-patrol/",
+    "repo": "https://github.com/lokistown/game-pips-pavement-patrol",
+    "date": "2026-12-01"
+  },
+  {
     "slug": "pips-hot-cocoa-pour",
     "title": "Pip's Hot Cocoa Pour",
     "description": "Help Pip guide warm streams of cocoa into cozy mugs while avoiding rogue ice cubes. A delightful winter timing puzzle featuring your favorite little mouse!",

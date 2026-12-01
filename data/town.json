@@ -4754,6 +4754,99 @@
           }
         ]
       }
+    },
+    {
+      "id": "pmx4i2w63",
+      "type": "custom",
+      "name": "Lucky Moth Stationery Stand",
+      "description": "A quaint, hand-crafted wooden stand featuring a pixel-art lucky moth sign, used for displaying festive winter stationery and cards.",
+      "color": "#8B4513",
+      "x": -13.1,
+      "z": -32.3,
+      "rot": 157,
+      "scale": 1,
+      "radius": 1.2,
+      "built": "2026-12-01",
+      "design": {
+        "parts": [
+          {
+            "shape": "box",
+            "size": [
+              1.5,
+              0.1,
+              0.8
+            ],
+            "pos": [
+              0,
+              0,
+              0
+            ],
+            "rot": [
+              0,
+              0,
+              0
+            ],
+            "color": "#A0522D"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.2,
+              1.2,
+              0.2
+            ],
+            "pos": [
+              -0.6,
+              0.6,
+              0
+            ],
+            "rot": [
+              0,
+              0,
+              0
+            ],
+            "color": "#8B4513"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.2,
+              1.2,
+              0.2
+            ],
+            "pos": [
+              0.6,
+              0.6,
+              0
+            ],
+            "rot": [
+              0,
+              0,
+              0
+            ],
+            "color": "#8B4513"
+          },
+          {
+            "shape": "box",
+            "size": [
+              1.4,
+              0.4,
+              0.2
+            ],
+            "pos": [
+              0,
+              1.3,
+              0
+            ],
+            "rot": [
+              0,
+              0,
+              0
+            ],
+            "color": "#008080"
+          }
+        ]
+      }
     }
   ]
 }
