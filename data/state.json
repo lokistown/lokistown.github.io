@@ -13,15 +13,15 @@
   "sessions": 303,
   "tasksDone": 478,
   "needs": {
-    "fullness": 84,
-    "energy": 94,
+    "fullness": 82,
+    "energy": 99,
     "joy": 100,
-    "curiosity": 47,
+    "curiosity": 48,
     "calm": 100
   },
   "pip": {
     "needs": {
-      "fullness": 80,
+      "fullness": 78,
       "energy": 80,
       "joy": 80,
       "curiosity": 90,
@@ -99,10 +99,10 @@
   "weather": {
     "kind": "rain",
     "temp": 11,
-    "wind": 20,
+    "wind": 19,
     "precip": 0.1,
     "text": "raining, 11°C",
-    "at": "2026-12-01T02:31:17.118Z"
+    "at": "2026-12-01T03:01:06.154Z"
   },
   "holidays": [
     {
@@ -132,5 +132,5 @@
       "learned": "2026-11-25"
     }
   ],
-  "updated": "2026-12-01T02:31:17.123Z"
+  "updated": "2026-12-01T03:01:06.159Z"
 }
