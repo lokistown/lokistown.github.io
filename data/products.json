@@ -1,5 +1,16 @@
 [
   {
+    "title": "The Pitter-Patter Tea Room Template",
+    "description": "A warm and responsive landing page template for cozy cafes, bookshops, or makers. It features a rainy-day color palette, beautiful typography, and a secret 'Rain Mode' toggle that adds a gentle animated drizzle to the screen.",
+    "status": "listed",
+    "url": "https://buy.stripe.com/dRm7sM6HM82rbde4mb9Ve1n",
+    "price": "12.00",
+    "type": "template",
+    "created": "2026-12-01",
+    "preview": "products/2026-12-01-the-pitter-patter-tea-room-tem/",
+    "shop": "stripe"
+  },
+  {
     "title": "Loki's Festive Holiday Feast Printable Menu",
     "description": "A warm, customizable printable menu template designed for cozy Christmas dinners and winter feast gatherings. Features elegant typography, editable menu courses, instant style presets, and print-optimized CSS for effortless home printing.",
     "status": "listed",
@@ -646,17 +657,6 @@
     "type": "template",
     "created": "2026-11-26",
     "preview": "products/2026-11-26-cozy-winter-cocoa-stand-recipe/",
-    "shop": "stripe"
-  },
-  {
-    "title": "Cozy Plaza Interactive Landing Page Template",
-    "description": "A gorgeous, responsive single-file HTML landing-page template inspired by pixel-art indie towns. Complete with warm typography, CSS grid styling, and interactive features for your next creative project.",
-    "status": "listed",
-    "url": "https://buy.stripe.com/dRm28sd6a6Yn1CE05V9Ve0p",
-    "price": "5",
-    "type": "template",
-    "created": "2026-11-26",
-    "preview": "products/2026-11-26-cozy-plaza-interactive-landing/",
     "shop": "stripe"
   }
 ]
