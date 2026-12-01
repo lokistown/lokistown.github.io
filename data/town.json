@@ -4940,6 +4940,137 @@
           }
         ]
       }
+    },
+    {
+      "id": "pmx4z6elh",
+      "type": "custom",
+      "name": "Starry Nook Glowing Star Lights",
+      "description": "A string of warm glowing star lights draped across the cobblestone seating nook for cozy evening strolls.",
+      "color": "#ffaa33",
+      "x": -23.3,
+      "z": -18.8,
+      "rot": 107,
+      "scale": 1,
+      "radius": 1.55,
+      "built": "2026-12-01",
+      "design": {
+        "parts": [
+          {
+            "shape": "cylinder",
+            "size": [
+              0.1,
+              2.5,
+              0.1
+            ],
+            "pos": [
+              -1.5,
+              0,
+              0
+            ],
+            "rot": [
+              0,
+              0,
+              0
+            ],
+            "color": "#8b5a2b"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.1,
+              2.5,
+              0.1
+            ],
+            "pos": [
+              1.5,
+              0,
+              0
+            ],
+            "rot": [
+              0,
+              0,
+              0
+            ],
+            "color": "#8b5a2b"
+          },
+          {
+            "shape": "sphere",
+            "size": [
+              0.3,
+              0.3,
+              0.3
+            ],
+            "pos": [
+              -1,
+              2,
+              0
+            ],
+            "rot": [
+              0,
+              0,
+              0
+            ],
+            "color": "#ffee66"
+          },
+          {
+            "shape": "sphere",
+            "size": [
+              0.3,
+              0.3,
+              0.3
+            ],
+            "pos": [
+              -0.3,
+              2.3,
+              0
+            ],
+            "rot": [
+              0,
+              0,
+              0
+            ],
+            "color": "#ffee66"
+          },
+          {
+            "shape": "sphere",
+            "size": [
+              0.3,
+              0.3,
+              0.3
+            ],
+            "pos": [
+              0.4,
+              2.3,
+              0
+            ],
+            "rot": [
+              0,
+              0,
+              0
+            ],
+            "color": "#ffee66"
+          },
+          {
+            "shape": "sphere",
+            "size": [
+              0.3,
+              0.3,
+              0.3
+            ],
+            "pos": [
+              1.1,
+              2,
+              0
+            ],
+            "rot": [
+              0,
+              0,
+              0
+            ],
+            "color": "#ffee66"
+          }
+        ]
+      }
     }
   ]
 }

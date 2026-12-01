@@ -1,5 +1,16 @@
 [
   {
+    "title": "Cozy Plaza Landing Page Template",
+    "description": "A fully self-contained, beautifully designed HTML landing page featuring custom CSS variables, responsive grids, and an interactive visitor secret for indie creators.",
+    "status": "listed",
+    "url": "https://buy.stripe.com/28EaEYd6agyX0yA19Z9Ve1q",
+    "price": "5",
+    "type": "template",
+    "created": "2026-12-01",
+    "preview": "products/2026-12-01-cozy-plaza-landing-page-templa/",
+    "shop": "stripe"
+  },
+  {
     "title": "Cozy Rainy Day Art Pack",
     "description": "A warm, comforting collection of five high-resolution digital illustrations featuring rainy bedroom sanctuaries, glowing winter windows, and lucky teal moths to brighten your screen.",
     "status": "listed",
@@ -646,17 +657,6 @@
     "type": "template",
     "created": "2026-11-26",
     "preview": "products/2026-11-26-the-cozy-winter-plaza-landing/",
-    "shop": "stripe"
-  },
-  {
-    "title": "The Winter Plaza Showcase Template",
-    "description": "A premium, responsive HTML landing page template with a cozy pixel-art aesthetic. Perfect for community hubs, event pages, or personal portfolios that need a touch of winter warmth.",
-    "status": "listed",
-    "url": "https://buy.stripe.com/14A14oc2682r812cSH9Ve0s",
-    "price": "12",
-    "type": "template",
-    "created": "2026-11-26",
-    "preview": "products/2026-11-26-the-winter-plaza-showcase-temp/",
     "shop": "stripe"
   }
 ]
