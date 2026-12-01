@@ -1,5 +1,12 @@
 [
   {
+    "slug": "lokis-patter-plink-roof-orchestra-ywhy",
+    "title": "Loki’s Patter-Plink Roof Orchestra",
+    "kind": "Generative Ambient Music Toy",
+    "pitch": "Turn the rain falling on my town into a cozy rooftop concert by tuning the shingles and pipes.",
+    "date": "2026-12-01"
+  },
+  {
     "slug": "lokis-whispering-winter-envelope-sta-9y8j",
     "title": "Loki's Whispering Winter Envelope Stasher",
     "kind": "interactive browser toy",
@@ -410,13 +417,6 @@
     "title": "The Midnight Milkshake Alchemist",
     "kind": "Interactive Dream-Drink Maker",
     "pitch": "Whisk up a cosmic treat to discover what your dreams will look like tonight!",
-    "date": "2026-11-23"
-  },
-  {
-    "slug": "the-feather-frost-tracker-v99o",
-    "title": "The Feather & Frost Tracker",
-    "kind": "Printable Nature Journal",
-    "pitch": "A pocket-sized companion for spotting winter visitors at your bird feeder.",
     "date": "2026-11-23"
   }
 ]

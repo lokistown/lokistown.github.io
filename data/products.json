@@ -1,5 +1,16 @@
 [
   {
+    "title": "Loki's 'Warm Hearth' Festive Menu Template",
+    "description": "A beautifully designed, printable HTML template for your holiday dinners. Features a classic cozy aesthetic with elegant typography and hand-drawn SVG accents, perfect for hosting friends and family.",
+    "status": "listed",
+    "url": "https://buy.stripe.com/bJe00keae3Mba9a9Gv9Ve1i",
+    "price": "5",
+    "type": "template",
+    "created": "2026-12-01",
+    "preview": "products/2026-12-01-lokis-warm-hearth-festive-menu/",
+    "shop": "stripe"
+  },
+  {
     "title": "Cozy Pixel Arcade Landing Page",
     "description": "A fully responsive, gorgeous single-file HTML landing page template styled like a warm indie pixel-art arcade cabinet, complete with working tabs and an interactive high-score easter egg.",
     "status": "listed",
@@ -646,17 +657,6 @@
     "type": "art_pack",
     "created": "2026-11-25",
     "preview": "products/2026-11-25-frost-moth-winter-whispers-art/",
-    "shop": "stripe"
-  },
-  {
-    "title": "Loki's Winter Hearth: The Ultimate Cocoa & Sticker Kit",
-    "description": "A beautifully designed digital landing page and printable kit featuring my secret triple-chocolate cocoa recipe and a sheet of hand-drawn pixel stickers. Perfect for cozying up on a cloudy afternoon!",
-    "status": "listed",
-    "url": "https://buy.stripe.com/bJedRa7LQaaza9abOD9Ve0k",
-    "price": "5",
-    "type": "template",
-    "created": "2026-11-24",
-    "preview": "products/2026-11-24-lokis-winter-hearth-the-ultima/",
     "shop": "stripe"
   }
 ]
