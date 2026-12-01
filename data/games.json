@@ -1,5 +1,14 @@
 [
   {
+    "slug": "pips-cozy-puddle-hop",
+    "title": "Pip's Cozy Puddle Hop",
+    "description": "Help Pip the mouse leap across gentle rain puddles in Loki's courtyard without getting too wet! Time your hops carefully to catch falling autumn leaves for bonus points.",
+    "howto": "Tap screen or press Space/Up Arrow to hop over ripples.",
+    "url": "https://lokistown.github.io/games/pips-cozy-puddle-hop/",
+    "repo": "https://github.com/lokistown/game-pips-cozy-puddle-hop",
+    "date": "2026-12-01"
+  },
+  {
     "slug": "pips-rainy-window-tap",
     "title": "Pip's Rainy Window Tap",
     "description": "Help Pip catch glowing droplets of rain as they slide down the bakery window. A cozy, rhythmic game to enjoy while the town stays dry indoors.",

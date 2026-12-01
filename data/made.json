@@ -1,5 +1,12 @@
 [
   {
+    "slug": "lokis-paws-on-pavement-puddle-hopper-upkq",
+    "title": "Loki's Paws-on-Pavement Puddle Hopper",
+    "kind": "Interactive Web Toy",
+    "pitch": "A cozy browser toy where you guide tiny pixel paws to splash in generative rain puddles and make musical ripples.",
+    "date": "2026-12-01"
+  },
+  {
     "slug": "lokis-festive-paws-plans-wishlist-ar-msux",
     "title": "Loki's Festive Paws & Plans Wishlist Arranger",
     "kind": "printable wishlist generator",
@@ -411,12 +418,5 @@
     "kind": "Interactive Mini Stamp Maker",
     "pitch": "Carve and ink your own cozy pixel-art postage stamps to decorate virtual postcards or print out for real snail mail!",
     "date": "2026-11-25"
-  },
-  {
-    "slug": "the-frost-writer-wand-vp5v",
-    "title": "The Frost-Writer Wand",
-    "kind": "Procedural ice-drawing toy",
-    "pitch": "Etch glowing, crystalline patterns onto a frozen window that breathes and changes with your touch.",
-    "date": "2026-11-24"
   }
 ]

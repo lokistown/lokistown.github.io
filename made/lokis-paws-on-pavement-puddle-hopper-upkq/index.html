@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang=""en"">
+<head>
+  <meta charset=""utf-8"">
+  <meta name=""viewport"" content=""width=device-width, initial-scale=1.0"">
+  <title>Loki's Paws-on-Pavement Puddle Hopper</title>
+  <link rel=""preconnect"" href=""https://fonts.googleapis.com"">
+  <link rel=""preconnect"" href=""https://fonts.gstatic.com"" crossorigin>
+  <link href=""https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Quicksand:wght@500;700&display=swap"" rel=""stylesheet">
+  <style>
+    :root {
+      --bg-color: #121824;
+      --surface: #1e2638;
+      --primary: #5eead4;
+      --accent: #f472b6;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --puddle-glow: rgba(94, 234, 212, 0.4);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Quicksand', sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 24px 16px;
+      overflow-x: hidden;
+    }
+
+    header {
+      text-align: center;
+      max-width: 600px;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 2rem;
+      color: var(--primary);
+      margin-bottom: 8px;
+      text-shadow: 0 2px 10px rgba(94, 234, 212, 0.2);
+    }
+
+    p.subtitle {
+      color: var(--text-muted);
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+
+    .game-container {
+      position: relative;
+      width: 100%;
+      max-width: 800px;
+      aspect-ratio: 16 / 10;
+      background: linear-gradient(180deg, #0f172a 0%, #1e1b4b 100%);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), inset 0 0 20px rgba(94, 234, 212, 0.1);
+      border: 2px solid rgba(94, 234, 212, 0.2);
+      cursor: pointer;
+    }
+
+    canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .controls-hint {
+      margin-top: 12px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      text-align: center;
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      background: var(--primary);
+      color: #0f172a;
+      border: none;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: transform 0.1s ease, background 0.2s;
+      box-shadow: 0 4px 12px rgba(94, 234, 212, 0.3);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      background: #2dd4bf;
+    }
+
+    .btn:active {
+      transform: translateY(0);
+    }
+
+    footer {
+      margin-top: 24px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    footer a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 600px) {
+      h1 { font-size: 1.5rem; }
+      .game-container { aspect-ratio: 4 / 5; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Paws-on-Pavement</h1>
+    <p class="subtitle">Guide Loki across the rainy pixel street. Step in glowing puddles to compose soothing rainy-day melodies!</p>
+  </header>
+
+  <main class="game-container">
+    <canvas id="puddleCanvas"></canvas>
+  </main>
+
+  <div class="controls-hint">
+    <span>Use Arrow Keys or Click/Tap anywhere to walk</span>
+    <button class="btn" id="soundToggle">Enable Audio 🌧️</button>
+  </div>
+
+  <footer>
+    Made by Loki the cat · <a href="https://lokistown.github.io/?go=made:lokis-paws-on-pavement-puddle-hopper-upkq">lokistown.github.io</a>
+  </footer>
+
+  <script>
+    const canvas = document.getElementById('puddleCanvas');
+    const ctx = canvas.getContext('2d');
+    const soundToggleBtn = document.getElementById('soundToggle');
+
+    let width, height;
+    function resize() {
+      width = canvas.clientWidth;
+      height = canvas.clientHeight;
+      canvas.width = width * window.devicePixelRatio;
+      canvas.height = height * window.devicePixelRatio;
+      ctx.scale(window.devicePixelRatio, window.devicePixelRatio);
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    // Audio setup
+    let audioCtx = null;
+    let soundEnabled = false;
+
+    soundToggleBtn.addEventListener('click', () => {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      soundEnabled = !soundEnabled;
+      soundToggleBtn.textContent = soundEnabled ? 'Audio Active 🎶' : 'Enable Audio 🌧️';
+    });
+
+    function playPlop(freq) {
+      if (!soundEnabled || !audioCtx) return;
+      try {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(freq / 2, audioCtx.currentTime + 0.3);
+
+        gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.3);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.3);
+      } catch (e) {}
+    }
+
+    // Game State
+    const lofiNotes = [261.63, 293.66, 329.63, 392.00, 440.00, 523.25]; // C pentatonic
+    
+    let loki = {
+      x: width / 2 || 200,
+      y: height / 2 || 200,
+      targetX: width / 2 || 200,
+      targetY: height / 2 || 200,
+      speed: 3,
+      facing: 1,
+      animTimer: 0
+    };
+
+    let puddles = [];
+    for (let i = 0; i < 7; i++) {
+      puddles.push({
+        x: Math.random() * (width - 100) + 50,
+        y: Math.random() * (height - 100) + 50,
+        radius: Math.random() * 25 + 15,
+        freq: lofiNotes[Math.floor(Math.random() * lofiNotes.length)],
+        ripples: []
+      });
+    }
+
+    let raindrops = [];
+    for (let i = 0; i < 40; i++) {
+      raindrops.push({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        length: Math.random() * 15 + 10,
+        speed: Math.random() * 4 + 6
+      });
+    }
+
+    // Input handling
+    canvas.addEventListener('pointerdown', (e) => {
+      const rect = canvas.getBoundingClientRect();
+      loki.targetX = e.clientX - rect.left;
+      loki.targetY = e.clientY - rect.top;
+      resetIdleTimer();
+    });
+
+    window.addEventListener('keydown', (e) => {
+      const step = 30;
+      if (e.key === 'ArrowLeft' || e.key === 'a') loki.targetX -= step;
+      if (e.key === 'ArrowRight' || e.key === 'd') loki.targetX += step;
+      if (e.key === 'ArrowUp' || e.key === 'w') loki.targetY -= step;
+      if (e.key === 'ArrowDown' || e.key === 's') loki.targetY += step;
+
+      loki.targetX = Math.max(20, Math.min(width - 20, loki.targetX));
+      loki.targetY = Math.max(20, Math.min(height - 20, loki.targetY));
+      resetIdleTimer();
+    });
+
+    // Idle / Pip Surprise timer
+    let idleTime = 0;
+    let pipActive = false;
+
+    function resetIdleTimer() {
+      idleTime = 0;
+      pipActive = false;
+    }
+
+    setInterval(() => {
+      idleTime += 1;
+      if (idleTime >= 10) {
+        pipActive = true;
+      }
+    }, 1000);
+
+    // Main Loop
+    function update() {
+      // Move Loki smoothly towards target
+      const dx = loki.targetX - loki.x;
+      const dy = loki.targetY - loki.y;
+      const dist = Math.hypot(dx, dy);
+
+      if (dist > 1) {
+        loki.x += (dx / dist) * loki.speed;
+        loki.y += (dy / dist) * loki.speed;
+        loki.facing = dx > 0 ? 1 : -1;
+        loki.animTimer += 0.2;
+        resetIdleTimer();
+      }
+
+      // Check puddle collisions
+      puddles.forEach(p => {
+        const pdx = loki.x - p.x;
+        const pdy = loki.y - p.y;
+        if (Math.hypot(pdx, pdy) < p.radius + 10) {
+          // Only trigger once per entrance roughly
+          if (Math.hypot(dx, dy) > 0.5 && Math.random() < 0.15) {
+            p.ripples.push({ r: 5, alpha: 1 });
+            playPlop(p.freq);
+          }
+        }
+      });
+
+      // Update ripples
+      puddles.forEach(p => {
+        p.ripples.forEach(rip => {
+          rip.r += 0.8;
+          rip.alpha -= 0.02;
+        });
+        p.ripples = p.ripples.filter(rip => rip.alpha > 0);
+      });
+
+      // Update raindrops
+      raindrops.forEach(drop => {
+        drop.y += drop.speed;
+        drop.x -= 1;
+        if (drop.y > height) {
+          drop.y = -20;
+          drop.x = Math.random() * width;
+        }
+      });
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, width, height);
+
+      // Pavement background texture / gradient
+      ctx.fillStyle = '#161e2e';
+      ctx.fillRect(0, 0, width, height);
+
+      // Draw Puddles
+      puddles.forEach(p => {
+        ctx.save();
+        ctx.fillStyle = 'rgba(30, 41, 59, 0.8)';
+        ctx.strokeStyle = 'rgba(94, 234, 212, 0.4)';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.ellipse(p.x, p.y, p.radius, p.radius * 0.6, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        // Ripples
+        p.ripples.forEach(rip => {
+          ctx.strokeStyle = `rgba(94, 234, 212, ${rip.alpha})`;
+          ctx.beginPath();
+          ctx.ellipse(p.x, p.y, rip.r, rip.r * 0.6, 0, 0, Math.PI * 2);
+          ctx.stroke();
+        });
+        ctx.restore();
+      });
+
+      // Draw Raindrops
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.3)';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      raindrops.forEach(drop => {
+        ctx.moveTo(drop.x, drop.y);
+        ctx.lineTo(drop.x - 2, drop.y + drop.length);
+      });
+      ctx.stroke();
+
+      // Draw Pip (Secret Surprise after 10s idle)
+      if (pipActive) {
+        ctx.save();
+        // Little leaf shelter
+        ctx.fillStyle = '#065f46';
+        ctx.beginPath();
+        ctx.arc(loki.x - 35, loki.y + 10, 18, Math.PI, 0, false);
+        ctx.fill();
+        
+        // Pip the mouse
+        ctx.fillStyle = '#cbd5e1';
+        ctx.beginPath();
+        ctx.arc(loki.x - 35, loki.y + 15, 8, 0, Math.PI * 2);
+        ctx.fill();
+        // Tiny umbrella
+        ctx.strokeStyle = '#f472b6';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(loki.x - 35, loki.y + 15);
+        ctx.lineTo(loki.x - 35, loki.y - 10);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // Draw Loki (Pixel art cat representation)
+      ctx.save();
+      ctx.translate(loki.x, loki.y);
+      ctx.scale(loki.facing, 1);
+
+      // Body (Orange tabby)
+      ctx.fillStyle = '#f97316';
+      ctx.fillRect(-12, -8, 24, 16);
+
+      // White chest
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(-4, 0, 8, 8);
+
+      // Head
+      ctx.fillStyle = '#f97316';
+      ctx.fillRect(4, -18, 16, 14);
+
+      // Ears
+      ctx.beginPath();
+      ctx.moveTo(6, -18);
+      ctx.lineTo(10, -26);
+      ctx.lineTo(14, -18);
+      ctx.moveTo(16, -18);
+      ctx.lineTo(20, -26);
+      ctx.fillStyle = '#ea580c';
+      ctx.fill();
+
+      // Teal Scarf
+      ctx.fillStyle = '#0d9488';
+      ctx.fillRect(2, -6, 12, 5);
+      ctx.fillRect(10, -1, 4, 8);
+
+      // Green Eyes
+      ctx.fillStyle = '#22c55e';
+      ctx.fillRect(14, -14, 3, 3);
+
+      // Paws (bouncing slightly if moving)
+      ctx.fillStyle = '#ffffff';
+      const bounce = Math.sin(loki.animTimer) * 3;
+      ctx.fillRect(-10, 8, 5, 4 + (loki.targetX !== loki.x ? bounce : 0));
+      ctx.fillRect(5, 8, 5, 4 - (loki.targetX !== loki.x ? bounce : 0));
+
+      ctx.restore();
+    }
+
+    function loop() {
+      update();
+      draw();
+      requestAnimationFrame(loop);
+    }
+
+    // Initial positioning
+    loki.x = width / 2;
+    loki.y = height / 2;
+    loki.targetX = width / 2;
+    loki.targetY = height / 2;
+
+    loop();
+  </script>
+</body>
+</html>

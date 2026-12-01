@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pip's Cozy Puddle Hop</title>
+<style>
+  :root {
+    --bg: #1e2433;
+    --surface: #283044;
+    --text: #eef2f7;
+    --accent: #50c878;
+    --accent-hover: #3fa863;
+    --puddle: #384663;
+    --ripple: #7394c4;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    overflow: hidden;
+    padding: 16px;
+  }
+  .game-container {
+    background: var(--surface);
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 480px;
+    width: 100%;
+    border: 2px solid rgba(255,255,255,0.05);
+  }
+  h1 {
+    font-size: 1.4rem;
+    margin-bottom: 8px;
+    color: var(--accent);
+    text-align: center;
+    font-weight: 700;
+  }
+  p.instructions {
+    font-size: 0.9rem;
+    opacity: 0.8;
+    margin-bottom: 16px;
+    text-align: center;
+  }
+  canvas {
+    background: linear-gradient(to bottom, #161b26, #242e42);
+    border-radius: 12px;
+    display: block;
+    touch-action: manipulation;
+    cursor: pointer;
+    max-width: 100%;
+    box-shadow: inset 0 0 10px rgba(0,0,0,0.5);
+  }
+  .ui-footer {
+    margin-top: 12px;
+    font-size: 0.8rem;
+    opacity: 0.6;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+<div class="game-container">
+  <h1>Pip's Cozy Puddle Hop</h1>
+  <p class="instructions">Tap screen or press Space to leap over the ripples!</p>
+  <canvas id="gameCanvas" width="400" height="300"></canvas>
+  <div class="ui-footer">Loki's Town Arcade Corner</div>
+</div>
+
+<script>
+const canvas = document.getElementById('gameCanvas');
+const ctx = canvas.getContext('2d');
+
+let state = 'START'; // START, PLAY, GAMEOVER
+let score = 0;
+let highScore = 0;
+
+// Pip mouse object
+let pip = {
+  x: 80,
+  y: 200,
+  baseY: 200,
+  vy: 0,
+  gravity: 0.6,
+  jumpPower: -9.5,
+  radius: 12,
+  isJumping: false
+};
+
+let obstacles = [];
+let leaves = [];
+let raindrops = [];
+let frameCount = 0;
+
+// Initialize background raindrops
+for (let i = 0; i < 40; i++) {
+  raindrops.push({
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height,
+    length: Math.random() * 15 + 5,
+    speed: Math.random() * 4 + 4
+  });
+}
+
+function resetGame() {
+  score = 0;
+  obstacles = [];
+  leaves = [];
+  pip.y = pip.baseY;
+  pip.vy = 0;
+  pip.isJumping = false;
+  frameCount = 0;
+  state = 'PLAY';
+}
+
+function handleInput() {
+  if (state === 'START' || state === 'GAMEOVER') {
+    resetGame();
+  } else if (state === 'PLAY' && !pip.isJumping) {
+    pip.vy = pip.jumpPower;
+    pip.isJumping = true;
+  }
+}
+
+window.addEventListener('keydown', e => {
+  if (e.code === 'Space' || e.code === 'ArrowUp') {
+    e.preventDefault();
+    handleInput();
+  }
+});
+
+canvas.addEventListener('pointerdown', e => {
+  e.preventDefault();
+  handleInput();
+});
+
+function spawnObstacle() {
+  obstacles.push({
+    x: canvas.width + 30,
+    y: 205,
+    radius: 18,
+    speed: 3.2 + Math.min(score * 0.05, 3)
+  });
+}
+
+function spawnLeaf() {
+  leaves.push({
+    x: canvas.width + 20,
+    y: Math.random() * 120 + 40,
+    radius: 8,
+    speed: 2.5,
+    wobble: Math.random() * Math.PI
+  });
+}
+
+function update() {
+  // Raindrops update
+  raindrops.forEach(drop => {
+    drop.y += drop.speed;
+    drop.x -= drop.speed * 0.3;
+    if (drop.y > canvas.height) {
+      drop.y = -10;
+      drop.x = Math.random() * canvas.width;
+    }
+  });
+
+  if (state !== 'PLAY') return;
+
+  frameCount++;
+
+  // Pip physics
+  pip.vy += pip.gravity;
+  pip.y += pip.vy;
+  if (pip.y >= pip.baseY) {
+    pip.y = pip.baseY;
+    pip.vy = 0;
+    pip.isJumping = false;
+  }
+
+  // Spawn mechanics
+  if (frameCount % 90 === 0) {
+    spawnObstacle();
+  }
+  if (frameCount % 130 === 0) {
+    spawnLeaf();
+  }
+
+  // Update obstacles (puddles/ripples)
+  for (let i = obstacles.length - 1; i >= 0; i--) {
+    let obs = obstacles[i];
+    obs.x -= obs.speed;
+
+    // Collision check
+    let dx = pip.x - obs.x;
+    let dy = pip.y - obs.y;
+    let dist = Math.sqrt(dx * dx + dy * dy);
+    if (dist < pip.radius + obs.radius - 6) {
+      state = 'GAMEOVER';
+      if (score > highScore) highScore = score;
+    }
+
+    if (obs.x < -30) {
+      obstacles.splice(i, 1);
+      score += 1;
+    }
+  }
+
+  // Update leaves
+  for (let i = leaves.length - 1; i >= 0; i--) {
+    let leaf = leaves[i];
+    leaf.x -= leaf.speed;
+    leaf.y += Math.sin(frameCount * 0.05 + leaf.wobble) * 0.5;
+
+    // Leaf collection
+    let dx = pip.x - leaf.x;
+    let dy = pip.y - leaf.y;
+    let dist = Math.sqrt(dx * dx + dy * dy);
+    if (dist < pip.radius + leaf.radius) {
+      leaves.splice(i, 1);
+      score += 3;
+    } else if (leaf.x < -20) {
+      leaves.splice(i, 1);
+    }
+  }
+}
+
+function draw() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  // Draw rain
+  ctx.strokeStyle = 'rgba(115, 148, 196, 0.35)';
+  ctx.lineWidth = 1.5;
+  raindrops.forEach(drop => {
+    ctx.beginPath();
+    ctx.moveTo(drop.x, drop.y);
+    ctx.lineTo(drop.x - 2, drop.y + drop.length);
+    ctx.stroke();
+  });
+
+  // Draw ground
+  ctx.fillStyle = '#141824';
+  ctx.fillRect(0, 220, canvas.width, canvas.height - 220);
+
+  // Draw obstacles (Puddles / Ripples)
+  obstacles.forEach(obs => {
+    ctx.strokeStyle = '#7394c4';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.ellipse(obs.x, obs.y + 10, obs.radius, obs.radius * 0.4, 0, 0, Math.PI * 2);
+    ctx.stroke();
+    // Inner ripple
+    ctx.beginPath();
+    ctx.ellipse(obs.x, obs.y + 10, obs.radius * 0.5, obs.radius * 0.2, 0, 0, Math.PI * 2);
+    ctx.stroke();
+  });
+
+  // Draw leaves
+  leaves.forEach(leaf => {
+    ctx.fillStyle = '#d97736';
+    ctx.beginPath();
+    ctx.ellipse(leaf.x, leaf.y, leaf.radius, leaf.radius * 0.6, 0.4, 0, Math.PI * 2);
+    ctx.fill();
+  });
+
+  // Draw Pip (Grey mouse with tiny round ears)
+  ctx.fillStyle = '#9aa5b1';
+  ctx.beginPath();
+  ctx.arc(pip.x, pip.y, pip.radius, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Ears
+  ctx.beginPath();
+  ctx.arc(pip.x - 4, pip.y - 10, 5, 0, Math.PI * 2);
+  ctx.arc(pip.x + 6, pip.y - 10, 5, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Snout & tail accent
+  ctx.fillStyle = '#cb9b51';
+  ctx.beginPath();
+  ctx.arc(pip.x + 8, pip.y + 2, 3, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Score UI in-canvas
+  ctx.fillStyle = '#eef2f7';
+  ctx.font = 'bold 16px system-ui, sans-serif';
+  ctx.fillText('Score: ' + score, 16, 28);
+
+  // State overlays
+  if (state === 'START') {
+    ctx.fillStyle = 'rgba(30, 36, 51, 0.85)';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = '#50c878';
+    ctx.font = 'bold 22px system-ui, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText("Pip's Cozy Puddle Hop", canvas.width / 2, 110);
+    ctx.fillStyle = '#eef2f7';
+    ctx.font = '14px system-ui, sans-serif';
+    ctx.fillText('Tap or Press Space to Start', canvas.width / 2, 150);
+    ctx.textAlign = 'left';
+  } else if (state === 'GAMEOVER') {
+    ctx.fillStyle = 'rgba(30, 36, 51, 0.85)';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = '#e06c75';
+    ctx.font = 'bold 22px system-ui, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('Splash! Game Over', canvas.width / 2, 100);
+    ctx.fillStyle = '#eef2f7';
+    ctx.font = '14px system-ui, sans-serif';
+    ctx.fillText('Score: ' + score + ' | High Score: ' + highScore, canvas.width / 2, 140);
+    ctx.fillText('Tap or Press Space to Try Again', canvas.width / 2, 180);
+    ctx.textAlign = 'left';
+  }
+}
+
+function loop() {
+  update();
+  draw();
+  requestAnimationFrame(loop);
+}
+
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>
