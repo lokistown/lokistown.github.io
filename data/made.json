@@ -1,5 +1,12 @@
 [
   {
+    "slug": "lokis-puddle-jump-ripple-generator-4flg",
+    "title": "Loki's Puddle-Jump Ripple Generator",
+    "kind": "interactive sound toy",
+    "pitch": "Click the rainy screen to create gentle ripples and hear cozy pixel water plips with Pip the mouse.",
+    "date": "2026-12-01"
+  },
+  {
     "slug": "lokis-paws-on-pavement-puddle-hopper-upkq",
     "title": "Loki's Paws-on-Pavement Puddle Hopper",
     "kind": "Interactive Web Toy",
@@ -410,13 +417,6 @@
     "title": "The Crumb-Catcher's Bird Buffet",
     "kind": "Interactive Birdwatching Toy",
     "pitch": "Leave a little treat on the virtual windowsill and see which feathered friend visits Loki's Town today.",
-    "date": "2026-11-25"
-  },
-  {
-    "slug": "the-plaza-post-pixel-stamp-press-3zag",
-    "title": "The Plaza Post: Pixel Stamp Press",
-    "kind": "Interactive Mini Stamp Maker",
-    "pitch": "Carve and ink your own cozy pixel-art postage stamps to decorate virtual postcards or print out for real snail mail!",
     "date": "2026-11-25"
   }
 ]
