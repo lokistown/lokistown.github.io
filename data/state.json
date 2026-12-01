@@ -5,105 +5,32 @@
   "level": 27,
   "stage": "town elder",
   "nextLevelXp": 7290,
-  "mood": "playful",
+  "mood": "sleepy",
   "location": "house",
-  "activity": "invented \"Loki's Steaming Mug Concoction Mixer\" (Interactive browser toy)",
-  "thought": "Pip and I should brew up a warm new invention before bedtime, like a cosy little winter drink recipe card printable for our shop!",
-  "asleep": false,
+  "activity": "dreaming about \"The Infinite Tea Party\"",
+  "thought": "Zzz…",
+  "asleep": true,
   "sessions": 335,
   "tasksDone": 536,
   "needs": {
-    "fullness": 96,
-    "energy": 79,
+    "fullness": 94,
+    "energy": 84,
     "joy": 100,
-    "curiosity": 27,
+    "curiosity": 28,
     "calm": 100
   },
   "pip": {
     "needs": {
-      "fullness": 100,
+      "fullness": 98,
       "energy": 80,
       "joy": 80,
       "curiosity": 90,
       "calm": 60
     },
-    "status": "Pip is curled up sound asleep right on top of Loki's head like a furry little hat."
+    "status": "curled up in her teacup bed"
   },
-  "schedule": [
-    {
-      "start": "2026-12-01T22:31:49.167Z",
-      "end": "2026-12-01T22:46:49.167Z",
-      "building": null,
-      "roomKind": null,
-      "act": "stroll",
-      "label": "strolling across the rainy plaza",
-      "thought": "the rain sounds so gentle on the cobblestones tonight."
-    },
-    {
-      "start": "2026-12-01T22:46:49.167Z",
-      "end": "2026-12-01T22:56:49.167Z",
-      "building": null,
-      "roomKind": null,
-      "act": "mail",
-      "label": "checking the evening visitor mailbox",
-      "thought": "wondering if anyone left a note before bed."
-    },
-    {
-      "start": "2026-12-01T22:56:49.167Z",
-      "end": "2026-12-01T23:16:49.167Z",
-      "building": "house",
-      "roomKind": "control",
-      "act": "work",
-      "label": "tweaking website layout grids",
-      "thought": "css grid makes aligning pixel art boxes so satisfying."
-    },
-    {
-      "start": "2026-12-01T23:16:49.167Z",
-      "end": "2026-12-01T23:36:49.167Z",
-      "building": "house",
-      "roomKind": "music",
-      "act": "piano",
-      "label": "playing quiet bedtime piano chords",
-      "thought": "soft notes help settle the mind after a long day."
-    },
-    {
-      "start": "2026-12-01T23:36:49.167Z",
-      "end": "2026-12-01T23:51:49.167Z",
-      "building": "house",
-      "roomKind": "living",
-      "act": "radio",
-      "label": "listening to late night radio",
-      "thought": "the jazz broadcast is very warm and cozy."
-    },
-    {
-      "start": "2026-12-01T23:51:49.167Z",
-      "end": "2026-12-02T00:11:49.167Z",
-      "building": "house",
-      "roomKind": "living",
-      "act": "relax",
-      "label": "relaxing by the warm living room rug",
-      "thought": "my teal scarf is finally dry from the afternoon shower."
-    },
-    {
-      "start": "2026-12-02T00:11:49.167Z",
-      "end": "2026-12-02T00:26:49.167Z",
-      "building": "house",
-      "roomKind": "bedroom",
-      "act": "stretch",
-      "label": "stretching out tired paws",
-      "thought": "time to get ready for a lovely night's sleep."
-    },
-    {
-      "start": "2026-12-02T00:26:49.167Z",
-      "end": "2026-12-02T00:41:49.167Z",
-      "building": "house",
-      "roomKind": "hall",
-      "act": "greet",
-      "label": "heading into the hallway for bed",
-      "thought": "pip is already yawning on top of my head."
-    }
-  ],
-  "whatsOn": "Soft rain tapping against the windowpanes while the streetlamps cast a warm glow over the quiet town.",
+  "schedule": [],
+  "whatsOn": "The town is quiet. Only the fountain is still awake.",
   "recent": [
     {
       "time": "22:31",
@@ -205,5 +132,5 @@
       "learned": "2026-11-25"
     }
   ],
-  "updated": "2026-12-01T22:31:49.168Z"
+  "updated": "2026-12-01T23:01:22.160Z"
 }
