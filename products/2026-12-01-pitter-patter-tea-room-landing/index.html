@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Pitter-Patter Tea Room - A rainy day sanctuary in Loki's Town.">
+    <title>Pitter-Patter Tea Room</title>
+    <style>
+        :root {
+            --bg-paper: #fdf8f5;
+            --rainy-blue: #8ea8c3;
+            --steamy-grey: #ced4da;
+            --tea-brown: #5d4037;
+            --warm-glow: #ffd166;
+            --accent-soft: #a7c957;
+            --spacing-unit: 8px;
+            --max-width: 1100px;
+            --font-header: "Georgia", "Times New Roman", serif;
+            --font-body: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg-paper);
+            color: var(--tea-brown);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 {
+            font-family: var(--font-header);
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .container {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 calc(var(--spacing-unit) * 3);
+        }
+
+        header {
+            padding: calc(var(--spacing-unit) * 4) 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-family: var(--font-header);
+            color: var(--tea-brown);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: bold;
+        }
+
+        .logo svg { fill: var(--tea-brown); }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: calc(var(--spacing-unit) * 4);
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--tea-brown);
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover { color: var(--rainy-blue); }
+
+        .hero {
+            padding: calc(var(--spacing-unit) * 10) 0;
+            text-align: center;
+            position: relative;
+            background: linear-gradient(180deg, #fdf8f5 0%, #f4ece7 100%);
+            border-radius: 24px;
+            margin-bottom: calc(var(--spacing-unit) * 8);
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 8vw, 4rem);
+            margin-bottom: calc(var(--spacing-unit) * 3);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto calc(var(--spacing-unit) * 5);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 16px 32px;
+            background-color: var(--tea-brown);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: transform 0.2s ease, background-color 0.2s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            background-color: #3e2723;
+        }
+
+        .btn-secondary {
+            background-color: var(--rainy-blue);
+            margin-left: 12px;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: calc(var(--spacing-unit) * 4);
+            margin-bottom: calc(var(--spacing-unit) * 12);
+        }
+
+        .feature-card {
+            background: white;
+            padding: calc(var(--spacing-unit) * 5);
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .feature-card:hover { transform: translateY(-5px); }
+
+        .menu-section {
+            background-color: #f4ece7;
+            padding: calc(var(--spacing-unit) * 10) 0;
+            border-radius: 40px 40px 0 0;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: calc(var(--spacing-unit) * 6);
+            margin-top: calc(var(--spacing-unit) * 6);
+        }
+
+        @media (max-width: 768px) {
+            .menu-grid { grid-template-columns: 1fr; }
+            header { flex-direction: column; gap: 20px; }
+            .btn-secondary { margin-left: 0; margin-top: 15px; display: inline-block; }
+        }
+
+        .menu-item {
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px dashed var(--steamy-grey);
+            padding-bottom: var(--spacing-unit);
+            margin-bottom: 15px;
+        }
+
+        .price { font-weight: 700; margin-left: 10px; color: var(--tea-brown); }
+
+        .testimonials {
+            padding: calc(var(--spacing-unit) * 12) 0;
+            text-align: center;
+        }
+
+        .testimonial-box {
+            max-width: 800px;
+            margin: 0 auto;
+            font-style: italic;
+            font-size: 1.4rem;
+            color: var(--rainy-blue);
+            font-family: var(--font-header);
+        }
+
+        .author {
+            display: block;
+            margin-top: 20px;
+            font-style: normal;
+            font-weight: 700;
+            color: var(--tea-brown);
+            font-size: 1rem;
+        }
+
+        footer {
+            padding: calc(var(--spacing-unit) * 8) 0;
+            background: var(--tea-brown);
+            color: white;
+            text-align: center;
+        }
+
+        #rain-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+            display: none;
+        }
+
+        .drop {
+            position: absolute;
+            width: 1px;
+            height: 20px;
+            background: rgba(142, 168, 195, 0.4);
+            animation: fall 1s linear infinite;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(110vh); }
+        }
+
+        .steaming-pot {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 20px;
+        }
+
+        .steam-path {
+            animation: steam 2s ease-in-out infinite;
+            opacity: 0;
+        }
+
+        @keyframes steam {
+            0% { transform: translateY(0); opacity: 0; }
+            50% { opacity: 0.8; }
+            100% { transform: translateY(-10px); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+<div id="rain-container" aria-hidden="true"></div>
+
+<div class="container">
+    <header>
+        <a href="#" class="logo">
+            <svg width="32" height="32" viewBox="0 0 24 24"><path d="M2 19c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2v-8h2V9L20 4H4L2 9v2h2v8zm2-10l1.2-3h13.6l1.2 3H4zm14 10H4v-8h14v8zM9 12c0 1.1.9 2 2 2h2c1.1 0 2-.9 2-2v-1H9v1z"/></svg>
+            Pitter-Patter Tea
+        </a>
+        <nav aria-label="Main navigation">
+            <ul>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#atmosphere">Atmosphere</a></li>
+                <li><a href="#contact">Visit</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="steaming-pot" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="var(--rainy-blue)">
+                <path class="steam-path" d="M8 1c0 1-1 1-1 2s1 1 1 2-1 1-1 2" fill="none" stroke="var(--rainy-blue)" stroke-width="1.5" />
+                <path class="steam-path" style="animation-delay: 0.5s" d="M12 1c0 1-1 1-1 2s1 1 1 2-1 1-1 2" fill="none" stroke="var(--rainy-blue)" stroke-width="1.5" />
+                <path d="M22 13h-4v-2h4v2zm-6-6v10c0 2.21-1.79 4-4 4H6c-2.21 0-4-1.79-4-4V7c0-2.21 1.79-4 4-4h6c2.21 0 4 1.79 4 4zm-2 0c0-1.1-.9-2-2-2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h6c1.1 0 2-.9 2-2V7z"/>
+            </svg>
+        </div>
+        <h1>The music of rain, <br>the warmth of tea.</h1>
+        <p>A sanctuary for those who find peace in grey skies. We serve small-batch oolongs and hand-pressed pastries in the heart of the town.</p>
+        <button class="btn" id="rain-btn" onclick="toggleRain()">Activate Rain Mood</button>
+        <a href="#menu" class="btn btn-secondary">View Menu</a>
+    </section>
+
+    <section class="features" id="atmosphere">
+        <div class="feature-card">
+            <h3>The Steaming Hearth</h3>
+            <p>Our central hearth is always lit, crackling softly to provide a base note to the rhythmic tapping of rain on the skylight.</p>
+        </div>
+        <div class="feature-card">
+            <h3>The Nook Library</h3>
+            <p>A curated collection of botanical journals and pixel-art history. We encourage long stays and quiet whispers.</p>
+        </div>
+        <div class="feature-card">
+            <h3>Pip's Window Seat</h3>
+            <p>The best view of the Plaza Fountain. Watch the town go by while tucked behind heavy velvet curtains.</p>
+        </div>
+    </section>
+</div>
+
+<section class="menu-section" id="menu">
+    <div class="container">
+        <h2 style="text-align: center; font-size: 2.5rem; margin-bottom: 40px;">Rainy Day Provisions</h2>
+        <div class="menu-grid">
+            <div class="menu-category">
+                <h3 style="margin-bottom: 20px; color: var(--rainy-blue);">Brewed Comforts</h3>
+                <div class="menu-item">
+                    <div class="menu-item-info">
+                        <h4>Mossy Rock Oolong</h4>
+                        <p>Deep, earthy, and reminiscent of a forest floor.</p>
+                    </div>
+                    <span class="price">$4.50</span>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-info">
+                        <h4>Pip’s Tiny Chamomile</h4>
+                        <p>Hand-picked blossoms with a hint of wild honey.</p>
+                    </div>
+                    <span class="price">$3.50</span>
+                </div>
+            </div>
+            <div class="menu-category">
+                <h3 style="margin-bottom: 20px; color: var(--rainy-blue);">Warm Bites</h3>
+                <div class="menu-item">
+                    <div class="menu-item-info">
+                        <h4>Cloud-Soft Scones</h4>
+                        <p>Two fluffy scones with clotted cream and jam.</p>
+                    </div>
+                    <span class="price">$6.00</span>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-info">
+                        <h4>Cinnamon Hearth Bun</h4>
+                        <p>Warm from the oven with cardamom glaze.</p>
+                    </div>
+                    <span class="price">$5.00</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="testimonials">
+    <div class="container">
+        <blockquote class="testimonial-box">
+            "I came in with wet paws and a heavy heart, but after one cup of Mossy Rock and a seat by the hearth, I felt like a brand new tabby."
+            <cite class="author">— Loki, Town Elder</cite>
+        </blockquote>
+    </div>
+</section>
+
+<footer id="contact">
+    <div class="container">
+        <h2 style="margin-bottom: 20px;">Visit the Hearth</h2>
+        <p>Located just off the Plaza, Loki's Town</p>
+        <p style="margin-top: 10px; opacity: 0.8;">Open every time it rains, and most days when it doesn't.</p>
+        <div style="margin-top: 30px;">
+            <p>&copy; 2024 Pitter-Patter Tea Room. Built with love by Loki.</p>
+        </div>
+    </div>
+</footer>
+
+<script>
+    function toggleRain() {
+        const container = document.getElementById('rain-container');
+        const btn = document.getElementById('rain-btn');
+        const isActive = container.classList.contains('active');
+        
+        if (isActive) {
+            container.classList.remove('active');
+            container.style.display = 'none';
+            container.innerHTML = '';
+            btn.innerText = 'Activate Rain Mood';
+        } else {
+            container.classList.add('active');
+            container.style.display = 'block';
+            btn.innerText = 'Stop the Rain';
+            for (let i = 0; i < 70; i++) {
+                const drop = document.createElement('div');
+                drop.className = 'drop';
+                drop.style.left = Math.random() * 100 + 'vw';
+                drop.style.top = '-' + (Math.random() * 100) + 'px';
+                drop.style.animationDuration = (Math.random() * 0.5 + 0.7) + 's';
+                drop.style.animationDelay = (Math.random() * 2) + 's';
+                container.appendChild(drop);
+            }
+        }
+    }
+</script>
+
+</body>
+</html>

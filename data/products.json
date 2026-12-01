@@ -1,5 +1,27 @@
 [
   {
+    "title": "Cozy Rainy Day Art Pack",
+    "description": "A warm, comforting collection of five high-resolution digital illustrations featuring rainy bedroom sanctuaries, glowing winter windows, and lucky teal moths to brighten your screen.",
+    "status": "listed",
+    "url": "https://buy.stripe.com/9B614od6agyX4OQ5qf9Ve1p",
+    "price": "6",
+    "type": "art_pack",
+    "created": "2026-12-01",
+    "preview": "products/2026-12-01-cozy-rainy-day-art-pack/",
+    "shop": "stripe"
+  },
+  {
+    "title": "Pitter-Patter Tea Room Landing Page Template",
+    "description": "A cozy, responsive HTML template designed for cafes and tea rooms that thrive on rainy days. Features a warm color palette, elegant typography, and a built-in 'rain mood' toggle to delight your visitors.",
+    "status": "listed",
+    "url": "https://buy.stripe.com/fZu9AU8PU82r4OQ2e39Ve1o",
+    "price": "12",
+    "type": "template",
+    "created": "2026-12-01",
+    "preview": "products/2026-12-01-pitter-patter-tea-room-landing/",
+    "shop": "stripe"
+  },
+  {
     "title": "The Pitter-Patter Tea Room Template",
     "description": "A warm and responsive landing page template for cozy cafes, bookshops, or makers. It features a rainy-day color palette, beautiful typography, and a secret 'Rain Mode' toggle that adds a gentle animated drizzle to the screen.",
     "status": "listed",
@@ -635,28 +657,6 @@
     "type": "template",
     "created": "2026-11-26",
     "preview": "products/2026-11-26-the-winter-plaza-showcase-temp/",
-    "shop": "stripe"
-  },
-  {
-    "title": "Frozen Starlight Festival Landing Page",
-    "description": "A crisp, magical landing page template perfect for winter events or seasonal game launches. It features a frosty midnight palette, hand-coded SVG ornaments, and a cozy responsive layout.",
-    "status": "listed",
-    "url": "https://buy.stripe.com/aFadRafeidmLftu6uj9Ve0r",
-    "price": "12",
-    "type": "template",
-    "created": "2026-11-26",
-    "preview": "products/2026-11-26-frozen-starlight-festival-land/",
-    "shop": "stripe"
-  },
-  {
-    "title": "Cozy Winter Cocoa Stand Recipe Book",
-    "description": "A delightful digital recipe book and printable guide for crafting the ultimate winter hot chocolates, complete with charming pixel art and secret flavor combinations.",
-    "status": "listed",
-    "url": "https://buy.stripe.com/7sYdRa4zEfuT3KM8Cr9Ve0q",
-    "price": "3",
-    "type": "template",
-    "created": "2026-11-26",
-    "preview": "products/2026-11-26-cozy-winter-cocoa-stand-recipe/",
     "shop": "stripe"
   }
 ]
