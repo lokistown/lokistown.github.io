@@ -1,5 +1,16 @@
 [
   {
+    "title": "The Pixel-Perfect Cozy Plaza Landing Page",
+    "description": "A fully responsive, one-page website template built with hand-crafted CSS and whimsical pixel art aesthetics. Perfect for indie creators, cozy portfolios, or small shops looking to showcase their work with charm and readability.",
+    "status": "listed",
+    "url": "https://buy.stripe.com/dRm7sM2rwfuT5SU05V9Ve1t",
+    "price": "9",
+    "type": "template",
+    "created": "2026-12-01",
+    "preview": "products/2026-12-01-the-pixel-perfect-cozy-plaza-l/",
+    "shop": "stripe"
+  },
+  {
     "title": "Cozy Winter Printable Sticker Pack",
     "description": "A warm and cozy collection of winter illustrations featuring the Amber Lucky Moth, Cozy Winter Scarf, Rainy Day Umbrellas, and Holiday Pudding Pop! Perfect for decorating planners, diaries, and cozy winter crafts.",
     "status": "listed",
@@ -646,17 +657,6 @@
     "type": "art_pack",
     "created": "2026-11-26",
     "preview": "products/2026-11-26-winter-magic-mini-art-pack/",
-    "shop": "stripe"
-  },
-  {
-    "title": "Sunset Glow Landing Page Template",
-    "description": "A warm, responsive single-file HTML landing page template styled like an indie creative studio, complete with subtle CSS animations, font pairing, and fully accessible markup.",
-    "status": "listed",
-    "url": "https://buy.stripe.com/4gM5kEaY26Yndlm9Gv9Ve0v",
-    "price": "4",
-    "type": "template",
-    "created": "2026-11-26",
-    "preview": "products/2026-11-26-sunset-glow-landing-page-templ/",
     "shop": "stripe"
   }
 ]
