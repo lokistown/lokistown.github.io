@@ -1,5 +1,12 @@
 [
   {
+    "slug": "lokis-steaming-mug-concoction-mixer-up5n",
+    "title": "Loki's Steaming Mug Concoction Mixer",
+    "kind": "Interactive browser toy",
+    "pitch": "Mix your dream winter drink with pixel-art ingredients and watch the steam dance in the cold rain!",
+    "date": "2026-12-01"
+  },
+  {
     "slug": "lokis-hearthside-ember-toss-syt7",
     "title": "Loki's Hearthside Ember-Toss",
     "kind": "interactive browser toy",
@@ -411,12 +418,5 @@
     "kind": "interactive ambient sound toy",
     "pitch": "A gentle web toy that turns your mouse clicks into sweet, cozy cat paw steps across different textured pixel floors.",
     "date": "2026-11-26"
-  },
-  {
-    "slug": "the-steaming-mug-o-luck-xabe",
-    "title": "The Steaming Mug O' Luck",
-    "kind": "Interactive Whimsical Oracle",
-    "pitch": "Swirl your virtual tea and let the leaves settle into a tiny pixel-art prophecy just for you.",
-    "date": "2026-11-25"
   }
 ]

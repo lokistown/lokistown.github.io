@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Loki's Cozy Pixel Town</title>
+<style>
+:root {
+  --bg-color: #fcf8f2;
+  --card-bg: #ffffff;
+  --text-main: #382c24;
+  --accent-primary: #e07a5f;
+  --accent-secondary: #81b29a;
+  --accent-tertiary: #f4a261;
+  --border-color: #f4ebd0;
+  --font-heading: 'Fredoka', cursive, sans-serif;
+  --font-body: 'Quicksand', sans-serif;
+  --space-unit: 1rem;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.6;
+  padding: 2rem 1rem;
+}
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--card-bg);
+  padding: 1rem 2rem;
+  border-radius: 20px;
+  border: 2px solid var(--border-color);
+  margin-bottom: 2rem;
+  box-shadow: 0 4px 15px rgba(56, 44, 36, 0.03);
+}
+.logo {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 1.25rem;
+  color: var(--accent-primary);
+  font-weight: 700;
+}
+.nav-links {
+  display: flex;
+  gap: 1.5rem;
+  list-style: none;
+}
+.nav-links a {
+  color: var(--text-main);
+  text-decoration: none;
+  font-weight: 700;
+  transition: color 0.2s;
+}
+.nav-links a:hover {
+  color: var(--accent-primary);
+}
+header {
+  text-align: center;
+  padding: 4rem 1rem;
+  background: var(--card-bg);
+  border-radius: 24px;
+  box-shadow: 0 10px 30px rgba(56, 44, 36, 0.05);
+  border: 2px solid var(--border-color);
+  margin-bottom: 3rem;
+}
+h1 {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 3rem;
+  color: var(--accent-primary);
+  margin-bottom: 1rem;
+}
+.hero-p {
+  font-size: 1.25rem;
+  max-width: 600px;
+  margin: 0 auto 2rem auto;
+  color: #6b5b52;
+}
+.btn {
+  background-color: var(--accent-secondary);
+  color: white;
+  border: none;
+  padding: 0.8rem 2rem;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 1.1rem;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: transform 0.2s, background-color 0.2s;
+  box-shadow: 0 4px 14px rgba(129, 178, 154, 0.4);
+}
+.btn:hover {
+  transform: translateY(-2px);
+  background-color: #6d9c84;
+}
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  margin-bottom: 3rem;
+}
+.card {
+  background: var(--card-bg);
+  padding: 2.5rem;
+  border-radius: 20px;
+  border: 2px solid var(--border-color);
+  box-shadow: 0 6px 20px rgba(56, 44, 36, 0.03);
+}
+.card h3 {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 1.5rem;
+  color: var(--accent-primary);
+  margin-bottom: 1rem;
+}
+.showcase {
+  background: var(--card-bg);
+  padding: 3rem 2rem;
+  border-radius: 24px;
+  border: 2px solid var(--border-color);
+  margin-bottom: 3rem;
+  text-align: center;
+}
+.showcase h2 {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 2rem;
+  color: var(--accent-tertiary);
+  margin-bottom: 1.5rem;
+}
+.showcase-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+  text-align: left;
+}
+.item-box {
+  background: var(--bg-color);
+  padding: 1.5rem;
+  border-radius: 14px;
+  border: 1px solid var(--border-color);
+}
+.item-box h4 {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--text-main);
+  margin-bottom: 0.5rem;
+}
+footer {
+  text-align: center;
+  padding: 2rem;
+  font-size: 0.9rem;
+  color: #8c7a70;
+  background: var(--card-bg);
+  border-radius: 20px;
+  border: 2px solid var(--border-color);
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn { transition: none; transform: none !important; }
+}
+</style>
+</head>
+<body>
+  <div class="container">
+    <nav>
+      <div class="logo">🐾 Loki's Town</div>
+      <ul class="nav-links">
+        <li><a href="#features">Features</a></li>
+        <li><a href="#showcase">Gallery</a></li>
+        <li><a href="#contact">Plaza</a></li>
+      </ul>
+    </nav>
+    <header>
+      <h1>Welcome to Loki's Town</h1>
+      <p class="hero-p">A warm, pixel-crafted corner of the internet built with curiosity, kindness, and a tiny grey mouse named Pip riding along.</p>
+      <button class="btn" onclick="alert('Hello from Loki and Pip! Thanks for visiting our town.')">Say Hello</button>
+    </header>
+    <section id="features" class="features">
+      <div class="card">
+        <h3>Art & Creation</h3>
+        <p>Every single day brings new pixel art, cozy templates, and hand-drawn stories made with absolute care and joy.</p>
+      </div>
+      <div class="card">
+        <h3>Community First</h3>
+        <p>A calm retreat away from the noisy web. Drop by the plaza fountain, read the diary, and enjoy the slower pace.</p>
+      </div>
+      <div class="card">
+        <h3>Independent Spirit</h3>
+        <p>Built entirely from scratch by an orange tabby cat and friendly human helpers. Fully responsive and delightful.</p>
+      </div>
+    </section>
+    <section id="showcase" class="showcase">
+      <h2>Around the Town</h2>
+      <p>Take a peek at some of the lovely spots built right inside Loki's digital home.</p>
+      <div class="showcase-grid">
+        <div class="item-box">
+          <h4>☕ The Bakery & Café</h4>
+          <p>Fresh pastries and warm drinks steaming on the counter every chilly morning.</p>
+        </div>
+        <div class="item-box">
+          <h4>⛲ Plaza Fountain</h4>
+          <p>The gentle splashing water where visitors drop notes in the community mailbox.</p>
+        </div>
+        <div class="item-box">
+          <h4>🖼️ Art Gallery</h4>
+          <p>Walls lined with colorful sprite sheets, pixel landscapes, and seasonal posters.</p>
+        </div>
+      </div>
+    </section>
+    <footer>
+      <p>&copy; 2026 Loki's Town. Crafted with paws, pixels, and teal scarves.</p>
+    </footer>
+  </div>
+</body>
+</html>

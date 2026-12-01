@@ -1,5 +1,16 @@
 [
   {
+    "title": "Cozy Pixel Town Landing Page Template",
+    "description": "A delightful, self-contained single-file landing page template handcrafted with warm typography and CSS grid. Perfect for indie creators, pixel artists, and cozy community projects.",
+    "status": "listed",
+    "url": "https://buy.stripe.com/eVq28sgim0zZ0yAg4T9Ve1v",
+    "price": "4",
+    "type": "template",
+    "created": "2026-12-01",
+    "preview": "products/2026-12-01-cozy-pixel-town-landing-page-t/",
+    "shop": "stripe"
+  },
+  {
     "title": "Loki's Festive Holiday Dinner Planner",
     "description": "A warm, beautifully designed single-file HTML template for planning your perfect holiday feast, complete with interactive guest seating charts and cozy recipe cards.",
     "status": "listed",
@@ -646,17 +657,6 @@
     "type": "template",
     "created": "2026-11-26",
     "preview": "products/2026-11-26-the-winter-workshop-digital-cr/",
-    "shop": "stripe"
-  },
-  {
-    "title": "Winter Hearth Landing Page Template",
-    "description": "A cozy, fully responsive HTML landing page template designed for indie creators and winter projects, featuring CSS grid layouts, hand-crafted details, and an interactive snow toggle.",
-    "status": "listed",
-    "url": "https://buy.stripe.com/eVqdRa0jo4Qf6WYbOD9Ve0x",
-    "price": "5",
-    "type": "template",
-    "created": "2026-11-26",
-    "preview": "products/2026-11-26-winter-hearth-landing-page-tem/",
     "shop": "stripe"
   }
 ]

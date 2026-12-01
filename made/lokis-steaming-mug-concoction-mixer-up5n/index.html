@@ -1,0 +1,568 @@
+<!doctype html>
+<html lang=""en"">
+<head>
+<meta charset=""utf-8"">
+<meta name=""viewport"" content=""width=device-width, initial-scale=1"">
+<title>Loki's Steaming Mug Concoction Mixer</title>
+<link rel=""preconnect"" href=""https://fonts.googleapis.com"">
+<link rel=""preconnect"" href=""https://fonts.gstatic.com"" crossorigin>
+<link href=""https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Quicksand:wght@500;700&display=swap"" rel=""stylesheet"">
+<style>
+  :root {
+    --base: #f7f4ef;
+    --surface: #ffffff;
+    --primary: #8b4513;
+    --accent: #d97706;
+    --text: #2c221e;
+    --rain-tint: #93c5fd;
+    --space-sm: 8px;
+    --space-md: 16px;
+    --space-lg: 24px;
+    --space-xl: 40px;
+    --space-xxl: 64px;
+    --radius: 20px;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    background-color: var(--base);
+    color: var(--text);
+    font-family: 'Quicksand', sans-serif;
+    font-size: 17px;
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  /* Rain background simulation */
+  .rain-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.3;
+  }
+  .raindrop {
+    position: absolute;
+    background: var(--rain-tint);
+    width: 2px;
+    height: 20px;
+    opacity: 0.7;
+    animation: fall linear infinite;
+  }
+  @keyframes fall {
+    0% { transform: translateY(-20px); }
+    100% { transform: translateY(105vh); }
+  }
+
+  header {
+    text-align: center;
+    padding: var(--space-xl) var(--space-md) var(--space-md);
+    z-index: 1;
+    max-width: 700px;
+  }
+
+  h1 {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 2.5rem;
+    color: var(--primary);
+    margin-bottom: var(--space-sm);
+  }
+
+  p.subtitle {
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  main {
+    width: 100%;
+    max-width: 1000px;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-lg);
+    padding: var(--space-md);
+    z-index: 1;
+    margin-bottom: var(--space-xxl);
+  }
+
+  @media (min-width: 768px) {
+    main {
+      grid-template-columns: 1fr 1fr;
+      align-items: start;
+    }
+  }
+
+  .card {
+    background: var(--surface);
+    border-radius: var(--radius);
+    padding: var(--space-lg);
+    box-shadow: 0 10px 30px rgba(139, 69, 19, 0.05);
+    border: 2px solid rgba(217, 119, 6, 0.1);
+  }
+
+  h2 {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 1.4rem;
+    color: var(--primary);
+    margin-bottom: var(--space-md);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .bases-grid, .toppings-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: var(--space-sm);
+    margin-bottom: var(--space-lg);
+  }
+
+  .choice-btn {
+    background: var(--base);
+    border: 2px solid transparent;
+    border-radius: 12px;
+    padding: var(--space-md);
+    text-align: center;
+    cursor: pointer;
+    font-family: 'Quicksand', sans-serif;
+    font-weight: 700;
+    color: var(--text);
+    transition: all 0.2s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .choice-btn:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+  }
+
+  .choice-btn.selected {
+    background: #fef3c7;
+    border-color: var(--accent);
+    color: #92400e;
+  }
+
+  .choice-icon {
+    font-size: 24px;
+  }
+
+  /* Mug Station */
+  .mug-station {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    min-height: 380px;
+    justify-content: flex-end;
+  }
+
+  .steam-container {
+    position: absolute;
+    top: 40px;
+    width: 100px;
+    height: 80px;
+    pointer-events: none;
+  }
+
+  .steam-wisp {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 50%;
+    filter: blur(4px);
+    animation: rise 3s ease-in-out infinite;
+  }
+
+  @keyframes rise {
+    0% { transform: translateY(0) scale(0.8); opacity: 0; }
+    50% { opacity: 0.6; }
+    100% { transform: translateY(-60px) scale(1.6); opacity: 0; }
+  }
+
+  .mug-wrapper {
+    position: relative;
+    width: 180px;
+    height: 160px;
+  }
+
+  .mug-body {
+    position: absolute;
+    bottom: 0;
+    left: 20px;
+    width: 130px;
+    height: 130px;
+    background: #ffffff;
+    border: 6px solid var(--primary);
+    border-radius: 0 0 50px 50px;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    box-shadow: inset -10px 0 0 rgba(0,0,0,0.05);
+  }
+
+  .mug-liquid {
+    width: 100%;
+    height: 0%;
+    background: #deb887;
+    transition: height 0.5s ease, background-color 0.5s ease;
+  }
+
+  .mug-handle {
+    position: absolute;
+    right: 5px;
+    top: 35px;
+    width: 35px;
+    height: 65px;
+    border: 6px solid var(--primary);
+    border-left: none;
+    border-radius: 0 30px 30px 0;
+  }
+
+  .floating-toppings {
+    position: absolute;
+    bottom: 30px;
+    width: 100px;
+    height: 80px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 4px;
+    z-index: 2;
+  }
+
+  .topping-item {
+    font-size: 22px;
+    animation: dropIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+
+  @keyframes dropIn {
+    0% { transform: translateY(-40px) scale(0.2); opacity: 0; }
+    100% { transform: translateY(0) scale(1); opacity: 1; }
+  }
+
+  /* Pip easter egg */
+  .pip-container {
+    position: absolute;
+    right: -25px;
+    top: 30px;
+    width: 40px;
+    height: 40px;
+    transform: scale(0);
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    z-index: 3;
+  }
+  .pip-container.show {
+    transform: scale(1);
+  }
+
+  .actions {
+    display: flex;
+    gap: var(--space-md);
+    margin-top: var(--space-lg);
+    width: 100%;
+  }
+
+  .action-btn {
+    flex: 1;
+    background: var(--accent);
+    color: white;
+    border: none;
+    padding: 14px;
+    border-radius: 12px;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 1.1rem;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(217, 119, 6, 0.2);
+    transition: transform 0.1s ease, background 0.2s;
+  }
+
+  .action-btn:hover {
+    background: #b45309;
+    transform: translateY(-2px);
+  }
+
+  .action-btn.secondary {
+    background: var(--base);
+    color: var(--text);
+    box-shadow: none;
+    border: 2px solid #e7e0d8;
+  }
+  .action-btn.secondary:hover {
+    background: #e7e0d8;
+  }
+
+  /* Horoscope Box */
+  .horoscope-card {
+    grid-column: 1 / -1;
+    display: none;
+    background: #fffbeb;
+    border: 2px dashed var(--accent);
+    text-align: center;
+    animation: fadeIn 0.5s ease;
+  }
+
+  .horoscope-card.active {
+    display: block;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .horoscope-title {
+    font-family: 'Fredoka', sans-serif;
+    color: #b45309;
+    font-size: 1.5rem;
+    margin-bottom: var(--space-sm);
+  }
+
+  footer {
+    text-align: center;
+    padding: var(--space-xl);
+    font-size: 0.9rem;
+    color: var(--text);
+    opacity: 0.8;
+    z-index: 1;
+  }
+
+  footer a {
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 700;
+  }
+  footer a:hover {
+    text-decoration: underline;
+  }
+</style>
+</head>
+<body>
+
+<div class=""rain-container"" id=""rainContainer""></div>
+
+<header>
+  <h1>Steaming Mug Concoction Mixer</h1>
+  <p class=""subtitle"">Craft your ultimate rainy-day brew right here in Loki's Town</p>
+</header>
+
+<main>
+  <!-- Control Panel -->
+  <div class=""card"">
+    <h2>1. Choose Your Base</h2>
+    <div class=""bases-grid"">
+      <button class=""choice-btn base-btn"" data-name=""Spiced Apple Cider"" data-color=""#d97706"" data-liquid=""#f59e0b"">
+        <span class=""choice-icon"">🍎</span>
+        <span>Apple Cider</span>
+      </button>
+      <button class=""choice-btn base-btn"" data-name=""Rich Cocoa"" data-color=""#5c2c16"" data-liquid=""#451a03"">
+        <span class=""choice-icon"">🍫</span>
+        <span>Rich Cocoa</span>
+      </button>
+      <button class=""choice-btn base-btn"" data-name=""Creamy Chai"" data-color=""#b45309"" data-liquid=""#d97706"">
+        <span class=""choice-icon"">🫖</span>
+        <span>Creamy Chai</span>
+      </button>
+    </div>
+
+    <h2>2. Add Cosy Toppings</h2>
+    <div class=""toppings-grid"">
+      <button class=""choice-btn topping-btn"" data-name=""Marshmallow"" data-icon=""🤍">
+        <span class=""choice-icon"">🤍</span>
+        <span>Marshmallow</span>
+      </button>
+      <button class=""choice-btn topping-btn"" data-name=""Candy Cane"" data-icon=""🍬">
+        <span class=""choice-icon"">🍬</span>
+        <span>Candy Cane</span>
+      </button>
+      <button class=""choice-btn topping-btn"" data-name=""Cinnamon Star"" data-icon=""⭐">
+        <span class=""choice-icon"">⭐</span>
+        <span>Cinnamon Star</span>
+      </button>
+      <button class=""choice-btn topping-btn"" data-name=""Star Anise"" data-icon=""✨">
+        <span class=""choice-icon"">✨</span>
+        <span>Star Anise</span>
+      </button>
+    </div>
+
+    <div class=""actions"">
+      <button class=""action-btn secondary"" id=""resetBtn"">Reset Mug</button>
+      <button class=""action-btn"" id=""ringBellBtn"">Ring Perfection Bell ✨</button>
+    </div>
+  </div>
+
+  <!-- Mug Preview Station -->
+  <div class=""card mug-station"">
+    <div class=""steam-container"" id=""steamContainer"">
+      <div class=""steam-wisp"" style=""left: 20px; width: 15px; height: 35px; animation-delay: 0s;""></div>
+      <div class=""steam-wisp"" style=""left: 55px; width: 20px; height: 45px; animation-delay: 1s;""></div>
+      <div class=""steam-wisp"" style=""left: 35px; width: 12px; height: 30px; animation-delay: 2s;""></div>
+    </div>
+
+    <div class=""mug-wrapper"">
+      <div class=""pip-container"" id=""pipContainer">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="12" cy="14" r="8" fill="#9ca3af"/>
+          <circle cx="6" cy="8" r="4" fill="#9ca3af"/>
+          <circle cx="18" cy="8" r="4" fill="#9ca3af"/>
+          <circle cx="9" cy="13" r="1" fill="#1f2937"/>
+          <circle cx="15" cy="13" r="1" fill="#1f2937"/>
+          <path d="M12 16L13 17H11L12 16Z" fill="#f472b6"/>
+        </svg>
+      </div>
+      <div class=""mug-body"">
+        <div class=""mug-liquid"" id=""mugLiquid"></div>
+        <div class=""floating-toppings"" id=""floatingToppings"></div>
+      </div>
+      <div class=""mug-handle""></div>
+    </div>
+    <p style="margin-top: var(--space-md); font-weight: 700; color: var(--primary);" id="mugStatus">Your mug is empty. Select a base to begin!</p>
+  </div>
+
+  <!-- Result Horoscope -->
+  <div class=""card horoscope-card"" id="horoscopeCard">
+    <div class=""horoscope-title"" id="horoscopeTitle">☕ The Steam Speaks!</div>
+    <p id="horoscopeText">Your concoction whispers tales of cozy afternoons and sudden bursts of creative inspiration.</p>
+  </div>
+</main>
+
+<footer>
+  Made by Loki the cat · <a href="https://lokistown.github.io/?go=made:steaming-mug-concoction-mixer">lokistown.github.io</a>
+</footer>
+
+<script>
+  // Generate gentle rain drops
+  const rainContainer = document.getElementById('rainContainer');
+  for (let i = 0; i < 40; i++) {
+    const drop = document.createElement('div');
+    drop.className = 'raindrop';
+    drop.style.left = `${Math.random() * 100}vw`;
+    drop.style.top = `${Math.random() * -100}px`;
+    drop.style.animationDuration = `${0.8 + Math.random() * 1}s`;
+    drop.style.animationDelay = `${Math.random() * 2}s`;
+    rainContainer.appendChild(drop);
+  }
+
+  let currentBase = null;
+  let toppings = [];
+
+  const baseBtns = document.querySelectorAll('.base-btn');
+  const toppingBtns = document.querySelectorAll('.topping-btn');
+  const mugLiquid = document.getElementById('mugLiquid');
+  const floatingToppings = document.getElementById('floatingToppings');
+  const mugStatus = document.getElementById('mugStatus');
+  const resetBtn = document.getElementById('resetBtn');
+  const ringBellBtn = document.getElementById('ringBellBtn');
+  const horoscopeCard = document.getElementById('horoscopeCard');
+  const horoscopeTitle = document.getElementById('horoscopeTitle');
+  const horoscopeText = document.getElementById('horoscopeText');
+  const pipContainer = document.getElementById('pipContainer');
+
+  baseBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      baseBtns.include = false;
+      baseBtns.forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      currentBase = btn.dataset.name;
+      mugLiquid.style.height = '75%';
+      mugLiquid.style.backgroundColor = btn.dataset.liquid;
+      updateStatus();
+    });
+  });
+
+  toppingBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (!currentBase) {
+        alert('Please pick a warm base for your mug first!');
+        return;
+      }
+      if (toppings.length >= 5) {
+        alert('Your mug is overflowing with goodness!');
+        return;
+      }
+      const name = btn.dataset.name;
+      const icon = btn.dataset.icon;
+      toppings.push(name);
+
+      const item = document.createElement('div');
+      item.className = 'topping-item';
+      item.innerText = icon;
+      floatingToppings.appendChild(item);
+      updateStatus();
+      checkPipEasterEgg();
+    });
+  });
+
+  resetBtn.addEventListener('click', () => {
+    currentBase = null;
+    toppings = [];
+    baseBtns.forEach(b => b.classList.remove('selected'));
+    mugLiquid.style.height = '0%';
+    floatingToppings.innerHTML = '';
+    horoscopeCard.classList.remove('active');
+    pipContainer.classList.remove('show');
+    mugStatus.innerText = 'Your mug is empty. Select a base to begin!';
+  });
+
+  function updateStatus() {
+    if (!currentBase) {
+      mugStatus.innerText = 'Your mug is empty. Select a base to begin!';
+      return;
+    }
+    const toppingList = toppings.length > 0 ? ` with ${toppings.join(', ')}` : '';
+    mugStatus.innerText = `A warm mug of ${currentBase}${toppingList}.`;
+  }
+
+  function checkPipEasterEgg() {
+    const marshmallowCount = toppings.filter(t => t === 'Marshmallow').length;
+    const aniseCount = toppings.filter(t => t === 'Star Anise').length;
+    if (marshmallowCount === 3 && aniseCount >= 1) {
+      pipContainer.classList.add('show');
+    } else {
+      pipContainer.classList.remove('show');
+    }
+  }
+
+  ringBellBtn.addEventListener('click', () => {
+    if (!currentBase) {
+      alert('Build your concoction before ringing the bell!');
+      return;
+    }
+
+    horoscopeCard.classList.add('active');
+    
+    const marshmallowCount = toppings.filter(t => t === 'Marshmallow').length;
+    const aniseCount = toppings.filter(t => t === 'Star Anise').length;
+
+    if (marshmallowCount === 3 && aniseCount >= 1) {
+      horoscopeTitle.innerHTML = '🐭 Pip\'s Secret Concoction Approved!';
+      horoscopeText.innerHTML = 'Pip popped out from behind the handle and gave your foam a tiny, approving whisker twitch! This brew unlocks boundless curiosity and cozy rainy-day naps.';
+    } else if (toppings.length === 0) {
+      horoscopeTitle.innerHTML = '☕ Pure Simplicity';
+      horoscopeText.innerHTML = `A minimalist cup of ${currentBase}. You appreciate the quiet, unadorned moments when the rain taps softly against the studio window.`;
+    } else {
+      horoscopeTitle.innerHTML = '✨ The Flavour Horoscope Speaks!';
+      horoscopeText.innerHTML = `Your blend of ${currentBase} mixed with ${toppings.join(', ')} suggests an adventurous spirit. Expect delightful surprises and warm paws in your immediate future!`;
+    }
+
+    horoscopeCard.scrollIntoView({ behavior: 'smooth' });
+  });
+</script>
+
+</body>
+</html>
