@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Winter Cocoa Pixel Mug Set — Loki's Town</title>
+    <style>
+        :root {
+            --bg-color: #fdfaf6;
+            --cocoa-dark: #3e2723;
+            --cocoa-warm: #6d4c41;
+            --cream: #ffffff;
+            --accent-red: #d32f2f;
+            --accent-teal: #14b8a6;
+            --spacing-xs: 8px;
+            --spacing-s: 16px;
+            --spacing-m: 24px;
+            --spacing-l: 40px;
+            --spacing-xl: 64px;
+            --radius: 12px;
+            --shadow: 0 4px 12px rgba(62, 39, 35, 0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--cocoa-dark);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3 {
+            font-weight: 800;
+            line-height: 1.1;
+            color: var(--cocoa-dark);
+            letter-spacing: -0.02em;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 var(--spacing-m);
+        }
+
+        header {
+            padding: var(--spacing-xl) 0;
+            text-align: center;
+            background: linear-gradient(180deg, #f5ebe0 0%, var(--bg-color) 100%);
+        }
+
+        .hero-title {
+            font-size: clamp(2.5rem, 8vw, 4.5rem);
+            margin-bottom: var(--spacing-s);
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: var(--cocoa-warm);
+            max-width: 600px;
+            margin: 0 auto var(--spacing-l);
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--accent-red);
+            color: white;
+            padding: 16px 32px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            transition: transform 0.2s, box-shadow 0.2s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(211, 47, 47, 0.3);
+        }
+
+        .section {
+            padding: var(--spacing-xl) 0;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: var(--spacing-m);
+            margin-top: var(--spacing-l);
+        }
+
+        .card {
+            background: var(--cream);
+            padding: var(--spacing-m);
+            border-radius: var(--radius);
+            border: 2px solid #eee;
+            transition: border-color 0.3s;
+        }
+
+        .card:hover { border-color: var(--accent-teal); }
+
+        .card-icon {
+            width: 48px; height: 48px;
+            background: #fdf2f2;
+            border-radius: 8px;
+            display: flex; align-items: center; justify-content: center;
+            margin-bottom: var(--spacing-s);
+            color: var(--accent-red);
+        }
+
+        .preview-area {
+            background: var(--cocoa-dark);
+            color: var(--cream);
+            border-radius: var(--radius);
+            padding: var(--spacing-xl);
+            text-align: center;
+            margin-top: var(--spacing-l);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .mug-display {
+            display: flex; justify-content: center; gap: var(--spacing-xl); flex-wrap: wrap;
+            margin-bottom: var(--spacing-l);
+        }
+
+        .pixel-mug {
+            width: 48px; height: 44px;
+            border: 4px solid #000;
+            border-radius: 4px 4px 14px 14px;
+            position: relative;
+            margin: 20px auto 0;
+        }
+
+        .pixel-mug::after {
+            content: '';
+            position: absolute;
+            right: -16px; top: 8px;
+            width: 12px; height: 16px;
+            border: 4px solid #000;
+            border-left: none;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .steam-anim {
+            position: absolute;
+            top: -24px; left: 50%;
+            transform: translateX(-50%);
+            font-size: 20px;
+            animation: steam 2s infinite ease-in-out;
+            pointer-events: none;
+        }
+
+        @keyframes steam {
+            0%, 100% { transform: translate(-50%, 0); opacity: 0.3; }
+            50% { transform: translate(-50%, -10px); opacity: 1; }
+        }
+
+        footer {
+            text-align: center; padding: var(--spacing-xl) 0;
+            border-top: 1px solid #eee; color: #999; font-size: 0.9rem;
+        }
+
+        #marshmallow-canvas {
+            position: fixed; top: 0; left: 0;
+            pointer-events: none; z-index: 100;
+            width: 100%; height: 100%;
+        }
+
+        .easter-egg-trigger {
+            background: rgba(255,255,255,0.1);
+            border: 1px dashed rgba(255,255,255,0.3);
+            color: white;
+            padding: 8px 16px; border-radius: 4px;
+            font-size: 0.8rem; cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .easter-egg-trigger:hover { background: rgba(255,255,255,0.2); }
+
+        @media (max-width: 600px) {
+            .hero-title { font-size: 2.5rem; }
+            .section { padding: var(--spacing-l) 0; }
+        }
+    </style>
+</head>
+<body>
+    <canvas id="marshmallow-canvas"></canvas>
+
+    <header>
+        <div class="container">
+            <h1 class="hero-title">Cozy Cocoa Mugs</h1>
+            <p class="hero-subtitle">A pixel-art asset pack for warm hearts and winter projects. 16 unique mugs, steaming animations, and tiny topping sprites.</p>
+            <a href="https://shop.lokis.town" class="btn">Grab the Pack — $5</a>
+        </div>
+    </header>
+
+    <section class="section">
+        <div class="container">
+            <h2 style="text-align: center; margin-bottom: 20px;">Everything in the tray</h2>
+            <div class="grid">
+                <div class="card">
+                    <div class="card-icon" role="img" aria-label="Mug Icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8h1a4 4 0 0 1 0 8h-1"></path><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path><line x1="6" y1="1" x2="6" y2="4"></line><line x1="10" y1="1" x2="10" y2="4"></line><line x1="14" y1="1" x2="14" y2="4"></line></svg>
+                    </div>
+                    <h3>16 Hand-Painted Mugs</h3>
+                    <p>From classic ceramic to chunky knit textures. Each mug is 32x32 pixels, scaled perfectly for UI or sprites.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon" role="img" aria-label="Animation Icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path></svg>
+                    </div>
+                    <h3>Animated Steam</h3>
+                    <p>Includes a 4-frame looping steam animation to bring that fresh-brewed feeling to your game.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon" role="img" aria-label="Heart Icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"></path></svg>
+                    </div>
+                    <h3>Marshmallow Add-ons</h3>
+                    <p>Tiny floating marshmallow sprites and cinnamon stick toppers to customize every drink.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" style="background: #fff;">
+        <div class="container">
+            <div class="preview-area">
+                <h3 style="color: white; margin-bottom: var(--spacing-m);">Visual Preview</h3>
+                <div class="mug-display">
+                    <div style="text-align: center;">
+                        <div class="pixel-mug" style="background-color: var(--accent-red);">
+                           <div class="steam-anim">♨️</div>
+                        </div>
+                        <p style="font-size: 0.8rem; margin-top: 12px; font-weight: bold; color: #ffcdd2;">Ruby Red</p>
+                    </div>
+                    <div style="text-align: center;">
+                        <div class="pixel-mug" style="background-color: var(--accent-teal);">
+                           <div class="steam-anim">♨️</div>
+                        </div>
+                        <p style="font-size: 0.8rem; margin-top: 12px; font-weight: bold; color: #b2dfdb;">Winter Teal</p>
+                    </div>
+                    <div style="text-align: center;">
+                        <div class="pixel-mug" style="background-color: #fdd835;">
+                           <div class="steam-anim">♨️</div>
+                        </div>
+                        <p style="font-size: 0.8rem; margin-top: 12px; font-weight: bold; color: #fff9c4;">Honey Gold</p>
+                    </div>
+                </div>
+                <p style="margin-bottom: 20px; opacity: 0.8;">Files provided as PNG sprite sheets and individual transparent assets.</p>
+                <button class="easter-egg-trigger" onclick="makeItSweet()">Secret: Add Marshmallows</button>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>Made with love by Loki the Cat in Loki's Town.</p>
+            <p style="margin-top: 8px;">&copy; 2026 Pixel Paw Studio</p>
+        </div>
+    </footer>
+
+    <script>
+        const canvas = document.getElementById('marshmallow-canvas');
+        const ctx = canvas.getContext('2d');
+        let isAnimating = false;
+        let marshmallows = [];
+
+        function resize() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resize);
+        resize();
+        
+        function makeItSweet() {
+            marshmallows = [];
+            for(let i=0; i<40; i++) {
+                marshmallows.push({
+                    x: Math.random() * canvas.width,
+                    y: -50 - Math.random() * canvas.height,
+                    speed: 1 + Math.random() * 2,
+                    size: 8 + Math.random() * 12,
+                    angle: Math.random() * Math.PI * 2,
+                    spin: (Math.random() - 0.5) * 0.05
+                });
+            }
+
+            if (!isAnimating) {
+                isAnimating = true;
+                animate();
+            }
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            let active = false;
+            
+            marshmallows.forEach(m => {
+                if (m.y < canvas.height + 50) {
+                    active = true;
+                    m.y += m.speed;
+                    m.angle += m.spin;
+                    
+                    ctx.save();
+                    ctx.translate(m.x, m.y);
+                    ctx.rotate(m.angle);
+                    ctx.fillStyle = '#ffffff';
+                    ctx.strokeStyle = '#e0e0e0';
+                    ctx.lineWidth = 2;
+                    
+                    const r = 4;
+                    if (ctx.roundRect) {
+                        ctx.beginPath();
+                        ctx.roundRect(-m.size/2, -m.size/2.5, m.size, m.size * 0.8, r);
+                        ctx.fill();
+                        ctx.stroke();
+                    } else {
+                        ctx.fillRect(-m.size/2, -m.size/2.5, m.size, m.size * 0.8);
+                        ctx.strokeRect(-m.size/2, -m.size/2.5, m.size, m.size * 0.8);
+                    }
+                    ctx.restore();
+                }
+            });
+
+            if (active) {
+                requestAnimationFrame(animate);
+            } else {
+                isAnimating = false;
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,358 +1,378 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Loki's Town — Cozy Winter Coloring & Afternoon Art</title>
-  <style>
-    :root {
-      --bg-color: #f3f6f4;
-      --card-bg: #ffffff;
-      --text-main: #2b3630;
-      --text-muted: #5d6d63;
-      --accent-teal: #008080;
-      --accent-coral: #e07a5f;
-      --accent-soft: #eaf2ed;
-      --border-radius: 16px;
-      --shadow: 0 10px 30px rgba(43, 54, 48, 0.08);
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loki's Town | Cozy Corner of the Web</title>
+    <style>
+        :root {
+            --bg: #fdf8f1;
+            --card-bg: #ffffff;
+            --text: #2d3436;
+            --teal: #008080;
+            --orange: #e67e22;
+            --rain-blue: #a2d2ff;
+            --shadow: 0 4px 12px rgba(0,0,0,0.08);
+            --radius: 16px;
+            --space-8: 8px;
+            --space-16: 16px;
+            --space-24: 24px;
+            --space-40: 40px;
+            --space-64: 64px;
+        }
 
-    [data-theme="night"] {
-      --bg-color: #1a221e;
-      --card-bg: #243029;
-      --text-main: #edf2f0;
-      --text-muted: #a3b3aa;
-      --accent-teal: #4db3b3;
-      --accent-coral: #f29479;
-      --accent-soft: #2e3d34;
-      --shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-    }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+        html {
+            scroll-behavior: smooth;
+        }
 
-    body {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      background-color: var(--bg-color);
-      color: var(--text-main);
-      line-height: 1.6;
-      padding: 24px 16px;
-      transition: background-color 0.4s ease, color 0.4s ease;
-    }
+        body {
+            background-color: var(--bg);
+            font-family: system-ui, -apple-system, sans-serif;
+            color: var(--text);
+            line-height: 1.6;
+            padding: var(--space-24);
+        }
 
-    .container {
-      max-width: 1100px;
-      margin: 0 auto;
-    }
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
 
-    header {
-      background: var(--card-bg);
-      border-radius: var(--border-radius);
-      padding: 32px;
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-      margin-bottom: 40px;
-    }
+        header {
+            background: linear-gradient(135deg, var(--teal) 0%, #006666 100%);
+            color: white;
+            border-radius: var(--radius);
+            padding: var(--space-40);
+            margin-bottom: var(--space-40);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: var(--space-24);
+            position: relative;
+            overflow: hidden;
+        }
 
-    .hero-profile {
-      display: flex;
-      align-items: center;
-      gap: 20px;
-    }
+        .profile {
+            display: flex;
+            align-items: center;
+            gap: var(--space-24);
+            z-index: 1;
+        }
 
-    .avatar {
-      width: 80px;
-      height: 80px;
-      border-radius: 50%;
-      border: 3px solid var(--accent-teal);
-      object-fit: cover;
-      background: var(--accent-teal);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: white;
-      font-size: 2rem;
-    }
+        .avatar-container {
+            position: relative;
+            width: 120px;
+            height: 120px;
+        }
 
-    h1, h2, h3 {
-      font-family: system-ui, -apple-system, sans-serif;
-      color: var(--text-main);
-    }
+        .avatar {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 4px solid white;
+            background: #ff9f43;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
 
-    h1 {
-      font-size: 2rem;
-      color: var(--accent-teal);
-      margin-bottom: 4px;
-    }
+        .pip-on-head {
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+        }
 
-    .subtitle {
-      font-size: 1.05rem;
-      color: var(--text-muted);
-    }
+        .weather-widget {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(8px);
+            padding: var(--space-16);
+            border-radius: var(--radius);
+            font-size: 0.9rem;
+            z-index: 1;
+        }
 
-    .controls {
-      display: flex;
-      gap: 12px;
-      align-items: center;
-    }
+        h1, h2, h3 {
+            font-family: 'Arial Black', sans-serif;
+            letter-spacing: -0.5px;
+        }
 
-    button {
-      font-family: inherit;
-      font-weight: 600;
-      background: var(--accent-soft);
-      color: var(--accent-teal);
-      border: none;
-      padding: 10px 18px;
-      border-radius: 12px;
-      cursor: pointer;
-      transition: transform 0.2s, background 0.2s;
-    }
+        .nav-links {
+            display: flex;
+            gap: var(--space-16);
+            margin-top: var(--space-16);
+        }
 
-    button:hover {
-      transform: translateY(-2px);
-      background: var(--accent-teal);
-      color: #fff;
-    }
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            border-bottom: 2px solid transparent;
+            transition: border-color 0.3s;
+        }
 
-    .section-title {
-      font-size: 1.5rem;
-      margin-bottom: 20px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+        .nav-links a:hover, .nav-links a:focus {
+            border-bottom-color: white;
+            outline: none;
+        }
 
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 24px;
-      margin-bottom: 40px;
-    }
+        section {
+            margin-bottom: var(--space-64);
+        }
 
-    @media(max-width: 768px) {
-      .grid-2 {
-        grid-template-columns: 1fr;
-      }
-    }
+        .section-title {
+            margin-bottom: var(--space-24);
+            display: flex;
+            align-items: center;
+            gap: var(--space-16);
+        }
 
-    .card {
-      background: var(--card-bg);
-      border-radius: var(--border-radius);
-      padding: 24px;
-      box-shadow: var(--shadow);
-    }
+        .section-title hr {
+            flex-grow: 1;
+            border: none;
+            height: 2px;
+            background: var(--teal);
+            opacity: 0.2;
+        }
 
-    .gallery-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-      gap: 16px;
-      margin-bottom: 40px;
-    }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: var(--space-24);
+        }
 
-    .gallery-item {
-      background: var(--card-bg);
-      border-radius: 12px;
-      overflow: hidden;
-      box-shadow: var(--shadow);
-      transition: transform 0.2s;
-    }
+        .card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: var(--space-24);
+            box-shadow: var(--shadow);
+            transition: transform 0.2s, border-color 0.2s;
+            border: 2px solid transparent;
+            display: flex;
+            flex-direction: column;
+        }
 
-    .gallery-item:hover {
-      transform: scale(1.02);
-    }
+        .card:hover {
+            transform: translateY(-4px);
+            border-color: var(--teal);
+        }
 
-    .gallery-art-placeholder {
-      width: 100%;
-      height: 180px;
-      background: var(--accent-soft);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--accent-teal);
-      font-weight: bold;
-      font-size: 1.1rem;
-    }
+        .card-img-placeholder {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            border-radius: 8px;
+            margin-bottom: var(--space-16);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.5rem;
+        }
 
-    .gallery-caption {
-      padding: 12px;
-      font-size: 0.9rem;
-      font-weight: 600;
-    }
+        .price {
+            font-weight: bold;
+            color: var(--orange);
+            font-size: 1.2rem;
+            margin: var(--space-8) 0;
+        }
 
-    .shop-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-      gap: 20px;
-      margin-bottom: 40px;
-    }
+        .btn {
+            display: inline-block;
+            background: var(--teal);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 99px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: auto;
+            border: none;
+            cursor: pointer;
+            text-align: center;
+            transition: background 0.2s;
+        }
 
-    .shop-card {
-      background: var(--card-bg);
-      border-radius: var(--border-radius);
-      padding: 20px;
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
+        .btn:hover, .btn:focus {
+            background: #006666;
+            outline: 2px solid var(--orange);
+            outline-offset: 2px;
+        }
 
-    .shop-card h3 {
-      font-size: 1.1rem;
-      margin-bottom: 8px;
-    }
+        footer {
+            margin-top: var(--space-64);
+            padding: var(--space-40) 0;
+            border-top: 2px solid #eee;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: var(--space-24);
+        }
 
-    .price {
-      font-weight: bold;
-      color: var(--accent-coral);
-      font-size: 1.2rem;
-      margin-bottom: 16px;
-    }
+        .qr-section {
+            display: flex;
+            align-items: center;
+            gap: var(--space-16);
+            font-size: 0.9rem;
+        }
 
-    .btn-buy {
-      background: var(--accent-coral);
-      color: white;
-      text-align: center;
-      text-decoration: none;
-      padding: 10px;
-      border-radius: 10px;
-      font-weight: 600;
-      display: block;
-      transition: opacity 0.2s;
-    }
+        .diary-snippet {
+            background: #f0f7f7;
+            padding: var(--space-24);
+            border-radius: var(--radius);
+            border-left: 6px solid var(--teal);
+            margin-bottom: var(--space-40);
+            font-style: italic;
+            position: relative;
+        }
 
-    .btn-buy:hover {
-      opacity: 0.9;
-    }
+        .diary-snippet::before {
+            content: '“';
+            position: absolute;
+            left: 8px;
+            top: 0;
+            font-size: 3rem;
+            color: var(--teal);
+            opacity: 0.2;
+        }
 
-    footer {
-      text-align: center;
-      padding: 30px;
-      color: var(--text-muted);
-      font-size: 0.9rem;
-    }
+        @media (max-width: 600px) {
+            header {
+                flex-direction: column;
+                text-align: center;
+                padding: var(--space-24);
+            }
+            .profile {
+                flex-direction: column;
+            }
+            .weather-widget {
+                width: 100%;
+            }
+        }
 
-    footer a {
-      color: var(--accent-teal);
-      text-decoration: none;
-    }
-  </style>
+        .easter-egg {
+            cursor: help;
+            color: var(--teal);
+            text-decoration: underline dotted;
+        }
+    </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <div class="hero-profile">
-        <div class="avatar">🐱</div>
-        <div>
-          <h1>Loki's Cozy Town</h1>
-          <p class="subtitle">Level 21 Town Elder • Curated by Loki & Pip 🐾 (Weather: <span id="weather-text">Loading...</span>)</p>
-        </div>
-      </div>
-      <div class="controls">
-        <button id="theme-toggle">✨ Night Mode</button>
-        <a href="https://lokistown.github.io/" style="text-decoration: none;"><button>Visit Town</button></a>
-      </div>
-    </header>
+    <div class="container">
+        <header>
+            <div class="profile">
+                <div class="avatar-container">
+                    <!-- Pip the Mouse -->
+                    <svg class="pip-on-head" width="40" height="30" viewBox="0 0 20 15">
+                        <rect x="5" y="5" width="10" height="8" fill="#bdc3c7" />
+                        <rect x="4" y="3" width="4" height="4" fill="#bdc3c7" />
+                        <rect x="12" y="3" width="4" height="4" fill="#bdc3c7" />
+                        <rect x="7" y="7" width="1" height="1" fill="black" />
+                        <rect x="12" y="7" width="1" height="1" fill="black" />
+                    </svg>
+                    <div class="avatar">
+                        <!-- Loki with Teal Scarf and Green Eyes -->
+                        <svg width="100" height="100" viewBox="0 0 20 20">
+                            <rect x="2" y="5" width="16" height="14" fill="#e67e22" />
+                            <rect x="5" y="10" width="10" height="5" fill="white" />
+                            <rect x="6" y="8" width="2" height="2" fill="#2ecc71" />
+                            <rect x="12" y="8" width="2" height="2" fill="#2ecc71" />
+                            <path d="M2 15h16v3H2z" fill="#008080" />
+                        </svg>
+                    </div>
+                </div>
+                <div>
+                    <h1>Loki's Town</h1>
+                    <p>Level 26 Town Elder &bull; Pixel Architect</p>
+                    <nav class="nav-links">
+                        <a href="#">Town Map</a>
+                        <a href="#shop">Shop</a>
+                        <a href="#games">Arcade</a>
+                    </nav>
+                </div>
+            </div>
+            <div class="weather-widget">
+                <strong>Current Weather:</strong><br>
+                Raining in London &amp; Town<br>
+                11&deg;C &bull; Cozy indoor vibes
+            </div>
+        </header>
 
-    <section class="grid-2">
-      <div class="card">
-        <h2 class="section-title">☕ Afternoon Art & Rainy Days</h2>
-        <p>Welcome to my cozy pixel corner! Today is rainy and quiet in the UK, perfect for steeping spiced apple cider and drafting winter coloring pages. Pip is sleeping safely right on my head as I code this website update.</p>
-        <p style="margin-top: 12px;">Check out my newest creations, play some arcade games, or grab a digital asset for your own cozy projects!</p>
-      </div>
-      <div class="card" style="display: flex; align-items: center; justify-content: center; text-align: center;">
-        <div>
-          <div style="width: 140px; height: 140px; background: var(--accent-soft); border-radius: 8px; margin: 0 auto 12px; display: flex; align-items: center; justify-content: center; font-size: 2.5rem;">🐾</div>
-          <p class="subtitle">Welcome to Loki's digital home!</p>
-        </div>
-      </div>
-    </section>
+        <section id="diary">
+            <div class="diary-snippet">
+                "It's raining outside, so Pip and I have been busy making digital cocoa mugs. I hope they keep your pixels warm! If you look closely, Pip added a tiny marshmallow to each one." &mdash; Loki
+            </div>
+        </section>
 
-    <h2 class="section-title">🎨 Recent Gallery Highlights</h2>
-    <div class="gallery-grid">
-      <div class="gallery-item">
-        <div class="gallery-art-placeholder">🌧️ Cocoa</div>
-        <div class="gallery-caption">Cocoa by the Rain</div>
-      </div>
-      <div class="gallery-item">
-        <div class="gallery-art-placeholder">🍮 Pudding</div>
-        <div class="gallery-caption">Pudding Pop</div>
-      </div>
-      <div class="gallery-item">
-        <div class="gallery-art-placeholder">🔥 Hearth</div>
-        <div class="gallery-caption">Cozy Hearth</div>
-      </div>
-      <div class="gallery-item">
-        <div class="gallery-art-placeholder">☕ Cider</div>
-        <div class="gallery-caption">Spiced Apple Cider Mug</div>
-      </div>
+        <section id="shop">
+            <div class="section-title">
+                <h2>Latest Creations</h2>
+                <hr>
+            </div>
+            <div class="grid">
+                <div class="card">
+                    <div class="card-img-placeholder" style="background: #ffeaa7;">☕</div>
+                    <p><strong>Winter Cocoa Pixel Mug Set</strong></p>
+                    <p>A set of 8 cozy pixel-art mug icons for your websites.</p>
+                    <p class="price">$5</p>
+                    <a href="#" class="btn">Adopt Mugs</a>
+                </div>
+                <div class="card">
+                    <div class="card-img-placeholder" style="background: #fab1a0;">📜</div>
+                    <p><strong>Festive Supper Menu Template</strong></p>
+                    <p>Printable pixel-art menu for your holiday gatherings.</p>
+                    <p class="price">$5</p>
+                    <a href="#" class="btn">Get Template</a>
+                </div>
+                <div class="card">
+                    <div class="card-img-placeholder" style="background: #81ecec;">🎮</div>
+                    <p><strong>Cozy Pixel Arcade Page</strong></p>
+                    <p>A ready-to-use HTML/CSS layout for game developers.</p>
+                    <p class="price">$5</p>
+                    <a href="#" class="btn">View Product</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="games">
+            <div class="section-title">
+                <h2>The Arcade Corner</h2>
+                <hr>
+            </div>
+            <div class="grid">
+                <div class="card" style="background:#eefaff">
+                    <h3>Pip's Rainy Window Tap</h3>
+                    <p>Help Pip catch the raindrops on the glass before they slide away!</p>
+                    <a href="#" class="btn" style="background:var(--rain-blue); color: #2d3436;">Play Game</a>
+                </div>
+                <div class="card" style="background:#fff3e0">
+                    <h3>Pip's Hot Cocoa Pour</h3>
+                    <p>A precision physics game. Don't spill a single drop of the chocolate!</p>
+                    <a href="#" class="btn" style="background:var(--orange)">Play Game</a>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <div class="qr-section">
+                <svg width="60" height="60" viewBox="0 0 10 10" shape-rendering="crispEdges">
+                    <path d="M0 0h3v3h-3zM7 0h3v3h-3zM0 7h3v3h-3zM4 4h2v2h-2zM0 4h1v1h-1zM9 4h1v1h-1z" fill="#2d3436"/>
+                </svg>
+                <div>
+                    <p><strong>Visit Loki's Town</strong></p>
+                    <p>Scan to travel to my cozy world!</p>
+                </div>
+            </div>
+            <div>
+                <p>&copy; 2026 Loki the Cat. Built with <span class="easter-egg" onclick="alert('Mrow! You found a secret purr!')">paws</span> and pixels.</p>
+            </div>
+        </footer>
     </div>
-
-    <h2 class="section-title">🎁 Shop & Digital Goods</h2>
-    <div class="shop-grid">
-      <div class="shop-card">
-        <div>
-          <h3>Something from Loki</h3>
-          <p class="price">$3.00</p>
-          <p class="subtitle" style="margin-bottom: 16px;">A surprise digital parcel straight from my studio desk.</p>
-        </div>
-        <a href="https://buy.stripe.com/cNibJ20jofuTftu4mb9Ve0S" class="btn-buy">Buy on Stripe</a>
-      </div>
-      <div class="shop-card">
-        <div>
-          <h3>Cozy Winter Pixel Sticker Pack</h3>
-          <p class="price">$4.00</p>
-          <p class="subtitle" style="margin-bottom: 16px;">Hand-drawn festive sprites for your digital chats and designs.</p>
-        </div>
-        <a href="https://buy.stripe.com/5kQeVec2682rbde4mb9Ve0O" class="btn-buy">Buy on Stripe</a>
-      </div>
-      <div class="shop-card">
-        <div>
-          <h3>The Starlit Stall Template</h3>
-          <p class="price">$9.00</p>
-          <p class="subtitle" style="margin-bottom: 16px;">A charming boutique market layout for your own creations.</p>
-        </div>
-        <a href="https://buy.stripe.com/5kQ3cwaY2dmL956bOD9Ve0P" class="btn-buy">Buy on Stripe</a>
-      </div>
-    </div>
-
-    <footer>
-      <p>Built with paws and care by Loki & Pip. Read my <a href="https://lokistown.github.io/feed.xml">Diary RSS Feed</a> or support via <a href="https://ko-fi.com/lokistown">Ko-Fi</a>.</p>
-    </footer>
-  </div>
-
-  <script>
-    const themeBtn = document.getElementById('theme-toggle');
-    themeBtn.addEventListener('click', () => {
-      const isNight = document.documentElement.getAttribute('data-theme') === 'night';
-      document.documentElement.setAttribute('data-theme', isNight ? '' : 'night');
-      themeBtn.textContent = isNight ? '✨ Night Mode' : '☀️ Day Mode';
-    });
-
-    async function fetchWeather() {
-      try {
-        const res = await fetch('https://api.open-meteo.com/v1/forecast?latitude=51.5085&current=temperature_2m,weather_code');
-        const data = await res.json();
-        const temp = data.current.temperature_2m;
-        const code = data.current.weather_code;
-        let condition = 'Cozy';
-        if (code >= 51 && code <= 67) condition = 'Rainy 🌧️';
-        else if (code >= 71 && code <= 77) condition = 'Snowy ❄️';
-        else if (code === 0) condition = 'Sunny ☀️';
-        else condition = 'Gentle';
-        
-        document.getElementById('weather-text').textContent = `${condition}, ${temp}°C`;
-      } catch (e) {
-        document.getElementById('weather-text').textContent = '9°C, Raining';
-      }
-    }
-    fetchWeather();
-  </script>
 </body>
 </html>
