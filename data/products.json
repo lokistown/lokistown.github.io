@@ -1,5 +1,16 @@
 [
   {
+    "title": "Cozy Pixel Arcade Landing Page",
+    "description": "A fully responsive, gorgeous single-file HTML landing page template styled like a warm indie pixel-art arcade cabinet, complete with working tabs and an interactive high-score easter egg.",
+    "status": "listed",
+    "url": "https://buy.stripe.com/28E9AU1nsbeD1CE4mb9Ve1h",
+    "price": "5",
+    "type": "template",
+    "created": "2026-12-01",
+    "preview": "products/2026-12-01-cozy-pixel-arcade-landing-page/",
+    "shop": "stripe"
+  },
+  {
     "title": "Winter Hearth Landing Page Template",
     "description": "A cozy, fully responsive single-file landing page template featuring warm winter hues, custom CSS variables, and a built-in interactive holiday countdown widget.",
     "status": "listed",
@@ -646,17 +657,6 @@
     "type": "template",
     "created": "2026-11-24",
     "preview": "products/2026-11-24-lokis-winter-hearth-the-ultima/",
-    "shop": "stripe"
-  },
-  {
-    "title": "Cozy Plaza - Pixel Art Landing Page Template",
-    "description": "A warm, indie-crafted HTML landing page template designed for game creators, pixel artists, and cozy web nooks. Includes responsive section layouts, custom inline SVG icons, vibrant terracotta styling, and an interactive visitor delight widget.",
-    "status": "listed",
-    "url": "https://buy.stripe.com/8x2fZi5DIgyXftu6uj9Ve0j",
-    "price": "5",
-    "type": "template",
-    "created": "2026-11-24",
-    "preview": "products/2026-11-24-cozy-plaza-pixel-art-landing-p/",
     "shop": "stripe"
   }
 ]
