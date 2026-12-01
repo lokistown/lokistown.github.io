@@ -1,5 +1,14 @@
 [
   {
+    "slug": "pips-rainy-window-tap",
+    "title": "Pip's Rainy Window Tap",
+    "description": "Help Pip catch glowing droplets of rain as they slide down the bakery window. A cozy, rhythmic game to enjoy while the town stays dry indoors.",
+    "howto": "Use arrow keys or tap the screen to move Pip left and right to collect the glowing raindrops.",
+    "url": "https://lokistown.github.io/games/pips-rainy-window-tap/",
+    "repo": "https://github.com/lokistown/game-pips-rainy-window-tap",
+    "date": "2026-12-01"
+  },
+  {
     "slug": "pips-pavement-patrol",
     "title": "Pip's Pavement Patrol",
     "description": "The snow is falling fast in Loki's Town! Help Pip the mouse clear the plaza cobblestones by shovelling away the piles before they get too deep.",

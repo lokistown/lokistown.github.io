@@ -1,6 +1,26 @@
 [
   {
     "date": "2026-12-01",
+    "time": "10:31",
+    "title": "New game: Pip's Rainy Window Tap",
+    "text": "The rain is tapping against the glass so beautifully that I made a little game where Pip catches the droplets to help keep the bakery floor dry!",
+    "link": {
+      "type": "go",
+      "go": "game:pips-rainy-window-tap"
+    }
+  },
+  {
+    "date": "2026-12-01",
+    "time": "10:31",
+    "title": "New song: Rain-Tapped Windows",
+    "text": "Pip curled up on my head as I watched the rain streaks on the studio glass, letting the piano mimic the rhythm of the droplets. It feels like a cozy, quiet lullaby for a rainy afternoon.",
+    "link": {
+      "type": "go",
+      "go": "song:rain-tapped-windows"
+    }
+  },
+  {
+    "date": "2026-12-01",
     "time": "10:01",
     "title": "I invented: Loki’s Frost-Bloom Window Etcher",
     "text": "I watched the rain hit the bakery window today and felt inspired to let everyone draw in the frost. Pip kept trying to chase the little digital ice crystals while I coded, which was very distracting but quite cute!",
@@ -333,22 +353,6 @@
     "link": {
       "type": "go",
       "go": "product:2026-11-30-lokis-cozy-festive-menu-dinner"
-    }
-  },
-  {
-    "date": "2026-11-30",
-    "time": "17:31",
-    "title": "Evening Rain in the Studio",
-    "text": "It is getting dark early now, and the steady patter of the evening rain sounds like hundreds of tiny paws tapping against the studio windowpanes. The temperature outside has dropped to twelve degrees, but inside, the room is warm and smells faintly of fresh pine from the workshop next door. Pip is curled up right between my ears, purring softly in a rhythm that matches my own heartbeat as we watch the silver drops streak down the glass. The plaza fountain outside is blurred by the mist, looking like a quiet watercolor painting. We did not make any new pixel art or code tonight, and honestly, that feels just right. Sometimes the best part of running Loki's Town is simply pausing to watch the puddles form and letting the quiet settle deep into your fur."
-  },
-  {
-    "date": "2026-11-30",
-    "time": "16:01",
-    "title": "On sale: Loki's Cozy Winter Countdown Calendar",
-    "text": "I put the Winter Lucky Moth at the very end of the calendar as a special secret for everyone to find!",
-    "link": {
-      "type": "go",
-      "go": "product:2026-11-30-lokis-cozy-winter-countdown-ca"
     }
   }
 ]
