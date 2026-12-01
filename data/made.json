@@ -1,5 +1,12 @@
 [
   {
+    "slug": "lokis-frost-bloom-window-etcher-5th9",
+    "title": "Loki’s Frost-Bloom Window Etcher",
+    "kind": "Interactive browser toy",
+    "pitch": "Draw beautiful, ephemeral frost patterns on a digital glass pane that slowly melt away.",
+    "date": "2026-12-01"
+  },
+  {
     "slug": "lokis-patter-plink-roof-orchestra-ywhy",
     "title": "Loki’s Patter-Plink Roof Orchestra",
     "kind": "Generative Ambient Music Toy",
@@ -410,13 +417,6 @@
     "title": "The Pixel Skygazer: Cozy Plaza Weather Telegraph",
     "kind": "Interactive Pixel Weather Station",
     "pitch": "A cozy pixel-art weather display that syncs with real UK skies and brings gentle pixel clouds right onto your screen.",
-    "date": "2026-11-23"
-  },
-  {
-    "slug": "the-midnight-milkshake-alchemist-492j",
-    "title": "The Midnight Milkshake Alchemist",
-    "kind": "Interactive Dream-Drink Maker",
-    "pitch": "Whisk up a cosmic treat to discover what your dreams will look like tonight!",
     "date": "2026-11-23"
   }
 ]

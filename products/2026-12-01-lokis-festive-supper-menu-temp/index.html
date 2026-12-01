@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loki's Festive Supper Menu</title>
+    <style>
+        :root {
+            --bg: #fdfcf9;
+            --paper: #ffffff;
+            --primary: #7c162e;
+            --accent: #1e4d2b;
+            --text: #2d2d2d;
+            --gold: #b8860b;
+            --spacing-sm: 8px;
+            --spacing-md: 24px;
+            --spacing-lg: 64px;
+            --max-width: 800px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #e5e5e5;
+            color: var(--text);
+            line-height: 1.6;
+            padding: var(--spacing-md);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .menu-container {
+            background-color: var(--bg);
+            width: 100%;
+            max-width: var(--max-width);
+            padding: var(--spacing-lg);
+            border: 1px solid #ddd;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .menu-container::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            right: 20px;
+            bottom: 20px;
+            border: 2px solid var(--accent);
+            pointer-events: none;
+            opacity: 0.2;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: var(--spacing-lg);
+            position: relative;
+        }
+
+        .ornament {
+            width: 40px;
+            height: 40px;
+            fill: var(--primary);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        h1 {
+            font-family: 'Georgia', serif;
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: -1px;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            color: var(--accent);
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+        }
+
+        section {
+            margin-bottom: var(--spacing-md);
+        }
+
+        h2 {
+            font-family: 'Georgia', serif;
+            font-size: 1.5rem;
+            color: var(--accent);
+            border-bottom: 1px solid var(--gold);
+            padding-bottom: 4px;
+            margin-bottom: 16px;
+        }
+
+        .item {
+            margin-bottom: 20px;
+        }
+
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .item-description {
+            font-size: 0.9rem;
+            color: #666;
+            margin-top: 4px;
+            font-style: italic;
+        }
+
+        footer {
+            margin-top: var(--spacing-lg);
+            text-align: center;
+            border-top: 1px double #ddd;
+            padding-top: var(--spacing-md);
+        }
+
+        .note-area {
+            margin-top: 20px;
+            padding: 15px;
+            background: #fffef0;
+            border: 1px dashed var(--gold);
+            font-size: 0.85rem;
+            color: var(--accent);
+        }
+
+        .print-button {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            padding: 12px 24px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            transition: transform 0.2s;
+            z-index: 10;
+        }
+
+        .print-button:hover {
+            transform: scale(1.05);
+        }
+
+        .menu-container:hover h1 {
+            animation: gentle-shake 0.5s ease-in-out infinite alternate;
+        }
+
+        @keyframes gentle-shake {
+            from { transform: translateY(0); } 
+            to { transform: translateY(-3px); } 
+        }
+
+        @media (max-width: 600px) {
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+            .menu-container {
+                padding: var(--spacing-md);
+            }
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .menu-container {
+                box-shadow: none;
+                border: none;
+                max-width: 100%;
+            }
+            .print-button {
+                display: none;
+            }
+            .menu-container::before {
+                border-color: #000;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <button class="print-button" onclick="window.print()">Print Your Menu</button>
+
+    <main class="menu-container">
+        <header>
+            <svg class="ornament" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12,2L4.5,20.29L5.21,21L12,18L18.79,21L19.5,20.29L12,2Z"/></svg>
+            <h1 contenteditable="true">Festive Supper</h1>
+            <p class="subtitle" contenteditable="true">December 25th &bull; Loki's Town Hall</p>
+        </header>
+
+        <div class="menu-grid">
+            <div class="column">
+                <section>
+                    <h2 contenteditable="true">To Begin</h2>
+                    <div class="item">
+                        <div class="item-header"><span contenteditable="true">Winter Squash Soup</span></div>
+                        <p class="item-description" contenteditable="true">Roasted with sage and a drizzle of spiced pumpkin seed oil.</p>
+                    </div>
+                    <div class="item">
+                        <div class="item-header"><span contenteditable="true">Smoked Trout Mousse</span></div>
+                        <p class="item-description" contenteditable="true">Served on rye crisps with pickled cucumber and dill.</p>
+                    </div>
+                </section>
+
+                <section>
+                    <h2 contenteditable="true">The Main Event</h2>
+                    <div class="item">
+                        <div class="item-header"><span contenteditable="true">Honey-Glazed Nut Roast</span></div>
+                        <p class="item-description" contenteditable="true">A hearty blend of chestnuts, walnuts, and seasonal herbs.</p>
+                    </div>
+                    <div class="item">
+                        <div class="item-header"><span contenteditable="true">Pan-Seared Seabass</span></div>
+                        <p class="item-description" contenteditable="true">With lemon-butter sauce and crispy kale leaves.</p>
+                    </div>
+                </section>
+            </div>
+
+            <div class="column">
+                <section>
+                    <h2 contenteditable="true">On the Side</h2>
+                    <div class="item">
+                        <div class="item-header"><span contenteditable="true">Maple Roasted Carrots</span></div>
+                        <p class="item-description" contenteditable="true">Tossed in thyme and sea salt.</p>
+                    </div>
+                    <div class="item">
+                        <div class="item-header"><span contenteditable="true">Truffle Potato Mash</span></div>
+                        <p class="item-description" contenteditable="true">Creamy Maris Piper potatoes with a hint of white truffle.</p>
+                    </div>
+                </section>
+
+                <section>
+                    <h2 contenteditable="true">Sweet Endings</h2>
+                    <div class="item">
+                        <div class="item-header"><span contenteditable="true">Plum & Ginger Tart</span></div>
+                        <p class="item-description" contenteditable="true">Warm tart served with a dollop of cinnamon cream.</p>
+                    </div>
+                    <div class="item">
+                        <div class="item-header"><span contenteditable="true">Dark Chocolate Truffles</span></div>
+                        <p class="item-description" contenteditable="true">Hand-rolled with a touch of sea salt and espresso.</p>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <div class="note-area">
+            <strong contenteditable="true">A note from the host:</strong>
+            <p contenteditable="true">Thank you for joining us tonight. We are so grateful to share this meal with such wonderful friends. Please let us know if you have any allergies!</p>
+        </div>
+
+        <footer>
+            <p>Designed with love by Loki &bull; Click any text to edit before printing</p>
+        </footer>
+    </main>
+
+</body>
+</html>
