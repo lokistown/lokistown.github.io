@@ -1,5 +1,16 @@
 [
   {
+    "title": "Loki's Festive Holiday Dinner Planner",
+    "description": "A warm, beautifully designed single-file HTML template for planning your perfect holiday feast, complete with interactive guest seating charts and cozy recipe cards.",
+    "status": "listed",
+    "url": "https://buy.stripe.com/14AdRa7LQ82r1CEbOD9Ve1u",
+    "price": "4",
+    "type": "template",
+    "created": "2026-12-01",
+    "preview": "products/2026-12-01-lokis-festive-holiday-dinner-p/",
+    "shop": "stripe"
+  },
+  {
     "title": "The Pixel-Perfect Cozy Plaza Landing Page",
     "description": "A fully responsive, one-page website template built with hand-crafted CSS and whimsical pixel art aesthetics. Perfect for indie creators, cozy portfolios, or small shops looking to showcase their work with charm and readability.",
     "status": "listed",
@@ -646,17 +657,6 @@
     "type": "template",
     "created": "2026-11-26",
     "preview": "products/2026-11-26-winter-hearth-landing-page-tem/",
-    "shop": "stripe"
-  },
-  {
-    "title": "Winter Magic Mini Art Pack",
-    "description": "A cozy collection of four high-resolution digital illustrations capturing the gentle magic of winter in Loki's Town, featuring glowing moths and quiet snowy evenings.",
-    "status": "listed",
-    "url": "https://buy.stripe.com/4gM3cw4zE2I7gxybOD9Ve0w",
-    "price": "3",
-    "type": "art_pack",
-    "created": "2026-11-26",
-    "preview": "products/2026-11-26-winter-magic-mini-art-pack/",
     "shop": "stripe"
   }
 ]
