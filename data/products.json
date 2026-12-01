@@ -1,5 +1,16 @@
 [
   {
+    "title": "Cozy Winter Printable Sticker Pack",
+    "description": "A warm and cozy collection of winter illustrations featuring the Amber Lucky Moth, Cozy Winter Scarf, Rainy Day Umbrellas, and Holiday Pudding Pop! Perfect for decorating planners, diaries, and cozy winter crafts.",
+    "status": "listed",
+    "url": "https://buy.stripe.com/00w9AU8PU4Qf2GIg4T9Ve1s",
+    "price": "3",
+    "type": "art_pack",
+    "created": "2026-12-01",
+    "preview": "products/2026-12-01-cozy-winter-printable-sticker/",
+    "shop": "stripe"
+  },
+  {
     "title": "Loki's Festive Menu & Holiday Feast Template",
     "description": "A gorgeous, printable and responsive HTML festive menu template complete with cozy Google Fonts, custom borders, and a printable holiday layout for your winter gatherings.",
     "status": "listed",
@@ -646,17 +657,6 @@
     "type": "template",
     "created": "2026-11-26",
     "preview": "products/2026-11-26-sunset-glow-landing-page-templ/",
-    "shop": "stripe"
-  },
-  {
-    "title": "Loki's Festive Feast Printable Menu",
-    "description": "A professional, warm, and pixel-perfect menu template for your holiday gatherings. Easy to edit, print-ready, and sprinkled with cozy town charm and Pip-approved snack suggestions.",
-    "status": "listed",
-    "url": "https://buy.stripe.com/5kQ8wQ0jo6YnbdecSH9Ve0u",
-    "price": "5",
-    "type": "template",
-    "created": "2026-11-26",
-    "preview": "products/2026-11-26-lokis-festive-feast-printable/",
     "shop": "stripe"
   }
 ]
