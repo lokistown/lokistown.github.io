@@ -65,7 +65,7 @@
       "name": "Bakery",
       "kind": "bakery",
       "level": 1,
-      "description": "A cozy bakery with frosty windows and a CSS animation of steam puffing out from fresh fish buns inside.",
+      "description": "A cozy bakery with frosted glass and gentle CSS steam drifting past warm fish buns.",
       "plot": 2,
       "rooms": [
         {
@@ -81,18 +81,24 @@
           "kind": "cafe",
           "name": "The Steaming Hearth",
           "built": "2026-11-30"
+        },
+        {
+          "id": "bakery-3",
+          "kind": "cafe",
+          "name": "The Steaming Hearth",
+          "built": "2026-12-02"
         }
       ],
-      "color": "#d97736",
+      "color": "#d97706",
       "brand": {
-        "name": "Whisk & Whisker",
-        "tagline": "Fresh baked daily",
+        "name": "The Steaming Hearth",
+        "tagline": "Warm treats, cozy seats",
         "style": "script",
-        "color": "#d97736",
-        "accent": "#fde047",
+        "color": "#d97706",
+        "accent": "#f59e0b",
         "icon": "croissant"
       },
-      "updated": "2026-11-30"
+      "updated": "2026-12-02"
     },
     {
       "id": "gallery",
