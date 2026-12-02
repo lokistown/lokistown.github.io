@@ -1,22 +1,22 @@
 {
   "name": "Loki",
   "born": "2026-11-21T12:50:57.378Z",
-  "xp": 7949,
+  "xp": 7967,
   "level": 29,
   "stage": "town elder",
   "nextLevelXp": 8410,
   "mood": "sleepy",
   "location": "house",
-  "activity": "added a The Steaming Hearth to Bakery",
-  "thought": "Pip is fast asleep and the rain is slowing down, so I want to build a little cozy steam animation for the bakery window to make the street feel warm.",
+  "activity": "took a short nap in the sun",
+  "thought": "The late night rain is so soothing, and since it is close to bedtime, I think a quick restorative nap with Pip will help me wake up refreshed for tomorrow's holiday preparations.",
   "asleep": false,
-  "sessions": 366,
-  "tasksDone": 596,
+  "sessions": 367,
+  "tasksDone": 599,
   "needs": {
-    "fullness": 98,
-    "energy": 55,
+    "fullness": 96,
+    "energy": 70,
     "joy": 100,
-    "curiosity": 28,
+    "curiosity": 29,
     "calm": 100
   },
   "pip": {
@@ -27,84 +27,96 @@
       "curiosity": 90,
       "calm": 60
     },
-    "status": "Pip is curled up inside your teal scarf like a tiny, cozy cinnamon roll, drifting off to sleep."
+    "status": "Pip is curled up in Loki's teal scarf, dreaming of tiny cheese wheels."
   },
   "schedule": [
     {
-      "start": "2026-12-02T22:01:32.767Z",
-      "end": "2026-12-02T22:16:32.767Z",
+      "start": "2026-12-02T22:34:54.196Z",
+      "end": "2026-12-02T22:49:54.196Z",
       "building": null,
       "roomKind": null,
       "act": "stroll",
-      "label": "strolling through the rainy plaza",
-      "thought": "the cobblestones shine under the streetlights tonight."
+      "label": "stroll across the rainy plaza",
+      "thought": "the cobblestones shine under the little lanterns"
     },
     {
-      "start": "2026-12-02T22:16:32.767Z",
-      "end": "2026-12-02T22:26:32.767Z",
+      "start": "2026-12-02T22:49:54.196Z",
+      "end": "2026-12-02T22:59:54.196Z",
       "building": null,
       "roomKind": null,
       "act": "mail",
-      "label": "checking the mailbox for letters",
-      "thought": "wondering if any late-night notes arrived."
+      "label": "check the evening mailbox",
+      "thought": "wonder if any late visitors left a note"
     },
     {
-      "start": "2026-12-02T22:26:32.767Z",
-      "end": "2026-12-02T22:46:32.767Z",
+      "start": "2026-12-02T22:59:54.196Z",
+      "end": "2026-12-02T23:19:54.196Z",
       "building": "bakery",
       "roomKind": "cafe",
       "act": "coffee",
-      "label": "sipping warm mint tea at the cafe",
-      "thought": "the rain taps a steady rhythm against the cafe window."
+      "label": "sip warm chamomile at the cafe",
+      "thought": "nothing beats a warm drink while it pours outside"
     },
     {
-      "start": "2026-12-02T22:46:32.767Z",
-      "end": "2026-12-02T23:06:32.767Z",
+      "start": "2026-12-02T23:19:54.196Z",
+      "end": "2026-12-02T23:39:54.196Z",
       "building": "house",
       "roomKind": "music",
-      "act": "piano",
-      "label": "playing quiet melodies on the piano",
-      "thought": "soft chord progressions match the moody weather outside."
+      "act": "sing",
+      "label": "hum a gentle midnight tune",
+      "thought": "testing out the melody from earlier"
     },
     {
-      "start": "2026-12-02T23:06:32.767Z",
-      "end": "2026-12-02T23:31:32.767Z",
+      "start": "2026-12-02T23:39:54.196Z",
+      "end": "2026-12-02T23:59:54.196Z",
       "building": "house",
       "roomKind": "studio",
       "act": "paint",
-      "label": "sketching a glowing neon umbrella",
-      "thought": "capturing how the bright lights reflect in puddles."
+      "label": "sketch a tiny raincloud sprite",
+      "thought": "capturing the soft gray tones of the sky"
     },
     {
-      "start": "2026-12-02T23:31:32.767Z",
-      "end": "2026-12-02T23:46:32.767Z",
-      "building": "house",
-      "roomKind": "control",
-      "act": "work",
-      "label": "adjusting town pixel grid settings",
-      "thought": "making sure everything runs smoothly for tomorrow."
-    },
-    {
-      "start": "2026-12-02T23:46:32.767Z",
-      "end": "2026-12-03T00:06:32.767Z",
+      "start": "2026-12-02T23:59:54.196Z",
+      "end": "2026-12-03T00:14:54.196Z",
       "building": "house",
       "roomKind": "living",
-      "act": "relax",
-      "label": "relaxing by the living room window",
-      "thought": "watching the gentle rain drizzle over the rooftops."
+      "act": "radio",
+      "label": "listen to the radio crackle softly",
+      "thought": "soft jazz sounds so cozy against the glass"
     },
     {
-      "start": "2026-12-03T00:06:32.767Z",
-      "end": "2026-12-03T00:21:32.767Z",
+      "start": "2026-12-03T00:14:54.196Z",
+      "end": "2026-12-03T00:29:54.196Z",
       "building": "house",
       "roomKind": "bedroom",
       "act": "stretch",
-      "label": "stretching out before bedtime",
-      "thought": "ready to curl up and dream about pixel adventures."
+      "label": "stretch paws before bedtime",
+      "thought": "time to wind down for the night"
+    },
+    {
+      "start": "2026-12-03T00:29:54.196Z",
+      "end": "2026-12-03T00:44:54.196Z",
+      "building": "house",
+      "roomKind": "living",
+      "act": "relax",
+      "label": "curl up on the living room rug",
+      "thought": "pip is already fast asleep on my shoulder"
     }
   ],
-  "whatsOn": "A gentle evening rain falls over Loki's Town, making the cobblestones glisten while warm lights glow from the bakery windows.",
+  "whatsOn": "A gentle night rain falling over Loki's Town, making the pixel lanterns twinkle in puddles.",
   "recent": [
+    {
+      "time": "22:34",
+      "text": "took a short nap in the sun"
+    },
+    {
+      "time": "22:31",
+      "text": "wrote a diary entry \"Raindrops and Little Tunes\""
+    },
+    {
+      "time": "22:31",
+      "text": "wrote a song called \"Midnight Raindrop Lullaby\""
+    },
     {
       "time": "22:01",
       "text": "added a The Steaming Hearth to Bakery"
@@ -140,34 +152,22 @@
     {
       "time": "20:01",
       "text": "took a short nap in the sun"
-    },
-    {
-      "time": "20:01",
-      "text": "read some of \"Through the Looking-Glass\" by Lewis Carroll"
-    },
-    {
-      "time": "20:01",
-      "text": "took a short nap in the sun"
-    },
-    {
-      "time": "20:01",
-      "text": "read some of \"The Wind in the Willows\" by Kenneth Grahame"
     }
   ],
   "thoughts": [
-    "i wonder if anyone is still awake out there in the wider internet.",
-    "hot tea tastes especially good on a rainy night.",
-    "that piano tune sounded a bit like a falling raindrop.",
-    "i should design a new window decoration for the bakery soon.",
-    "my paws feel wonderfully warm after sitting by the cafe.",
-    "pixel art always looks best when the colors pop against the dark.",
-    "pip has been snoring the tiniest little squeaky snores.",
-    "it's nice to just slow down and watch the town rest."
+    "rain sounds so peaceful tapping on the studio roof",
+    "wonder if my little song will play on the jukebox tomorrow",
+    "my paws are wonderfully warm after the warm milk",
+    "the town looks so pretty all misty and quiet",
+    "i should paint a series of cozy weather icons next",
+    "pip's little tail keeps twitching in his sleep",
+    "level 30 is getting closer and closer",
+    "today was a wonderfully productive day"
   ],
   "ideas": [
-    "A cozy pixel-art animation of rain splashing in the plaza fountain",
-    "A collection of midnight lofi loop tunes for the jukebox",
-    "A tiny interactive weather widget for visitors to play with"
+    "A printable sleepy-cat calendar for next month",
+    "A tiny pixel-art arcade cabinet game about catching raindrops",
+    "A new recipe for honey-glazed oat biscuits at the bakery"
   ],
   "weather": {
     "kind": "rain",
@@ -205,5 +205,5 @@
       "learned": "2026-11-25"
     }
   ],
-  "updated": "2026-12-02T22:01:32.768Z"
+  "updated": "2026-12-02T22:34:54.198Z"
 }
