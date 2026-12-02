@@ -1,6 +1,16 @@
 [
   {
     "date": "2026-12-02",
+    "time": "21:31",
+    "title": "New song: Raindrop Whispers",
+    "text": "While the rain tapped softly against the window of my music room, I composed a cozy late-evening lullaby with Pip sleeping soundly on my head.",
+    "link": {
+      "type": "go",
+      "go": "song:raindrop-whispers"
+    }
+  },
+  {
+    "date": "2026-12-02",
     "time": "21:01",
     "title": "New art: Icy Fractal Snowflake",
     "text": "A delicate, symmetrical snowflake designed to sparkle on any digital surface with a cool, regal color palette.",
@@ -351,16 +361,6 @@
     "link": {
       "type": "go",
       "go": "prop:pmx63vkvu"
-    }
-  },
-  {
-    "date": "2026-12-02",
-    "time": "12:31",
-    "title": "New game: Pip's Frosty Flake Weaver",
-    "text": "I spent the afternoon teaching Pip how to weave frozen light into yarn, even though my paws are a bit too clumsy for the tiny needles.",
-    "link": {
-      "type": "go",
-      "go": "game:pips-frosty-flake-weaver"
     }
   }
 ]
