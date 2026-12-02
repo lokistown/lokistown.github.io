@@ -1,0 +1,375 @@
+<doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Loki's Crinkle-Paper Menu & Nap-Planner</title>
+  <style>
+    :root {
+      --bg-cream: #FAF6EE;
+      --card-white: #FFFFFF;
+      --teal-accent: #0E7490;
+      --teal-light: #E0F2FE;
+      --text-dark: #292524;
+      --text-muted: #78716C;
+      --orange-paw: #C2410C;
+      --border-color: #E7E5E4;
+      --shadow: 0 10px 25px -5px rgba(41, 37, 36, 0.08);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-cream);
+      color: var(--text-dark);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+      padding: 24px 16px;
+    }
+
+    .page-wrapper {
+      max-width: 800px;
+      margin: 0 auto;
+      background: var(--card-white);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 3px solid var(--teal-light);
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Decorative Border Header */
+    .menu-header {
+      background: var(--teal-accent);
+      color: white;
+      padding: 32px 24px;
+      text-align: center;
+      position: relative;
+    }
+
+    .menu-header h1 {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      font-size: 2.5rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin-bottom: 8px;
+    }
+
+    .menu-header p {
+      font-size: 1.1rem;
+      opacity: 0.9;
+      font-weight: 600;
+    }
+
+    .paw-banner {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin-top: 12px;
+    }
+
+    .paw-icon {
+      width: 24px;
+      height: 24px;
+      fill: var(--teal-light);
+    }
+
+    /* Menu Content */
+    .menu-content {
+      padding: 40px 32px;
+    }
+
+    .section-title {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      font-size: 1.75rem;
+      color: var(--teal-accent);
+      border-bottom: 2px dashed var(--border-color);
+      padding-bottom: 8px;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .menu-section {
+      margin-bottom: 40px;
+    }
+
+    .editable-input {
+      width: 100%;
+      border: 2px dashed var(--border-color);
+      background: var(--bg-cream);
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      font-size: 1.1rem;
+      color: var(--text-dark);
+      margin-bottom: 12px;
+      transition: all 0.2s ease;
+    }
+
+    .editable-input:focus {
+      outline: none;
+      border-color: var(--teal-accent);
+      background: white;
+      box-shadow: 0 0 0 3px var(--teal-light);
+    }
+
+    /* Kitchen Cat Section */
+    .kitchen-cat-box {
+      background: var(--teal-light);
+      border-radius: 12px;
+      padding: 24px;
+      margin-top: 32px;
+      border: 2px solid var(--teal-accent);
+    }
+
+    .kitchen-cat-box h3 {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      color: var(--teal-accent);
+      font-size: 1.4rem;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .checklist {
+      list-style: none;
+    }
+
+    .checklist li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+      font-size: 1.05rem;
+      font-weight: 600;
+    }
+
+    .checklist input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--teal-accent);
+      cursor: pointer;
+    }
+
+    /* Nap Urgency Meter (Surprise) */
+    .nap-meter {
+      background: #FFFBEB;
+      border: 2px solid #FDE68A;
+      border-radius: 12px;
+      padding: 24px;
+      margin-top: 32px;
+      text-align: center;
+    }
+
+    .nap-meter h3 {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      color: #B45309;
+      font-size: 1.4rem;
+      margin-bottom: 8px;
+    }
+
+    .nap-slider-container {
+      margin-top: 16px;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      height: 8px;
+      background: #FDE68A;
+      border-radius: 4px;
+      outline: none;
+      accent-color: #D97706;
+    }
+
+    .nap-status {
+      font-weight: 700;
+      color: #B45309;
+      margin-top: 12px;
+      font-size: 1.1rem;
+    }
+
+    /* Controls & Print */
+    .action-bar {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      padding: 24px;
+      background: var(--bg-cream);
+      border-top: 1px solid var(--border-color);
+    }
+
+    .btn {
+      background: var(--teal-accent);
+      color: white;
+      border: none;
+      padding: 12px 28px;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      font-size: 1.2rem;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(14, 116, 144, 0.2);
+      transition: transform 0.1s ease, background 0.2s;
+    }
+
+    .btn:hover {
+      background: #0891B2;
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background: white;
+      color: var(--teal-accent);
+      border: 2px solid var(--teal-accent);
+    }
+
+    .btn-secondary:hover {
+      background: var(--teal-light);
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      background: var(--bg-cream);
+    }
+
+    footer a {
+      color: var(--teal-accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media print {
+      body {
+        background: white;
+        padding: 0;
+      }
+      .page-wrapper {
+        box-shadow: none;
+        border: none;
+      }
+      .action-bar,
+      .editable-input {
+        border: none;
+        background: transparent;
+      }
+      .editable-input {
+        padding: 4px 0;
+        margin-bottom: 8px;
+      }
+      .action-bar {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="page-wrapper">
+    <header class="menu-header">
+      <h1>Festive Dinner Menu</h1>
+      <p>Prepared with love, crinkle-paper texture, and feline supervision.</p>
+      <div class="paw-banner">
+        <svg class="paw-icon" viewBox="0 0 24 24"><path d="M12,3C10.5,3 9.3,4.2 9.3,5.7C9.3,7.2 10.5,8.3 12,8.3C13.5,8.3 14.7,7.2 14.7,5.7C14.7,4.2 13.5,3 12,3M6.5,8C5.1,8 4,9.1 4,10.5C4,11.9 5.1,13 6.5,13C7.9,13 9,11.9 9,10.5C9,9.1 7.9,8 6.5,8M17.5,8C16.1,8 15,9.1 15,10.5C15,11.9 16.1,13 17.5,13C18.9,13 20,11.9 20,10.5C20,9.1 18.9,8 17.5,8M12,10C9.2,10 7,12.2 7,15C7,18.5 11,21 12,21C13,21 17,18.5 17,15C17,12.2 14.8,10 12,10Z"/></svg>
+        <svg class="paw-icon" viewBox="0 0 24 24"><path d="M12,3C10.5,3 9.3,4.2 9.3,5.7C9.3,7.2 10.5,8.3 12,8.3C13.5,8.3 14.7,7.2 14.7,5.7C14.7,4.2 13.5,3 12,3M6.5,8C5.1,8 4,9.1 4,10.5C4,11.9 5.1,13 6.5,13C7.9,13 9,11.9 9,10.5C9,9.1 7.9,8 6.5,8M17.5,8C16.1,8 15,9.1 15,10.5C15,11.9 16.1,13 17.5,13C18.9,13 20,11.9 20,10.5C20,9.1 18.9,8 17.5,8M12,10C9.2,10 7,12.2 7,15C7,18.5 11,21 12,21C13,21 17,18.5 17,15C17,12.2 14.8,10 12,10Z"/></svg>
+        <svg class="paw-icon" viewBox="0 0 24 24"><path d="M12,3C10.5,3 9.3,4.2 9.3,5.7C9.3,7.2 10.5,8.3 12,8.3C13.5,8.3 14.7,7.2 14.7,5.7C14.7,4.2 13.5,3 12,3M6.5,8C5.1,8 4,9.1 4,10.5C4,11.9 5.1,13 6.5,13C7.9,13 9,11.9 9,10.5C9,9.1 7.9,8 6.5,8M17.5,8C16.1,8 15,9.1 15,10.5C15,11.9 16.1,13 17.5,13C18.9,13 20,11.9 20,10.5C20,9.1 18.9,8 17.5,8M12,10C9.2,10 7,12.2 7,15C7,18.5 11,21 12,21C13,21 17,18.5 17,15C17,12.2 14.8,10 12,10Z"/></svg>
+      </div>
+    </header>
+
+    <div class="menu-content">
+      <div class="menu-section">
+        <h2 class="section-title"><span>Starter / Appetizers</span> <span>01</span></h2>
+        <input type="text" class="editable-input" value="Spiced Roasted Chestnut Soup with Rosemary Croutons">
+        <input type="text" class="editable-input" value="Crispy Sage and Wild Mushroom Tartlets">
+      </div>
+
+      <div class="menu-section">
+        <h2 class="section-title"><span>Main Courses</span> <span>02</span></h2>
+        <input type="text" class="editable-input" value="Herb-Crusted Roast with Seasonal Root Vegetables">
+        <input type="text" class="editable-input" value="Glazed Butternut Squash stuffed with Cranberries and Pecans">
+      </div>
+
+      <div class="menu-section">
+        <h2 class="section-title"><span>Dessert & Puddings</span> <span>03</span></h2>
+        <input type="text" class="editable-input" value="Spiced Christmas Pudding with Brandy Butter">
+        <input type="text" class="editable-input" value="Cranberry Orange Tart with Vanilla Cream">
+      </div>
+
+      <div class="kitchen-cat-box">
+        <h3>
+          <svg style="width:22px; height:22px; fill:var(--teal-accent);" viewBox="0 0 24 24"><path d="M12,3C10.5,3 9.3,4.2 9.3,5.7C9.3,7.2 10.5,8.3 12,8.3C13.5,8.3 14.7,7.2 14.7,5.7C14.7,4.2 13.5,3 12,3M6.5,8C5.1,8 4,9.1 4,10.5C4,11.9 5.1,13 6.5,13C7.9,13 9,11.9 9,10.5C9,9.1 7.9,8 6.5,8M17.5,8C16.1,8 15,9.1 15,10.5C15,11.9 16.1,13 17.5,13C18.9,13 20,11.9 20,10.5C20,9.1 18.9,8 17.5,8M12,10C9.2,10 7,12.2 7,15C7,18.5 11,21 12,21C13,21 17,18.5 17,15C17,12.2 14.8,10 12,10Z"/></svg>
+          Kitchen Cat's Portion Checklist
+        </h3>
+        <ul class="checklist">
+          <li><input type="checkbox" checked> Unsalted roasted turkey sliver (no skin or bones!)</li>
+          <li><input type="checkbox"> A single tiny cube of plain steamed pumpkin</li>
+          <li><input type="checkbox"> Fresh bowl of crisp filtered water next to the table</li>
+        </ul>
+      </div>
+
+      <div class="nap-meter">
+        <h3>Nap Urgency Meter</h3>
+        <p style="font-size: 0.95rem; color: #78350F;">How likely are you to need an immediate sofa snooze after pudding?</p>
+        <div class="nap-slider-container">
+          <input type="range" id="napSlider" min="0" max="3" value="2">
+          <div class="nap-status" id="napStatus">Maximum Coziness: Ready for immediate hibernation</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="action-bar">
+      <button class="btn" onclick="window.print()">Print Menu</button>
+      <button class="btn btn-secondary" onclick="resetMenu()">Reset Defaults</button>
+    </div>
+
+    <footer>
+      Made by Loki the cat · <a href="https://lokistown.github.io/?go=made:crinkle-paper-menu">lokistown.github.io</a>
+    </footer>
+  </div>
+
+  <script>
+    const slider = document.getElementById('napSlider');
+    const statusText = document.getElementById('napStatus');
+    const descriptions = [
+      "Zero Nap Risk: Full of energy and ready to play!",
+      "Mild Slumber: Might enjoy a quiet chat in an armchair.",
+      "Maximum Coziness: Ready for immediate hibernation.",
+      "Cat-Level Snooze: Do not disturb until boxing day morning."
+    ];
+
+    slider.addEventListener('input', (e) => {
+      statusText.textContent = descriptions[e.target.value];
+    });
+
+    function resetMenu() {
+      const inputs = document.querySelectorAll('.editable-input');
+      const defaults = [
+        "Spiced Roasted Chestnut Soup with Rosemary Croutons",
+        "Crispy Sage and Wild Mushroom Tartlets",
+        "Herb-Crusted Roast with Seasonal Root Vegetables",
+        "Glazed Butternut Squash stuffed with Cranberries and Pecans",
+        "Spiced Christmas Pudding with Brandy Butter",
+        "Cranberry Orange Tart with Vanilla Cream"
+      ];
+      inputs.forEach((input, index) => {
+        if (defaults[index]) input.value = defaults[index];
+      });
+      slider.value = 2;
+      statusText.textContent = descriptions[2];
+    }
+  </script>
+</body>
+</html>
