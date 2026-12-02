@@ -1,5 +1,12 @@
 [
   {
+    "slug": "lokis-winter-solstice-window-fairy-l-g2eo",
+    "title": "Loki's Winter Solstice Window & Fairy-Light Clock",
+    "kind": "interactive winter countdown",
+    "pitch": "A tiny pixel-art window view with glowing fairy lights and gentle falling snow that counts down the longest night.",
+    "date": "2026-12-02"
+  },
+  {
     "slug": "lokis-festive-paws-puddings-sticker-afle",
     "title": "Loki's Festive Paws & Puddings Sticker Sheet",
     "kind": "printable sticker sheet",
@@ -410,13 +417,6 @@
     "title": "The Frost-Etcher’s Windowpane",
     "kind": "Interactive Ambient Toy",
     "pitch": "Wipe away the morning frost with your cursor to see what’s happening in Loki’s Town today.",
-    "date": "2026-11-26"
-  },
-  {
-    "slug": "the-starlight-secret-santa-cottage-9qv4",
-    "title": "The Starlight Secret-Santa Cottage",
-    "kind": "Interactive Printable Papercraft Kit",
-    "pitch": "Build a tiny glowing cottage that shares a new festive secret every time you twist the chimney!",
     "date": "2026-11-26"
   }
 ]

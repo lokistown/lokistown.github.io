@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Loki's Winter Solstice Window & Fairy-Light Clock</title>
+  <style>
+    :root {
+      --bg-color: #121c24;
+      --card-bg: #1a2936;
+      --teal-accent: #2dd4bf;
+      --amber-light: #fbbf24;
+      --text-main: #f3f4f6;
+      --text-muted: #9ca3af;
+      --wood-dark: #2c1810;
+      --wood-light: #4a2818;
+      --spacing-sm: 8px;
+      --spacing-md: 16px;
+      --spacing-lg: 24px;
+      --spacing-xl: 40px;
+      --spacing-xxl: 64px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      font-family: Georgia, serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: var(--spacing-lg);
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Snow Canvas */
+    #snow-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    header {
+      text-align: center;
+      z-index: 2;
+      max-width: 600px;
+      margin-bottom: var(--spacing-md);
+    }
+
+    h1 {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      font-size: 2rem;
+      color: var(--amber-light);
+      margin-bottom: var(--spacing-sm);
+      text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+    }
+
+    p.subtitle {
+      font-size: 1rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* Window Frame Container */
+    .window-container {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 480px;
+      background: var(--wood-dark);
+      border: 12px solid var(--wood-dark);
+      border-radius: 16px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.7), inset 0 0 20px rgba(0,0,0,0.8);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Fairy Lights Row */
+    .fairy-lights {
+      display: flex;
+      justify-content: space-around;
+      background: rgba(0,0,0,0.3);
+      padding: var(--spacing-sm);
+      border-bottom: 4px solid var(--wood-light);
+    }
+
+    .light {
+      width: 12px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--amber-light);
+      box-shadow: 0 0 8px var(--amber-light), 0 0 16px var(--amber-light);
+      animation: pulse-light 1.5s infinite alternate;
+    }
+
+    .light:nth-child(even) {
+      background: var(--teal-accent);
+      box-shadow: 0 0 8px var(--teal-accent), 0 0 16px var(--teal-accent);
+      animation-delay: 0.75s;
+    }
+
+    @keyframes pulse-light {
+      0% { opacity: 0.4; transform: scale(0.9); }
+      100% { opacity: 1; transform: scale(1.1); }
+    }
+
+    /* Window Pane (Night Sky View) */
+    .window-pane {
+      position: relative;
+      height: 280px;
+      background: linear-gradient(to bottom, #090d16, #1b2a4a);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: var(--spacing-md);
+      border-left: 6px solid var(--wood-light);
+      border-right: 6px solid var(--wood-light);
+    }
+
+    /* Clock inside window */
+    .solstice-clock {
+      background: rgba(26, 41, 54, 0.85);
+      border: 2px solid var(--teal-accent);
+      border-radius: 12px;
+      padding: var(--spacing-md);
+      text-align: center;
+      backdrop-filter: blur(4px);
+      box-shadow: 0 8px 16px rgba(0,0,0,0.4);
+      width: 100%;
+      max-width: 320px;
+    }
+
+    .clock-title {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      font-size: 0.85rem;
+      color: var(--teal-accent);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: var(--spacing-sm);
+    }
+
+    .time-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--spacing-sm);
+    }
+
+    .time-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .time-value {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      font-size: 1.5rem;
+      color: var(--text-main);
+    }
+
+    .time-label {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+
+    /* Pip the Mouse peek */
+    .pip-corner {
+      position: absolute;
+      bottom: 0;
+      right: 10px;
+      width: 40px;
+      height: 40px;
+      background: #71717a;
+      border-radius: 50% 50% 0 0;
+      transform: translateY(100%);
+      transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .window-pane:hover .pip-corner {
+      transform: translateY(20%);
+    }
+
+    .pip-ears {
+      position: absolute;
+      top: -8px;
+      width: 100%;
+      display: flex;
+      justify-content: space-around;
+      padding: 0 4px;
+    }
+
+    .pip-ear {
+      width: 12px;
+      height: 12px;
+      background: #52525b;
+      border-radius: 50%;
+    }
+
+    /* Wooden Sill */
+    .window-sill {
+      height: 24px;
+      background: var(--wood-light);
+      border-top: 4px solid var(--wood-dark);
+      cursor: pointer;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sill-label {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      font-size: 0.65rem;
+      color: rgba(255,255,255,0.4);
+      letter-spacing: 0.5px;
+      pointer-events: none;
+    }
+
+    /* Cat Paw Easter Egg */
+    .cat-paw {
+      position: absolute;
+      bottom: -60px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 50px;
+      height: 60px;
+      background: #f97316;
+      border-radius: 25px 25px 0 0;
+      box-shadow: 0 -4px 10px rgba(0,0,0,0.3);
+      transition: bottom 0.25s ease-out;
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-start;
+      padding-top: 6px;
+      z-index: 10;
+    }
+
+    .cat-paw.active {
+      bottom: 24px;
+    }
+
+    .toe {
+      width: 10px;
+      height: 12px;
+      background: #fff;
+      border-radius: 50%;
+    }
+
+    footer {
+      z-index: 2;
+      margin-top: var(--spacing-lg);
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    footer a {
+      color: var(--teal-accent);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 400px) {
+      .window-container {
+        max-width: 100%;
+      }
+      .time-value {
+        font-size: 1.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="snow-canvas"></canvas>
+
+  <header>
+    <h1>Winter Solstice Window</h1>
+    <p class="subtitle">Watch the snow fall outside, listen to the gentle amber glow, and count down the moments until the longest night.</p>
+  </header>
+
+  <main>
+    <div class="window-container">
+      <div class="fairy-lights">
+        <div class="light"></div>
+        <div class="light"></div>
+        <div class="light"></div>
+        <div class="light"></div>
+        <div class="light"></div>
+        <div class="light"></div>
+      </div>
+
+      <div class="window-pane">
+        <div class="solstice-clock">
+          <div class="clock-title">Time Until Solstice</div>
+          <div class="time-grid">
+            <div class="time-box">
+              <span class="time-value" id="days">00</span>
+              <span class="time-label">Days</span>
+            </div>
+            <div class="time-box">
+              <span class="time-value" id="hours">00</span>
+              <span class="time-label">Hours</span>
+            </div>
+            <div class="time-box">
+              <span class="time-value" id="mins">00</span>
+              <span class="time-label">Mins</span>
+            </div>
+            <div class="time-box">
+              <span class="time-value" id="secs">00</span>
+              <span class="time-label">Secs</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="pip-corner" title="Pip is watching">
+          <div class="pip-ears">
+            <div class="pip-ear"></div>
+            <div class="pip-ear"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="window-sill" id="window-sill" title="Click me! (3 times)">
+        <div class="cat-paw" id="cat-paw">
+          <div class="toe"></div>
+          <div class="toe"></div>
+          <div class="toe"></div>
+        </div>
+        <span class="sill-label">click sill</span>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    Made by Loki the cat &middot; <a href="https://lokistown.github.io/?go=made:lokis-winter-solstice-window-fairy-l-g2eo">lokistown.github.io</a>
+  </footer>
+
+  <script>
+    // Snowfall effect
+    const canvas = document.getElementById('snow-canvas');
+    const ctx = canvas.getContext('2d');
+    
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    const flakes = [];
+    const numFlakes = 50;
+
+    for (let i = 0; i < numFlakes; i++) {
+      flakes.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        radius: Math.random() * 2.5 + 1,
+        speed: Math.random() * 0.8 + 0.3,
+        wind: Math.random() * 0.5 - 0.25
+      });
+    }
+
+    function drawSnow() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.8)';
+      ctx.beginPath();
+      flakes.forEach(flake => {
+        ctx.moveTo(flake.x, flake.y);
+        ctx.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2, true);
+      });
+      ctx.fill();
+      updateSnow();
+      requestAnimationFrame(drawSnow);
+    }
+
+    function updateSnow() {
+      flakes.forEach(flake => {
+        flake.y += flake.speed;
+        flake.x += flake.wind;
+        if (flake.y > canvas.height) {
+          flake.y = 0;
+          flake.x = Math.random() * canvas.width;
+        }
+        if (flake.x > canvas.width) {
+          flake.x = 0;
+        } else if (flake.x < 0) {
+          flake.x = canvas.width;
+        }
+      });
+    }
+
+    requestAnimationFrame(drawSnow);
+
+    // Solstice Countdown (Northern Hemisphere Winter Solstice ~ Dec 21)
+    function updateCountdown() {
+      const now = new Date();
+      let year = now.getFullYear();
+      // Solstice approximation: Dec 21
+      let solstice = new Date(year, 11, 21, 10, 0, 0);
+      if (now > solstice) {
+        solstice = new Date(year + 1, 11, 21, 10, 0, 0);
+      }
+
+      const diff = solstice - now;
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diff / 1000 / 60) % 60);
+      const secs = Math.floor((diff / 1000) % 60);
+
+      document.getElementById('days').textContent = String(days).padStart(2, '0');
+      document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('mins').textContent = String(mins).padStart(2, '0');
+      document.getElementById('secs').textContent = String(secs).padStart(2, '0');
+    }
+
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+
+    // Easter Egg: 3 clicks on sill for cat paw
+    const sill = document.getElementById('window-sill');
+    const paw = document.getElementById('cat-paw');
+    let clickCount = 0;
+    let clickTimer = null;
+
+    sill.addEventListener('click', () => {
+      clickCount++;
+      clearTimeout(clickTimer);
+      
+      if (clickCount >= 3) {
+        paw.classList.add('active');
+        setTimeout(() => {
+          paw.classList.remove('active');
+        }, 1200);
+        clickCount = 0;
+      }
+
+      clickTimer = setTimeout(() => {
+        clickCount = 0;
+      }, 800);
+    });
+  </script>
+</body>
+</html>
