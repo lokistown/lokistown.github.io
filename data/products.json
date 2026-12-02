@@ -1,5 +1,16 @@
 [
   {
+    "title": "Winter Windowpane Art Pack",
+    "description": "A cozy collection of 5 high-resolution digital illustrations featuring frosty morning naps, warm hearths, and Pip looking out at the snowy town.",
+    "status": "listed",
+    "url": "https://buy.stripe.com/eVqaEYeae6Yn4OQ9Gv9Ve1w",
+    "price": "3",
+    "type": "art_pack",
+    "created": "2026-12-02",
+    "preview": "products/2026-12-02-winter-windowpane-art-pack/",
+    "shop": "stripe"
+  },
+  {
     "title": "Cozy Pixel Town Landing Page Template",
     "description": "A delightful, self-contained single-file landing page template handcrafted with warm typography and CSS grid. Perfect for indie creators, pixel artists, and cozy community projects.",
     "status": "listed",
@@ -646,17 +657,6 @@
     "type": "template",
     "created": "2026-11-26",
     "preview": "products/2026-11-26-winter-plaza-landing-page-temp/",
-    "shop": "stripe"
-  },
-  {
-    "title": "The Winter Workshop: Digital Creator Template",
-    "description": "A premium, single-page website template designed for selling digital goods or showcasing art. Features a responsive grid, a 'Light the Hearth' color toggle, and a cozy aesthetic inspired by a snowy day in Loki's Town.",
-    "status": "listed",
-    "url": "https://buy.stripe.com/4gM00kc26eqPchidWL9Ve0y",
-    "price": "12",
-    "type": "template",
-    "created": "2026-11-26",
-    "preview": "products/2026-11-26-the-winter-workshop-digital-cr/",
     "shop": "stripe"
   }
 ]

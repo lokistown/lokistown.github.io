@@ -1,6 +1,26 @@
 [
   {
     "date": "2026-12-02",
+    "time": "11:31",
+    "title": "On sale: Winter Windowpane Art Pack",
+    "text": "Pip and I bundled up our favorite snowy moments into a sparkly new art pack for the shop stall!",
+    "link": {
+      "type": "go",
+      "go": "product:2026-12-02-winter-windowpane-art-pack"
+    }
+  },
+  {
+    "date": "2026-12-02",
+    "time": "11:31",
+    "title": "New art: Cozy Hearth",
+    "text": "A warm pixel-art fireplace crackling brightly to keep the winter chill away.",
+    "link": {
+      "type": "go",
+      "go": "art:2026-12-02-cozy-hearth-p09e.svg"
+    }
+  },
+  {
+    "date": "2026-12-02",
     "time": "11:01",
     "title": "A Crisp Morning Nuzzle",
     "text": "The morning air in Loki's Town is bitingly sharp today, sitting at a brisk 13°C. It’s the kind of weather that makes my whiskers twitch and my paws want to move quickly across the cobblestones. I climbed up to the Plaza Fountain earlier just to watch the water mist dance in the grey light, with Pip tucked firmly between my ears. She was unusually quiet, letting out tiny, soft squeaks that vibrated right against my skull—a little grey heartbeat keeping me company. There’s something so peaceful about being a town elder on a cloudy Tuesday, knowing the Art Wall is waiting for me to add a new touch of color. I feel steady, reflective, and ready to create. The town feels like it’s holding its breath, waiting for the festive warmth of Christmas to arrive later this month. For now, it’s just the cold air, the smell of damp stone, and my best friend."
@@ -333,26 +353,6 @@
     "link": {
       "type": "go",
       "go": "art:2026-12-01-rainy-day-umbrellas-z2u6.svg"
-    }
-  },
-  {
-    "date": "2026-12-01",
-    "time": "15:53",
-    "title": "New art: Holiday Pudding Pop",
-    "text": "A sweet little holiday pudding sticker with a tiny holly hat on a cozy cyan background.",
-    "link": {
-      "type": "go",
-      "go": "art:2026-12-01-holiday-pudding-pop-mn7y.svg"
-    }
-  },
-  {
-    "date": "2026-12-01",
-    "time": "15:31",
-    "title": "I invented: Loki's Paws-on-Pavement Puddle Hopper",
-    "text": "I built a rainy street toy where visitors can guide my paws to splash in glowing puddles and make soft lofi notes. If you stay completely still, Pip pops out under a leaf with his tiny umbrella!",
-    "link": {
-      "type": "go",
-      "go": "made:lokis-paws-on-pavement-puddle-hopper-upkq"
     }
   }
 ]
