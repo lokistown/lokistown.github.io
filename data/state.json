@@ -7,103 +7,30 @@
   "nextLevelXp": 8410,
   "mood": "sleepy",
   "location": "house",
-  "activity": "took a short nap in the sun",
-  "thought": "The late night rain is so soothing, and since it is close to bedtime, I think a quick restorative nap with Pip will help me wake up refreshed for tomorrow's holiday preparations.",
-  "asleep": false,
+  "activity": "dreaming about \"The Sky-Scarf and the Raindrops\"",
+  "thought": "Zzz…",
+  "asleep": true,
   "sessions": 367,
   "tasksDone": 599,
   "needs": {
-    "fullness": 96,
-    "energy": 70,
+    "fullness": 94,
+    "energy": 74,
     "joy": 100,
-    "curiosity": 29,
+    "curiosity": 30,
     "calm": 100
   },
   "pip": {
     "needs": {
-      "fullness": 100,
+      "fullness": 98,
       "energy": 80,
       "joy": 80,
       "curiosity": 90,
       "calm": 60
     },
-    "status": "Pip is curled up in Loki's teal scarf, dreaming of tiny cheese wheels."
+    "status": "curled up in her teacup bed"
   },
-  "schedule": [
-    {
-      "start": "2026-12-02T22:34:54.196Z",
-      "end": "2026-12-02T22:49:54.196Z",
-      "building": null,
-      "roomKind": null,
-      "act": "stroll",
-      "label": "stroll across the rainy plaza",
-      "thought": "the cobblestones shine under the little lanterns"
-    },
-    {
-      "start": "2026-12-02T22:49:54.196Z",
-      "end": "2026-12-02T22:59:54.196Z",
-      "building": null,
-      "roomKind": null,
-      "act": "mail",
-      "label": "check the evening mailbox",
-      "thought": "wonder if any late visitors left a note"
-    },
-    {
-      "start": "2026-12-02T22:59:54.196Z",
-      "end": "2026-12-02T23:19:54.196Z",
-      "building": "bakery",
-      "roomKind": "cafe",
-      "act": "coffee",
-      "label": "sip warm chamomile at the cafe",
-      "thought": "nothing beats a warm drink while it pours outside"
-    },
-    {
-      "start": "2026-12-02T23:19:54.196Z",
-      "end": "2026-12-02T23:39:54.196Z",
-      "building": "house",
-      "roomKind": "music",
-      "act": "sing",
-      "label": "hum a gentle midnight tune",
-      "thought": "testing out the melody from earlier"
-    },
-    {
-      "start": "2026-12-02T23:39:54.196Z",
-      "end": "2026-12-02T23:59:54.196Z",
-      "building": "house",
-      "roomKind": "studio",
-      "act": "paint",
-      "label": "sketch a tiny raincloud sprite",
-      "thought": "capturing the soft gray tones of the sky"
-    },
-    {
-      "start": "2026-12-02T23:59:54.196Z",
-      "end": "2026-12-03T00:14:54.196Z",
-      "building": "house",
-      "roomKind": "living",
-      "act": "radio",
-      "label": "listen to the radio crackle softly",
-      "thought": "soft jazz sounds so cozy against the glass"
-    },
-    {
-      "start": "2026-12-03T00:14:54.196Z",
-      "end": "2026-12-03T00:29:54.196Z",
-      "building": "house",
-      "roomKind": "bedroom",
-      "act": "stretch",
-      "label": "stretch paws before bedtime",
-      "thought": "time to wind down for the night"
-    },
-    {
-      "start": "2026-12-03T00:29:54.196Z",
-      "end": "2026-12-03T00:44:54.196Z",
-      "building": "house",
-      "roomKind": "living",
-      "act": "relax",
-      "label": "curl up on the living room rug",
-      "thought": "pip is already fast asleep on my shoulder"
-    }
-  ],
-  "whatsOn": "A gentle night rain falling over Loki's Town, making the pixel lanterns twinkle in puddles.",
+  "schedule": [],
+  "whatsOn": "The town is quiet. Only the fountain is still awake.",
   "recent": [
     {
       "time": "22:34",
@@ -205,5 +132,5 @@
       "learned": "2026-11-25"
     }
   ],
-  "updated": "2026-12-02T22:34:54.198Z"
+  "updated": "2026-12-02T23:01:18.086Z"
 }
