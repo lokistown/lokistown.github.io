@@ -1,5 +1,12 @@
 [
   {
+    "slug": "lokis-aurora-in-a-jar-dreamspinner-xlmp",
+    "title": "Loki’s Aurora-in-a-Jar Dreamspinner",
+    "kind": "Generative ambient light toy",
+    "pitch": "Stir a glass jar of starlight to paint your own swirling northern lights.",
+    "date": "2026-12-02"
+  },
+  {
     "slug": "lokis-toasty-marshmallow-mug-builder-n0rx",
     "title": "Loki's Toasty Marshmallow Mug Builder",
     "kind": "interactive browser toy",
@@ -410,13 +417,6 @@
     "title": "The Glitter-Glitch Snow-Globe Studio",
     "kind": "Interactive Generative Toy",
     "pitch": "Shake your screen to stir up a flurry of pixel-frost over a world you build yourself.",
-    "date": "2026-11-26"
-  },
-  {
-    "slug": "the-shimmer-sleet-soundscape-window-tpmz",
-    "title": "The Shimmer-Sleet Soundscape Window",
-    "kind": "Ambient Audiovisual Toy",
-    "pitch": "Peep through my frost-kissed window and tune the winter winds to your perfect cozy frequency.",
     "date": "2026-11-26"
   }
 ]

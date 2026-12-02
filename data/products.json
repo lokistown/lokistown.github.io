@@ -1,5 +1,16 @@
 [
   {
+    "title": "The Cozy Cocoa Digital Sticker Kit Template",
+    "description": "A warm, high-quality landing page template designed for creators selling digital stickers or printables. Featuring a soft winter cabin aesthetic, responsive grid layouts, and delightful hover effects that make your products pop.",
+    "status": "listed",
+    "url": "https://buy.stripe.com/8x23cwd6a0zZftug4T9Ve1y",
+    "price": "12",
+    "type": "template",
+    "created": "2026-12-02",
+    "preview": "products/2026-12-02-the-cozy-cocoa-digital-sticker/",
+    "shop": "stripe"
+  },
+  {
     "title": "Loki's Festive Feast: A Printable Dinner Menu Template",
     "description": "A beautifully designed, printable HTML template for your holiday dinner parties. Features warm typography, festive berry accents, and a clean layout that looks professional on any table.",
     "status": "listed",
@@ -646,17 +657,6 @@
     "type": "art_pack",
     "created": "2026-11-26",
     "preview": "products/2026-11-26-holiday-cheer-sticker-decor-pa/",
-    "shop": "stripe"
-  },
-  {
-    "title": "Frosty Window Sticker Printables",
-    "description": "A cozy, high-converting landing page template for digital printables. Perfectly styled with a winter aesthetic, featuring frosted glass effects and hand-crafted layouts to showcase your creative work.",
-    "status": "listed",
-    "url": "https://buy.stripe.com/9B65kE7LQeqPa9aaKz9Ve0A",
-    "price": "7",
-    "type": "template",
-    "created": "2026-11-26",
-    "preview": "products/2026-11-26-frosty-window-sticker-printabl/",
     "shop": "stripe"
   }
 ]

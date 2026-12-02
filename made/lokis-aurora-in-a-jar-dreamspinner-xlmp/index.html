@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Loki’s Aurora-in-a-Jar Dreamspinner</title>
+  <style>
+    :root {
+      --bg: #090812;
+      --card: #141225;
+      --glass: rgba(255, 255, 255, 0.08);
+      --glass-edge: rgba(255, 255, 255, 0.2);
+      --text: #f0f0f5;
+      --text-dim: #9ca3af;
+      --accent: #00f2ff;
+      --cork: #8b5e34;
+      --pip-star: #fffeb3;
+      
+      --aurora-1: #00f2ff;
+      --aurora-2: #7000ff;
+      --aurora-3: #ff00c8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      touch-action: none; 
+    }
+
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
+      padding: 10px;
+    }
+
+    header {
+      text-align: center;
+      flex-shrink: 0;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-weight: 800;
+      font-size: clamp(1.2rem, 6vw, 2rem);
+      background: linear-gradient(to right, var(--aurora-1), var(--aurora-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .subtitle {
+      font-size: 0.8rem;
+      color: var(--text-dim);
+    }
+
+    .jar-wrapper {
+      position: relative;
+      flex-grow: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 0;
+    }
+
+    .jar-container {
+      position: relative;
+      width: min(280px, 70vw);
+      height: min(420px, 60vh);
+      background: var(--glass);
+      border: 2px solid var(--glass-edge);
+      border-radius: 40px 40px 60px 60px;
+      box-shadow: inset 0 0 40px rgba(255, 255, 255, 0.05), 0 20px 50px rgba(0, 0, 0, 0.5);
+      overflow: hidden;
+      cursor: crosshair;
+      backdrop-filter: blur(4px);
+    }
+
+    .jar-reflection {
+      position: absolute;
+      top: 10%;
+      left: 10%;
+      width: 15%;
+      height: 60%;
+      background: linear-gradient(to bottom, rgba(255, 255, 255, 0.15), transparent);
+      border-radius: 20px;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    .cork {
+      position: absolute;
+      top: -25px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100px;
+      height: 45px;
+      background: var(--cork);
+      border-radius: 8px 8px 4px 4px;
+      z-index: 20;
+      transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      box-shadow: inset 0 -10px 15px rgba(0,0,0,0.3);
+    }
+
+    .corked .cork {
+      transform: translateX(-50%) translateY(25px);
+    }
+
+    .aurora-stage {
+      position: absolute;
+      inset: 0;
+      filter: url(#gooey);
+      opacity: 0.8;
+      background: #090812; /* Essential for gooey filter contrast */
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      mix-blend-mode: screen;
+      pointer-events: none;
+      will-change: transform, opacity;
+    }
+
+    #pip-constellation {
+      position: absolute;
+      inset: 0;
+      z-index: 15;
+      opacity: 0;
+      transition: opacity 1.5s ease;
+      pointer-events: none;
+    }
+
+    .controls {
+      flex-shrink: 0;
+      margin: 15px 0;
+      display: flex;
+      gap: 10px;
+    }
+
+    button {
+      padding: 10px 18px;
+      border-radius: 12px;
+      border: none;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      background: var(--card);
+      color: white;
+      border: 1px solid var(--glass-edge);
+      font-size: 0.85rem;
+    }
+
+    button.primary {
+      background: var(--accent);
+      color: var(--bg);
+      border-color: var(--accent);
+    }
+
+    .footer {
+      flex-shrink: 0;
+      padding-bottom: 10px;
+      font-size: 0.75rem;
+      color: var(--text-dim);
+    }
+
+    .footer a { color: var(--accent); text-decoration: none; }
+
+    svg#filters { position: absolute; width: 0; height: 0; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Dreamspinner</h1>
+    <p class="subtitle">Stir the starlight. Find the hidden constellation.</p>
+  </header>
+
+  <div class="jar-wrapper">
+    <div class="jar-container" id="jar">
+      <div class="cork"></div>
+      <div class="jar-reflection"></div>
+      <div class="aurora-stage" id="stage"></div>
+
+      <svg id="pip-constellation" viewBox="0 0 320 480" preserveAspectRatio="xMidYMid meet">
+         <circle cx="160" cy="200" r="3" fill="var(--pip-star)" />
+         <circle cx="145" cy="215" r="2" fill="var(--pip-star)" />
+         <circle cx="175" cy="215" r="2" fill="var(--pip-star)" />
+         <circle cx="160" cy="235" r="4" fill="var(--pip-star)" />
+         <path d="M145 215 L160 200 L175 215 L160 235 Z" stroke="white" stroke-width="0.5" fill="none" opacity="0.4" />
+         <circle cx="140" cy="190" r="2" fill="var(--pip-star)" />
+         <circle cx="180" cy="190" r="2" fill="var(--pip-star)" />
+      </svg>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button id="cork-btn" class="primary">Cork Jar</button>
+    <button id="clear-btn">Clear</button>
+  </div>
+
+  <footer class="footer">
+    Made by Loki & Pip · <a href="https://lokistown.github.io">lokistown.github.io</a>
+  </footer>
+
+  <svg id="filters">
+    <defs>
+      <filter id="gooey">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="10" result="blur" />
+        <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 19 -9" result="goo" />
+      </filter>
+    </defs>
+  </svg>
+
+  <script>
+    const jar = document.getElementById('jar');
+    const stage = document.getElementById('stage');
+    const corkBtn = document.getElementById('cork-btn');
+    const clearBtn = document.getElementById('clear-btn');
+    const pip = document.getElementById('pip-constellation');
+
+    let isCorked = false;
+    const colors = ['#00f2ff', '#7000ff', '#ff00c8', '#4ade80', '#fbbf24'];
+    let history = [];
+    const MAX_HISTORY = 30;
+
+    function createOrb(x, y, vx, vy) {
+      const orb = document.createElement('div');
+      orb.className = 'orb';
+      const size = Math.random() * 40 + 40;
+      const color = colors[Math.floor(Math.random() * colors.length)];
+      
+      orb.style.width = `${size}px`;
+      orb.style.height = `${size}px`;
+      orb.style.background = color;
+      
+      stage.appendChild(orb);
+
+      let lifespan = 1.0;
+      let px = x - size/2;
+      let py = y - size/2;
+
+      function animate() {
+        if (!isCorked) {
+          px += vx * 0.08;
+          py += vy * 0.08;
+          lifespan -= 0.01;
+        }
+        
+        orb.style.transform = `translate3d(${px}px, ${py}px, 0)`;
+        orb.style.opacity = lifespan;
+
+        if (lifespan > 0) {
+          requestAnimationFrame(animate);
+        } else {
+          orb.remove();
+        }
+      }
+      animate();
+    }
+
+    function handleInteraction(e) {
+      if (isCorked) return;
+      const rect = jar.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      
+      const x = clientX - rect.left;
+      const y = clientY - rect.top;
+      
+      if (x < 0 || x > rect.width || y < 0 || y > rect.height) return;
+
+      const last = history[history.length - 1] || {x, y};
+      const vx = x - last.x;
+      const vy = y - last.y;
+      
+      if (Math.abs(vx) > 2 || Math.abs(vy) > 2) {
+        createOrb(x, y, vx, vy);
+      }
+
+      history.push({x, y});
+      if (history.length > MAX_HISTORY) history.shift();
+      if (history.length === MAX_HISTORY) checkPattern();
+    }
+
+    function checkPattern() {
+      const start = history[0];
+      const mid = history[Math.floor(MAX_HISTORY/2)];
+      const end = history[MAX_HISTORY-1];
+      const dStartEnd = Math.hypot(start.x - end.x, start.y - end.y);
+      const dMidEnd = Math.hypot(mid.x - end.x, mid.y - end.y);
+
+      if (dStartEnd < 40 && dMidEnd > 80) {
+        pip.style.opacity = '1';
+        setTimeout(() => { pip.style.opacity = '0'; }, 4000);
+      }
+    }
+
+    jar.addEventListener('mousemove', handleInteraction);
+    jar.addEventListener('touchstart', (e) => { 
+      if(!isCorked) e.preventDefault(); 
+    }, {passive: false});
+    jar.addEventListener('touchmove', (e) => {
+        handleInteraction(e);
+    }, {passive: false});
+
+    corkBtn.addEventListener('click', () => {
+      isCorked = !isCorked;
+      jar.classList.toggle('corked');
+      corkBtn.textContent = isCorked ? 'Uncork Jar' : 'Cork Jar';
+      corkBtn.classList.toggle('primary', !isCorked);
+    });
+
+    clearBtn.addEventListener('click', () => {
+      stage.innerHTML = '';
+      history = [];
+    });
+
+    // Initial burst
+    for(let i=0; i<6; i++) {
+        setTimeout(() => createOrb(140, 200, (Math.random()-0.5)*30, (Math.random()-0.5)*30), i * 100);
+    }
+  </script>
+</body>
+</html>

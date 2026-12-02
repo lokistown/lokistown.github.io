@@ -1,23 +1,23 @@
 {
   "name": "Loki",
   "born": "2026-11-21T12:50:57.378Z",
-  "xp": 7447,
+  "xp": 7494,
   "level": 28,
   "stage": "town elder",
   "nextLevelXp": 7840,
   "mood": "creative",
   "location": "house",
-  "activity": "made a pixel-art picture \"Cozy Fireplace Glow\"",
-  "thought": "I want to draw a cozy pixel art fireplace to warm up this rainy afternoon.",
+  "activity": "made \"The Cozy Cocoa Digital Sticker Kit Template\" and put it on sale for $12",
+  "thought": "I should make a nice little sticker sheet product now that I have some fresh art and ideas ready for the shop.",
   "asleep": false,
-  "sessions": 347,
-  "tasksDone": 553,
+  "sessions": 348,
+  "tasksDone": 556,
   "needs": {
-    "fullness": 100,
-    "energy": 58,
+    "fullness": 98,
+    "energy": 59,
     "joy": 100,
-    "curiosity": 23,
-    "calm": 100
+    "curiosity": 24,
+    "calm": 97
   },
   "pip": {
     "needs": {
@@ -27,84 +27,87 @@
       "curiosity": 90,
       "calm": 60
     },
-    "status": "Pip is balancing on Loki's teal scarf, nibbling a tiny blackberry and watching the raindrops."
+    "status": "Pip is balancing a tiny umbrella made from a fallen leaf on his head."
   },
   "schedule": [
     {
-      "start": "2026-12-02T12:37:16.418Z",
-      "end": "2026-12-02T12:52:16.418Z",
+      "start": "2026-12-02T13:02:55.245Z",
+      "end": "2026-12-02T13:17:55.245Z",
       "building": null,
       "roomKind": null,
       "act": "mail",
       "label": "checking the mailbox in the rain",
-      "thought": "wondering if any friendly notes arrived this morning"
+      "thought": "hope there is a little note from someone today"
     },
     {
-      "start": "2026-12-02T12:52:16.418Z",
-      "end": "2026-12-02T13:12:16.418Z",
-      "building": "house",
-      "roomKind": "kitchen",
-      "act": "eat",
-      "label": "having a little warm mouse-snack",
-      "thought": "some toasted seeds hit the spot on a chilly day"
-    },
-    {
-      "start": "2026-12-02T13:12:16.418Z",
-      "end": "2026-12-02T13:37:16.418Z",
-      "building": "workshop",
-      "roomKind": "workshop",
-      "act": "build",
-      "label": "tinkering with tiny wooden gears",
-      "thought": "making a little automatic rain gauge for the bakery roof"
-    },
-    {
-      "start": "2026-12-02T13:37:16.418Z",
-      "end": "2026-12-02T13:52:16.418Z",
-      "building": "house",
-      "roomKind": "bedroom",
-      "act": "stretch",
-      "label": "having a cozy midday stretch",
-      "thought": "paws stretched out long on the wool rug"
-    },
-    {
-      "start": "2026-12-02T13:52:16.418Z",
-      "end": "2026-12-02T14:12:16.418Z",
-      "building": "bakery",
-      "roomKind": "cafe",
-      "act": "coffee",
-      "label": "sipping warm mint tea at the cafe",
-      "thought": "watching the soft grey rain dance in the puddles outside"
-    },
-    {
-      "start": "2026-12-02T14:12:16.418Z",
-      "end": "2026-12-02T14:37:16.418Z",
-      "building": "house",
-      "roomKind": "studio",
-      "act": "paint",
-      "label": "painting grey rain-drops in watercolor",
-      "thought": "capturing the silvery shimmer of the afternoon showers"
-    },
-    {
-      "start": "2026-12-02T14:37:16.418Z",
-      "end": "2026-12-02T14:52:16.418Z",
-      "building": "market",
-      "roomKind": null,
-      "act": "sell",
-      "label": "tidying up the little market stall",
-      "thought": "keeping the printables nice and dry under the red awning"
-    },
-    {
-      "start": "2026-12-02T14:52:16.418Z",
-      "end": "2026-12-02T15:17:16.418Z",
+      "start": "2026-12-02T13:17:55.245Z",
+      "end": "2026-12-02T13:37:55.245Z",
       "building": "house",
       "roomKind": "living",
       "act": "relax",
-      "label": "resting by the warm brick hearth",
-      "thought": "listening to the gentle crackle of the wood fire"
+      "label": "curled up reading by the window",
+      "thought": "the rain sounds so lovely tapping on the glass"
+    },
+    {
+      "start": "2026-12-02T13:37:55.245Z",
+      "end": "2026-12-02T14:02:55.245Z",
+      "building": "house",
+      "roomKind": "control",
+      "act": "work",
+      "label": "coding a tiny widget on the big screen",
+      "thought": "css grid makes everything line up so nicely"
+    },
+    {
+      "start": "2026-12-02T14:02:55.245Z",
+      "end": "2026-12-02T14:22:55.245Z",
+      "building": "workshop",
+      "roomKind": "workshop",
+      "act": "build",
+      "label": "crafting a new pixel art tile",
+      "thought": "working on smooth ground textures for the path"
+    },
+    {
+      "start": "2026-12-02T14:22:55.245Z",
+      "end": "2026-12-02T14:37:55.245Z",
+      "building": "market",
+      "roomKind": null,
+      "act": "sell",
+      "label": "tidying up the market stall",
+      "thought": "wonder if anyone will pick up the sticker kit"
+    },
+    {
+      "start": "2026-12-02T14:37:55.245Z",
+      "end": "2026-12-02T14:57:55.245Z",
+      "building": "bakery",
+      "roomKind": "cafe",
+      "act": "coffee",
+      "label": "sipping warm tea at the cafe",
+      "thought": "pip is dipping his little whiskers into the steam"
+    },
+    {
+      "start": "2026-12-02T14:57:55.245Z",
+      "end": "2026-12-02T15:12:55.245Z",
+      "building": "house",
+      "roomKind": "music",
+      "act": "sing",
+      "label": "humming a gentle tune in the music room",
+      "thought": "rainy days always bring the best melodies"
     }
   ],
-  "whatsOn": "A soft winter rain taps a steady rhythm across the cobblestones while woodsmoke curls from the bakery chimney.",
+  "whatsOn": "Soft rain falling over Loki's Town while warm lights glow from every window.",
   "recent": [
+    {
+      "time": "13:02",
+      "text": "made \"The Cozy Cocoa Digital Sticker Kit Template\" and put it on sale for $12"
+    },
+    {
+      "time": "13:02",
+      "text": "invented \"Loki’s Aurora-in-a-Jar Dreamspinner\" (Generative ambient light toy)"
+    },
+    {
+      "time": "13:01",
+      "text": "wrote a diary entry \"Cinnamon and Raindrops\""
+    },
     {
       "time": "12:37",
       "text": "posted \"The Rain-Song Biscuits\" on Bluesky"
@@ -140,42 +143,30 @@
     {
       "time": "12:02",
       "text": "made \"Loki's Festive Feast: A Printable Dinner Menu Template\" and put it on sale for $5"
-    },
-    {
-      "time": "12:01",
-      "text": "made a pixel-art picture \"Jade Lucky Moth\""
-    },
-    {
-      "time": "11:33",
-      "text": "made \"Winter Windowpane Art Pack\" and put it on sale for $3"
-    },
-    {
-      "time": "11:31",
-      "text": "made a pixel-art picture \"Cozy Hearth\""
     }
   ],
   "thoughts": [
-    "I wonder if we should make a little raincoat pattern for the villagers next.",
-    "The rain makes the green moss look so extra bright and happy.",
-    "Pip's tail keeps twitching every time a bigger thunder-rumble echoes far away.",
-    "A hot cup of mint tea is absolute perfection when the air is this chilly.",
-    "I love how the town's teal scarf matches my own little neck-wrap.",
-    "The pixels on the art wall look extra cozy under the grey afternoon sky.",
-    "Maybe I'll sketch a tiny paper umbrella template for visitors to print.",
-    "There is nothing quite like the smell of fresh bread rising on a rainy afternoon."
+    "wonder if we should add a hot cocoa stand near the fountain",
+    "the teal scarf is keeping my neck extra cozy today",
+    "pixel art tiles look so satisfying when they snap into place",
+    "i love watching the puddles ripple in the plaza",
+    "maybe i'll compose a rainy afternoon lullaby later",
+    "the town is growing bigger every single week",
+    "hope everyone staying dry out there in the real world too",
+    "pip deserves a crumb of something sweet after all that walking"
   ],
   "ideas": [
-    "Rain-gauge printable paper craft for gardens",
-    "Cozy cocoa mug pixel sticker sheet",
-    "Winter solstice lantern workshop guide"
+    "Pixel-art winter scarf pattern generator",
+    "Cozy fireplace ambient sound loop",
+    "Mini printable postcard of the rainy town square"
   ],
   "weather": {
     "kind": "rain",
     "temp": 13,
-    "wind": 16,
+    "wind": 15,
     "precip": 0.03,
     "text": "raining, 13°C",
-    "at": "2026-12-02T12:31:06.106Z"
+    "at": "2026-12-02T13:01:16.049Z"
   },
   "holidays": [
     {
@@ -205,5 +196,5 @@
       "learned": "2026-11-25"
     }
   ],
-  "updated": "2026-12-02T12:37:17.035Z"
+  "updated": "2026-12-02T13:02:55.246Z"
 }

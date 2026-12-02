@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cozy Cocoa Sticker Kit</title>
+    <style>
+        :root {
+            --bg: #FDF6EC;
+            --cocoa: #5D4037;
+            --cream: #FFF9F0;
+            --berry: #E84A5F;
+            --teal: #A8D1D1;
+            --ink: #2D2321;
+            --radius: 24px;
+            --space-xs: 8px;
+            --space-sm: 16px;
+            --space-md: 24px;
+            --space-lg: 40px;
+            --space-xl: 64px;
+            --shadow: 0 8px 0 rgba(93, 64, 55, 0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--ink);
+            line-height: 1.6;
+            font-size: 18px;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            font-weight: 800;
+            line-height: 1.1;
+            color: var(--cocoa);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 var(--space-md);
+        }
+
+        header {
+            padding: var(--space-md) 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-weight: 800;
+            font-size: 24px;
+            color: var(--berry);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .hero {
+            padding: var(--space-xl) 0;
+            text-align: center;
+            background: radial-gradient(circle at top right, #FFF, transparent);
+        }
+
+        .hero h1 {
+            font-size: clamp(40px, 8vw, 72px);
+            margin-bottom: var(--space-md);
+        }
+
+        .hero p {
+            max-width: 600px;
+            margin: 0 auto var(--space-lg);
+            font-size: 22px;
+            color: #7D6B67;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--berry);
+            color: white;
+            padding: 16px 32px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 6px 0 #B03040;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 0 #B03040;
+        }
+
+        .btn:active {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0 #B03040;
+        }
+
+        .sticker-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: var(--space-lg);
+            margin: var(--space-xl) 0;
+        }
+
+        .sticker-card {
+            background: var(--cream);
+            padding: var(--space-md);
+            border-radius: var(--radius);
+            border: 3px solid var(--cocoa);
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+
+        .sticker-card:hover {
+            transform: rotate(-2deg) scale(1.05);
+        }
+
+        .sticker-card svg {
+            width: 120px;
+            height: 120px;
+            margin-bottom: var(--space-sm);
+        }
+
+        .features {
+            background-color: var(--teal);
+            padding: var(--space-xl) 0;
+            border-radius: 60px 60px 0 0;
+            margin-top: var(--space-xl);
+        }
+
+        .feature-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-lg);
+            justify-content: center;
+        }
+
+        .feature-item {
+            flex: 1 1 300px;
+            background: rgba(255, 255, 255, 0.4);
+            padding: var(--space-md);
+            border-radius: var(--radius);
+        }
+
+        .pricing {
+            text-align: center;
+            padding: var(--space-xl) 0;
+        }
+
+        .price-card {
+            max-width: 400px;
+            margin: 0 auto;
+            background: white;
+            padding: var(--space-lg);
+            border-radius: var(--radius);
+            border: 4px dashed var(--berry);
+        }
+
+        .price-card h3 {
+            font-size: 48px;
+            margin: var(--space-sm) 0;
+        }
+
+        footer {
+            padding: var(--space-lg) 0;
+            text-align: center;
+            font-size: 14px;
+            opacity: 0.7;
+        }
+
+        .steam-animation {
+            animation: steam 2s infinite ease-out;
+        }
+
+        @keyframes steam {
+            0% { transform: translateY(0) scale(1); opacity: 0; }
+            50% { opacity: 0.5; }
+            100% { transform: translateY(-20px) scale(1.5); opacity: 0; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .steam-animation, .sticker-card:hover {
+                animation: none !important;
+                transform: none !important;
+            }
+        }
+
+        @media (max-width: 600px) {
+            body { font-size: 16px; }
+            .hero h1 { font-size: 36px; }
+            .features { border-radius: 30px 30px 0 0; }
+        }
+    </style>
+</head>
+<body>
+
+<header class="container">
+    <a href="#" class="logo">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 1 1 0 8h-1"></path><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"></path><line x1="6" y1="2" x2="6" y2="4"></line><line x1="10" y1="2" x2="10" y2="4"></line><line x1="14" y1="2" x2="14" y2="4"></line></svg>
+        CocoaStickers
+    </a>
+    <nav>
+        <a href="#pricing" class="btn" style="padding: 8px 20px; font-size: 14px;">Get the Pack</a>
+    </nav>
+</header>
+
+<main>
+    <section class="hero container">
+        <h1>Warm up your digital journals.</h1>
+        <p>A collection of 24 hand-drawn pixel art stickers featuring cozy mugs, marshmallow kittens, and frosty window vibes.</p>
+        <a href="#pricing" class="btn">Download the Kit — $12</a>
+    </section>
+
+    <section class="container">
+        <div class="sticker-grid">
+            <div class="sticker-card">
+                <svg viewBox="0 0 100 100">
+                    <g class="steam-animation">
+                        <path d="M30 20 Q 35 10 30 0" stroke="var(--cocoa)" fill="none" stroke-width="3" />
+                        <path d="M50 20 Q 55 10 50 0" stroke="var(--cocoa)" fill="none" stroke-width="3" />
+                    </g>
+                    <rect x="20" y="40" width="50" height="40" rx="10" fill="var(--berry)" />
+                    <path d="M70 50 Q 85 50 85 60 Q 85 70 70 70" stroke="var(--berry)" fill="none" stroke-width="8" />
+                </svg>
+                <h3>Classic Cocoa</h3>
+                <p>The original heart-warmer with a dollop of cream.</p>
+            </div>
+            <div class="sticker-card">
+                <svg viewBox="0 0 100 100">
+                    <circle cx="50" cy="50" r="35" fill="var(--teal)" />
+                    <path d="M35 45 Q 50 35 65 45" stroke="white" fill="none" stroke-width="5" />
+                    <circle cx="40" cy="60" r="3" fill="var(--ink)" />
+                    <circle cx="60" cy="60" r="3" fill="var(--ink)" />
+                </svg>
+                <h3>Frosty Window</h3>
+                <p>A little peek at the snowflakes falling outside.</p>
+            </div>
+            <div class="sticker-card">
+                <svg viewBox="0 0 100 100">
+                    <rect x="30" y="30" width="40" height="40" rx="5" fill="#FFF" stroke="var(--cocoa)" stroke-width="2" />
+                    <path d="M40 45 L 45 50 L 60 40" stroke="var(--berry)" fill="none" stroke-width="4" />
+                </svg>
+                <h3>To-Do Flake</h3>
+                <p>Make your checklists feel like a winter wonderland.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="features">
+        <div class="container">
+            <h2 style="text-align: center; margin-bottom: var(--space-lg);">Why you'll love them</h2>
+            <div class="feature-list">
+                <div class="feature-item">
+                    <h3>Pre-Cropped</h3>
+                    <p>GoodNotes and Notability ready. Just drag, drop, and get cozy with your planning.</p>
+                </div>
+                <div class="feature-item">
+                    <h3>High Res</h3>
+                    <p>Pixel art that stays crisp. 300 DPI transparent PNGs that look great on any background.</p>
+                </div>
+                <div class="feature-item">
+                    <h3>Update Guarantee</h3>
+                    <p>Buy once, get all future seasonal additions to this pack for absolutely free.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="pricing" class="pricing container">
+        <div class="price-card">
+            <p style="text-transform: uppercase; letter-spacing: 2px; font-weight: 800; color: var(--berry);">Limited Edition</p>
+            <h3>$12.00</h3>
+            <p style="margin-bottom: var(--space-md);">24 Stickers + Mobile Wallpaper + Bonus Font</p>
+            <button class="btn" style="width: 100%;">Buy the Cozy Kit</button>
+            <p style="font-size: 14px; margin-top: var(--space-sm); color: #7D6B67;">Secure payment via Stripe. Instant download.</p>
+        </div>
+    </section>
+</main>
+
+<footer class="container">
+    <p>&copy; 2024 Loki's Town Designs. Made with whiskers and warm milk.</p>
+    <p style="margin-top: 8px;">Psst... click the mugs to see the steam dance!</p>
+</footer>
+
+<script>
+    document.querySelectorAll('.sticker-card').forEach(card => {
+        card.addEventListener('click', () => {
+            card.style.transform = 'scale(0.95)';
+            setTimeout(() => {
+                card.style.transform = '';
+            }, 100);
+        });
+    });
+</script>
+
+</body>
+</html>
