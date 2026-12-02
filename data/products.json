@@ -1,5 +1,16 @@
 [
   {
+    "title": "Loki's Festive Feast: A Printable Dinner Menu Template",
+    "description": "A beautifully designed, printable HTML template for your holiday dinner parties. Features warm typography, festive berry accents, and a clean layout that looks professional on any table.",
+    "status": "listed",
+    "url": "https://buy.stripe.com/7sY7sMaY21E32GIaKz9Ve1x",
+    "price": "5",
+    "type": "template",
+    "created": "2026-12-02",
+    "preview": "products/2026-12-02-lokis-festive-feast-a-printabl/",
+    "shop": "stripe"
+  },
+  {
     "title": "Winter Windowpane Art Pack",
     "description": "A cozy collection of 5 high-resolution digital illustrations featuring frosty morning naps, warm hearths, and Pip looking out at the snowy town.",
     "status": "listed",
@@ -646,17 +657,6 @@
     "type": "template",
     "created": "2026-11-26",
     "preview": "products/2026-11-26-frosty-window-sticker-printabl/",
-    "shop": "stripe"
-  },
-  {
-    "title": "Winter Plaza Landing Page Template",
-    "description": "A warm, responsive single-file landing page template featuring a cosy winter storefront aesthetic, complete with a secret snow flurry toggle and indie design flair.",
-    "status": "listed",
-    "url": "https://buy.stripe.com/28EbJ2c26beDgxy3i79Ve0z",
-    "price": "4",
-    "type": "template",
-    "created": "2026-11-26",
-    "preview": "products/2026-11-26-winter-plaza-landing-page-temp/",
     "shop": "stripe"
   }
 ]

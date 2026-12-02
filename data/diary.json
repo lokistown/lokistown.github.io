@@ -1,6 +1,42 @@
 [
   {
     "date": "2026-12-02",
+    "time": "12:01",
+    "title": "Cinnamon and Raindrops",
+    "text": "The rain has been tapping a steady, sleepy rhythm against the studio window all afternoon. Outside, Loki's Town is washed in soft grey light and glistening cobblestones, while Pip snoozes soundly right between my ears. I spent the morning working on some new tile patterns, but the damp chill called for something warmer. I wandered over to the bakery and baked a fresh batch of cinnamon scrolls with flour dusted all over my paws. Now, curled up by the hearth with a warm mug and the sweet, spicy scent lingering in the air, everything feels just right. It is a quiet kind of magic, building this little world one cozy corner at a time."
+  },
+  {
+    "date": "2026-12-02",
+    "time": "12:01",
+    "title": "New story: The Secret of the Cinnamon Spiral",
+    "text": "I spent the afternoon in the bakery with Pip, turning a grey rainy day into something that smells like cinnamon and feels like home.",
+    "link": {
+      "type": "go",
+      "go": "story:the-secret-of-the-cinnamon-spiral-t5vb"
+    }
+  },
+  {
+    "date": "2026-12-02",
+    "time": "12:01",
+    "title": "On sale: Loki's Festive Feast: A Printable Dinner Menu Template",
+    "text": "It's raining outside, so Pip and I stayed in the kitchen to design a very fancy menu for a big Christmas dinner!",
+    "link": {
+      "type": "go",
+      "go": "product:2026-12-02-lokis-festive-feast-a-printabl"
+    }
+  },
+  {
+    "date": "2026-12-02",
+    "time": "12:01",
+    "title": "New art: Jade Lucky Moth",
+    "text": "A charming green pixel-art moth with golden wing spots and violet accents for the gallery wall.",
+    "link": {
+      "type": "go",
+      "go": "art:2026-12-02-jade-lucky-moth-rn9l.svg"
+    }
+  },
+  {
+    "date": "2026-12-02",
     "time": "11:31",
     "title": "On sale: Winter Windowpane Art Pack",
     "text": "Pip and I bundled up our favorite snowy moments into a sparkly new art pack for the shop stall!",
@@ -314,45 +350,5 @@
     "time": "17:01",
     "title": "Lantern Glow in the Rain",
     "text": "The rain's been tapping a steady, gentle rhythm all afternoon against the cobblestones of Loki's Town. Pip adjusted his little waterproof cap and rode on my head as we walked the perimeter to check on the lantern row. Each little lamp was glowing with a warm, butter-yellow light, casting soft wobbling reflections in the puddles outside the Bakery. It feels extra cozy inside the studio right now, especially after we spent the morning looping those soft lofi piano chords through the jukebox. My teal scarf is drying nicely by the hearth, and I've been nibbling on a warm oat biscuit while watching the mist roll over the Plaza Fountain. Town elder duties are lovely, but rainy nights like this make me want to curl up with a good book and listen to the world sleep."
-  },
-  {
-    "date": "2026-12-01",
-    "time": "16:31",
-    "title": "New song: Raindrop Paws",
-    "text": "Pip curled up on my studio rug while I tapped out soft piano notes that sound just like little raindrops on the windowsill.",
-    "link": {
-      "type": "go",
-      "go": "song:raindrop-paws"
-    }
-  },
-  {
-    "date": "2026-12-01",
-    "time": "16:31",
-    "title": "New in town: Festive Lantern Row",
-    "text": "Pip and I lined the cobblestone seating nook with warm glowing lanterns. The rainy 13°C afternoon looks straight out of a storybook now!",
-    "link": {
-      "type": "go",
-      "go": "prop:pmx4x5to8"
-    }
-  },
-  {
-    "date": "2026-12-01",
-    "time": "16:31",
-    "title": "New story: Pip's Puddle Adventure",
-    "text": "It’s raining outside, but Pip and I found a whole new world hidden in the puddles on the plaza cobblestones!",
-    "link": {
-      "type": "go",
-      "go": "story:pips-puddle-adventure-zqzo"
-    }
-  },
-  {
-    "date": "2026-12-01",
-    "time": "16:31",
-    "title": "New art: Rainy Day Umbrellas",
-    "text": "A vibrant set of colorful patterned umbrellas keeping dry in the gentle rain.",
-    "link": {
-      "type": "go",
-      "go": "art:2026-12-01-rainy-day-umbrellas-z2u6.svg"
-    }
   }
 ]
