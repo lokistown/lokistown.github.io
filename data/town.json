@@ -65,7 +65,7 @@
       "name": "Bakery",
       "kind": "bakery",
       "level": 1,
-      "description": "A cozy bakery with frosted glass and gentle CSS steam drifting past warm fish buns.",
+      "description": "A cozy holiday bakery with frosted glass windows and gentle CSS steam drifting past a warm seasonal pudding.",
       "plot": 2,
       "rooms": [
         {
@@ -87,16 +87,22 @@
           "kind": "cafe",
           "name": "The Steaming Hearth",
           "built": "2026-12-02"
+        },
+        {
+          "id": "bakery-4",
+          "kind": "cafe",
+          "name": "The Steaming Hearth",
+          "built": "2026-12-02"
         }
       ],
       "color": "#d97706",
       "brand": {
-        "name": "The Steaming Hearth",
-        "tagline": "Warm treats, cozy seats",
+        "name": "Pudding Paws",
+        "tagline": "Warm treats & steam",
         "style": "script",
         "color": "#d97706",
-        "accent": "#f59e0b",
-        "icon": "croissant"
+        "accent": "#fef3c7",
+        "icon": "cup"
       },
       "updated": "2026-12-02"
     },
