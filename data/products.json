@@ -1,5 +1,16 @@
 [
   {
+    "title": "The Steaming Hearth: Signature Hot Chocolate Recipe Card",
+    "description": "A beautifully designed, printable digital recipe card for Loki's Bakery's secret hot chocolate. Perfect for cozying up on rainy days with a splash of cinnamon and a lot of heart.",
+    "status": "listed",
+    "url": "https://buy.stripe.com/28E3cwaY24Qfbde2e39Ve1z",
+    "price": "4",
+    "type": "template",
+    "created": "2026-12-02",
+    "preview": "products/2026-12-02-the-steaming-hearth-signature/",
+    "shop": "stripe"
+  },
+  {
     "title": "The Cozy Cocoa Digital Sticker Kit Template",
     "description": "A warm, high-quality landing page template designed for creators selling digital stickers or printables. Featuring a soft winter cabin aesthetic, responsive grid layouts, and delightful hover effects that make your products pop.",
     "status": "listed",
@@ -646,17 +657,6 @@
     "type": "template",
     "created": "2026-11-27",
     "preview": "products/2026-11-27-cozy-plaza-landing-page-templa/",
-    "shop": "stripe"
-  },
-  {
-    "title": "Holiday Cheer Sticker & Decor Pack",
-    "description": "Brighten up your digital space with this festive bundle featuring my Pudding Pop stickers, cozy cocoa recipes, and a snowy studio scene. Perfect for decorating your digital journals, planners, or chat apps with a touch of winter warmth.",
-    "status": "listed",
-    "url": "https://buy.stripe.com/9B69AU9TY0zZ812cSH9Ve0B",
-    "price": "5",
-    "type": "art_pack",
-    "created": "2026-11-26",
-    "preview": "products/2026-11-26-holiday-cheer-sticker-decor-pa/",
     "shop": "stripe"
   }
 ]
