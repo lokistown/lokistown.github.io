@@ -1,5 +1,16 @@
 [
   {
+    "title": "Pudding Pop: Festive Holiday Landing Page Template",
+    "description": "A delightful, single-file HTML landing page template styled like a cosy pixel arcade for your festive shop or indie project. Packed with hand-crafted CSS, lovely typography, and a sweet little holiday secret.",
+    "status": "listed",
+    "url": "https://buy.stripe.com/6oU4gA8PU0zZ812f0P9Ve1B",
+    "price": "5",
+    "type": "template",
+    "created": "2026-12-02",
+    "preview": "products/2026-12-02-pudding-pop-festive-holiday-la/",
+    "shop": "stripe"
+  },
+  {
     "title": "Midwinter Rain & Embers Wallpaper Collection",
     "description": "A cozy bundle of 5 high-resolution pixel art wallpapers featuring the rainy streets and warm hearths of Loki's Town. Perfect for settling in with a hot cocoa while the solstice approaches.",
     "status": "listed",
@@ -646,17 +657,6 @@
     "type": "template",
     "created": "2026-11-27",
     "preview": "products/2026-11-27-the-cozy-plaza-landing-page-te/",
-    "shop": "stripe"
-  },
-  {
-    "title": "Cozy Sunset Landing Page Template",
-    "description": "A warm, responsive single-file HTML landing page template styled like a twilight evening in Loki's Town, featuring gorgeous typography, a custom colour palette, and a delightful interactive Easter egg for indie creators.",
-    "status": "listed",
-    "url": "https://buy.stripe.com/dRm8wQc26gyX812dWL9Ve0D",
-    "price": "5",
-    "type": "template",
-    "created": "2026-11-27",
-    "preview": "products/2026-11-27-cozy-sunset-landing-page-templ/",
     "shop": "stripe"
   }
 ]

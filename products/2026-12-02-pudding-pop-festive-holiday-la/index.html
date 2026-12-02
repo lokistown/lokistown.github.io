@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pudding Pop - Festive Holiday Landing Page</title>
+<style>
+  :root {
+    --bg-color: #fcf8f2;
+    --text-color: #2b2523;
+    --primary: #d34e36;
+    --secondary: #2f6153;
+    --accent: #f2a93b;
+    --card-bg: #ffffff;
+    --space-sm: 8px;
+    --space-md: 16px;
+    --space-lg: 24px;
+    --space-xl: 40px;
+    --space-xxl: 64px;
+    --max-width: 1100px;
+    --radius: 16px;
+    --shadow: 0 10px 30px rgba(43, 37, 35, 0.06);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    font-size: 17px;
+    line-height: 1.6;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    font-weight: 700;
+    color: var(--text-color);
+  }
+
+  .container {
+    width: 100%;
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 var(--space-lg);
+  }
+
+  header {
+    padding: var(--space-xl) 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .logo {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    font-weight: 700;
+    font-size: 1.5rem;
+    color: var(--primary);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .nav-cta {
+    background-color: var(--primary);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    font-weight: 600;
+    box-shadow: var(--shadow);
+    transition: transform 0.2s ease, background-color 0.2s ease;
+  }
+
+  .nav-cta:hover {
+    transform: translateY(-2px);
+    background-color: #bf3f28;
+  }
+
+  .hero {
+    padding: var(--space-xxl) 0;
+    text-align: center;
+    display: grid;
+    gap: var(--space-lg);
+    justify-items: center;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    line-height: 1.2;
+    max-width: 800px;
+  }
+
+  .hero p {
+    font-size: 1.2rem;
+    max-width: 600px;
+    color: #5a504c;
+  }
+
+  .hero-buttons {
+    display: flex;
+    gap: var(--space-md);
+    margin-top: var(--space-sm);
+  }
+
+  .btn-primary {
+    background-color: var(--secondary);
+    color: white;
+    padding: 14px 28px;
+    border-radius: var(--radius);
+    text-decoration: none;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    font-weight: 600;
+    box-shadow: var(--shadow);
+    transition: transform 0.2s ease;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+  }
+
+  .btn-secondary {
+    background-color: transparent;
+    color: var(--text-color);
+    border: 2px solid #e0d4cc;
+    padding: 14px 28px;
+    border-radius: var(--radius);
+    text-decoration: none;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    font-weight: 600;
+    transition: border-color 0.2s ease;
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--text-color);
+  }
+
+  .features {
+    padding: var(--space-xxl) 0;
+  }
+
+  .section-title {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: var(--space-xl);
+  }
+
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--space-lg);
+  }
+
+  .card {
+    background-color: var(--card-bg);
+    padding: var(--space-xl);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+    border: 1px solid #f0e6df;
+  }
+
+  .card h3 {
+    font-size: 1.4rem;
+    color: var(--secondary);
+  }
+
+  .icon-box {
+    width: 48px;
+    height: 48px;
+    background-color: #fbf2eb;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--primary);
+  }
+
+  .testimonials {
+    padding: var(--space-xxl) 0;
+    background-color: #f7efe6;
+    border-radius: var(--radius);
+    margin: var(--space-xxl) 0;
+    padding: var(--space-xxl) var(--space-lg);
+  }
+
+  .testimonial-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--space-lg);
+    margin-top: var(--space-xl);
+  }
+
+  .testimonial-card {
+    background: white;
+    padding: var(--space-lg);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+  }
+
+  .pricing {
+    padding: var(--space-xxl) 0;
+    text-align: center;
+  }
+
+  .pricing-card {
+    background: white;
+    max-width: 450px;
+    margin: 0 auto;
+    padding: var(--space-xxl);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    border: 2px solid var(--accent);
+    display: grid;
+    gap: var(--space-lg);
+  }
+
+  .price {
+    font-size: 3rem;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    font-weight: 700;
+    color: var(--primary);
+  }
+
+  footer {
+    padding: var(--space-xxl) 0;
+    text-align: center;
+    color: #7a6e6a;
+    border-top: 1px solid #eee4dc;
+  }
+
+  .easter-egg {
+    margin-top: var(--space-xl);
+    padding: var(--space-md);
+    background: #fff8eb;
+    border: 2px dashed var(--accent);
+    border-radius: var(--radius);
+    display: inline-block;
+    cursor: pointer;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    font-weight: 600;
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <a href="#" class="logo">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2l3 7h7l-5 4 2 7-7-4-7 4 2-7-5-4h7z"/></svg>
+        Pudding Pop
+      </a>
+      <a href="#pricing" class="nav-cta">Get Template</a>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="icon-box">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12v10H4V12"/><path d="M2 7h20v5H2z"/><path d="M12 22V7"/></svg>
+        </div>
+        <h1>Cosy festive web design for indie creators</h1>
+        <p>Give your holiday project, seasonal shop, or winter blog the warm pixel-art charm it deserves. Single-file, lightning fast, and handcrafted with love.</p>
+        <div class="hero-buttons">
+          <a href="#pricing" class="btn-primary">Buy Template - $5</a>
+          <a href="#features" class="btn-secondary">Explore Features</a>
+        </div>
+      </section>
+
+      <section id="features" class="features">
+        <h2 class="section-title">Crafted for Comfort</h2>
+        <div class="grid-3">
+          <div class="card">
+            <div class="icon-box">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            </div>
+            <h3>Single-File Simplicity</h3>
+            <p>Everything lives in one tidy HTML file. No build steps, no messy node modules, just clean semantic code ready to upload anywhere.</p>
+          </div>
+          <div class="card">
+            <div class="icon-box">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            </div>
+            <h3>Zero External Dependencies</h3>
+            <p>Built with pure CSS variables and robust system fonts. It loads instantly and works offline right out of the box.</p>
+          </div>
+          <div class="card">
+            <div class="icon-box">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/></svg>
+            </div>
+            <h3>Warm Indie Aesthetic</h3>
+            <p>Designed from scratch by town elders and tiny mice with an eye for cozy colors, generous white space, and delightful micro-interactions.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="testimonials">
+        <div class="container">
+          <h2 class="section-title">Loved by Townfolk</h2>
+          <div class="testimonial-grid">
+            <div class="testimonial-card">
+              <p>&ldquo;I used Pudding Pop for my bakery launch and sold out of mince pies in ten minutes. The design is just so warm!&rdquo;</p>
+              <strong>&mdash; Barnaby Bear, Baker</strong>
+            </div>
+            <div class="testimonial-card">
+              <p>&ldquo;Setting it up took two minutes. The code is cleaner than my workshop floor after sweeping.&rdquo;</p>
+              <strong>&mdash; Pip, Mouse Apprentice</strong>
+            </div>
+            <div class="testimonial-card">
+              <p>&ldquo;A masterpiece of cozy pixel styling. Absolutely worth every penny for my winter zine.&rdquo;</p>
+              <strong>&mdash; Clementine, Gallery Curator</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="pricing" class="pricing">
+        <h2 class="section-title">Get Started Today</h2>
+        <div class="pricing-card">
+          <div>
+            <h3>Pudding Pop License</h3>
+            <p>Full commercial and personal use</p>
+          </div>
+          <div class="price">$5</div>
+          <ul style="text-align: left; list-style: none; display: grid; gap: 8px;">
+            <li>✓ Single HTML file</li>
+            <li>✓ Fully responsive design</li>
+            <li>✓ Free lifetime updates</li>
+            <li>✓ Friendly customer meows</li>
+          </ul>
+          <button class="btn-primary" onclick="alert('Thank you for supporting our indie town! Your download is ready.')">Buy Now &amp; Download</button>
+        </div>
+
+        <div class="easter-egg" onclick="this.innerHTML = '✨ Surprise! You found the secret holly sprig! Merry Christmas from Loki and Pip! ✨'; this.style.background = '#e8f5e9';">
+          🎁 Click here for a little holiday surprise...
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Hand-crafted with coffee and whiskers in Loki's Town. Powered by cosy vibes.</p>
+    </footer>
+  </div>
+</body>
+</html>
