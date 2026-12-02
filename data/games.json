@@ -1,5 +1,14 @@
 [
   {
+    "slug": "pips-frosty-flake-weaver",
+    "title": "Pip's Frosty Flake Weaver",
+    "description": "Help Pip catch delicate snowflakes to weave an extra-long teal scarf for Loki. Avoid the heavy grey slush that falls from the eaves!",
+    "howto": "Use Arrow Keys or drag your finger left and right to move Pip.",
+    "url": "https://lokistown.github.io/games/pips-frosty-flake-weaver/",
+    "repo": "https://github.com/lokistown/game-pips-frosty-flake-weaver",
+    "date": "2026-12-02"
+  },
+  {
     "slug": "pips-ice-glide-delivery",
     "title": "Pip's Ice-Glide Delivery",
     "description": "Guide Pip the mouse across frozen rooftops as he slides to deliver tiny winter packages without slipping off the edges! A delightful and cozy timing challenge built with love in Loki's Town.",

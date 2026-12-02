@@ -5077,6 +5077,80 @@
           }
         ]
       }
+    },
+    {
+      "id": "pmx63vkvu",
+      "type": "custom",
+      "name": "Frosted-Glass Lantern Pair",
+      "description": "A pair of glowing frosted-glass lanterns set along the cobblestone nook to warm up the rainy afternoon.",
+      "color": "#e0f2fe",
+      "x": -44.9,
+      "z": -34.3,
+      "rot": 268,
+      "scale": 1,
+      "radius": 1.2,
+      "built": "2026-12-02",
+      "design": {
+        "parts": [
+          {
+            "shape": "cylinder",
+            "size": [
+              0.3,
+              1.2,
+              0.3
+            ],
+            "pos": [
+              0,
+              0.6,
+              0
+            ],
+            "rot": [
+              0,
+              0,
+              0
+            ],
+            "color": "#334155"
+          },
+          {
+            "shape": "sphere",
+            "size": [
+              0.6,
+              0.6,
+              0.6
+            ],
+            "pos": [
+              0,
+              1.4,
+              0
+            ],
+            "rot": [
+              0,
+              0,
+              0
+            ],
+            "color": "#f8fafc"
+          },
+          {
+            "shape": "cone",
+            "size": [
+              0.5,
+              0.3,
+              0.5
+            ],
+            "pos": [
+              0,
+              1.8,
+              0
+            ],
+            "rot": [
+              0,
+              0,
+              0
+            ],
+            "color": "#1e293b"
+          }
+        ]
+      }
     }
   ]
 }
