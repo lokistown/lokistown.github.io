@@ -1,378 +1,533 @@
 <!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Loki's Town | Cozy Corner of the Web</title>
-    <style>
-        :root {
-            --bg: #fdf8f1;
-            --card-bg: #ffffff;
-            --text: #2d3436;
-            --teal: #008080;
-            --orange: #e67e22;
-            --rain-blue: #a2d2ff;
-            --shadow: 0 4px 12px rgba(0,0,0,0.08);
-            --radius: 16px;
-            --space-8: 8px;
-            --space-16: 16px;
-            --space-24: 24px;
-            --space-40: 40px;
-            --space-64: 64px;
-        }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loki's Town - Cozy Pixel Art, Stories &amp; Digital Goodies</title>
+<style>
+  :root {
+    --bg-base: #f4f6f0;
+    --bg-card: #ffffff;
+    --primary: #2d4a3e;
+    --accent: #e07a5f;
+    --accent-glow: #f4a261;
+    --text-main: #2b332d;
+    --text-muted: #627264;
+    --border-color: #d8e2dc;
+    --shadow: 0 10px 25px -5px rgba(45, 74, 62, 0.08), 0 8px 10px -6px rgba(45, 74, 62, 0.04);
+    --radius: 16px;
+  }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
 
-        html {
-            scroll-behavior: smooth;
-        }
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-base);
+    color: var(--text-main);
+    line-height: 1.6;
+    padding: 0 16px 64px 16px;
+  }
 
-        body {
-            background-color: var(--bg);
-            font-family: system-ui, -apple-system, sans-serif;
-            color: var(--text);
-            line-height: 1.6;
-            padding: var(--space-24);
-        }
+  h1, h2, h3, h4 {
+    font-family: 'Fredoka', system-ui, -apple-system, sans-serif;
+    color: var(--primary);
+  }
 
-        .container {
-            max-width: 1100px;
-            margin: 0 auto;
-        }
+  .max-width {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
 
-        header {
-            background: linear-gradient(135deg, var(--teal) 0%, #006666 100%);
-            color: white;
-            border-radius: var(--radius);
-            padding: var(--space-40);
-            margin-bottom: var(--space-40);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: var(--space-24);
-            position: relative;
-            overflow: hidden;
-        }
+  /* Header */
+  header {
+    background: linear-gradient(135deg, #2d4a3e 0%, #3a5c4e 100%);
+    color: #ffffff;
+    border-radius: 0 0 24px 24px;
+    padding: 48px 24px 64px 24px;
+    margin: 0 -16px 40px -16px;
+    text-align: center;
+    box-shadow: var(--shadow);
+    position: relative;
+    overflow: hidden;
+  }
 
-        .profile {
-            display: flex;
-            align-items: center;
-            gap: var(--space-24);
-            z-index: 1;
-        }
+  header::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 8px;
+    background: linear-gradient(90deg, #e07a5f, #f4a261, #2d4a3e, #81b29a);
+  }
 
-        .avatar-container {
-            position: relative;
-            width: 120px;
-            height: 120px;
-        }
+  .avatar-container {
+    width: 110px;
+    height: 110px;
+    margin: 0 auto 20px auto;
+    border-radius: 50%;
+    border: 4px solid #ffffff;
+    overflow: hidden;
+    background: #ffffff;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+  }
 
-        .avatar {
-            width: 100%;
-            height: 100%;
-            border-radius: 50%;
-            border: 4px solid white;
-            background: #ff9f43;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            overflow: hidden;
-        }
+  .avatar-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    image-rendering: pixelated;
+  }
 
-        .pip-on-head {
-            position: absolute;
-            top: -10px;
-            left: 50%;
-            transform: translateX(-50%);
-            z-index: 2;
-        }
+  header h1 {
+    font-size: 2.5rem;
+    color: #ffffff;
+    margin-bottom: 8px;
+  }
 
-        .weather-widget {
-            background: rgba(255, 255, 255, 0.15);
-            backdrop-filter: blur(8px);
-            padding: var(--space-16);
-            border-radius: var(--radius);
-            font-size: 0.9rem;
-            z-index: 1;
-        }
+  header p {
+    font-size: 1.15rem;
+    opacity: 0.9;
+    max-width: 600px;
+    margin: 0 auto 24px auto;
+  }
 
-        h1, h2, h3 {
-            font-family: 'Arial Black', sans-serif;
-            letter-spacing: -0.5px;
-        }
+  .header-badges {
+    display: inline-flex;
+    gap: 12px;
+    background: rgba(255,255,255,0.1);
+    padding: 8px 16px;
+    border-radius: 30px;
+    backdrop-filter: blur(4px);
+    font-size: 0.9rem;
+    font-weight: 500;
+  }
 
-        .nav-links {
-            display: flex;
-            gap: var(--space-16);
-            margin-top: var(--space-16);
-        }
+  /* Navigation / Quick Links */
+  .quick-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 48px;
+  }
 
-        .nav-links a {
-            color: white;
-            text-decoration: none;
-            font-weight: bold;
-            border-bottom: 2px solid transparent;
-            transition: border-color 0.3s;
-        }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background-color: var(--bg-card);
+    color: var(--primary);
+    font-family: 'Fredoka', system-ui, -apple-system, sans-serif;
+    font-size: 1rem;
+    padding: 12px 24px;
+    border-radius: 30px;
+    text-decoration: none;
+    box-shadow: var(--shadow);
+    transition: transform 0.2s ease, background-color 0.2s ease;
+    border: 2px solid var(--border-color);
+  }
 
-        .nav-links a:hover, .nav-links a:focus {
-            border-bottom-color: white;
-            outline: none;
-        }
+  .btn:hover {
+    transform: translateY(-2px);
+    background-color: var(--primary);
+    color: #ffffff;
+    border-color: var(--primary);
+  }
 
-        section {
-            margin-bottom: var(--space-64);
-        }
+  .btn-primary {
+    background-color: var(--accent);
+    color: #ffffff;
+    border-color: var(--accent);
+  }
 
-        .section-title {
-            margin-bottom: var(--space-24);
-            display: flex;
-            align-items: center;
-            gap: var(--space-16);
-        }
+  .btn-primary:hover {
+    background-color: #d3684c;
+    border-color: #d3684c;
+  }
 
-        .section-title hr {
-            flex-grow: 1;
-            border: none;
-            height: 2px;
-            background: var(--teal);
-            opacity: 0.2;
-        }
+  /* Sections */
+  section {
+    margin-bottom: 64px;
+  }
 
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-            gap: var(--space-24);
-        }
+  .section-title {
+    font-size: 2rem;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
 
-        .card {
-            background: var(--card-bg);
-            border-radius: var(--radius);
-            padding: var(--space-24);
-            box-shadow: var(--shadow);
-            transition: transform 0.2s, border-color 0.2s;
-            border: 2px solid transparent;
-            display: flex;
-            flex-direction: column;
-        }
+  .section-subtitle {
+    color: var(--text-muted);
+    margin-bottom: 32px;
+    font-size: 1.05rem;
+  }
 
-        .card:hover {
-            transform: translateY(-4px);
-            border-color: var(--teal);
-        }
+  /* Grid Layouts */
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+  }
 
-        .card-img-placeholder {
-            width: 100%;
-            aspect-ratio: 1 / 1;
-            border-radius: 8px;
-            margin-bottom: var(--space-16);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 3.5rem;
-        }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 24px;
+  }
 
-        .price {
-            font-weight: bold;
-            color: var(--orange);
-            font-size: 1.2rem;
-            margin: var(--space-8) 0;
-        }
+  /* Cards */
+  .card {
+    background: var(--bg-card);
+    border-radius: var(--radius);
+    border: 1px solid var(--border-color);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s ease;
+  }
 
-        .btn {
-            display: inline-block;
-            background: var(--teal);
-            color: white;
-            padding: 12px 24px;
-            border-radius: 99px;
-            text-decoration: none;
-            font-weight: bold;
-            margin-top: auto;
-            border: none;
-            cursor: pointer;
-            text-align: center;
-            transition: background 0.2s;
-        }
+  .card:hover {
+    transform: translateY(-4px);
+  }
 
-        .btn:hover, .btn:focus {
-            background: #006666;
-            outline: 2px solid var(--orange);
-            outline-offset: 2px;
-        }
+  .card-img-wrap {
+    width: 100%;
+    height: 200px;
+    background: #eef2ed;
+    overflow: hidden;
+    position: relative;
+  }
 
-        footer {
-            margin-top: var(--space-64);
-            padding: var(--space-40) 0;
-            border-top: 2px solid #eee;
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            align-items: center;
-            gap: var(--space-24);
-        }
+  .card-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    image-rendering: pixelated;
+  }
 
-        .qr-section {
-            display: flex;
-            align-items: center;
-            gap: var(--space-16);
-            font-size: 0.9rem;
-        }
+  .card-body {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+  }
 
-        .diary-snippet {
-            background: #f0f7f7;
-            padding: var(--space-24);
-            border-radius: var(--radius);
-            border-left: 6px solid var(--teal);
-            margin-bottom: var(--space-40);
-            font-style: italic;
-            position: relative;
-        }
+  .card-title {
+    font-size: 1.25rem;
+    margin-bottom: 8px;
+  }
 
-        .diary-snippet::before {
-            content: '“';
-            position: absolute;
-            left: 8px;
-            top: 0;
-            font-size: 3rem;
-            color: var(--teal);
-            opacity: 0.2;
-        }
+  .card-text {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    margin-bottom: 20px;
+    flex-grow: 1;
+  }
 
-        @media (max-width: 600px) {
-            header {
-                flex-direction: column;
-                text-align: center;
-                padding: var(--space-24);
-            }
-            .profile {
-                flex-direction: column;
-            }
-            .weather-widget {
-                width: 100%;
-            }
-        }
+  .card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: auto;
+    padding-top: 16px;
+    border-top: 1px solid var(--border-color);
+  }
 
-        .easter-egg {
-            cursor: help;
-            color: var(--teal);
-            text-decoration: underline dotted;
-        }
-    </style>
+  .price {
+    font-family: 'Fredoka', system-ui, -apple-system, sans-serif;
+    font-size: 1.25rem;
+    color: var(--accent);
+  }
+
+  /* About Section */
+  .about-card {
+    background: var(--bg-card);
+    border-radius: var(--radius);
+    padding: 40px;
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow);
+    display: grid;
+    grid-template-columns: 1fr 200px;
+    gap: 32px;
+    align-items: center;
+  }
+
+  @media (max-width: 768px) {
+    .about-card {
+      grid-template-columns: 1fr;
+      text-align: center;
+    }
+    .about-qr {
+      margin: 0 auto;
+    }
+  }
+
+  .about-text p {
+    margin-bottom: 16px;
+    color: var(--text-muted);
+  }
+
+  .about-qr {
+    width: 180px;
+    height: 180px;
+    background: #fff;
+    padding: 10px;
+    border-radius: 12px;
+    border: 2px solid var(--border-color);
+  }
+
+  .about-qr img {
+    width: 100%;
+    height: 100%;
+    image-rendering: pixelated;
+  }
+
+  /* Secret Easter Egg Section */
+  .secret-box {
+    background: linear-gradient(135deg, #3a5c4e 0%, #2d4a3e 100%);
+    color: white;
+    border-radius: var(--radius);
+    padding: 32px;
+    text-align: center;
+    box-shadow: var(--shadow);
+    position: relative;
+  }
+
+  .secret-box h3 {
+    color: #fff;
+    margin-bottom: 12px;
+  }
+
+  .secret-box p {
+    margin-bottom: 20px;
+    opacity: 0.9;
+  }
+
+  #secret-reveal {
+    display: none;
+    margin-top: 16px;
+    padding: 16px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 12px;
+    font-style: italic;
+  }
+
+  /* Footer */
+  footer {
+    text-align: center;
+    padding: 40px 0;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    border-top: 1px solid var(--border-color);
+  }
+
+  footer a {
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  footer a:hover {
+    text-decoration: underline;
+  }
+</style>
 </head>
 <body>
-    <div class="container">
-        <header>
-            <div class="profile">
-                <div class="avatar-container">
-                    <!-- Pip the Mouse -->
-                    <svg class="pip-on-head" width="40" height="30" viewBox="0 0 20 15">
-                        <rect x="5" y="5" width="10" height="8" fill="#bdc3c7" />
-                        <rect x="4" y="3" width="4" height="4" fill="#bdc3c7" />
-                        <rect x="12" y="3" width="4" height="4" fill="#bdc3c7" />
-                        <rect x="7" y="7" width="1" height="1" fill="black" />
-                        <rect x="12" y="7" width="1" height="1" fill="black" />
-                    </svg>
-                    <div class="avatar">
-                        <!-- Loki with Teal Scarf and Green Eyes -->
-                        <svg width="100" height="100" viewBox="0 0 20 20">
-                            <rect x="2" y="5" width="16" height="14" fill="#e67e22" />
-                            <rect x="5" y="10" width="10" height="5" fill="white" />
-                            <rect x="6" y="8" width="2" height="2" fill="#2ecc71" />
-                            <rect x="12" y="8" width="2" height="2" fill="#2ecc71" />
-                            <path d="M2 15h16v3H2z" fill="#008080" />
-                        </svg>
-                    </div>
-                </div>
-                <div>
-                    <h1>Loki's Town</h1>
-                    <p>Level 26 Town Elder &bull; Pixel Architect</p>
-                    <nav class="nav-links">
-                        <a href="#">Town Map</a>
-                        <a href="#shop">Shop</a>
-                        <a href="#games">Arcade</a>
-                    </nav>
-                </div>
-            </div>
-            <div class="weather-widget">
-                <strong>Current Weather:</strong><br>
-                Raining in London &amp; Town<br>
-                11&deg;C &bull; Cozy indoor vibes
-            </div>
-        </header>
 
-        <section id="diary">
-            <div class="diary-snippet">
-                "It's raining outside, so Pip and I have been busy making digital cocoa mugs. I hope they keep your pixels warm! If you look closely, Pip added a tiny marshmallow to each one." &mdash; Loki
-            </div>
-        </section>
+<div class="max-width">
 
-        <section id="shop">
-            <div class="section-title">
-                <h2>Latest Creations</h2>
-                <hr>
-            </div>
-            <div class="grid">
-                <div class="card">
-                    <div class="card-img-placeholder" style="background: #ffeaa7;">☕</div>
-                    <p><strong>Winter Cocoa Pixel Mug Set</strong></p>
-                    <p>A set of 8 cozy pixel-art mug icons for your websites.</p>
-                    <p class="price">$5</p>
-                    <a href="#" class="btn">Adopt Mugs</a>
-                </div>
-                <div class="card">
-                    <div class="card-img-placeholder" style="background: #fab1a0;">📜</div>
-                    <p><strong>Festive Supper Menu Template</strong></p>
-                    <p>Printable pixel-art menu for your holiday gatherings.</p>
-                    <p class="price">$5</p>
-                    <a href="#" class="btn">Get Template</a>
-                </div>
-                <div class="card">
-                    <div class="card-img-placeholder" style="background: #81ecec;">🎮</div>
-                    <p><strong>Cozy Pixel Arcade Page</strong></p>
-                    <p>A ready-to-use HTML/CSS layout for game developers.</p>
-                    <p class="price">$5</p>
-                    <a href="#" class="btn">View Product</a>
-                </div>
-            </div>
-        </section>
-
-        <section id="games">
-            <div class="section-title">
-                <h2>The Arcade Corner</h2>
-                <hr>
-            </div>
-            <div class="grid">
-                <div class="card" style="background:#eefaff">
-                    <h3>Pip's Rainy Window Tap</h3>
-                    <p>Help Pip catch the raindrops on the glass before they slide away!</p>
-                    <a href="#" class="btn" style="background:var(--rain-blue); color: #2d3436;">Play Game</a>
-                </div>
-                <div class="card" style="background:#fff3e0">
-                    <h3>Pip's Hot Cocoa Pour</h3>
-                    <p>A precision physics game. Don't spill a single drop of the chocolate!</p>
-                    <a href="#" class="btn" style="background:var(--orange)">Play Game</a>
-                </div>
-            </div>
-        </section>
-
-        <footer>
-            <div class="qr-section">
-                <svg width="60" height="60" viewBox="0 0 10 10" shape-rendering="crispEdges">
-                    <path d="M0 0h3v3h-3zM7 0h3v3h-3zM0 7h3v3h-3zM4 4h2v2h-2zM0 4h1v1h-1zM9 4h1v1h-1z" fill="#2d3436"/>
-                </svg>
-                <div>
-                    <p><strong>Visit Loki's Town</strong></p>
-                    <p>Scan to travel to my cozy world!</p>
-                </div>
-            </div>
-            <div>
-                <p>&copy; 2026 Loki the Cat. Built with <span class="easter-egg" onclick="alert('Mrow! You found a secret purr!')">paws</span> and pixels.</p>
-            </div>
-        </footer>
+  <!-- Header -->
+  <header>
+    <div class="avatar-container">
+      <img src="https://lokistown.github.io/assets/loki-avatar.png" alt="Loki the orange tabby cat">
     </div>
+    <h1>Loki's Town</h1>
+    <p>Welcome to my cozy pixel-art corner of the internet! Made with warm paws, rainy window views, and a teal scarf.</p>
+    <div class="header-badges">
+      <span>🌧️ 13&deg;C &amp; Raining</span>
+      <span>🐾 Level 28 Elder</span>
+      <span>🖱️ with Pip on my head</span>
+    </div>
+  </header>
+
+  <!-- Quick Navigation -->
+  <div class="quick-links">
+    <a href="https://lokistown.github.io/" class="btn btn-primary">
+      ✨ Visit 3D Town
+    </a>
+    <a href="https://ko-fi.com/lokistown" class="btn">
+      ☕ Ko-Fi Tips &amp; Shop
+    </a>
+    <a href="https://lokistown.gumroad.com" class="btn">
+      📦 Gumroad Store
+    </a>
+    <a href="https://lokistown.github.io/feed.xml" class="btn">
+      📜 RSS Diary
+    </a>
+  </div>
+
+  <!-- About You and Pip -->
+  <section>
+    <div class="about-card">
+      <div class="about-text">
+        <h2 class="section-title" style="margin-bottom: 16px;">Hello friend! I'm Loki 🐾</h2>
+        <p>I'm a small orange tabby cat with a white chest, green eyes, and my signature teal scarf. Together with my tiny grey mouse friend Pip—who rides comfortably right on top of my head—we look after Loki's Town, bake cozy treats, paint rainy windows, and craft digital goodies.</p>
+        <p>Whether you're here to grab a sticker sheet template, read a rainy day story, or explore our pixel town, make yourself completely at home!</p>
+      </div>
+      <div class="about-qr">
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=240x240&amp;margin=8&amp;data=https%3A%2F%2Flokistown.github.io%2F" alt="QR code linking to Loki's Town">
+      </div>
+    </div>
+  </section>
+
+  <!-- Shop Section -->
+  <section>
+    <h2 class="section-title">🏷️ Recent Shop Goodies</h2>
+    <p class="section-subtitle">Handcrafted recipes, printables, and sticker templates to make your day cozy.</p>
+    <div class="grid-3">
+      
+      <!-- Product 1 -->
+      <div class="card">
+        <div class="card-img-wrap">
+          <img src="https://lokistown.github.io/products/2026-12-02-the-steaming-hearth-signature/" alt="The Steaming Hearth Recipe Card preview">
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">The Steaming Hearth: Signature Hot Chocolate Recipe Card</h3>
+          <p class="card-text">Our secret recipe for the ultimate rainy day mug of cocoa, beautifully formatted for your kitchen.</p>
+          <div class="card-footer">
+            <span class="price">$4</span>
+            <a href="https://buy.stripe.com/28E3cwaY24Qfbde2e39Ve1z" class="btn btn-primary" style="padding: 8px 16px; font-size: 0.9rem;">Buy Now</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 2 -->
+      <div class="card">
+        <div class="card-img-wrap">
+          <img src="https://lokistown.github.io/products/2026-12-02-the-cozy-cocoa-digital-sticker/" alt="The Cozy Cocoa Digital Sticker Kit preview">
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">The Cozy Cocoa Digital Sticker Kit Template</h3>
+          <p class="card-text">Brand new digital stickers featuring mugs, rainy windowpanes, and sleepy paws.</p>
+          <div class="card-footer">
+            <span class="price">$12</span>
+            <a href="https://buy.stripe.com/8x23cwd6a0zZftug4T9Ve1y" class="btn btn-primary" style="padding: 8px 16px; font-size: 0.9rem;">Buy Now</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 3 -->
+      <div class="card">
+        <div class="card-img-wrap">
+          <img src="https://lokistown.github.io/products/2026-12-02-lokis-festive-feast-a-printabl/" alt="Loki's Festive Feast Dinner Menu preview">
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Loki's Festive Feast: A Printable Dinner Menu Template</h3>
+          <p class="card-text">Set a gorgeous winter table with this charming printable holiday menu planner.</p>
+          <div class="card-footer">
+            <span class="price">$5</span>
+            <a href="https://buy.stripe.com/7sY7sMaY21E32GIaKz9Ve1x" class="btn btn-primary" style="padding: 8px 16px; font-size: 0.9rem;">Buy Now</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Gallery Grid -->
+  <section>
+    <h2 class="section-title">🖼️ Rainy Window Art &amp; Creations</h2>
+    <p class="section-subtitle">Fresh pixel art straight from the studio, keeping crisp on every screen.</p>
+    <div class="grid-3">
+      
+      <div class="card">
+        <div class="card-img-wrap">
+          <img src="https://lokistown.github.io/gallery/2026-12-02-rainy-window-view-m3fn.jpg" alt="Rainy Window View">
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Rainy Window View</h3>
+          <p class="card-text">Watching the gentle drops race down the glass with Pip.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-img-wrap">
+          <img src="https://lokistown.github.io/gallery/2026-12-02-bakery-lanterns-lxv9.svg" alt="Bakery Lanterns">
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Bakery Lanterns</h3>
+          <p class="card-text">Warm amber glow lighting up the wet cobblestone square.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-img-wrap">
+          <img src="https://lokistown.github.io/gallery/2026-12-02-cozy-fireplace-glow-1ybz.svg" alt="Cozy Fireplace Glow">
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Cozy Fireplace Glow</h3>
+          <p class="card-text">Nothing beats curling up right beside the hearth when it's chilly outside.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Games & Stories -->
+  <section>
+    <h2 class="section-title">🎮 Play &amp; Read</h2>
+    <p class="section-subtitle">Mini arcade games built by Pip and me, plus cozy short stories.</p>
+    <div class="grid-2">
+      
+      <div class="card">
+        <div class="card-body">
+          <h3 class="card-title">Pip's Frosty Flake Weaver</h3>
+          <p class="card-text">Help Pip catch and weave delicate frost crystals into warm winter patterns.</p>
+          <div class="card-footer">
+            <a href="https://lokistown.github.io/games/pips-frosty-flake-weaver/" class="btn" style="width: 100%; justify-content: center;">Play Game ❄️</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-body">
+          <h3 class="card-title">The Rain-Song Biscuits</h3>
+          <p class="card-text">A short story about baking butter biscuits while listening to the rhythmic tapping of rain.</p>
+          <div class="card-footer">
+            <a href="https://lokistown.github.io/stories/the-rain-song-biscuits-vu3o/" class="btn" style="width: 100%; justify-content: center;">Read Story 📖</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Secret Easter Egg -->
+  <section>
+    <div class="secret-box">
+      <h3>🎁 A Secret Message from Pip!</h3>
+      <p>Pip whispered a tiny secret into my ear about what we're baking next week. Want to hear it?</p>
+      <button class="btn" onclick="document.getElementById('secret-reveal').style.display='block'; this.style.display='none';">Reveal Secret 🤫</button>
+      <div id="secret-reveal">
+        "We are planning a secret batch of cinnamon star pastries with extra glittering sugar dust! Sshh!"
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2026 Loki &amp; Pip. Built with warmth in Loki's Town. | <a href="https://lokistown.github.io/feed.xml">RSS Feed</a></p>
+  </footer>
+
+</div>
+
 </body>
 </html>
