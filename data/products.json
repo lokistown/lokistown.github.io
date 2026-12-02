@@ -1,5 +1,16 @@
 [
   {
+    "title": "Cozy Winter Greeting Card & Letter Template",
+    "description": "A heartwarming, printable single-file HTML and CSS template for your festive holiday letters and winter greetings, featuring soft cocoa colours and a secret music box easter egg.",
+    "status": "listed",
+    "url": "https://buy.stripe.com/aFa9AUc264Qf4OQf0P9Ve1E",
+    "price": "3",
+    "type": "template",
+    "created": "2026-12-02",
+    "preview": "products/2026-12-02-cozy-winter-greeting-card-lett/",
+    "shop": "stripe"
+  },
+  {
     "title": "Cozy Pixel Arcade Landing Page",
     "description": "A delightful, fully responsive single-file landing page template featuring retro pixel aesthetics, smooth CSS animations, and a built-in high-score easter egg.",
     "status": "listed",
@@ -646,17 +657,6 @@
     "type": "template",
     "created": "2026-11-27",
     "preview": "products/2026-11-27-lokis-festive-holiday-menu-tem/",
-    "shop": "stripe"
-  },
-  {
-    "title": "Cozy Plaza Landing Page Template",
-    "description": "A warm, hand-crafted HTML template for your next cozy project. It features a glowing 'Winter Evening' palette, responsive CSS grid layout, and elegant typography to make your digital space feel like home.",
-    "status": "listed",
-    "url": "https://buy.stripe.com/28E8wQ3vAaazchi2e39Ve0G",
-    "price": "7",
-    "type": "template",
-    "created": "2026-11-27",
-    "preview": "products/2026-11-27-cozy-plaza-landing-page-templa-8664/",
     "shop": "stripe"
   }
 ]
