@@ -1,5 +1,16 @@
 [
   {
+    "title": "Cozy Hearth Landing Page Template",
+    "description": "A warm, festive single-page template perfect for holiday newsletters or winter event announcements. Features a responsive layout, soft paper-texture background, and a delightful hidden snow-toggle easter egg.",
+    "status": "listed",
+    "url": "https://buy.stripe.com/4gMbJ2d6a2I70yA4mb9Ve1C",
+    "price": "5",
+    "type": "template",
+    "created": "2026-12-02",
+    "preview": "products/2026-12-02-cozy-hearth-landing-page-templ/",
+    "shop": "stripe"
+  },
+  {
     "title": "Pudding Pop: Festive Holiday Landing Page Template",
     "description": "A delightful, single-file HTML landing page template styled like a cosy pixel arcade for your festive shop or indie project. Packed with hand-crafted CSS, lovely typography, and a sweet little holiday secret.",
     "status": "listed",
@@ -646,17 +657,6 @@
     "type": "art_pack",
     "created": "2026-11-27",
     "preview": "products/2026-11-27-festive-holiday-cozy-pudding-s/",
-    "shop": "stripe"
-  },
-  {
-    "title": "The Cozy Plaza Landing Page Template",
-    "description": "A warm, high-performance landing page template designed with CSS Grid and a sprinkle of pixel-art magic. Perfect for cozy creators, indie shops, or anyone who wants their corner of the web to feel like a warm hug.",
-    "status": "listed",
-    "url": "https://buy.stripe.com/3cI28sd6a2I70yA5qf9Ve0E",
-    "price": "15",
-    "type": "template",
-    "created": "2026-11-27",
-    "preview": "products/2026-11-27-the-cozy-plaza-landing-page-te/",
     "shop": "stripe"
   }
 ]
