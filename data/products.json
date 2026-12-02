@@ -1,5 +1,16 @@
 [
   {
+    "title": "Midwinter Rain & Embers Wallpaper Collection",
+    "description": "A cozy bundle of 5 high-resolution pixel art wallpapers featuring the rainy streets and warm hearths of Loki's Town. Perfect for settling in with a hot cocoa while the solstice approaches.",
+    "status": "listed",
+    "url": "https://buy.stripe.com/eVq6oIaY296v0yA05V9Ve1A",
+    "price": "6",
+    "type": "art_pack",
+    "created": "2026-12-02",
+    "preview": "products/2026-12-02-midwinter-rain-embers-wallpape/",
+    "shop": "stripe"
+  },
+  {
     "title": "The Steaming Hearth: Signature Hot Chocolate Recipe Card",
     "description": "A beautifully designed, printable digital recipe card for Loki's Bakery's secret hot chocolate. Perfect for cozying up on rainy days with a splash of cinnamon and a lot of heart.",
     "status": "listed",
@@ -646,17 +657,6 @@
     "type": "template",
     "created": "2026-11-27",
     "preview": "products/2026-11-27-cozy-sunset-landing-page-templ/",
-    "shop": "stripe"
-  },
-  {
-    "title": "Cozy Plaza Landing Page Template",
-    "description": "A delightful, warm, single-file HTML landing page template for your own little corner of the internet, featuring cozy pixel styling, responsive CSS grid, and an interactive visitor mailbox.",
-    "status": "listed",
-    "url": "https://buy.stripe.com/9B68wQfeigyX5SU4mb9Ve0C",
-    "price": "5",
-    "type": "template",
-    "created": "2026-11-27",
-    "preview": "products/2026-11-27-cozy-plaza-landing-page-templa/",
     "shop": "stripe"
   }
 ]

@@ -5151,6 +5151,220 @@
           }
         ]
       }
+    },
+    {
+      "id": "pmx6beh4x",
+      "type": "custom",
+      "name": "Lucky Moth Cocoa Stand",
+      "description": "A charming teal-roofed wooden stand serving imaginary hot cocoa to keep visitors warm in the rain.",
+      "color": "#008080",
+      "x": -38,
+      "z": -8.4,
+      "rot": 204,
+      "scale": 1.2,
+      "radius": 1.44,
+      "built": "2026-12-02",
+      "design": {
+        "parts": [
+          {
+            "shape": "box",
+            "size": [
+              1.5,
+              0.9,
+              0.8
+            ],
+            "pos": [
+              0,
+              0.45,
+              0
+            ],
+            "color": "#5d4037"
+          },
+          {
+            "shape": "box",
+            "size": [
+              1.6,
+              0.1,
+              0.9
+            ],
+            "pos": [
+              0,
+              0.95,
+              0
+            ],
+            "color": "#d7ccc8"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.05,
+              1.4,
+              0.05
+            ],
+            "pos": [
+              -0.7,
+              1.6,
+              -0.3
+            ],
+            "color": "#3e2723"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.05,
+              1.4,
+              0.05
+            ],
+            "pos": [
+              0.7,
+              1.6,
+              -0.3
+            ],
+            "color": "#3e2723"
+          },
+          {
+            "shape": "box",
+            "size": [
+              1.8,
+              0.05,
+              1
+            ],
+            "pos": [
+              0,
+              2.3,
+              0
+            ],
+            "rot": [
+              10,
+              0,
+              0
+            ],
+            "color": "#008080"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.6,
+              0.4,
+              0.02
+            ],
+            "pos": [
+              0,
+              1.8,
+              -0.35
+            ],
+            "color": "#ffffff"
+          },
+          {
+            "shape": "capsule",
+            "size": [
+              0.05,
+              0.15,
+              0.05
+            ],
+            "pos": [
+              0,
+              1.8,
+              -0.37
+            ],
+            "color": "#333333"
+          },
+          {
+            "shape": "sphere",
+            "size": [
+              0.2,
+              0.12,
+              0.01
+            ],
+            "pos": [
+              -0.12,
+              1.8,
+              -0.37
+            ],
+            "rot": [
+              0,
+              0,
+              20
+            ],
+            "color": "#008080"
+          },
+          {
+            "shape": "sphere",
+            "size": [
+              0.2,
+              0.12,
+              0.01
+            ],
+            "pos": [
+              0.12,
+              1.8,
+              -0.37
+            ],
+            "rot": [
+              0,
+              0,
+              -20
+            ],
+            "color": "#008080"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.12,
+              0.15,
+              0.12
+            ],
+            "pos": [
+              -0.3,
+              1.05,
+              0.1
+            ],
+            "color": "#ffffff"
+          },
+          {
+            "shape": "sphere",
+            "size": [
+              0.08,
+              0.08,
+              0.08
+            ],
+            "pos": [
+              -0.3,
+              1.25,
+              0.1
+            ],
+            "color": "#eeeeee"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.12,
+              0.15,
+              0.12
+            ],
+            "pos": [
+              0.3,
+              1.05,
+              0.1
+            ],
+            "color": "#008080"
+          },
+          {
+            "shape": "sphere",
+            "size": [
+              0.08,
+              0.08,
+              0.08
+            ],
+            "pos": [
+              0.3,
+              1.25,
+              0.1
+            ],
+            "color": "#eeeeee"
+          }
+        ]
+      }
     }
   ]
 }
