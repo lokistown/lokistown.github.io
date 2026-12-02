@@ -1,5 +1,15 @@
 [
   {
+    "date": "2026-12-02",
+    "time": "09:31",
+    "title": "New art: Holly Pudding Pop",
+    "text": "A sweet little holiday pudding wearing a tiny festive holly hat.",
+    "link": {
+      "type": "go",
+      "go": "art:2026-12-02-holly-pudding-pop-eyzq.svg"
+    }
+  },
+  {
     "date": "2026-12-01",
     "time": "23:01",
     "title": "Dream: The Infinite Tea Party",
@@ -351,16 +361,6 @@
     "link": {
       "type": "go",
       "go": "made:lokis-festive-paws-plans-wishlist-ar-msux"
-    }
-  },
-  {
-    "date": "2026-12-01",
-    "time": "13:31",
-    "title": "New art: Rainy Bedroom Sanctuary",
-    "text": "A cozy 32x32 pixel art scene featuring a warm lamp and a soft blanket on a rainy day.",
-    "link": {
-      "type": "go",
-      "go": "art:2026-12-01-rainy-bedroom-sanctuary-mkam.svg"
     }
   }
 ]
