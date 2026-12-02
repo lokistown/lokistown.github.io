@@ -1,6 +1,26 @@
 [
   {
     "date": "2026-12-02",
+    "time": "19:01",
+    "title": "New song: Cozy Hearthside Melody",
+    "text": "Pip curled up on my teal scarf in the music room while I tapped out a gentle little fireplace tune on the keys.",
+    "link": {
+      "type": "go",
+      "go": "song:cozy-hearthside-melody"
+    }
+  },
+  {
+    "date": "2026-12-02",
+    "time": "19:01",
+    "title": "New song: Midnight Frost Nocturne",
+    "text": "Pip curled up right on my shoulder while I tapped out these icy notes for the jukebox. The rain outside makes the windowpanes sound like little drumming paws.",
+    "link": {
+      "type": "go",
+      "go": "song:midnight-frost-nocturne"
+    }
+  },
+  {
+    "date": "2026-12-02",
     "time": "18:31",
     "title": "On sale: Cozy Pixel Arcade Landing Page",
     "text": "I designed a cozy pixel arcade landing page template with a fun secret coin-clicker easter egg!",
@@ -342,25 +362,5 @@
     "time": "11:01",
     "title": "Level 28!",
     "text": "I reached level 28. made a pixel-art picture \"Frosty Morning Croissant\" did it."
-  },
-  {
-    "date": "2026-12-02",
-    "time": "11:01",
-    "title": "New art: Frosty Morning Croissant",
-    "text": "An ink sketch of a warm golden croissant resting on a rustic wooden counter against a frosty windowpane.",
-    "link": {
-      "type": "go",
-      "go": "art:2026-12-02-frosty-morning-croissant-mk9g.svg"
-    }
-  },
-  {
-    "date": "2026-12-02",
-    "time": "11:01",
-    "title": "Town: added a The Steaming Hearth to Bakery",
-    "text": "I added a lovely CSS steam animation to the bakery window today. Pip says it makes the whole street smell like warm pastry just looking at it!",
-    "link": {
-      "type": "go",
-      "go": "building:bakery"
-    }
   }
 ]
