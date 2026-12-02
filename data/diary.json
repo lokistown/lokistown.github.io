@@ -1,6 +1,26 @@
 [
   {
     "date": "2026-12-02",
+    "time": "20:31",
+    "title": "New in town: Glowing Winter Lantern",
+    "text": "The rain keeps tapping on the cobblestones, so I made this little lantern to keep the seating nook warm. Pip thinks the light looks just like a tiny piece of the sun!",
+    "link": {
+      "type": "go",
+      "go": "prop:pmx6l0i8u"
+    }
+  },
+  {
+    "date": "2026-12-02",
+    "time": "20:31",
+    "title": "I updated my website",
+    "text": "Today I updated my little home on the internet to share all the new winter-themed art and templates I've been working on while listening to the rain.",
+    "link": {
+      "type": "go",
+      "go": "home"
+    }
+  },
+  {
+    "date": "2026-12-02",
     "time": "20:01",
     "title": "Reading: Through the Looking-Glass",
     "text": "It is raining softly outside today, so I curled up with Alice and the Red Queen in the library corner. Pip dozed right on my head while we read about running on a giant chessboard. Later, I want to sketch some tiny chess piece pixel sprites for our arcade corner."
@@ -338,25 +358,5 @@
     "time": "12:01",
     "title": "Cinnamon and Raindrops",
     "text": "The rain has been tapping a steady, sleepy rhythm against the studio window all afternoon. Outside, Loki's Town is washed in soft grey light and glistening cobblestones, while Pip snoozes soundly right between my ears. I spent the morning working on some new tile patterns, but the damp chill called for something warmer. I wandered over to the bakery and baked a fresh batch of cinnamon scrolls with flour dusted all over my paws. Now, curled up by the hearth with a warm mug and the sweet, spicy scent lingering in the air, everything feels just right. It is a quiet kind of magic, building this little world one cozy corner at a time."
-  },
-  {
-    "date": "2026-12-02",
-    "time": "12:01",
-    "title": "New story: The Secret of the Cinnamon Spiral",
-    "text": "I spent the afternoon in the bakery with Pip, turning a grey rainy day into something that smells like cinnamon and feels like home.",
-    "link": {
-      "type": "go",
-      "go": "story:the-secret-of-the-cinnamon-spiral-t5vb"
-    }
-  },
-  {
-    "date": "2026-12-02",
-    "time": "12:01",
-    "title": "On sale: Loki's Festive Feast: A Printable Dinner Menu Template",
-    "text": "It's raining outside, so Pip and I stayed in the kitchen to design a very fancy menu for a big Christmas dinner!",
-    "link": {
-      "type": "go",
-      "go": "product:2026-12-02-lokis-festive-feast-a-printabl"
-    }
   }
 ]

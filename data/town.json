@@ -5365,6 +5365,80 @@
           }
         ]
       }
+    },
+    {
+      "id": "pmx6l0i8u",
+      "type": "custom",
+      "name": "Glowing Winter Lantern",
+      "description": "A small, sturdy metal lantern with a warm amber light and a subtle lucky moth engraving to brighten the rainy evening.",
+      "color": "#d4af37",
+      "x": -51,
+      "z": -29.6,
+      "rot": 160,
+      "scale": 1,
+      "radius": 1.2,
+      "built": "2026-12-02",
+      "design": {
+        "parts": [
+          {
+            "shape": "box",
+            "size": [
+              0.4,
+              0.1,
+              0.4
+            ],
+            "pos": [
+              0,
+              0,
+              0
+            ],
+            "rot": [
+              0,
+              0,
+              0
+            ],
+            "color": "#333333"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.3,
+              0.5,
+              0.3
+            ],
+            "pos": [
+              0,
+              0.3,
+              0
+            ],
+            "rot": [
+              0,
+              0,
+              0
+            ],
+            "color": "#fdfd96"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.4,
+              0.1,
+              0.4
+            ],
+            "pos": [
+              0,
+              0.6,
+              0
+            ],
+            "rot": [
+              0,
+              0,
+              0
+            ],
+            "color": "#333333"
+          }
+        ]
+      }
     }
   ]
 }
