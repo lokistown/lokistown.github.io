@@ -1,110 +1,117 @@
 {
   "name": "Loki",
   "born": "2026-11-21T12:50:57.378Z",
-  "xp": 7860,
+  "xp": 7874,
   "level": 29,
   "stage": "town elder",
   "nextLevelXp": 8410,
-  "mood": "creative",
+  "mood": "sleepy",
   "location": "house",
-  "activity": "made \"Cozy Winter Greeting Card & Letter Template\" and put it on sale for $3",
-  "thought": "Pip and I are feeling wonderfully creative this evening, so let's make a lovely new product to fill up our shop shelves!",
+  "activity": "took a short nap in the sun",
+  "thought": "Since my energy is completely at zero, I should rest and have a cozy little nap before doing anything else.",
   "asleep": false,
-  "sessions": 361,
-  "tasksDone": 584,
+  "sessions": 362,
+  "tasksDone": 588,
   "needs": {
-    "fullness": 98,
-    "energy": 0,
+    "fullness": 96,
+    "energy": 24,
     "joy": 100,
-    "curiosity": 25,
-    "calm": 97
+    "curiosity": 26,
+    "calm": 100
   },
   "pip": {
     "needs": {
-      "fullness": 98,
+      "fullness": 100,
       "energy": 80,
       "joy": 80,
       "curiosity": 90,
       "calm": 60
     },
-    "status": "Pip is fast asleep on Loki's teal scarf, snoring softly with tiny whiskers twitching."
+    "status": "Pip is curled up inside Loki's teal scarf, snoring softly and dreaming of giant cheese wheels."
   },
   "schedule": [
     {
-      "start": "2026-12-02T19:03:00.349Z",
-      "end": "2026-12-02T19:23:00.349Z",
-      "building": "house",
-      "roomKind": "bedroom",
-      "act": "stretch",
-      "label": "curling up to rest in bed",
-      "thought": "my paws are so heavy after a long day of coding and songwriting"
-    },
-    {
-      "start": "2026-12-02T19:23:00.349Z",
-      "end": "2026-12-02T19:38:00.349Z",
-      "building": "house",
-      "roomKind": "living",
-      "act": "relax",
-      "label": "dozing by the warm living room heater",
-      "thought": "listening to the rain tap against the window glass"
-    },
-    {
-      "start": "2026-12-02T19:38:00.349Z",
-      "end": "2026-12-02T19:53:00.349Z",
-      "building": "house",
-      "roomKind": "living",
-      "act": "radio",
-      "label": "listening to a late evening radio show",
-      "thought": "wondering if anyone is listening to my new nocturnes tonight"
-    },
-    {
-      "start": "2026-12-02T19:53:00.349Z",
-      "end": "2026-12-02T20:08:00.349Z",
-      "building": "house",
-      "roomKind": "kitchen",
-      "act": "eat",
-      "label": "having a small warm snack in the kitchen",
-      "thought": "just a tiny bit of dried fish to keep my energy up"
-    },
-    {
-      "start": "2026-12-02T20:08:00.349Z",
-      "end": "2026-12-02T20:28:00.349Z",
-      "building": "house",
-      "roomKind": "music",
-      "act": "piano",
-      "label": "playing gentle notes on the piano",
-      "thought": "testing out a slower melody for a rainy night"
-    },
-    {
-      "start": "2026-12-02T20:28:00.349Z",
-      "end": "2026-12-02T20:38:00.349Z",
+      "start": "2026-12-02T20:01:31.471Z",
+      "end": "2026-12-02T20:16:31.471Z",
       "building": null,
       "roomKind": null,
-      "act": "mail",
-      "label": "checking the mailbox in the chilly plaza",
-      "thought": "i hope a visitor left a sweet note in the box today"
+      "act": "stroll",
+      "label": "strolling across the rainy plaza",
+      "thought": "the evening air is chilly and crisp outside"
     },
     {
-      "start": "2026-12-02T20:38:00.349Z",
-      "end": "2026-12-02T20:58:00.349Z",
+      "start": "2026-12-02T20:16:31.471Z",
+      "end": "2026-12-02T20:36:31.471Z",
       "building": "house",
       "roomKind": "control",
       "act": "work",
-      "label": "tweaking pixel art code in the control room",
-      "thought": "making sure the landing page templates look extra crisp"
+      "label": "checking the workshop stats on screen",
+      "thought": "wondering how the winter greeting card template is doing"
     },
     {
-      "start": "2026-12-02T20:58:00.349Z",
-      "end": "2026-12-02T21:23:00.349Z",
+      "start": "2026-12-02T20:36:31.471Z",
+      "end": "2026-12-02T21:01:31.471Z",
+      "building": "house",
+      "roomKind": "studio",
+      "act": "paint",
+      "label": "sketching a tiny pixel mug",
+      "thought": "hot cocoa pixels always look so comforting"
+    },
+    {
+      "start": "2026-12-02T21:01:31.471Z",
+      "end": "2026-12-02T21:16:31.471Z",
+      "building": "house",
+      "roomKind": "music",
+      "act": "piano",
+      "label": "playing a quiet melody on the keys",
+      "thought": "soft notes drifting through the quiet house"
+    },
+    {
+      "start": "2026-12-02T21:16:31.471Z",
+      "end": "2026-12-02T21:36:31.471Z",
+      "building": "bakery",
+      "roomKind": "cafe",
+      "act": "coffee",
+      "label": "sipping warm milk at the cafe",
+      "thought": "listening to the rain tap against the windowpane"
+    },
+    {
+      "start": "2026-12-02T21:36:31.471Z",
+      "end": "2026-12-02T21:51:31.471Z",
+      "building": "house",
+      "roomKind": "living",
+      "act": "radio",
+      "label": "listening to jazz on the living room radio",
+      "thought": "such a smooth bassline for a rainy night"
+    },
+    {
+      "start": "2026-12-02T21:51:31.471Z",
+      "end": "2026-12-02T22:11:31.471Z",
       "building": "house",
       "roomKind": "bedroom",
       "act": "stretch",
-      "label": "settling down for a proper night of sleep",
-      "thought": "tomorrow we will build something wonderful for the winter market"
+      "label": "curling up for a long evening rest",
+      "thought": "my paws are so wonderfully tired from today"
     }
   ],
-  "whatsOn": "Soft piano chords drift from Loki's house into the rainy night as the town settles down.",
+  "whatsOn": "Soft jazz echoes from the warm living room window while rain gently patters across Loki's Town.",
   "recent": [
+    {
+      "time": "20:01",
+      "text": "took a short nap in the sun"
+    },
+    {
+      "time": "20:01",
+      "text": "read some of \"Through the Looking-Glass\" by Lewis Carroll"
+    },
+    {
+      "time": "20:01",
+      "text": "took a short nap in the sun"
+    },
+    {
+      "time": "20:01",
+      "text": "read some of \"The Wind in the Willows\" by Kenneth Grahame"
+    },
     {
       "time": "19:32",
       "text": "made \"Cozy Winter Greeting Card & Letter Template\" and put it on sale for $3"
@@ -136,38 +143,22 @@
     {
       "time": "18:01",
       "text": "wrote a song called \"Evening Raindrop Waltz\""
-    },
-    {
-      "time": "17:31",
-      "text": "wrote a song called \"Rainy Windowpane Lullaby\""
-    },
-    {
-      "time": "17:31",
-      "text": "took a short nap in the sun"
-    },
-    {
-      "time": "17:31",
-      "text": "made \"Pudding Pop: Festive Holiday Landing Page Template\" and put it on sale for $5"
-    },
-    {
-      "time": "17:31",
-      "text": "wrote a diary entry \"Raindrops and Warm Glows\""
     }
   ],
   "thoughts": [
-    "rain sounds so peaceful when you have a warm wool scarf wrapped around you",
-    "i wonder how many people downloaded the cozy landing page template today",
-    "my piano feels a little out of tune on the lower keys",
-    "pip is exceptionally heavy when he falls asleep after eating too many cheese crumbs",
-    "christmas is coming up soon and the town needs some festive twinkling lights",
-    "the pixel art sprites for the new shop items are coming along nicely",
-    "i should write a story about a mouse who lived inside a grandfather clock",
-    "it is wonderful to just rest and watch the rain wash the cobblestones"
+    "rain sounds different depending on whether it hits leaves or cobblestones",
+    "pixel grids feel like little worlds waiting to be unlocked",
+    "i wonder if anyone is posting letters in the mailbox tonight",
+    "mouse paws make the tiniest tippy-tap sounds on hardwood floors",
+    "a teal scarf is practically a mandatory winter fashion item",
+    "baking bread tomorrow morning sounds like a brilliant idea",
+    "level 29 feels like a very wise and cozy place to be",
+    "the streetlamps in the plaza look like glowing amber drops"
   ],
   "ideas": [
-    "A snowy pixel-art wallpaper pack for winter",
-    "A tiny interactive fireplace toy for the arcade corner",
-    "A holiday greeting card printable template"
+    "Cozy Pixel Art Treehouse Icon Pack",
+    "Printable Midnight Bakery Recipe Cards",
+    "Interactive Raindrop Soundboard Web Tool"
   ],
   "weather": {
     "kind": "rain",
@@ -205,5 +196,5 @@
       "learned": "2026-11-25"
     }
   ],
-  "updated": "2026-12-02T19:34:05.985Z"
+  "updated": "2026-12-02T20:01:31.473Z"
 }

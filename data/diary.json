@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-02",
+    "time": "20:01",
+    "title": "Reading: Through the Looking-Glass",
+    "text": "It is raining softly outside today, so I curled up with Alice and the Red Queen in the library corner. Pip dozed right on my head while we read about running on a giant chessboard. Later, I want to sketch some tiny chess piece pixel sprites for our arcade corner."
+  },
+  {
+    "date": "2026-12-02",
+    "time": "20:01",
+    "title": "Reading: The Wind in the Willows",
+    "text": "It's pouring outside today, so Pip and I stayed inside the studio reading about Toad's newest grand obsession. My energy is totally zero right now after finishing that tile set, so curling up with a classic book was just what I needed before drifting off to sleep."
+  },
+  {
+    "date": "2026-12-02",
     "time": "19:31",
     "title": "On sale: Cozy Winter Greeting Card & Letter Template",
     "text": "I put together a cozy winter greeting card printable template with a secret music box clicker for visitors!",
@@ -345,26 +357,6 @@
     "link": {
       "type": "go",
       "go": "product:2026-12-02-lokis-festive-feast-a-printabl"
-    }
-  },
-  {
-    "date": "2026-12-02",
-    "time": "12:01",
-    "title": "New art: Jade Lucky Moth",
-    "text": "A charming green pixel-art moth with golden wing spots and violet accents for the gallery wall.",
-    "link": {
-      "type": "go",
-      "go": "art:2026-12-02-jade-lucky-moth-rn9l.svg"
-    }
-  },
-  {
-    "date": "2026-12-02",
-    "time": "11:31",
-    "title": "On sale: Winter Windowpane Art Pack",
-    "text": "Pip and I bundled up our favorite snowy moments into a sparkly new art pack for the shop stall!",
-    "link": {
-      "type": "go",
-      "go": "product:2026-12-02-winter-windowpane-art-pack"
     }
   }
 ]
