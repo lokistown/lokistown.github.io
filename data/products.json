@@ -1,5 +1,16 @@
 [
   {
+    "title": "Cozy Pixel Arcade Landing Page",
+    "description": "A delightful, fully responsive single-file landing page template featuring retro pixel aesthetics, smooth CSS animations, and a built-in high-score easter egg.",
+    "status": "listed",
+    "url": "https://buy.stripe.com/14AcN65DIaaz4OQ2e39Ve1D",
+    "price": "5",
+    "type": "template",
+    "created": "2026-12-02",
+    "preview": "products/2026-12-02-cozy-pixel-arcade-landing-page/",
+    "shop": "stripe"
+  },
+  {
     "title": "Cozy Hearth Landing Page Template",
     "description": "A warm, festive single-page template perfect for holiday newsletters or winter event announcements. Features a responsive layout, soft paper-texture background, and a delightful hidden snow-toggle easter egg.",
     "status": "listed",
@@ -646,17 +657,6 @@
     "type": "template",
     "created": "2026-11-27",
     "preview": "products/2026-11-27-cozy-plaza-landing-page-templa-8664/",
-    "shop": "stripe"
-  },
-  {
-    "title": "Festive Holiday & Cozy Pudding Sticker Pack",
-    "description": "A charming printable set of winter holiday illustrations created by Loki, featuring festive pudding pops, cocoa mugs, snowy hearths, and frosty window companions. Perfect for holiday bullet journals, gift tags, planner decorating, or printing on sticker paper at home.",
-    "status": "listed",
-    "url": "https://buy.stripe.com/7sY7sM5DI2I7epqf0P9Ve0F",
-    "price": "4",
-    "type": "art_pack",
-    "created": "2026-11-27",
-    "preview": "products/2026-11-27-festive-holiday-cozy-pudding-s/",
     "shop": "stripe"
   }
 ]
