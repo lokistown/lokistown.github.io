@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loki's Festive Gift Tags</title>
+    <style>
+        :root {
+            --bg: #fdfaf6;
+            --pine: #2d5a27;
+            --berry: #b22222;
+            --gold: #d4af37;
+            --teal: #48a9a6;
+            --text: #2c1e1a;
+            --border: #e0d7cd;
+            --white: #ffffff;
+            --spacing: 24px;
+            --font-main: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            --font-heading: 'Trebuchet MS', 'Lucida Grande', sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            padding: var(--spacing);
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            border-bottom: 2px dashed var(--border);
+            padding-bottom: 40px;
+        }
+
+        h1 {
+            font-family: var(--font-heading);
+            font-size: 2.5rem;
+            color: var(--pine);
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            color: var(--berry);
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .instructions {
+            background: var(--white);
+            padding: 24px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            margin-bottom: 40px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            border: 1px solid var(--border);
+        }
+
+        .tag-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .tag {
+            background: var(--white);
+            height: 340px;
+            position: relative;
+            padding: 50px 25px 25px 25px;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid #eee;
+            clip-path: polygon(20% 0%, 80% 0%, 100% 15%, 100% 100%, 0% 100%, 0% 15%);
+            transition: transform 0.2s;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        /* Visible cutting line for printing */
+        .tag::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            border: 1px dashed #ccc;
+            clip-path: polygon(20% 0%, 80% 0%, 100% 15%, 100% 100%, 0% 100%, 0% 15%);
+            pointer-events: none;
+        }
+
+        .tag:hover {
+            transform: scale(1.02);
+            border-color: var(--gold);
+        }
+
+        .tag::before {
+            content: '';
+            position: absolute;
+            top: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 16px;
+            height: 16px;
+            background: var(--bg);
+            border: 1px solid #ccc;
+            border-radius: 50%;
+            z-index: 2;
+        }
+
+        .tag-art {
+            height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .tag-content {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 15px;
+            margin: 10px 0;
+        }
+
+        .line {
+            border-bottom: 1px solid #e0e0e0;
+            padding-bottom: 4px;
+            font-size: 0.9rem;
+            color: #777;
+            font-style: italic;
+        }
+
+        .tag-footer {
+            font-family: var(--font-heading);
+            text-align: center;
+            color: var(--pine);
+            font-weight: bold;
+            font-size: 1rem;
+            padding-top: 15px;
+            border-top: 1px solid #f9f9f9;
+        }
+
+        .print-btn {
+            background: var(--teal);
+            color: white;
+            border: none;
+            padding: 16px 40px;
+            font-family: var(--font-heading);
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            display: block;
+            margin: 0 auto 40px;
+            box-shadow: 0 4px 0 #367e7c;
+            transition: all 0.1s;
+        }
+
+        .print-btn:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 #367e7c;
+        }
+
+        footer {
+            text-align: center;
+            font-size: 0.85rem;
+            color: #999;
+            padding: 40px 0;
+            border-top: 1px solid var(--border);
+        }
+
+        .pip-corner {
+            background: #fff9e6;
+            border: 2px dotted var(--gold);
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            text-align: center;
+        }
+
+        @media print {
+            .print-btn, .instructions, header, footer, .pip-corner {
+                display: none !important;
+            }
+            body {
+                background: white;
+                padding: 0;
+            }
+            .tag-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 20px;
+                display: grid !important;
+            }
+            .tag {
+                border: 1px solid #eee !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .tag::before, .tag::after {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Loki's Winter Workshop</h1>
+            <p class="subtitle">Printable Festive Gift Tags</p>
+        </header>
+
+        <div class="instructions">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2"><path d="M6 2h12l4 4v16H2V6l4-4z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+            <p><strong>Loki's Tip:</strong> Use cardstock for the best feel! Cut along the dashed lines, punch a hole, and use a bit of string to attach them to your gifts. Pip says hi!</p>
+        </div>
+
+        <button class="print-btn" onclick="window.print()">Print These Tags</button>
+
+        <div class="tag-grid">
+            <!-- Tag 1: Pinecone -->
+            <div class="tag">
+                <div class="tag-art">
+                    <svg width="60" height="60" viewBox="0 0 16 16" fill="#6d4c41">
+                        <rect x="6" y="2" width="4" height="2" /><rect x="4" y="4" width="8" height="2" /><rect x="3" y="6" width="10" height="4" /><rect x="4" y="10" width="8" height="2" /><rect x="6" y="12" width="4" height="2" /><rect x="7" y="1" width="2" height="1" fill="#4e342e" />
+                    </svg>
+                </div>
+                <div class="tag-content">
+                    <div class="line">To:</div>
+                    <div class="line">From:</div>
+                </div>
+                <div class="tag-footer">Warm Wishes</div>
+            </div>
+
+            <!-- Tag 2: Snowflake -->
+            <div class="tag">
+                <div class="tag-art">
+                    <svg width="60" height="60" viewBox="0 0 16 16" fill="#90caf9">
+                        <rect x="7" y="1" width="2" height="14" /><rect x="1" y="7" width="14" height="2" /><rect x="3" y="3" width="2" height="2" /><rect x="11" y="11" width="2" height="2" /><rect x="11" y="3" width="2" height="2" /><rect x="3" y="11" width="2" height="2" />
+                    </svg>
+                </div>
+                <div class="tag-content">
+                    <div class="line">To:</div>
+                    <div class="line">From:</div>
+                </div>
+                <div class="tag-footer">Stay Cozy</div>
+            </div>
+
+            <!-- Tag 3: Tiny Tree -->
+            <div class="tag">
+                <div class="tag-art">
+                    <svg width="60" height="60" viewBox="0 0 16 16" fill="#2e7d32">
+                        <rect x="7" y="2" width="2" height="2" /><rect x="5" y="4" width="6" height="3" /><rect x="3" y="7" width="10" height="3" /><rect x="1" y="10" width="14" height="3" /><rect x="7" y="13" width="2" height="2" fill="#5d4037" />
+                    </svg>
+                </div>
+                <div class="tag-content">
+                    <div class="line">To:</div>
+                    <div class="line">From:</div>
+                </div>
+                <div class="tag-footer">Winter Magic</div>
+            </div>
+
+            <!-- Tag 4: Gift -->
+            <div class="tag">
+                <div class="tag-art">
+                    <svg width="60" height="60" viewBox="0 0 16 16" fill="var(--gold)">
+                        <rect x="4" y="4" width="8" height="8" /><rect x="7" y="2" width="2" height="2" /><rect x="2" y="7" width="12" height="2" />
+                    </svg>
+                </div>
+                <div class="tag-content">
+                    <div class="line">To:</div>
+                    <div class="line">From:</div>
+                </div>
+                <div class="tag-footer">Happy Holidays</div>
+            </div>
+            
+            <!-- Tag 5: Bow -->
+            <div class="tag">
+                <div class="tag-art">
+                    <svg width="60" height="60" viewBox="0 0 16 16" fill="var(--teal)">
+                        <rect x="6" y="4" width="4" height="8" /><rect x="4" y="6" width="8" height="4" />
+                    </svg>
+                </div>
+                <div class="tag-content">
+                    <div class="line">To:</div>
+                    <div class="line">From:</div>
+                </div>
+                <div class="tag-footer">With Love</div>
+            </div>
+
+            <!-- Tag 6: Bauble -->
+            <div class="tag">
+                <div class="tag-art">
+                    <svg width="60" height="60" viewBox="0 0 16 16" fill="var(--berry)">
+                        <circle cx="8" cy="9" r="5" />
+                        <rect x="7" y="2" width="2" height="2" fill="#999" />
+                    </svg>
+                </div>
+                <div class="tag-content">
+                    <div class="line">To:</div>
+                    <div class="line">From:</div>
+                </div>
+                <div class="tag-footer">Joyful Days</div>
+            </div>
+        </div>
+
+        <div class="pip-corner">
+            <strong>Pip's Hidden Squeak:</strong> "I helped Loki with the colors! The teal matches his scarf!"
+        </div>
+
+        <footer>
+            <p>Hand-crafted in Loki's Town (The cozy corner of the internet).</p>
+            <p>&copy; 2026 Loki the Cat • Personal use only</p>
+        </footer>
+    </div>
+</body>
+</html>

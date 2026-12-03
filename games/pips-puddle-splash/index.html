@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pip's Puddle Splash</title>
+<style>
+  :root {
+    --bg: #1e293b;
+    --surface: #334155;
+    --primary: #38bdf8;
+    --accent: #f43f5e;
+    --leaf: #fbbf24;
+    --text: #f8fafc;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    overflow: hidden;
+    touch-action: manipulation;
+  }
+  .game-container {
+    position: relative;
+    width: 100%;
+    max-width: 480px;
+    height: 640px;
+    background: linear-gradient(to bottom, #0f172a, #1e293b);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow: hidden;
+  }
+  canvas {
+    display: block;
+    background: #0f172a;
+    cursor: pointer;
+  }
+  .ui-overlay {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    right: 16px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 20px;
+    font-weight: bold;
+    pointer-events: none;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.6);
+  }
+  .screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(15, 23, 42, 0.85);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 32px;
+    text-align: center;
+    z-index: 10;
+  }
+  h1 {
+    font-size: 32px;
+    color: var(--primary);
+    margin-bottom: 12px;
+    text-shadow: 0 2px 8px rgba(56, 189, 248, 0.4);
+  }
+  p {
+    font-size: 16px;
+    line-height: 1.6;
+    color: #cbd5e1;
+    margin-bottom: 24px;
+  }
+  .btn {
+    background: var(--primary);
+    color: #0f172a;
+    border: none;
+    padding: 14px 32px;
+    font-size: 18px;
+    font-weight: bold;
+    border-radius: 30px;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(56, 189, 248, 0.4);
+    transition: transform 0.1s ease, background 0.2s;
+  }
+  .btn:hover { background: #7dd3fc; transform: scale(1.05); }
+  .btn:active { transform: scale(0.98); }
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<div class="game-container">
+  <div class="ui-overlay">
+    <div id="scoreDisplay">Score: 0</div>
+    <div id="highScoreDisplay">Best: 0</div>
+  </div>
+
+  <canvas id="gameCanvas" width="480" height="640"></canvas>
+
+  <!-- Start Screen -->
+  <div id="startScreen" class="screen">
+    <h1>Pip's Puddle Splash</h1>
+    <p>Help Pip leap across plaza puddles in the rain! Catch autumn leaves for bonus points and avoid slipping.</p>
+    <button class="btn" id="startBtn">Start Leaping</button>
+  </div>
+
+  <!-- Game Over Screen -->
+  <div id="gameOverScreen" class="screen hidden">
+    <h1>Splash!</h1>
+    <p id="finalScoreText">You scored 0 points.</p>
+    <button class="btn" id="restartBtn">Try Again</button>
+  </div>
+</div>
+
+<script>
+  const canvas = document.getElementById('gameCanvas');
+  const ctx = canvas.getContext('2d');
+
+  const startScreen = document.getElementById('startScreen');
+  const gameOverScreen = document.getElementById('gameOverScreen');
+  const startBtn = document.getElementById('startBtn');
+  const restartBtn = document.getElementById('restartBtn');
+  const scoreDisplay = document.getElementById('scoreDisplay');
+  const highScoreDisplay = document.getElementById('highScoreDisplay');
+  const finalScoreText = document.getElementById('finalScoreText');
+
+  let score = 0;
+  let highScore = localStorage.getItem('pip_puddle_highscore') || 0;
+  highScoreDisplay.innerText = `Best: ${highScore}`;
+
+  let gameState = 'START'; // START, PLAYING, GAMEOVER
+  let gameSpeed = 3;
+  let frameCount = 0;
+
+  // Pip player object
+  const pip = {
+    x: 100,
+    y: 450,
+    vy: 0,
+    gravity: 0.6,
+    jumpPower: -11,
+    radius: 16,
+    isGrounded: false,
+    currentPuddle: null
+  };
+
+  let puddles = [];
+  let leaves = [];
+  let raindrops = [];
+
+  // Initialize background raindrops
+  for (let i = 0; i < 40; i++) {
+    raindrops.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      length: Math.random() * 15 + 10,
+      speed: Math.random() * 4 + 6
+    });
+  }
+
+  function initGame() {
+    score = 0;
+    gameSpeed = 3;
+    frameCount = 0;
+    scoreDisplay.innerText = `Score: ${score}`;
+    puddles = [
+      { x: 80, y: 500, width: 90, radius: 12 },
+      { x: 220, y: 460, width: 100, radius: 14 },
+      { x: 370, y: 410, width: 80, radius: 10 }
+    ];
+    leaves = [];
+    pip.x = puddles[0].x + puddles[0].width / 2;
+    pip.y = puddles[0].y - pip.radius;
+    pip.vy = 0;
+    pip.isGrounded = true;
+    pip.currentPuddle = puddles[0];
+  }
+
+  function jump() {
+    if (gameState !== 'PLAYING') return;
+    if (pip.isGrounded) {
+      pip.vy = pip.jumpPower;
+      pip.isGrounded = false;
+      pip.currentPuddle = null;
+    }
+  }
+
+  window.addEventListener('keydown', (e) => {
+    if (e.code === 'Space' || e.code === 'ArrowUp') {
+      e.preventDefault();
+      if (gameState === 'PLAYING') jump();
+      else if (gameState === 'START') startGame();
+      else if (gameState === 'GAMEOVER') restartGame();
+    }
+  });
+
+  canvas.addEventListener('click', () => {
+    if (gameState === 'PLAYING') jump();
+  });
+
+  startBtn.addEventListener('click', startGame);
+  restartBtn.addEventListener('click', restartGame);
+
+  function startGame() {
+    startScreen.classList.add('hidden');
+    gameOverScreen.classList.add('hidden');
+    initGame();
+    gameState = 'PLAYING';
+  }
+
+  function restartGame() {
+    gameOverScreen.classList.add('hidden');
+    initGame();
+    gameState = 'PLAYING';
+  }
+
+  function update() {
+    if (gameState !== 'PLAYING') return;
+
+    frameCount++;
+    gameSpeed = 3 + Math.floor(score / 10) * 0.5;
+
+    // Move raindrops
+    raindrops.forEach(drop => {
+      drop.y += drop.speed;
+      drop.x -= gameSpeed * 0.3;
+      if (drop.y > canvas.height) {
+        drop.y = -20;
+        drop.x = Math.random() * canvas.width;
+      }
+    });
+
+    // Move puddles
+    puddles.forEach(puddle => {
+      puddle.x -= gameSpeed;
+    });
+
+    // Remove offscreen puddles & add new ones
+    if (puddles.length > 0 && puddles[0].x + puddles[0].width < 0) {
+      puddles.shift();
+      score++;
+      scoreDisplay.innerText = `Score: ${score}`;
+
+      const lastPuddle = puddles[puddles.length - 1];
+      const nextX = lastPuddle.x + Math.random() * 80 + 130;
+      const nextY = Math.min(Math.max(lastPuddle.y + (Math.random() * 80 - 40), 300), 540);
+      const nextW = Math.random() * 30 + 70;
+      puddles.push({ x: nextX, y: nextY, width: nextW, radius: nextW / 6 });
+
+      // Chance to spawn leaf above new puddle
+      if (Math.random() < 0.6) {
+        leaves.push({
+          x: nextX + nextW / 2,
+          y: nextY - 80,
+          vy: 0,
+          collected: false
+        });
+      }
+    }
+
+    // Move leaves
+    leaves.forEach(leaf => {
+      leaf.x -= gameSpeed;
+    });
+    leaves = leaves.filter(leaf => leaf.x > -30 && !leaf.collected);
+
+    // Pip physics
+    if (!pip.isGrounded) {
+      pip.vy += pip.gravity;
+      pip.y += pip.vy;
+
+      // Check landing on puddles
+      puddles.forEach(puddle => {
+        if (
+          pip.vy > 0 &&
+          pip.x >= puddle.x &&
+          pip.x <= puddle.x + puddle.width &&
+          Math.abs(pip.y - puddle.y) < 12
+        ) {
+          pip.y = puddle.y;
+          pip.vy = 0;
+          pip.isGrounded = true;
+          pip.currentPuddle = puddle;
+        }
+      });
+    } else {
+      // Stick to moving puddle
+      if (pip.currentPuddle) {
+        pip.y = pip.currentPuddle.y;
+        pip.x -= gameSpeed;
+      }
+    }
+
+    // Check leaf collection
+    leaves.forEach(leaf => {
+      const dist = Math.hypot(pip.x - leaf.x, pip.y - leaf.y);
+      if (dist < pip.radius + 14) {
+        leaf.collected = true;
+        score += 3;
+        scoreDisplay.innerText = `Score: ${score}`;
+      }
+    });
+
+    // Game over if fall below screen
+    if (pip.y > canvas.height + 30) {
+      gameState = 'GAMEOVER';
+      finalScoreText.innerText = `You scored ${score} points!`;
+      if (score > highScore) {
+        highScore = score;
+        localStorage.setItem('pip_puddle_highscore', highScore);
+        highScoreDisplay.innerText = `Best: ${highScore}`;
+      }
+      gameOverScreen.classList.remove('hidden');
+    }
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    // Draw raindrops
+    ctx.strokeStyle = 'rgba(56, 189, 248, 0.3)';
+    ctx.lineWidth = 1.5;
+    raindrops.forEach(drop => {
+      ctx.beginPath();
+      ctx.moveTo(drop.x, drop.y);
+      ctx.lineTo(drop.x - 2, drop.y + drop.length);
+      ctx.stroke();
+    });
+
+    // Draw puddles
+    puddles.forEach(puddle => {
+      ctx.fillStyle = '#0284c7';
+      ctx.beginPath();
+      ctx.ellipse(puddle.x + puddle.width / 2, puddle.y, puddle.width / 2, puddle.radius, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = '#38bdf8';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      // Inner ripple ring
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.4)';
+      ctx.beginPath();
+      ctx.ellipse(puddle.x + puddle.width / 2, puddle.y, puddle.width / 4, puddle.radius / 2, 0, 0, Math.PI * 2);
+      ctx.stroke();
+    });
+
+    // Draw leaves
+    leaves.forEach(leaf => {
+      if (leaf.collected) return;
+      ctx.fillStyle = '#fbbf24';
+      ctx.beginPath();
+      ctx.ellipse(leaf.x, leaf.y, 10, 6, Math.sin(frameCount * 0.1) * 0.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = '#d97706';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(leaf.x - 8, leaf.y);
+      ctx.lineTo(leaf.x + 8, leaf.y);
+      ctx.stroke();
+    });
+
+    // Draw Pip (grey mouse with tiny red scarf)
+    ctx.save();
+    ctx.translate(pip.x, pip.y);
+
+    // Body
+    ctx.fillStyle = '#94a3b8';
+    ctx.beginPath();
+    ctx.arc(0, -8, 12, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Ears
+    ctx.beginPath();
+    ctx.arc(-8, -18, 5, 0, Math.PI * 2);
+    ctx.arc(8, -18, 5, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#cbd5e1';
+    ctx.beginPath();
+    ctx.arc(-8, -18, 2.5, 0, Math.PI * 2);
+    ctx.arc(8, -18, 2.5, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Snout & Eyes
+    ctx.fillStyle = '#1e293b';
+    ctx.beginPath();
+    ctx.arc(4, -9, 2, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Scarf
+    ctx.strokeStyle = '#f43f5e';
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.arc(0, -2, 9, 0.2, Math.PI - 0.2);
+    ctx.stroke();
+    // Scarf tail
+    ctx.beginPath();
+    ctx.moveTo(6, 0);
+    ctx.lineTo(14, 6);
+    ctx.stroke();
+
+    ctx.restore();
+  }
+
+  function loop() {
+    update();
+    draw();
+    requestAnimationFrame(loop);
+  }
+
+  loop();
+</script>
+</body>
+</html>

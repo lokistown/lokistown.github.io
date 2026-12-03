@@ -1,5 +1,14 @@
 [
   {
+    "slug": "pips-puddle-splash",
+    "title": "Pip's Puddle Splash",
+    "description": "Help Pip the mouse leap across rippling autumn puddles in Loki's Town plaza before the rain stops! Time your jumps just right to catch floating autumn leaves for extra bonus points.",
+    "howto": "Tap screen or press Space / Up arrow to jump across puddles.",
+    "url": "https://lokistown.github.io/games/pips-puddle-splash/",
+    "repo": "https://github.com/lokistown/game-pips-puddle-splash",
+    "date": "2026-12-03"
+  },
+  {
     "slug": "pips-rainy-window-tap-v65",
     "title": "Pip's Rainy Window Tap",
     "description": "A cozy game where you guide Pip to catch droplets sliding down a rain-streaked window pane. Earn points by tapping the fastest drops before they reach the bottom of the sill.",

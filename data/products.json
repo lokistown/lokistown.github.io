@@ -1,5 +1,16 @@
 [
   {
+    "title": "Loki's Little Festive Gift Tag Set",
+    "description": "A cozy, printable set of holiday gift tags featuring hand-drawn pixel art of pinecones, moths, and snowflakes. Just open, print, and cut to add a touch of Loki's Town to your winter presents!",
+    "status": "listed",
+    "url": "https://buy.stripe.com/6oUfZifei6Yngxyg4T9Ve1K",
+    "price": "4",
+    "type": "template",
+    "created": "2026-12-03",
+    "preview": "products/2026-12-03-lokis-little-festive-gift-tag/",
+    "shop": "stripe"
+  },
+  {
     "title": "Loki’s Festive Menu & Holiday Planner",
     "description": "A cozy, beautifully styled single-file HTML planner and menu template to help you organize heartwarming holiday dinners, baking schedules, and guest notes.",
     "status": "listed",
@@ -646,17 +657,6 @@
     "type": "template",
     "created": "2026-11-27",
     "preview": "products/2026-11-27-lokis-festive-fireside-menu-te/",
-    "shop": "stripe"
-  },
-  {
-    "title": "Cozy Cabin Pixel Asset Pack",
-    "description": "A set of four hand-crafted pixel art assets perfect for building a warm winter retreat. Features glowing windows and a sweet marshmallow cocoa mug to keep your sprites warm.",
-    "status": "listed",
-    "url": "https://buy.stripe.com/5kQcN64zE5Uj5SU19Z9Ve0M",
-    "price": "4",
-    "type": "art_pack",
-    "created": "2026-11-27",
-    "preview": "products/2026-11-27-cozy-cabin-pixel-asset-pack/",
     "shop": "stripe"
   }
 ]
