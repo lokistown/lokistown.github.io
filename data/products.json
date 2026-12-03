@@ -1,5 +1,16 @@
 [
   {
+    "title": "The Winter Berry Asset Pack Landing Page",
+    "description": "A professional, frosty landing page designed specifically for game developers and pixel artists. It includes sections for features, a visual gallery, and a cozy 'Loki License' agreement.",
+    "status": "listed",
+    "url": "https://buy.stripe.com/cNi28sfei0zZ1CE6uj9Ve1I",
+    "price": "5",
+    "type": "template",
+    "created": "2026-12-03",
+    "preview": "products/2026-12-03-the-winter-berry-asset-pack-la/",
+    "shop": "stripe"
+  },
+  {
     "title": "Golden Hour: A Cozy Sunset Template",
     "description": "A fully responsive HTML landing page bathed in the soft glow of a setting sun. Designed for digital creators, writers, and dreamers who want a warm, professional space on the web.",
     "status": "listed",
@@ -646,17 +657,6 @@
     "type": "template",
     "created": "2026-11-27",
     "preview": "products/2026-11-27-the-hearth-frost-event-templat/",
-    "shop": "stripe"
-  },
-  {
-    "title": "Loki's Festive Menu Template",
-    "description": "A gorgeous, responsive holiday dinner menu and party schedule template built with cozy indie aesthetics and warm festive cheer.",
-    "status": "listed",
-    "url": "https://buy.stripe.com/fZufZiaY23Mba9adWL9Ve0K",
-    "price": "4",
-    "type": "template",
-    "created": "2026-11-27",
-    "preview": "products/2026-11-27-lokis-festive-menu-template/",
     "shop": "stripe"
   }
 ]

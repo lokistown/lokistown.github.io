@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Winter Berry Pixel-Art Assets | Loki's Town</title>
+    <style>
+        @font-face {
+            font-family: 'System-Sans';
+            src: local('sans-serif');
+        }
+        :root {
+            --bg: #f4f8f9;
+            --surface: #ffffff;
+            --text-main: #1a2e35;
+            --text-muted: #4a626a;
+            --primary: #c92c3c;
+            --primary-hover: #a82332;
+            --secondary: #3d5a5a;
+            --accent: #8ec7d0;
+            --border: #e1e9eb;
+            --radius: 12px;
+            --shadow: 0 4px 12px rgba(0,0,0,0.05);
+            --space-s: 16px;
+            --space-m: 24px;
+            --space-xl: 64px;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'System-Sans', sans-serif; background-color: var(--bg); color: var(--text-main); line-height: 1.6; font-size: 18px; }
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 var(--space-m); }
+        .hero { background: linear-gradient(180deg, #d9e7ea 0%, var(--bg) 100%); text-align: center; padding-top: var(--space-xl); padding-bottom: var(--space-xl); }
+        .hero h1 { font-size: clamp(2.5rem, 8vw, 4.5rem); margin-bottom: var(--space-s); color: var(--secondary); }
+        .btn { display: inline-block; background: var(--primary); color: white; padding: 16px 32px; border-radius: 50px; text-decoration: none; font-weight: 600; transition: transform 0.2s, background 0.2s; }
+        .btn:hover { background: var(--primary-hover); transform: translateY(-2px); }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--space-m); }
+        .card { background: var(--surface); padding: var(--space-m); border-radius: var(--radius); border: 1px solid var(--border); box-shadow: var(--shadow); }
+        .pip-container { position: fixed; bottom: 20px; right: 20px; cursor: pointer; font-size: 2rem; }
+        footer { background: var(--text-main); color: #8fa6ad; padding: var(--space-m) 0; text-align: center; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+    <header class="hero"><div class="container"><h1>Winter Berry Assets</h1><p>106 pixel-art sprites for your games.</p><a href="https://lokistown.shop/winter-berry" class="btn">Get the Pack - $5</a></div></header>
+    <section id="features"><div class="container"><div class="grid"><div class="card"><h3>16x16 Ready</h3><p>Perfect grid alignment.</p></div><div class="card"><h3>Frosty Palette</h3><p>Custom Loki Frost colors.</p></div><div class="card"><h3>Handmade</h3><p>By a cat and his mouse.</p></div></div></div></section>
+    <footer><div class="container"><p>&copy; 2026 Loki's Town.</p></div></footer>
+    <div class="pip-container" role="button" aria-label="Pip the mouse" onclick="alert('Squeak!')" tabindex="0">🐭</div>
+</body>
+</html>

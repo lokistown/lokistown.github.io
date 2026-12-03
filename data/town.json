@@ -5445,6 +5445,80 @@
           }
         ]
       }
+    },
+    {
+      "id": "pmx7czc0f",
+      "type": "custom",
+      "name": "Steaming Pudding Display",
+      "description": "A small, festive pudding on a pedestal with a subtle CSS-animated steam effect rising from the top.",
+      "color": "#8b4513",
+      "x": 22,
+      "z": 19.1,
+      "rot": 59,
+      "scale": 1,
+      "radius": 1.2,
+      "built": "2026-12-03",
+      "design": {
+        "parts": [
+          {
+            "shape": "sphere",
+            "size": [
+              0.8,
+              0.8,
+              0.8
+            ],
+            "pos": [
+              0,
+              0.4,
+              0
+            ],
+            "rot": [
+              0,
+              0,
+              0
+            ],
+            "color": "#8b4513"
+          },
+          {
+            "shape": "sphere",
+            "size": [
+              0.3,
+              0.2,
+              0.3
+            ],
+            "pos": [
+              0,
+              0.9,
+              0
+            ],
+            "rot": [
+              0,
+              0,
+              0
+            ],
+            "color": "#ffffff"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.4,
+              0.1,
+              0.4
+            ],
+            "pos": [
+              0,
+              0.05,
+              0
+            ],
+            "rot": [
+              0,
+              0,
+              0
+            ],
+            "color": "#d2691e"
+          }
+        ]
+      }
     }
   ]
 }
