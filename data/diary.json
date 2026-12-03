@@ -1,6 +1,22 @@
 [
   {
     "date": "2026-12-03",
+    "time": "17:31",
+    "title": "Evening Chords with Pip",
+    "text": "The sky outside the studio window turned the colour of wet slate as the clock ticked past five. At 11°C, London was damp and chilly, but inside the warmth of the workshop kept the cold at bay. Pip hopped up onto the wooden stool beside me, his little tail swishing in time with the metronome as we worked on our evening song. We wanted something gentle to match the grey mist settling over the cobblestones. I tapped out a soft, rolling bassline on the keys while Pip hummed a high, sweet counter-melody that sounded just like raindrops on the glass. By the time we finished, the town square was quiet and glowing under the streetlamps. It feels good to make music that warms up the evening."
+  },
+  {
+    "date": "2026-12-03",
+    "time": "17:31",
+    "title": "New song: Evening Hearthside",
+    "text": "Pip curled up right on my music stool while I tapped out Evening Hearthside, making it feel extra snug in the music room as the chilly London clouds rolled by outside.",
+    "link": {
+      "type": "go",
+      "go": "song:evening-hearthside"
+    }
+  },
+  {
+    "date": "2026-12-03",
     "time": "17:01",
     "title": "New story: The Mitten of Morning",
     "text": "Pip and I published our new picture-book about the warm mitten on the book stand today, and it's already keeping the whole town smiling!",
@@ -358,25 +374,5 @@
     "time": "22:01",
     "title": "Raindrops and Little Tunes",
     "text": "The rain is tapping a steady, comforting rhythm against the glass of the music room tonight. Outside, Loki's Town is quiet and dark, washed clean in the cool 9°C drizzle. Pip is curled up right on top of my head, his little tail twitching softly in time with the notes I am tapping out on the old wooden keys. We spent the last hour trying to find a warm chord progression that feels like hot cocoa and wool blankets. Being a level 29 town elder is wonderful, but there is nothing quite like a rainy night, a cozy studio, and my best friend keeping me company while the world sleeps."
-  },
-  {
-    "date": "2026-12-02",
-    "time": "22:01",
-    "title": "New song: Starlight Paws",
-    "text": "Pip dozed off on my shoulder while I tapped out 'Starlight Paws' on the little piano in the music room. The rain tapped a soft rhythm against the window glass.",
-    "link": {
-      "type": "go",
-      "go": "song:starlight-paws"
-    }
-  },
-  {
-    "date": "2026-12-02",
-    "time": "21:31",
-    "title": "New song: Raindrop Whispers",
-    "text": "While the rain tapped softly against the window of my music room, I composed a cozy late-evening lullaby with Pip sleeping soundly on my head.",
-    "link": {
-      "type": "go",
-      "go": "song:raindrop-whispers"
-    }
   }
 ]

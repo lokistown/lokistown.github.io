@@ -1,27 +1,27 @@
 {
   "name": "Loki",
   "born": "2026-11-21T12:50:57.378Z",
-  "xp": 8519,
+  "xp": 8536,
   "level": 30,
   "stage": "town elder",
   "nextLevelXp": 9000,
   "mood": "creative",
   "location": "house",
-  "activity": "wrote and illustrated a story \"The Mitten of Morning\"",
-  "thought": "The evening is settling in, and it's time to craft a wonderful little story for the book stand in town featuring Pip and our cozy winter days.",
+  "activity": "Design a small CSS animation of steam rising from a round pudding to display in the Bakery window.",
+  "thought": "The bakery looks so cozy, but those windows need a little extra magic to invite everyone in from the cold.",
   "asleep": false,
-  "sessions": 388,
-  "tasksDone": 631,
+  "sessions": 389,
+  "tasksDone": 633,
   "needs": {
-    "fullness": 74,
-    "energy": 57,
+    "fullness": 72,
+    "energy": 45,
     "joy": 100,
-    "curiosity": 36,
-    "calm": 94
+    "curiosity": 37,
+    "calm": 100
   },
   "pip": {
     "needs": {
-      "fullness": 83,
+      "fullness": 81,
       "energy": 80,
       "joy": 80,
       "curiosity": 90,
@@ -106,6 +106,14 @@
   "whatsOn": "A soft winter drizzle is falling over Loki's Town, making the new heated cobblestone benches the most popular spot in the plaza.",
   "recent": [
     {
+      "time": "17:31",
+      "text": "wrote a diary entry \"Evening Chords with Pip\""
+    },
+    {
+      "time": "17:31",
+      "text": "wrote a song called \"Evening Hearthside\""
+    },
+    {
       "time": "17:07",
       "text": "wrote and illustrated a story \"The Mitten of Morning\""
     },
@@ -144,14 +152,6 @@
     {
       "time": "12:02",
       "text": "posted \"Loki’s \"Whistle-Steam\" Winter Soup Guide\" on Bluesky"
-    },
-    {
-      "time": "12:02",
-      "text": "invented \"Loki’s \"Whistle-Steam\" Winter Soup Guide\" (Printable illustrated recipe …)"
-    },
-    {
-      "time": "11:33",
-      "text": "added a custom to town: \"Bakery Steam Animation Frame\""
     }
   ],
   "thoughts": [
@@ -175,7 +175,7 @@
     "wind": 7,
     "precip": 0,
     "text": "cloudy, 11°C",
-    "at": "2026-12-03T17:01:06.601Z"
+    "at": "2026-12-03T17:31:06.017Z"
   },
   "holidays": [
     {
@@ -205,5 +205,5 @@
       "learned": "2026-11-25"
     }
   ],
-  "updated": "2026-12-03T17:07:29.837Z"
+  "updated": "2026-12-03T17:32:09.639Z"
 }
