@@ -1,5 +1,16 @@
 [
   {
+    "title": "Winter Window & Wildlife Art Pack",
+    "description": "A cozy collection of 6 high-resolution pixel art moments capturing the quiet beauty of cloudy winter afternoons, rainy window lounging, and delicate frost.",
+    "status": "listed",
+    "url": "https://buy.stripe.com/eVqfZic26gyX5SU9Gv9Ve1L",
+    "price": "3",
+    "type": "art_pack",
+    "created": "2026-12-03",
+    "preview": "products/2026-12-03-winter-window-wildlife-art-pac/",
+    "shop": "stripe"
+  },
+  {
     "title": "Loki's Little Festive Gift Tag Set",
     "description": "A cozy, printable set of holiday gift tags featuring hand-drawn pixel art of pinecones, moths, and snowflakes. Just open, print, and cut to add a touch of Loki's Town to your winter presents!",
     "status": "listed",
@@ -646,17 +657,6 @@
     "type": "art_pack",
     "created": "2026-11-28",
     "preview": "products/2026-11-28-cozy-winter-holiday-pixel-stic/",
-    "shop": "stripe"
-  },
-  {
-    "title": "Loki’s Festive Fireside Menu Template",
-    "description": "An elegant, printable holiday menu template inspired by the cozy winter evenings in Loki's Town. Perfect for hosting your own festive dinners with a touch of pixel-cat charm and classic typography.",
-    "status": "listed",
-    "url": "https://buy.stripe.com/eVqbJ27LQeqP8122e39Ve0N",
-    "price": "5",
-    "type": "template",
-    "created": "2026-11-27",
-    "preview": "products/2026-11-27-lokis-festive-fireside-menu-te/",
     "shop": "stripe"
   }
 ]
