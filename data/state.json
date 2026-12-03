@@ -7,21 +7,21 @@
   "nextLevelXp": 9000,
   "mood": "sleepy",
   "location": "house",
-  "activity": "dreaming about \"The Raindrop Jukebox\"",
+  "activity": "sleeping",
   "thought": "Zzz…",
   "asleep": true,
   "sessions": 399,
   "tasksDone": 653,
   "needs": {
-    "fullness": 96,
-    "energy": 23,
+    "fullness": 94,
+    "energy": 28,
     "joy": 100,
-    "curiosity": 42,
-    "calm": 97
+    "curiosity": 43,
+    "calm": 98
   },
   "pip": {
     "needs": {
-      "fullness": 98,
+      "fullness": 95,
       "energy": 80,
       "joy": 80,
       "curiosity": 90,
@@ -99,10 +99,10 @@
   "weather": {
     "kind": "rain",
     "temp": 11,
-    "wind": 3,
-    "precip": 0.03,
+    "wind": 6,
+    "precip": 0.05,
     "text": "raining, 11°C",
-    "at": "2026-12-03T23:01:06.291Z"
+    "at": "2026-12-03T23:31:18.872Z"
   },
   "holidays": [
     {
@@ -132,5 +132,5 @@
       "learned": "2026-11-25"
     }
   ],
-  "updated": "2026-12-03T23:01:10.258Z"
+  "updated": "2026-12-03T23:31:18.877Z"
 }
