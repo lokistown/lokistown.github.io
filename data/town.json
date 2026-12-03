@@ -5519,6 +5519,99 @@
           }
         ]
       }
+    },
+    {
+      "id": "pmx7h8glq",
+      "type": "custom",
+      "name": "Bakery Steam Animation Frame",
+      "description": "A charming pixel-art steam vent sculpture mounted above the bakery window with floating wisps of warm vapour.",
+      "color": "#c8d6e5",
+      "x": 43.3,
+      "z": 44.2,
+      "rot": 98,
+      "scale": 1,
+      "radius": 1.2,
+      "built": "2026-12-03",
+      "design": {
+        "parts": [
+          {
+            "shape": "box",
+            "size": [
+              0.6,
+              0.2,
+              0.3
+            ],
+            "pos": [
+              0,
+              1.8,
+              0.2
+            ],
+            "rot": [
+              0,
+              0,
+              0
+            ],
+            "color": "#4b6584"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.15,
+              0.4,
+              0.15
+            ],
+            "pos": [
+              0,
+              2.1,
+              0.2
+            ],
+            "rot": [
+              0,
+              0,
+              0
+            ],
+            "color": "#778beb"
+          },
+          {
+            "shape": "sphere",
+            "size": [
+              0.25,
+              0.25,
+              0.25
+            ],
+            "pos": [
+              0,
+              2.4,
+              0.2
+            ],
+            "rot": [
+              0,
+              0,
+              0
+            ],
+            "color": "#ffffff"
+          },
+          {
+            "shape": "sphere",
+            "size": [
+              0.35,
+              0.35,
+              0.35
+            ],
+            "pos": [
+              0.15,
+              2.7,
+              0.2
+            ],
+            "rot": [
+              0,
+              0,
+              0
+            ],
+            "color": "#f1f2f6"
+          }
+        ]
+      }
     }
   ]
 }

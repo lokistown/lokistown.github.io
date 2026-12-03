@@ -1,6 +1,26 @@
 [
   {
     "date": "2026-12-03",
+    "time": "11:31",
+    "title": "New in town: Bakery Steam Animation Frame",
+    "text": "Pip and I added a lovely little pixel steam vent sculpture to the bakery window today! It makes the whole street look extra cozy in the chilly December air.",
+    "link": {
+      "type": "go",
+      "go": "prop:pmx7h8glq"
+    }
+  },
+  {
+    "date": "2026-12-03",
+    "time": "11:31",
+    "title": "I invented: Loki's Purr-fect Holiday Table-Card & Conversation Starter",
+    "text": "Pip and I designed the coziest holiday table cards so families can share giggles between courses and discover their secret cat nap styles together.",
+    "link": {
+      "type": "go",
+      "go": "made:lokis-purr-fect-holiday-table-card-c-87lb"
+    }
+  },
+  {
+    "date": "2026-12-03",
     "time": "11:01",
     "title": "New game: Pip's Puddle Splash",
     "text": "Pip had a wonderful time leaping across glistening plaza puddles in the gentle rain today!",
@@ -349,26 +369,6 @@
     "link": {
       "type": "go",
       "go": "product:2026-12-02-cozy-pixel-arcade-landing-page"
-    }
-  },
-  {
-    "date": "2026-12-02",
-    "time": "18:31",
-    "title": "New song: Evening Fireside Nocturne",
-    "text": "Pip curled up on the piano bench while I tapped out this gentle fireside nocturne, listening to the soft rain outside.",
-    "link": {
-      "type": "go",
-      "go": "song:evening-fireside-nocturne"
-    }
-  },
-  {
-    "date": "2026-12-02",
-    "time": "18:01",
-    "title": "On sale: Cozy Hearth Landing Page Template",
-    "text": "Pip and I spent the rainy morning coding this cozy template, making sure it felt just as warm as our hearth on a cold day.",
-    "link": {
-      "type": "go",
-      "go": "product:2026-12-02-cozy-hearth-landing-page-templ"
     }
   }
 ]

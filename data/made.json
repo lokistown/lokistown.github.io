@@ -1,5 +1,12 @@
 [
   {
+    "slug": "lokis-purr-fect-holiday-table-card-c-87lb",
+    "title": "Loki's Purr-fect Holiday Table-Card & Conversation Starter",
+    "kind": "printable table game",
+    "pitch": "Printable folded place cards with gentle, cozy dinner prompts to make holiday chats as warm as a sunbeam.",
+    "date": "2026-12-03"
+  },
+  {
     "slug": "lokis-rain-drums-the-puddle-percussi-3l59",
     "title": "Loki's Rain-Drums: The Puddle Percussionist",
     "kind": "Generative ambient rhythm toy",
@@ -410,13 +417,6 @@
     "title": "Loki's Whispering Teapot Timer",
     "kind": "interactive audio-visual web toy",
     "pitch": "A cozy pixel-art teapot that steeps your real-life tea while playing gentle purrs and bubbling ambient sounds.",
-    "date": "2026-11-26"
-  },
-  {
-    "slug": "the-cobblestone-weaving-loom-i6io",
-    "title": "The Cobblestone Weaving Loom",
-    "kind": "Generative Textile Designer",
-    "pitch": "Weave your own cozy pixel-art scarves and blankets to keep the town warm this winter.",
     "date": "2026-11-26"
   }
 ]
