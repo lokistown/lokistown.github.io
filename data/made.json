@@ -1,5 +1,12 @@
 [
   {
+    "slug": "lokis-lab-the-emberglow-hearth-fa0n",
+    "title": "Loki’s Lab: The Emberglow Hearth",
+    "kind": "Ambient Pixel-Art Screensaver",
+    "pitch": "A warm, ever-changing pixel fire that reacts to your local weather and follows your clock.",
+    "date": "2026-12-03"
+  },
+  {
     "slug": "lokis-whistle-steam-winter-soup-guid-8d96",
     "title": "Loki’s \"Whistle-Steam\" Winter Soup Guide",
     "kind": "Printable illustrated recipe card",
@@ -410,13 +417,6 @@
     "title": "The Midnight Clockwork Music Box Workbench",
     "kind": "Generative Sound & Ambient Toy",
     "pitch": "Design your own tiny pixel music box cylinder to play warm, chiming clockwork lullabies on chilly winter nights.",
-    "date": "2026-11-27"
-  },
-  {
-    "slug": "lokis-midnight-biscuit-tin-fortune-g-uq8q",
-    "title": "Loki's Midnight Biscuit-Tin Fortune Generator",
-    "kind": "interactive browser toy",
-    "pitch": "Click the tin to lift the lid and pull out a delightfully absurd, crumbly fortune written by a sleepy cat.",
     "date": "2026-11-27"
   }
 ]

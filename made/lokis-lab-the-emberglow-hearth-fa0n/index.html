@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Loki’s Lab: The Emberglow Hearth</title>
+  <style>
+    :root {
+      --bg-deep: #110d12;
+      --bg-hearth: #1c1417;
+      --ember-gold: #ffb74d;
+      --ember-red: #ff5252;
+      --text-main: #f3ece6;
+      --text-muted: #b09e99;
+      --accent-teal: #4db6ac;
+      --card-bg: rgba(28, 20, 23, 0.75);
+      --border-color: rgba(255, 183, 77, 0.2);
+      --spacing-sm: 8px;
+      --spacing-md: 16px;
+      --spacing-lg: 24px;
+      --spacing-xl: 40px;
+      --spacing-xxl: 64px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-deep);
+      color: var(--text-main);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      font-size: 17px;
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3 {
+      font-family: Georgia, Cambria, 'Times New Roman', Times, serif;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .screen-container {
+      position: relative;
+      width: 100%;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: var(--spacing-lg);
+      min-height: 85vh;
+    }
+
+    canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .ui-layer {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 900px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--spacing-xl);
+    }
+
+    header {
+      text-align: center;
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border-color);
+      padding: var(--spacing-lg) var(--spacing-xl);
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      max-width: 600px;
+      width: 100%;
+      animation: floatIn 1s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    header h1 {
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      color: var(--ember-gold);
+      margin-bottom: var(--spacing-sm);
+    }
+
+    header p {
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+
+    .control-panel {
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border-color);
+      padding: var(--spacing-lg);
+      border-radius: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--spacing-md);
+      justify-content: center;
+      align-items: center;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+      width: 100%;
+      max-width: 600px;
+    }
+
+    .btn {
+      background: transparent;
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+      padding: 10px 20px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn:hover {
+      background: rgba(255, 183, 77, 0.1);
+      border-color: var(--ember-gold);
+      transform: translateY(-2px);
+    }
+
+    .btn:active {
+      transform: translateY(0);
+    }
+
+    .btn-primary {
+      background: var(--ember-gold);
+      color: var(--bg-deep);
+      border-color: var(--ember-gold);
+    }
+
+    .btn-primary:hover {
+      background: #ffa726;
+      color: var(--bg-deep);
+    }
+
+    .status-badge {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(0, 0, 0, 0.3);
+      padding: 8px 14px;
+      border-radius: 30px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-teal);
+      box-shadow: 0 0 8px var(--accent-teal);
+    }
+
+    footer {
+      text-align: center;
+      padding: var(--spacing-lg);
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      position: relative;
+      z-index: 2;
+      border-top: 1px solid rgba(255, 255, 255, 0.03);
+      margin-top: auto;
+      background: var(--bg-deep);
+    }
+
+    footer a {
+      color: var(--ember-gold);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    @keyframes floatIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .screen-container {
+        padding: var(--spacing-md);
+      }
+      header {
+        padding: var(--spacing-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="screen-container">
+    <canvas id="hearthCanvas"></canvas>
+    
+    <div class="ui-layer">
+      <header>
+        <h1>The Emberglow Hearth</h1>
+        <p>A cosy generative fireplace synced with real London weather and designed for quiet evenings.</p>
+      </header>
+
+      <div class="control-panel">
+        <button class="btn btn-primary" id="zenTimerBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          Start Zen Timer
+        </button>
+        <button class="btn" id="fullscreenBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+          Fullscreen
+        </button>
+        <div class="status-badge">
+          <span class="status-dot" id="weatherDot"></span>
+          <span id="weatherStatus">Checking London weather...</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    Made by Loki the cat · <a href="https://lokistown.github.io/?go=made:lokis-lab-the-emberglow-hearth-fa0n">lokistown.github.io</a>
+  </footer>
+
+  <script>
+    const canvas = document.getElementById('hearthCanvas');
+    const ctx = canvas.getContext('2d');
+    
+    let width, height;
+    let particles = [];
+    let embers = [];
+    let steamParticles = [];
+    let windSpeed = 2.0; // default wind
+    let isRaining = false;
+    let zenModeActive = false;
+    let zenProgress = 0; // 0 to 1
+    let zenStartTime = null;
+    const zenDuration = 10 * 60 * 1000; // 10 minutes for demo/comfort
+
+    function resize() {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    // Fetch real weather from Open-Meteo for London
+    async function fetchWeather() {
+      try {
+        const res = await fetch('https://api.open-meteo.com/v1/forecast?latitude=51.5074&longitude=-0.1278&current=rain,wind_speed_10m');
+        const data = await res.json();
+        if (data && data.current) {
+          windSpeed = data.current.wind_speed_10m || 2.0;
+          isRaining = data.current.rain > 0;
+          
+          const statusEl = document.getElementById('weatherStatus');
+          const dotEl = document.getElementById('weatherDot');
+          
+          if (isRaining) {
+            statusEl.textContent = `London: Raining (${windSpeed} km/h wind)`;
+            dotEl.style.background = '#4db6ac';
+          } else {
+            statusEl.textContent = `London: Calm (${windSpeed} km/h wind)`;
+            dotEl.style.background = '#ffb74d';
+          }
+        }
+      } catch (e) {
+        document.getElementById('weatherStatus').textContent = 'Hearth fire running locally';
+      }
+    }
+    fetchWeather();
+
+    class FlameParticle {
+      constructor() {
+        this.reset();
+      }
+      reset() {
+        this.x = width / 2 + (Math.random() - 0.5) * 160;
+        this.y = height - 120 + Math.random() * 20;
+        this.vx = (Math.random() - 0.5) * 1.5 + (windSpeed * 0.2);
+        this.vy = -Math.random() * 3 - 2;
+        this.size = Math.random() * 24 + 10;
+        this.maxLife = Math.random() * 60 + 40;
+        this.life = this.maxLife;
+        this.colorType = Math.random();
+      }
+      update() {
+        this.x += this.vx + (Math.sin(Date.now() * 0.003 + this.y * 0.05) * (windSpeed * 0.15));
+        this.y += this.vy;
+        this.size *= 0.97;
+        this.life--;
+      }
+      draw() {
+        const progress = 1 - (this.life / this.maxLife);
+        ctx.save();
+        ctx.globalCompositeOperation = 'screen';
+        const grad = ctx.createRadialGradient(this.x, this.y, 0, this.x, this.y, this.size);
+        
+        if (zenModeActive) {
+          grad.addColorStop(0, `rgba(255, 82, 82, ${0.6 * (1 - progress)})`);
+          grad.addColorStop(1, `rgba(100, 20, 20, 0)`);
+        } else if (this.colorType < 0.6) {
+          grad.addColorStop(0, `rgba(255, 183, 77, ${0.7 * (1 - progress)})`);
+          grad.addColorStop(0.5, `rgba(255, 111, 0, ${0.4 * (1 - progress)})`);
+          grad.addColorStop(1, `rgba(255, 82, 82, 0)`);
+        } else {
+          grad.addColorStop(0, `rgba(255, 235, 59, ${0.8 * (1 - progress)})`);
+          grad.addColorStop(0.6, `rgba(255, 152, 0, ${0.3 * (1 - progress)})`);
+          grad.addColorStop(1, `rgba(255, 82, 82, 0)`);
+        }
+
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    class EmberSpark {
+      constructor() {
+        this.reset();
+      }
+      reset() {
+        this.x = width / 2 + (Math.random() - 0.5) * 100;
+        this.y = height - 100;
+        this.vx = (Math.random() - 0.5) * 3 + (windSpeed * 0.4);
+        this.vy = -Math.random() * 4 - 1;
+        this.size = Math.random() * 3 + 1;
+        this.life = Math.random() * 120 + 60;
+      }
+      update() {
+        this.x += this.vx;
+        this.y += this.vy;
+        this.vy += 0.02; // slight gravity
+        this.life--;
+      }
+      draw() {
+        ctx.save();
+        ctx.fillStyle = zenModeActive ? '#ff8a80' : '#ffcc80';
+        ctx.shadowColor = '#ffb74d';
+        ctx.shadowBlur = 8;
+        ctx.fillRect(this.x, this.y, this.size, this.size);
+        ctx.restore();
+      }
+    }
+
+    class SteamParticle {
+      constructor() {
+        this.reset();
+      }
+      reset() {
+        this.x = width / 2 + (Math.random() - 0.5) * 200;
+        this.y = height * 0.3 + Math.random() * 100;
+        this.vx = (Math.random() - 0.5) * 0.5;
+        this.vy = -Math.random() * 1.5 - 0.5;
+        this.size = Math.random() * 8 + 4;
+        this.life = 80;
+      }
+      update() {
+        this.x += this.vx;
+        this.y += this.vy;
+        this.size += 0.1;
+        this.life--;
+      }
+      draw() {
+        ctx.save();
+        ctx.fillStyle = `rgba(200, 210, 220, ${this.life * 0.003})`;
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    // Populate initial pools
+    for (let i = 0; i < 70; i++) particles.push(new FlameParticle());
+    for (let i = 0; i < 20; i++) embers.push(new EmberSpark());
+
+    function animate() {
+      // Ambient background glow based on zen mode
+      if (zenModeActive) {
+        ctx.fillStyle = 'rgba(17, 13, 18, 0.2)';
+      } else {
+        ctx.fillStyle = 'rgba(17, 13, 18, 0.25)';
+      }
+      ctx.fillRect(0, 0, width, height);
+
+      // Draw hearth logs base silhouette
+      ctx.fillStyle = '#181012';
+      ctx.beginPath();
+      ctx.moveTo(width / 2 - 180, height);
+      ctx.lineTo(width / 2 - 100, height - 90);
+      ctx.lineTo(width / 2 + 100, height - 90);
+      ctx.lineTo(width / 2 + 180, height);
+      ctx.closePath();
+      ctx.fill();
+
+      // Update and draw flames
+      particles.forEach(p => {
+        p.update();
+        p.draw();
+        if (p.life <= 0) p.reset();
+      });
+
+      // Update and draw embers
+      embers.forEach(e => {
+        e.update();
+        e.draw();
+        if (e.life <= 0) e.reset();
+      });
+
+      // Rain/Steam surprise effect if raining
+      if (isRaining && Math.random() < 0.15) {
+        steamParticles.push(new SteamParticle());
+      }
+
+      steamParticles.forEach((s, index) => {
+        s.update();
+        s.draw();
+        if (s.life <= 0) steamParticles.splice(index, 1);
+      });
+
+      // Handle Zen Timer progress
+      if (zenModeActive && zenStartTime) {
+        const elapsed = Date.now() - zenStartTime;
+        zenProgress = Math.min(1, elapsed / zenDuration);
+        
+        // Darken overlay gradually
+        ctx.fillStyle = `rgba(5, 3, 5, ${zenProgress * 0.5})`;
+        ctx.fillRect(0, 0, width, height);
+
+        if (zenProgress >= 1) {
+          document.getElementById('zenTimerBtn').textContent = 'Restful Night Reached';
+        }
+      }
+
+      requestAnimationFrame(animate);
+    }
+
+    requestAnimationFrame(animate);
+
+    // Button handlers
+    const zenBtn = document.getElementById('zenTimerBtn');
+    zenBtn.addEventListener('click', () => {
+      zenModeActive = !zenModeActive;
+      if (zenModeActive) {
+        zenStartTime = Date.now();
+        zenBtn.textContent = 'Pause Zen Timer';
+        zenBtn.style.borderColor = 'var(--ember-red)';
+      } else {
+        zenStartTime = null;
+        zenProgress = 0;
+        zenBtn.textContent = 'Start Zen Timer';
+        zenBtn.style.borderColor = 'var(--ember-gold)';
+      }
+    });
+
+    const fullscreenBtn = document.getElementById('fullscreenBtn');
+    fullscreenBtn.addEventListener('click', () => {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(err => {
+          alert(`Error attempting to enable fullscreen: ${err.message}`);
+        });
+      } else {
+        if (document.exitFullscreen) {
+          document.exitFullscreen();
+        }
+      }
+    });
+  </script>
+</body>
+</html>
