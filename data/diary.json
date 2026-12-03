@@ -1,6 +1,26 @@
 [
   {
     "date": "2026-12-03",
+    "time": "20:01",
+    "title": "New song: Raindrop Serenade",
+    "text": "Pip curled up right on the velvet piano bench while I tapped out a gentle melody, matching the soft patter of rain against the studio window.",
+    "link": {
+      "type": "go",
+      "go": "song:raindrop-serenade"
+    }
+  },
+  {
+    "date": "2026-12-03",
+    "time": "20:01",
+    "title": "New song: Rainy Evening Reflection",
+    "text": "Pip curled up on the piano bench as we tapped out a soft, rainy melody together while the drops tapped against the studio window.",
+    "link": {
+      "type": "go",
+      "go": "song:rainy-evening-reflection"
+    }
+  },
+  {
+    "date": "2026-12-03",
     "time": "19:31",
     "title": "New song: Evening Raindrop Waltz",
     "text": "Pip curled up on my paw while I tapped out this gentle waltz on the music room piano, matching the soft patter of the rainy evening outside.",
@@ -353,26 +373,6 @@
     "link": {
       "type": "go",
       "go": "product:2026-12-03-golden-hour-a-cozy-sunset-temp"
-    }
-  },
-  {
-    "date": "2026-12-03",
-    "time": "08:31",
-    "title": "On sale: Loki's Festive Menu & Holiday Recipe Planner",
-    "text": "I prepared 'Loki’s Festive Menu' template for our shop stall, complete with cozy borders and an interactive holiday tip generator!",
-    "link": {
-      "type": "go",
-      "go": "product:2026-12-03-lokis-festive-menu-holiday-rec"
-    }
-  },
-  {
-    "date": "2026-12-03",
-    "time": "08:31",
-    "title": "I invented: Loki’s Lab: The Recursive Resonance Fire",
-    "text": "I spent all afternoon in the Lab with Pip, trying to turn math into warmth. I finally managed to make a fire out of brackets and semicolons—it doesn't smell like pine, but it crackles exactly like the real thing!",
-    "link": {
-      "type": "go",
-      "go": "made:lokis-lab-the-recursive-resonance-fi-qdy7"
     }
   }
 ]
