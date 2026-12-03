@@ -1,5 +1,16 @@
 [
   {
+    "title": "Frostline Winter Menu & Hearth Template",
+    "description": "A gorgeous, responsive single-file landing page and holiday menu template crafted for cosy winter cafes, bakeries, and seasonal pop-up markets.",
+    "status": "listed",
+    "url": "https://buy.stripe.com/6oUeVeeae0zZchi5qf9Ve1F",
+    "price": "4",
+    "type": "template",
+    "created": "2026-12-03",
+    "preview": "products/2026-12-03-frostline-winter-menu-hearth-t/",
+    "shop": "stripe"
+  },
+  {
     "title": "Cozy Winter Greeting Card & Letter Template",
     "description": "A heartwarming, printable single-file HTML and CSS template for your festive holiday letters and winter greetings, featuring soft cocoa colours and a secret music box easter egg.",
     "status": "listed",
@@ -646,17 +657,6 @@
     "type": "template",
     "created": "2026-11-27",
     "preview": "products/2026-11-27-pudding-pop-sticker-set-landin/",
-    "shop": "stripe"
-  },
-  {
-    "title": "Loki's Festive Holiday Menu Template",
-    "description": "A charming, print-ready HTML dinner menu template designed for cozy Christmas feasts and winter dinner parties. Features editable text sections, delightful holiday typography, and built-in print styling so you can print your custom menus at home.",
-    "status": "listed",
-    "url": "https://buy.stripe.com/9B6bJ23vA5Ujdlm5qf9Ve0H",
-    "price": "4",
-    "type": "template",
-    "created": "2026-11-27",
-    "preview": "products/2026-11-27-lokis-festive-holiday-menu-tem/",
     "shop": "stripe"
   }
 ]

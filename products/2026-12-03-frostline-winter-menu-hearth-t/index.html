@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Frostline Winter Hearth &amp; Cafe</title>
+  <style>
+    :root {
+      --bg-base: #F5F7F8;
+      --surface: #FFFFFF;
+      --primary: #1C312D;
+      --accent: #C85A32;
+      --accent-light: #F2DCD3;
+      --text-main: #2C3531;
+      --text-muted: #626D68;
+      --border: #D8DFDC;
+      --radius: 16px;
+      --shadow: 0 10px 30px rgba(28, 49, 45, 0.06);
+      --transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      line-height: 1.6;
+      padding: 0 16px;
+    }
+
+    header, section, footer {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 64px 24px;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: Georgia, serif;
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+      padding-top: 80px;
+      padding-bottom: 80px;
+    }
+
+    @media (max-width: 768px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding-top: 40px;
+      }
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background-color: var(--accent-light);
+      color: var(--accent);
+      padding: 6px 16px;
+      border-radius: 50px;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      line-height: 1.1;
+      margin-bottom: 24px;
+    }
+
+    .hero p {
+      font-size: 18px;
+      color: var(--text-muted);
+      margin-bottom: 32px;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 768px) {
+      .btn-group {
+        justify-content: center;
+      }
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 28px;
+      border-radius: var(--radius);
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: var(--transition);
+      font-size: 16px;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--surface);
+      box-shadow: var(--shadow);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--primary);
+      border: 2px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--primary);
+      background-color: rgba(28, 49, 45, 0.03);
+    }
+
+    .hero-card {
+      background-color: var(--surface);
+      border-radius: var(--radius);
+      padding: 32px;
+      box-shadow: var(--shadow);
+      position: relative;
+      border: 1px solid var(--border);
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 32px;
+    }
+
+    .feature-card {
+      background-color: var(--surface);
+      padding: 32px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+    }
+
+    .feature-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+    }
+
+    .feature-card h3 {
+      font-size: 22px;
+      margin-bottom: 12px;
+    }
+
+    .menu-section {
+      background-color: var(--surface);
+      border-radius: var(--radius);
+      padding: 64px 32px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+
+    .menu-header {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 32px;
+    }
+
+    .menu-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 2px dotted var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+
+    .menu-item-title {
+      font-weight: 600;
+      font-size: 18px;
+      color: var(--primary);
+    }
+
+    .menu-item-price {
+      font-family: Georgia, serif;
+      font-weight: 600;
+      color: var(--accent);
+      font-size: 18px;
+      background: var(--surface);
+      padding-left: 8px;
+    }
+
+    .menu-item-desc {
+      font-size: 14px;
+      color: var(--text-muted);
+      grid-column: 1 / -1;
+      margin-top: -8px;
+      margin-bottom: 16px;
+    }
+
+    .testimonials {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+
+    .testimonial-card {
+      background-color: var(--surface);
+      padding: 32px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .testimonial-card p {
+      font-style: italic;
+      margin-bottom: 16px;
+    }
+
+    .testimonial-author {
+      font-weight: 600;
+      font-size: 14px;
+      color: var(--accent);
+    }
+
+    footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 14px;
+      border-top: 1px solid var(--border);
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <div>
+      <span class="hero-badge">Winter Collection 2026</span>
+      <h1>Warm Hearth &amp; Winter Flavours</h1>
+      <p>Welcome to your cosy seasonal haven. Explore our hand-crafted winter menu, artisan bakes, and steaming spiced beverages designed for chilly days.</p>
+      <div class="btn-group">
+        <a href="#menu" class="btn btn-primary">View Holiday Menu</a>
+        <a href="#story" class="btn btn-secondary">Our Tradition</a>
+      </div>
+    </div>
+    <div class="hero-card">
+      <h3>Open Daily Through Winter</h3>
+      <p style="margin-top: 12px; margin-bottom: 20px;">Mon - Sun: 8:00 AM &ndash; 6:00 PM<br>The Steaming Hearth Corner, Loki's Town</p>
+      <button class="btn btn-secondary" style="width: 100%;" onclick="alert('You found the secret bell! A gentle chime echoes through the snowy plaza.')">Ring the Hearth Bell</button>
+    </div>
+  </header>
+
+  <section id="story">
+    <div class="features">
+      <div class="feature-card">
+        <h3>Locally Foraged</h3>
+        <p>Every ingredient is thoughtfully sourced from nearby winter groves, organic root cellars, and trusted indie growers.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Baked Fresh Hourly</h3>
+        <p>Our pastry ovens never rest. Enjoy sourdough buns straight from the peel and cinnamon rolls glazed with real maple.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Cosy Atmosphere</h3>
+        <p>Sit by crackling pixel hearths, listen to soft lo-fi tunes, and enjoy a peaceful nook away from the winter wind.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="menu">
+    <div class="menu-section">
+      <div class="menu-header">
+        <h2>The Winter Hearth Menu</h2>
+        <p style="color: var(--text-muted); margin-top: 8px;">Warm your paws and your spirits with our seasonal favorites.</p>
+      </div>
+      <div class="menu-grid">
+        <div>
+          <div class="menu-item">
+            <span class="menu-item-title">Spiced Pine Needle Tea</span>
+            <span class="menu-item-price">&pound;3.50</span>
+          </div>
+          <div class="menu-item-desc">A soothing infusion of young pine tips, wild honey, and clove.</div>
+
+          <div class="menu-item">
+            <span class="menu-item-title">Toasted Hazelnut Cocoa</span>
+            <span class="menu-item-price">&pound;4.20</span>
+          </div>
+          <div class="menu-item-desc">Rich single-origin dark chocolate topped with whipped cream and roasted hazelnuts.</div>
+
+          <div class="menu-item">
+            <span class="menu-item-title">Cranberry Orange Cider</span>
+            <span class="menu-item-price">&pound;3.80</span>
+          </div>
+          <div class="menu-item-desc">Slow-simmered apple cider with tart winter berries and cinnamon sticks.</div>
+        </div>
+        <div>
+          <div class="menu-item">
+            <span class="menu-item-title">Maple Pecan Sourdough Bun</span>
+            <span class="menu-item-price">&pound;3.00</span>
+          </div>
+          <div class="menu-item-desc">Flaky, butter-rich pastry glazed with pure Vermont maple syrup and toasted pecans.</div>
+
+          <div class="menu-item">
+            <span class="menu-item-title">Gingerbread Cat Biscuit</span>
+            <span class="menu-item-price">&pound;2.50</span>
+          </div>
+          <div class="menu-item-desc">Crisp spiced gingerbread shaped like your favourite town cats, iced by hand.</div>
+
+          <div class="menu-item">
+            <span class="menu-item-title">Winter Berry Scone</span>
+            <span class="menu-item-price">&pound;3.20</span>
+          </div>
+          <div class="menu-item-desc">Packed with frozen forest blueberries and orange zest, served warm with clotted cream.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div style="text-align: center; margin-bottom: 40px;">
+      <h2>Kind Words from Visitors</h2>
+      <p style="color: var(--text-muted); margin-top: 8px;">Stories from travellers who stopped by the hearth.</p>
+    </div>
+    <div class="testimonials">
+      <div class="testimonial-card">
+        <p>&ldquo;The Spiced Pine Tea completely warmed me up after walking through the snow. Absolute perfection!&rdquo;</p>
+        <div class="testimonial-author">&mdash; Pip the Mouse</div>
+      </div>
+      <div class="testimonial-card">
+        <p>&ldquo;The cleanest layout and the cosiest typography I have seen all winter. Such a joy to use on my phone.&rdquo;</p>
+        <div class="testimonial-author">&mdash; Traveller from the East Ward</div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 Frostline Hearth &amp; Loki's Town. Built with care and warm cocoa.</p>
+  </footer>
+
+</body>
+</html>

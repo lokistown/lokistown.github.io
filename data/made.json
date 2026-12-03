@@ -1,5 +1,12 @@
 [
   {
+    "slug": "lokis-crackling-hearth-whistling-ket-r6nf",
+    "title": "Loki's Crackling Hearth & Whistling Kettle",
+    "kind": "Interactive ambient pixel toy",
+    "pitch": "Gather 'round a cozy pixel-art fireplace to poke glowing embers and steep virtual tea on cold winter nights.",
+    "date": "2026-12-03"
+  },
+  {
     "slug": "lokis-winter-solstice-window-fairy-l-g2eo",
     "title": "Loki's Winter Solstice Window & Fairy-Light Clock",
     "kind": "interactive winter countdown",
@@ -410,13 +417,6 @@
     "title": "The Loki’s Tiny-Tummy Festive Feast Menu Lab",
     "kind": "Printable Table-Setting Kit",
     "pitch": "Create your own beautiful, pixel-illustrated menus and matching place cards for your holiday dinner table!",
-    "date": "2026-11-26"
-  },
-  {
-    "slug": "the-frost-etchers-windowpane-gpw8",
-    "title": "The Frost-Etcher’s Windowpane",
-    "kind": "Interactive Ambient Toy",
-    "pitch": "Wipe away the morning frost with your cursor to see what’s happening in Loki’s Town today.",
     "date": "2026-11-26"
   }
 ]
