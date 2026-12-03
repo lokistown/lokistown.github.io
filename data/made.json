@@ -1,5 +1,12 @@
 [
   {
+    "slug": "lokis-frost-fold-2027-pocket-almanac-l2dm",
+    "title": "Loki’s \"Frost-Fold\" 2027 Pocket Almanac",
+    "kind": "Printable Zine-Calendar",
+    "pitch": "Fold your own tiny paper guide to the new year, complete with pixel-art seasons and secret cat-holidays.",
+    "date": "2026-12-03"
+  },
+  {
     "slug": "lokis-simmer-slide-the-winter-broth-keee",
     "title": "Loki’s Simmer-Slide: The Winter Broth Quest",
     "kind": "Pixel-art logic puzzle",
@@ -410,13 +417,6 @@
     "title": "Loki’s Festive Feast-List",
     "kind": "Printable Menu Designer",
     "pitch": "Design your own elegant holiday dinner menu with a touch of tabby-cat charm and tiny paw-print borders.",
-    "date": "2026-11-27"
-  },
-  {
-    "slug": "lokis-crackle-cozy-hearth-6ewe",
-    "title": "Loki’s Crackle-&-Cozy Hearth",
-    "kind": "Interactive Ambient Toy",
-    "pitch": "Stoke a tiny pixel-art fire and watch the room glow as the logs pop and the smoke tells stories.",
     "date": "2026-11-27"
   }
 ]
