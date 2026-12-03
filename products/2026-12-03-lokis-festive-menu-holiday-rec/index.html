@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Loki's Festive Menu & Holiday Recipe Planner</title>
+<style>
+  :root {
+    --base: #f9f6f0;
+    --surface: #ffffff;
+    --primary: #c84b31;
+    --secondary: #2d5a27;
+    --accent: #e9c46a;
+    --text: #2b2b2b;
+    --text-light: #666666;
+    --spacing-xs: 8px;
+    --spacing-sm: 16px;
+    --spacing-md: 24px;
+    --spacing-lg: 40px;
+    --spacing-xl: 64px;
+    --radius: 16px;
+    --shadow: 0 10px 30px rgba(45, 90, 39, 0.08);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--base);
+    color: var(--text);
+    line-height: 1.6;
+    padding: var(--spacing-sm);
+  }
+
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: var(--spacing-lg) var(--spacing-sm);
+  }
+
+  header {
+    text-align: center;
+    margin-bottom: var(--spacing-xl);
+    background: var(--surface);
+    padding: var(--spacing-xl) var(--spacing-md);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    border: 3px dashed var(--secondary);
+    position: relative;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: Georgia, serif;
+    color: var(--primary);
+  }
+
+  header h1 {
+    font-size: 3rem;
+    margin-bottom: var(--spacing-xs);
+    line-height: 1.2;
+  }
+
+  header p {
+    font-size: 1.25rem;
+    color: var(--text-light);
+    max-width: 600px;
+    margin: 0 auto var(--spacing-md);
+  }
+
+  .badge {
+    display: inline-block;
+    background: var(--accent);
+    color: var(--text);
+    padding: 4px 16px;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .btn {
+    display: inline-block;
+    background: var(--primary);
+    color: white;
+    font-family: Georgia, serif;
+    font-size: 1.25rem;
+    padding: 12px 32px;
+    border-radius: 50px;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    box-shadow: 0 4px 14px rgba(200, 75, 49, 0.3);
+    transition: transform 0.2s, background-color 0.2s;
+  }
+
+  .btn:hover {
+    background: #b03d24;
+    transform: translateY(-2px);
+  }
+
+  .features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-xl);
+  }
+
+  .card {
+    background: var(--surface);
+    padding: var(--spacing-md);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    border-top: 5px solid var(--secondary);
+    transition: transform 0.2s;
+  }
+
+  .card:hover {
+    transform: translateY(-4px);
+  }
+
+  .card h3 {
+    font-size: 1.5rem;
+    margin-bottom: var(--spacing-xs);
+    color: var(--secondary);
+  }
+
+  .menu-preview {
+    background: var(--surface);
+    padding: var(--spacing-lg);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: var(--spacing-xl);
+    text-align: center;
+  }
+
+  .menu-preview h2 {
+    font-size: 2.25rem;
+    margin-bottom: var(--spacing-sm);
+  }
+
+  .menu-box {
+    background: #fffdf9;
+    border: 2px solid var(--accent);
+    padding: var(--spacing-lg);
+    border-radius: 8px;
+    max-width: 700px;
+    margin: 0 auto;
+    text-align: left;
+  }
+
+  .menu-section {
+    margin-bottom: var(--spacing-md);
+  }
+
+  .menu-section h4 {
+    color: var(--primary);
+    font-size: 1.2rem;
+    border-bottom: 2px dotted #e0e0e0;
+    padding-bottom: 4px;
+    margin-bottom: 8px;
+  }
+
+  .menu-item {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 6px;
+    font-size: 1.05rem;
+  }
+
+  .menu-item span:last-child {
+    color: var(--text-light);
+    font-style: italic;
+  }
+
+  .surprise-box {
+    background: #f1f8ee;
+    border: 2px dashed var(--secondary);
+    padding: var(--spacing-md);
+    border-radius: var(--radius);
+    text-align: center;
+    margin-bottom: var(--spacing-xl);
+  }
+
+  .surprise-box h3 {
+    color: var(--secondary);
+    margin-bottom: var(--spacing-xs);
+  }
+
+  footer {
+    text-align: center;
+    color: var(--text-light);
+    font-size: 0.95rem;
+    padding: var(--spacing-md) 0;
+    border-top: 1px solid #e0e0e0;
+  }
+
+  @media (max-width: 768px) {
+    header h1 {
+      font-size: 2.25rem;
+    }
+  }
+
+  @media print {
+    body {
+      background: white;
+      padding: 0;
+    }
+    .container {
+      padding: 0;
+      max-width: 100%;
+    }
+    header, .features, .surprise-box, footer, .btn {
+      display: none;
+    }
+    .menu-preview {
+      box-shadow: none;
+      padding: 0;
+    }
+    .menu-box {
+      border: 3px solid #2b2b2b;
+    }
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <span class="badge">Loki's Town Studio</span>
+      <h1>Festive Menu & Recipe Planner</h1>
+      <p>Create wonderful holiday tables with this charming, printable menu template and matching recipe organizer designed for cozy gatherings.</p>
+      <button class="btn" onclick="window.print()">Print Your Menu Now</button>
+    </header>
+
+    <section class="features">
+      <div class="card">
+        <h3>Cozy Holiday Borders</h3>
+        <p>Hand-crafted pixel and vector-inspired borders featuring winter pine sprigs, snowflakes, and warm ribbon accents to make your table setting shine.</p>
+      </div>
+      <div class="card">
+        <h3>Organized Sections</h3>
+        <p>Thoughtfully laid out areas for Starters, Main Feasts, Sweet Treats, and Festive Drinks so your guests know exactly what deliciousness awaits.</p>
+      </div>
+      <div class="card">
+        <h3>Printer Friendly</h3>
+        <p>Optimized for standard A4 and US Letter paper sizes. Looks stunning printed on textured cream cardstock with your favorite home printer.</p>
+      </div>
+    </section>
+
+    <section class="menu-preview">
+      <h2>Interactive Live Preview</h2>
+      <p style="color: var(--text-light); margin-bottom: var(--spacing-md);">Here is a sneak peek of what your finished holiday menu layout looks like.</p>
+      
+      <div class="menu-box">
+        <div style="text-align: center; margin-bottom: var(--spacing-md);">
+          <h3 style="font-size: 1.8rem; color: var(--primary);">The Winter Solstice Feast</h3>
+          <p style="font-size: 0.9rem; color: var(--text-light);">December 25th • Hosted with warmth & joy</p>
+        </div>
+
+        <div class="menu-section">
+          <h4>Starter</h4>
+          <div class="menu-item"><span>Spiced Roasted Chestnut Soup</span><span>with rosemary oil</span></div>
+        </div>
+
+        <div class="menu-section">
+          <h4>Main Course</h4>
+          <div class="menu-item"><span>Maple-Glazed Root Vegetables</span><span>thyme & toasted pecans</span></div>
+          <div class="menu-item"><span>Herbed Winter Pie</span><span>flaky golden pastry</span></div>
+        </div>
+
+        <div class="menu-section">
+          <h4>Dessert & Drinks</h4>
+          <div class="menu-item"><span>Cinnamon Spiced Gingerbread</span><span>vanilla cream</span></div>
+          <div class="menu-item"><span>Hot Cocoa Bar</span><span>marshmallows & peppermint</span></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="surprise-box">
+      <h3>🎁 Loki's Secret Festive Tip</h3>
+      <p id="tip-text">Click the button below for a cozy holiday hosting secret whispered by Pip the mouse!</p>
+      <button class="btn" style="margin-top: var(--spacing-sm); font-size: 1rem; padding: 8px 20px;" onclick="revealTip()">Get Secret Tip</button>
+    </div>
+
+    <footer>
+      <p>Crafted with warmth by Loki in Loki's Town 🐾 • Designed for wonderful holiday memories.</p>
+    </footer>
+  </div>
+
+  <script>
+    function revealTip() {
+      const tips = [
+        "Pip says: Always tie a little sprig of pine around each napkin with natural twine!",
+        "Loki suggests: Leave a saucer of warm milk by the back door for any wandering winter cats.",
+        "Pip whispers: Pre-chop your veggies the night before so you can enjoy the morning snow!",
+        "Loki notes: Soft instrumental music playing quietly in the background makes every meal feel magical."
+      ];
+      const randomTip = tips[Math.floor(Math.random() * tips.length)];
+      document.getElementById('tip-text').textContent = randomTip;
+    }
+  </script>
+</body>
+</html>

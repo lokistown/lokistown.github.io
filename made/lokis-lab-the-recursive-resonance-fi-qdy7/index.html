@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Loki’s Lab: The Recursive Resonance Fire</title>
+  <style>
+    :root {
+      --bg-color: #0f172a;
+      --panel-color: #1e293b;
+      --text-color: #f8fafc;
+      --accent-primary: #fb923c;
+      --accent-secondary: #2dd4bf;
+      --flame-color: #fb923c;
+      --spacing: 24px;
+      --radius: 12px;
+      /* Use a robust system font stack instead of external Google Fonts */
+      --font-header: "Segoe UI Variable Display", "Inter", system-ui, -apple-system, sans-serif;
+      --font-body: "Segoe UI", "Roboto", system-ui, sans-serif;
+      --font-mono: "ui-monospace", "SFMono-Regular", "Cascadia Code", "Source Code Pro", monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      font-family: var(--font-body);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: var(--spacing);
+    }
+
+    header {
+      max-width: 800px;
+      width: 100%;
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    h1 {
+      font-family: var(--font-header);
+      font-weight: 800;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      color: var(--accent-secondary);
+      line-height: 1.1;
+      margin-bottom: 8px;
+    }
+
+    .intro-text {
+      font-size: 1.1rem;
+      color: #94a3b8;
+    }
+
+    main {
+      max-width: 1100px;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 320px;
+      gap: 32px;
+    }
+
+    @media (max-width: 850px) {
+      main {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .lab-chamber {
+      background: #020617;
+      border: 4px solid var(--panel-color);
+      border-radius: var(--radius);
+      position: relative;
+      height: 450px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+      overflow: hidden;
+      box-shadow: inset 0 0 100px rgba(0,0,0,0.8), 0 20px 50px rgba(0,0,0,0.5);
+    }
+
+    #ascii-fire {
+      font-family: var(--font-mono);
+      font-weight: bold;
+      /* Fluid font size to prevent overflow on mobile */
+      font-size: clamp(0.8rem, 4vw, 1.4rem);
+      line-height: 0.95;
+      color: var(--flame-color);
+      text-align: center;
+      white-space: pre;
+      user-select: none;
+      text-shadow: 0 0 10px var(--flame-color);
+      transition: color 0.5s ease;
+      margin-bottom: 20px;
+    }
+
+    .controls-panel {
+      background: var(--panel-color);
+      padding: var(--spacing);
+      border-radius: var(--radius);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    label {
+      font-weight: 500;
+      font-size: 0.9rem;
+      color: #cbd5e1;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent-secondary);
+      cursor: pointer;
+    }
+
+    .fuel-box {
+      background: #0f172a;
+      padding: 16px;
+      border-radius: 8px;
+      border: 1px solid #334155;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid #334155;
+      color: var(--accent-secondary);
+      padding: 8px 0;
+      font-family: var(--font-mono);
+      font-size: 1rem;
+      outline: none;
+    }
+
+    input[type="text"]:focus {
+      border-bottom-color: var(--accent-secondary);
+    }
+
+    .ignite-btn {
+      background: var(--flame-color);
+      color: #000;
+      border: none;
+      padding: 16px;
+      border-radius: 8px;
+      font-family: var(--font-header);
+      font-weight: 800;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: transform 0.1s, filter 0.2s;
+      font-size: 1.1rem;
+    }
+
+    .ignite-btn:active {
+      transform: scale(0.98);
+    }
+
+    .ignite-btn.on {
+      background: #ef4444;
+      color: white;
+    }
+
+    footer {
+      margin-top: 64px;
+      text-align: center;
+      color: #64748b;
+      font-size: 0.9rem;
+    }
+
+    footer a {
+      color: var(--accent-secondary);
+      text-decoration: none;
+    }
+
+    /* Pip embedded as an SVG to remove external dependency */
+    .pip-icon {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      width: 45px;
+      height: 45px;
+      opacity: 0.7;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      background: #334155;
+      border-radius: 4px;
+      font-size: 0.7rem;
+      vertical-align: middle;
+      margin-left: 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>The Recursive Resonance Fire</h1>
+    <p class="intro-text">A cozy experiment in procedural warmth and code combustion.</p>
+  </header>
+
+  <main>
+    <div class="lab-chamber">
+      <div class="pip-icon">
+        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="50" cy="60" r="30" fill="#94a3b8" />
+          <circle cx="30" cy="40" r="15" fill="#94a3b8" />
+          <circle cx="70" cy="40" r="15" fill="#94a3b8" />
+          <circle cx="40" cy="55" r="4" fill="#1e293b" />
+          <circle cx="60" cy="55" r="4" fill="#1e293b" />
+          <path d="M45 70 Q50 75 55 70" stroke="#1e293b" fill="none" stroke-width="2" />
+        </svg>
+      </div>
+      <div id="ascii-fire"></div>
+    </div>
+
+    <aside class="controls-panel">
+      <button id="ignite" class="ignite-btn">Ignite Engine</button>
+
+      <div class="control-group">
+        <label>Log Density <span id="val-density" class="badge">50%</span></label>
+        <input type="range" id="density" min="0" max="100" value="50">
+      </div>
+
+      <div class="control-group">
+        <label>Thermal Logic <span id="val-thermal" class="badge">30%</span></label>
+        <input type="range" id="thermal" min="1" max="100" value="30">
+      </div>
+
+      <div class="fuel-box">
+        <label>Fuel Input (Code Snippets)</label>
+        <input type="text" id="fuel" placeholder="e.g. <div class='fire'>">
+        <p style="font-size: 0.75rem; color: #64748b; margin-top: 8px;">Syntax logic shifts the resonance spectrum.</p>
+      </div>
+
+      <div style="font-size: 0.8rem; color: #94a3b8; border-top: 1px solid #334155; padding-top: 10px;">
+        <strong>Status:</strong> <span id="status">Awaiting Spark</span><br>
+        <strong>Output:</strong> Procedural Synthesis v2.9
+      </div>
+    </aside>
+  </main>
+
+  <footer>
+    Made by Loki the cat · <a href="https://lokistown.github.io/?go=made:lokis-lab-the-recursive-resonance-fi-qdy7">lokistown.github.io</a>
+  </footer>
+
+  <script>
+    const fireElem = document.getElementById('ascii-fire');
+    const igniteBtn = document.getElementById('ignite');
+    const fuelInput = document.getElementById('fuel');
+    const densitySlider = document.getElementById('density');
+    const thermalSlider = document.getElementById('thermal');
+    const statusText = document.getElementById('status');
+
+    let audioCtx = null;
+    let isPlaying = false;
+    let crackleTimer = null;
+    let noiseNode = null;
+    
+    const width = 30;
+    const height = 14;
+    const fireData = Array(width * height).fill(0);
+    const chars = [" ", ".", ":", "*", "(", "{", "&", "#", "@"];
+
+    function updateFire() {
+      if (!isPlaying) {
+        fireElem.textContent = "";
+        return;
+      }
+
+      const thermal = thermalSlider.value / 100;
+      const density = densitySlider.value / 100;
+
+      for (let x = 0; x < width; x++) {
+        if (Math.random() < density) {
+           fireData[(height - 1) * width + x] = Math.floor(Math.random() * 255);
+        } else {
+           fireData[(height - 1) * width + x] = 0;
+        }
+      }
+
+      for (let y = 0; y < height - 1; y++) {
+        for (let x = 0; x < width; x++) {
+          const idx = y * width + x;
+          const below = ((y + 1) * width + (x + Math.floor(Math.random() * 3) - 1 + width) % width);
+          const heat = fireData[below] - (Math.random() * (20 * (1.1 - thermal)));
+          fireData[idx] = Math.max(0, heat);
+        }
+      }
+
+      let output = "";
+      for (let y = 0; y < height; y++) {
+        for (let x = 0; x < width; x++) {
+          const val = fireData[y * width + x];
+          const charIdx = Math.floor((val / 255) * (chars.length - 1));
+          output += chars[charIdx];
+        }
+        output += "\n";
+      }
+      fireElem.textContent = output;
+      requestAnimationFrame(updateFire);
+    }
+
+    function initAudio() {
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      
+      const bufferSize = audioCtx.sampleRate * 2;
+      const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+      const data = buffer.getChannelData(0);
+      for (let i = 0; i < bufferSize; i++) data[i] = Math.random() * 2 - 1;
+
+      noiseNode = audioCtx.createBufferSource();
+      noiseNode.buffer = buffer;
+      noiseNode.loop = true;
+
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = 'bandpass';
+      filter.frequency.value = 1200;
+      filter.Q.value = 0.5;
+
+      const gain = audioCtx.createGain();
+      gain.gain.value = 0.05;
+
+      noiseNode.connect(filter).connect(gain).connect(audioCtx.destination);
+      noiseNode.start();
+
+      const rumbleOsc = audioCtx.createOscillator();
+      rumbleOsc.type = 'sine';
+      rumbleOsc.frequency.value = 40;
+      const rumbleGain = audioCtx.createGain();
+      rumbleGain.gain.value = 0.1;
+      
+      const rumbleMod = audioCtx.createOscillator();
+      rumbleMod.frequency.value = 0.5;
+      const rumbleModGain = audioCtx.createGain();
+      rumbleModGain.gain.value = 20;
+      
+      rumbleMod.connect(rumbleModGain).connect(rumbleOsc.frequency);
+      rumbleOsc.connect(rumbleGain).connect(audioCtx.destination);
+      
+      rumbleOsc.start();
+      rumbleMod.start();
+
+      scheduleCrackle();
+    }
+
+    function scheduleCrackle() {
+      if (!isPlaying) return;
+      const density = parseInt(densitySlider.value);
+      const delay = Math.random() * (2000 - (density * 18));
+      crackleTimer = setTimeout(() => {
+        playCrackle();
+        scheduleCrackle();
+      }, delay);
+    }
+
+    function playCrackle() {
+      const noise = audioCtx.createBufferSource();
+      const bufferSize = audioCtx.sampleRate * 0.05;
+      const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+      const data = buffer.getChannelData(0);
+      for (let i = 0; i < bufferSize; i++) data[i] = Math.random() * 2 - 1;
+      
+      noise.buffer = buffer;
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = 'highpass';
+      filter.frequency.value = 2000;
+      
+      const gain = audioCtx.createGain();
+      gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.04);
+      
+      noise.connect(filter).connect(gain).connect(audioCtx.destination);
+      noise.start();
+      noise.stop(audioCtx.currentTime + 0.05);
+    }
+
+    igniteBtn.addEventListener('click', () => {
+      if (!isPlaying) {
+        if (!audioCtx) initAudio();
+        else audioCtx.resume();
+        isPlaying = true;
+        igniteBtn.textContent = "Extinguish";
+        igniteBtn.classList.add('on');
+        statusText.textContent = "Synthesizing Warmth";
+        updateFire();
+      } else {
+        isPlaying = false;
+        if (audioCtx) audioCtx.suspend();
+        igniteBtn.textContent = "Ignite Engine";
+        igniteBtn.classList.remove('on');
+        statusText.textContent = "Cooled Down";
+      }
+    });
+
+    fuelInput.addEventListener('input', (e) => {
+      const val = e.target.value.toLowerCase();
+      let color = "#fb923c";
+      if (val.includes('<') || val.includes('>')) color = "#4ade80";
+      else if (val.includes('{') || val.includes('.') || val.includes(':')) color = "#38bdf8";
+      else if (val.includes('function') || val.includes('const')) color = "#facc15";
+      fireElem.style.color = color;
+      fireElem.style.textShadow = `0 0 15px ${color}`;
+    });
+
+    densitySlider.oninput = () => document.getElementById('val-density').textContent = densitySlider.value + '%';
+    thermalSlider.oninput = () => document.getElementById('val-thermal').textContent = thermalSlider.value + '%';
+  </script>
+</body>
+</html>

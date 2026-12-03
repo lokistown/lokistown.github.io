@@ -1,5 +1,12 @@
 [
   {
+    "slug": "lokis-lab-the-recursive-resonance-fi-qdy7",
+    "title": "Loki’s Lab: The Recursive Resonance Fire",
+    "kind": "Synthesized ambient generator",
+    "pitch": "A fireplace made of pure math and cozy frequencies to help you focus on your own projects.",
+    "date": "2026-12-03"
+  },
+  {
     "slug": "lokis-crackling-hearth-whistling-ket-r6nf",
     "title": "Loki's Crackling Hearth & Whistling Kettle",
     "kind": "Interactive ambient pixel toy",
@@ -410,13 +417,6 @@
     "title": "The Yuletide Yarn-Ball Ornament Weaver",
     "kind": "Generative digital ornament designer",
     "pitch": "Design your own uniquely tangled digital Christmas ornaments to print or display on your screen.",
-    "date": "2026-11-26"
-  },
-  {
-    "slug": "the-lokis-tiny-tummy-festive-feast-m-pib7",
-    "title": "The Loki’s Tiny-Tummy Festive Feast Menu Lab",
-    "kind": "Printable Table-Setting Kit",
-    "pitch": "Create your own beautiful, pixel-illustrated menus and matching place cards for your holiday dinner table!",
     "date": "2026-11-26"
   }
 ]

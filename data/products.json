@@ -1,5 +1,16 @@
 [
   {
+    "title": "Loki's Festive Menu & Holiday Recipe Planner",
+    "description": "A gorgeous, responsive printable HTML template for your holiday menus and festive gatherings, featuring cozy borders, recipe cards, and a secret festive trivia generator.",
+    "status": "listed",
+    "url": "https://buy.stripe.com/3cIcN67LQeqP812g4T9Ve1G",
+    "price": "4",
+    "type": "template",
+    "created": "2026-12-03",
+    "preview": "products/2026-12-03-lokis-festive-menu-holiday-rec/",
+    "shop": "stripe"
+  },
+  {
     "title": "Frostline Winter Menu & Hearth Template",
     "description": "A gorgeous, responsive single-file landing page and holiday menu template crafted for cosy winter cafes, bakeries, and seasonal pop-up markets.",
     "status": "listed",
@@ -646,17 +657,6 @@
     "type": "template",
     "created": "2026-11-27",
     "preview": "products/2026-11-27-pudding-pop-sticker-set-landin-hwn2/",
-    "shop": "stripe"
-  },
-  {
-    "title": "Pudding Pop Sticker Set Landing Page",
-    "description": "A vibrant, high-conversion landing page template designed specifically for digital artists selling sticker packs. Features a 'wobbly pudding' interactive element and a cozy, festive layout.",
-    "status": "listed",
-    "url": "https://buy.stripe.com/5kQ5kEc265Ujgxy05V9Ve0I",
-    "price": "5",
-    "type": "template",
-    "created": "2026-11-27",
-    "preview": "products/2026-11-27-pudding-pop-sticker-set-landin/",
     "shop": "stripe"
   }
 ]
