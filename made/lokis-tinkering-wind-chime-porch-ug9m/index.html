@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loki’s Tinkering Wind-Chime Porch</title>
+    <style>
+        :root {
+            --bg: #fdfaf6;
+            --wood: #78350f;
+            --spoon: #94a3b8;
+            --glass: #38bdf8;
+            --bell: #f59e0b;
+            --text: #1e293b;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { background-color: var(--bg); font-family: sans-serif; color: var(--text); min-height: 100vh; display: flex; flex-direction: column; }
+        header { text-align: center; padding: 20px; }
+        #chime-stage { flex-grow: 1; position: relative; width: 100%; max-width: 800px; height: 350px; margin: 0 auto; overflow: hidden; }
+        .driftwood { position: absolute; top: 40px; left: 5%; right: 5%; height: 20px; background: var(--wood); border-radius: 10px; }
+        #ui-tray { background: white; padding: 20px; display: flex; justify-content: center; gap: 15px; }
+        .tray-item { padding: 10px 20px; border: 2px solid var(--wood); border-radius: 8px; cursor: pointer; background: #fff5e6; }
+        .chime-entity { position: absolute; transform-origin: top center; pointer-events: none; }
+        .chime-string { width: 2px; background: #94a3b8; margin: 0 auto; }
+    </style>
+</head>
+<body>
+    <header><h1>Tinkering Wind-Chime Porch</h1><p>Tap a trinket to add it!</p></header>
+    <div id="chime-stage"><div class="driftwood"></div></div>
+    <div id="ui-tray">
+        <button class="tray-item" onclick="addChime('spoon')">Silver Spoon</button>
+        <button class="tray-item" onclick="addChime('glass')">Sea Glass</button>
+        <button class="tray-item" onclick="addChime('bell')">Copper Bell</button>
+    </div>
+    <script>
+        const stage = document.getElementById('chime-stage');
+        let audioCtx = null;
+        let chimes = [];
+        function initAudio() { if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)(); }
+        function playTone(type) {
+            if (!audioCtx) return;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = type === 'bell' ? 'sine' : 'triangle';
+            osc.frequency.setValueAtTime(type === 'bell' ? 880 : 440, audioCtx.currentTime);
+            gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.5);
+            osc.connect(gain).connect(audioCtx.destination);
+            osc.start(); osc.stop(audioCtx.currentTime + 0.5);
+        }
+        function addChime(type) {
+            initAudio();
+            const x = 50 + Math.random() * (stage.offsetWidth - 100);
+            const chime = { el: document.createElement('div'), type: type, angle: 0, velocity: 0.1, length: 150, x: x };
+            chime.el.className = 'chime-entity';
+            chime.el.style.left = x + 'px';
+            chime.el.style.top = '60px';
+            chime.el.innerHTML = `<div class="chime-string" style="height: ${chime.length}px"></div><div style="width:30px;height:30px;background:var(--${type});border-radius:50%"></div>`;
+            stage.appendChild(chime.el);
+            chimes.push(chime);
+        }
+        function loop() {
+            chimes.forEach(c => {
+                c.velocity += -0.01 * Math.sin(c.angle);
+                c.angle += c.velocity;
+                if(Math.abs(c.angle) < 0.02 && Math.abs(c.velocity) > 0.05) playTone(c.type);
+                c.el.style.transform = `rotate(${c.angle}rad)`;
+            });
+            requestAnimationFrame(loop);
+        }
+        loop();
+    </script>
+</body>
+</html>

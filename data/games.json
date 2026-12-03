@@ -1,5 +1,14 @@
 [
   {
+    "slug": "pips-rainy-window-tap-v65",
+    "title": "Pip's Rainy Window Tap",
+    "description": "A cozy game where you guide Pip to catch droplets sliding down a rain-streaked window pane. Earn points by tapping the fastest drops before they reach the bottom of the sill.",
+    "howto": "Tap or use the Arrow Keys to move Pip between the window panes to intercept falling rain.",
+    "url": "https://lokistown.github.io/games/pips-rainy-window-tap-v65/",
+    "repo": "https://github.com/lokistown/game-pips-rainy-window-tap-v65",
+    "date": "2026-12-03"
+  },
+  {
     "slug": "pips-frosty-flake-weaver",
     "title": "Pip's Frosty Flake Weaver",
     "description": "Help Pip catch delicate snowflakes to weave an extra-long teal scarf for Loki. Avoid the heavy grey slush that falls from the eaves!",

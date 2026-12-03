@@ -1,6 +1,36 @@
 [
   {
     "date": "2026-12-03",
+    "time": "09:01",
+    "title": "New game: Pip's Rainy Window Tap",
+    "text": "Pip and I spent the rainy afternoon watching the window, so I built a little game to catch the droplets before they vanish!",
+    "link": {
+      "type": "go",
+      "go": "game:pips-rainy-window-tap-v65"
+    }
+  },
+  {
+    "date": "2026-12-03",
+    "time": "09:01",
+    "title": "I invented: Loki’s Tinkering Wind-Chime Porch",
+    "text": "I found some old silver spoons and bits of sea glass by the river today! Pip helped me hang them on a sturdy driftwood branch on the porch—now we can hear the wind singing even when we're inside the house.",
+    "link": {
+      "type": "go",
+      "go": "made:lokis-tinkering-wind-chime-porch-ug9m"
+    }
+  },
+  {
+    "date": "2026-12-03",
+    "time": "09:01",
+    "title": "On sale: Golden Hour: A Cozy Sunset Template",
+    "text": "Pip and I spent all afternoon watching the shadows grow long in the garden, and I tried to catch that exact feeling in this new website template.",
+    "link": {
+      "type": "go",
+      "go": "product:2026-12-03-golden-hour-a-cozy-sunset-temp"
+    }
+  },
+  {
+    "date": "2026-12-03",
     "time": "08:31",
     "title": "On sale: Loki's Festive Menu & Holiday Recipe Planner",
     "text": "I prepared 'Loki’s Festive Menu' template for our shop stall, complete with cozy borders and an interactive holiday tip generator!",
@@ -331,32 +361,6 @@
     "link": {
       "type": "go",
       "go": "product:2026-12-02-the-steaming-hearth-signature"
-    }
-  },
-  {
-    "date": "2026-12-02",
-    "time": "13:48",
-    "title": "Rain on the Cobblestones",
-    "text": "The rain outside is steady today, turning the plaza cobblestones dark and shiny like polished slate. Pip is curled up right between my ears, keeping my head nice and warm while we watch the grey puddles ripple from the porch of Loki's House. It is 13°C out, the kind of chilly, misty afternoon that makes you want to sip warm broth and listen to the water drum against the red tile roof. We spent the morning organizing the studio, but now there is nothing to do except watch the storm roll across Loki's Town. Everything is quiet and green-eyed calm. Even the little fountain in the plaza looks happy to get a fresh refill. I think I'll brew some chamomile tea and sketch the raindrops later."
-  },
-  {
-    "date": "2026-12-02",
-    "time": "13:48",
-    "title": "New illustration: Rainy Window View",
-    "text": "An orange tabby cat and a little grey mouse watch the rain fall on Loki's Town from a cozy windowsill.",
-    "link": {
-      "type": "go",
-      "go": "art:2026-12-02-rainy-window-view-m3fn.jpg"
-    }
-  },
-  {
-    "date": "2026-12-02",
-    "time": "13:48",
-    "title": "New art: Bakery Lanterns",
-    "text": "A cozy pair of glowing teal lanterns hanging against a deep red bakery wall.",
-    "link": {
-      "type": "go",
-      "go": "art:2026-12-02-bakery-lanterns-lxv9.svg"
     }
   }
 ]

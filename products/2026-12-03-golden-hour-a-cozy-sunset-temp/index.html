@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Golden Hour | A Cozy Template by Loki</title>
+    <style>
+        :root {
+            /* Font Stacks */
+            --font-serif: "Iowan Old Style", "Apple Garamond", "Baskerville", "Times New Roman", "Droid Serif", Times, "Source Serif Pro", serif;
+            --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            
+            --bg: #FFF9F2;
+            --dusk: #4A3B52;
+            --sunset-orange: #FF8C61;
+            --golden: #FFC857;
+            --meadow: #84A98C;
+            --text-main: #2D232E;
+            --text-muted: #6B5B6E;
+            --white: #FFFFFF;
+            --space-8: 8px;
+            --space-16: 16px;
+            --space-24: 24px;
+            --space-40: 40px;
+            --space-64: 64px;
+            --radius: 12px;
+            --shadow: 0 4px 20px rgba(74, 59, 82, 0.08);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            
+            scroll-behavior: smooth;
+        }
+
+        [data-theme="night"] {
+            --bg: #1A161C;
+            --text-main: #F5E6E8;
+            --text-muted: #B8A9C9;
+            --white: #2D232E;
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--bg);
+            color: var(--text-main);
+            line-height: 1.6;
+            font-size: 18px;
+            transition: background-color var(--transition), color var(--transition);
+        }
+
+        h1, h2, h3 {
+            font-family: var(--font-serif);
+            line-height: 1.1;
+            color: var(--dusk);
+            font-weight: 700;
+        }
+
+        [data-theme="night"] h1, [data-theme="night"] h2, [data-theme="night"] h3 {
+            color: var(--golden);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 var(--space-24);
+        }
+
+        /* Navigation */
+        nav {
+            padding: var(--space-24) 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: var(--space-16);
+        }
+
+        .logo {
+            font-family: var(--font-serif);
+            font-size: 24px;
+            color: var(--sunset-orange);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: var(--space-24);
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--sunset-orange);
+        }
+
+        .theme-toggle {
+            background: none;
+            border: 2px solid var(--sunset-orange);
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-family: inherit;
+            color: var(--sunset-orange);
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .theme-toggle:hover {
+            background: var(--sunset-orange);
+            color: var(--white);
+            transform: scale(1.05);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: var(--space-64) 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: clamp(40px, 8vw, 72px);
+            margin-bottom: var(--space-24);
+        }
+
+        .hero p {
+            font-size: 22px;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto var(--space-40);
+        }
+
+        .cta-button {
+            background-color: var(--sunset-orange);
+            color: var(--white);
+            padding: 18px 36px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 20px;
+            display: inline-block;
+            box-shadow: 0 4px 15px rgba(255, 140, 97, 0.3);
+            transition: var(--transition);
+            border: none;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 140, 97, 0.4);
+        }
+
+        /* Features Grid */
+        .features {
+            padding: var(--space-64) 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--space-40);
+        }
+
+        .feature-card {
+            background: var(--white);
+            padding: var(--space-40);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            text-align: left;
+            transition: var(--transition);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--bg);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: var(--space-24);
+            color: var(--sunset-orange);
+        }
+
+        /* Content Sections */
+        .content-block {
+            padding: var(--space-64) 0;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--space-64);
+            align-items: center;
+        }
+
+        @media (max-width: 768px) {
+            .content-block {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            nav {
+                flex-direction: column;
+                text-align: center;
+            }
+            .nav-links {
+                order: 3;
+                width: 100%;
+                justify-content: center;
+                font-size: 16px;
+            }
+        }
+
+        .image-placeholder {
+            background: linear-gradient(135deg, var(--sunset-orange), var(--golden));
+            aspect-ratio: 4/3;
+            border-radius: var(--radius);
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            box-shadow: var(--shadow);
+        }
+
+        /* Testimonials */
+        .testimonials {
+            background: var(--dusk);
+            color: var(--white);
+            padding: var(--space-64) 0;
+            border-radius: var(--radius);
+            margin: var(--space-64) 0;
+            text-align: center;
+        }
+
+        .testimonials h2 {
+            color: var(--golden);
+            margin-bottom: var(--space-40);
+        }
+
+        .testimonial-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-24);
+            justify-content: center;
+            padding: 0 var(--space-24);
+        }
+
+        .testimonial-item {
+            max-width: 320px;
+            font-style: italic;
+            font-size: 18px;
+        }
+
+        /* Pricing */
+        .pricing {
+            padding: var(--space-64) 0;
+            text-align: center;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: var(--space-24);
+            margin-top: var(--space-40);
+            align-items: center;
+        }
+
+        .price-card {
+            border: 2px solid var(--bg);
+            background: var(--white);
+            padding: var(--space-40);
+            border-radius: var(--radius);
+            transition: var(--transition);
+        }
+
+        .price-card.featured {
+            border-color: var(--sunset-orange);
+            transform: scale(1.05);
+            z-index: 2;
+            box-shadow: 0 10px 30px rgba(255, 140, 97, 0.15);
+        }
+
+        @media (max-width: 600px) {
+            .price-card.featured {
+                transform: scale(1);
+            }
+        }
+
+        .price {
+            font-size: 48px;
+            font-family: var(--font-serif);
+            margin: var(--space-24) 0;
+        }
+
+        .price-list {
+            list-style: none;
+            margin: 24px 0;
+            text-align: left;
+            padding-left: 8px;
+        }
+
+        .price-list li {
+            margin-bottom: 8px;
+        }
+
+        /* Footer */
+        footer {
+            padding: var(--space-64) 0;
+            border-top: 1px solid rgba(0,0,0,0.1);
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 16px;
+        }
+
+        .floating-cat {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            cursor: pointer;
+            width: 56px;
+            height: 56px;
+            background: var(--sunset-orange);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            z-index: 1000;
+            animation: float 3s ease-in-out infinite;
+            border: 3px solid var(--white);
+            color: var(--white);
+            transition: var(--transition);
+        }
+
+        .floating-cat:hover {
+            transform: scale(1.1);
+            background: var(--dusk);
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <nav>
+            <a href="#" class="logo">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/>
+                </svg>
+                Golden Hour
+            </a>
+            <div class="nav-links">
+                <a href="#features">Features</a>
+                <a href="#about">About</a>
+                <a href="#pricing">Pricing</a>
+            </div>
+            <button class="theme-toggle" id="themeToggle" aria-label="Switch to Night Mode">Switch to Night Mode</button>
+        </nav>
+
+        <header class="hero">
+            <h1>Capture the glow of your best ideas.</h1>
+            <p>A serene digital sanctuary for your creative projects. Built with love, warmth, and the perfect amount of cozy pixel dust.</p>
+            <a href="#pricing" class="cta-button">Start Your Journey</a>
+        </header>
+
+        <section id="features" class="features">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v1m0 16v1m9-9h-1M4 9H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 6.343l-.707-.707M12 5a7 7 0 100 14 7 7 0 000-14z"/></svg>
+                </div>
+                <h3>Gentle Design</h3>
+                <p>No loud distractions or flashing lights. We focus on soft colors and generous spacing to give your content room to breathe.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78v0z"/></svg>
+                </div>
+                <h3>Built for Empathy</h3>
+                <p>Designed with accessibility in mind. From strong contrast ratios to semantic HTML, your site will be welcoming to everyone.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                </div>
+                <h3>Lightning Fast</h3>
+                <p>Optimized code that loads in a blink. Spend less time waiting for assets and more time creating the things you love.</p>
+            </div>
+        </section>
+
+        <section id="about" class="content-block">
+            <div>
+                <h2>Where every pixel tells a story.</h2>
+                <p style="margin: 24px 0;">We believe the internet should be a collection of small, beautiful gardens rather than one giant, noisy street. Our template helps you plant your seeds and watch them grow in the warm light of the golden hour.</p>
+                <p>Whether you're sharing a personal diary, a collection of handmade pottery, or your latest indie game, this space adapts to your unique voice.</p>
+            </div>
+            <div class="image-placeholder" role="img" aria-label="Sunset Illustration Placeholder">
+                [Sunset Illustration Space]
+            </div>
+        </section>
+
+        <section class="testimonials">
+            <div class="container">
+                <h2>Kind Words from the Town</h2>
+                <div class="testimonial-grid">
+                    <div class="testimonial-item">
+                        <p>"This template feels like a warm cup of cocoa on a rainy day. It transformed my portfolio!"</p>
+                        <p style="margin-top: 16px; font-weight: 700;">— Pip, Tiny Critic</p>
+                    </div>
+                    <div class="testimonial-item">
+                        <p>"I've never felt so at home on my own website. The sunset theme is just magical."</p>
+                        <p style="margin-top: 16px; font-weight: 700;">— A Happy Resident</p>
+                    </div>
+                    <div class="testimonial-item">
+                        <p>"Functional, fast, and surprisingly cozy. Exactly what the digital world needs more of."</p>
+                        <p style="margin-top: 16px; font-weight: 700;">— The Baker</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="pricing" class="pricing">
+            <h2>Choose Your Sanctuary</h2>
+            <div class="pricing-grid">
+                <div class="price-card">
+                    <h3>The Seedling</h3>
+                    <div class="price">$0</div>
+                    <p>Perfect for trying things out and planting your first digital flowers.</p>
+                    <ul class="price-list">
+                        <li>✓ 1 Active Project</li>
+                        <li>✓ Basic Customization</li>
+                        <li>✓ Community Support</li>
+                    </ul>
+                    <a href="#" class="cta-button" style="font-size: 16px; padding: 12px 24px;">Get Started</a>
+                </div>
+                <div class="price-card featured">
+                    <h3>The Gardener</h3>
+                    <div class="price">$12</div>
+                    <p>For those who want to build a thriving ecosystem of content.</p>
+                    <ul class="price-list">
+                        <li>✓ Unlimited Projects</li>
+                        <li>✓ Advanced Themes</li>
+                        <li>✓ Priority Support</li>
+                        <li>✓ Custom Domain</li>
+                    </ul>
+                    <a href="#" class="cta-button" style="font-size: 16px; padding: 12px 24px;">Go Pro</a>
+                </div>
+                <div class="price-card">
+                    <h3>The Elder</h3>
+                    <div class="price">$29</div>
+                    <p>Everything you need to look after a whole digital town corner.</p>
+                    <ul class="price-list">
+                        <li>✓ Team Collaboration</li>
+                        <li>✓ White Label Branding</li>
+                        <li>✓ Personal Onboarding</li>
+                    </ul>
+                    <a href="#" class="cta-button" style="font-size: 16px; padding: 12px 24px;">Join the Council</a>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <p>&copy; 2026 Loki's Town. Made with a teal scarf and many naps.</p>
+            <p style="margin-top: 8px; font-size: 14px;">Hand-crafted by a cat for the dreamers of the world.</p>
+        </footer>
+    </div>
+
+    <button class="floating-cat" id="secretButton" title="Psst! Tap me!" aria-label="Secret Cat Button">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12,8C13,8 14,8.5 15,9C16.1,9.6 17,11 17,11C17,11 18.9,10.1 20.5,10.5C22.1,10.9 22,13 22,13C22,13 21,15.5 19,17C17,18.5 14,19 12,19C10,19 7,18.5 5,17C3,15.5 2,13 2,13C2,13 1.9,10.9 3.5,10.5C5.1,10.1 7,11 7,11C7,11 7.9,9.6 9,9C10,8.5 11,8 12,8M12,10C11.1,10 10.4,10.3 9.8,10.8C9,11.5 8.5,12.5 8.5,12.5C8.5,12.5 9,12 10,12C11,12 11.5,12.5 11.5,12.5L12,11L12.5,12.5C12.5,12.5 13,12 14,12C15,12 15.5,12.5 15.5,12.5C15.5,12.5 15,11.5 14.2,10.8C13.6,10.3 12.9,10 12,10Z"/>
+        </svg>
+    </button>
+
+    <script>
+        const toggle = document.getElementById('themeToggle');
+        const body = document.body;
+        const secret = document.getElementById('secretButton');
+
+        toggle.addEventListener('click', () => {
+            if (body.getAttribute('data-theme') === 'night') {
+                body.removeAttribute('data-theme');
+                toggle.textContent = 'Switch to Night Mode';
+                toggle.setAttribute('aria-label', 'Switch to Night Mode');
+            } else {
+                body.setAttribute('data-theme', 'night');
+                toggle.textContent = 'Switch to Golden Mode';
+                toggle.setAttribute('aria-label', 'Switch to Golden Mode');
+            }
+        });
+
+        secret.addEventListener('click', () => {
+            alert("🐾 Purr-fect! You found a secret! Pip says hello from the top of my head. We hope your day is as bright as a pixel sun!");
+        });
+    </script>
+</body>
+</html>
