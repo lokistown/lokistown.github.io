@@ -1,5 +1,12 @@
 [
   {
+    "slug": "lokis-rain-drums-the-puddle-percussi-3l59",
+    "title": "Loki's Rain-Drums: The Puddle Percussionist",
+    "kind": "Generative ambient rhythm toy",
+    "pitch": "Turn the falling rain outside into a soft, percussive symphony in the town plaza.",
+    "date": "2026-12-03"
+  },
+  {
     "slug": "lokis-cozy-paw-print-gift-tag-genera-xwsd",
     "title": "Loki’s Cozy Paw-Print Gift Tag Generator",
     "kind": "interactive browser toy",
@@ -410,13 +417,6 @@
     "title": "The Cobblestone Weaving Loom",
     "kind": "Generative Textile Designer",
     "pitch": "Weave your own cozy pixel-art scarves and blankets to keep the town warm this winter.",
-    "date": "2026-11-26"
-  },
-  {
-    "slug": "lokis-hearthside-pocket-zine-reader-1dwd",
-    "title": "Loki's Hearthside Pocket-Zine Reader",
-    "kind": "Interactive Digital Zine Widget",
-    "pitch": "A snug browser-based flipbook reader featuring smooth paper-fold animations, cozy soundscapes, and printable micro-zines.",
     "date": "2026-11-26"
   }
 ]

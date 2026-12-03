@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loki's Rain-Drums: The Puddle Percussionist</title>
+    <style>
+        :root {
+            --bg-color: #1a1c2c;
+            --card-bg: #292d3e;
+            --text-main: #e0e6ed;
+            --accent-teal: #4ecdc4;
+            --accent-orange: #ff9f43;
+            --terracotta: #e67e22;
+            --tin: #95a5a6;
+            --puddle: #3498db;
+            --frog-green: #55efc4;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: sans-serif; background-color: var(--bg-color); color: var(--text-main); display: flex; flex-direction: column; align-items: center; min-height: 100vh; padding: 16px; }
+        #game-container { position: relative; width: 100%; max-width: 600px; aspect-ratio: 1 / 1; background: var(--card-bg); border-radius: 12px; border: 4px solid #3d445f; }
+        #rain-canvas { position: absolute; top: 0; left: 0; pointer-events: none; z-index: 5; }
+        .grid-overlay { display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(4, 1fr); width: 100%; height: 100%; z-index: 10; position: relative; }
+        .cell { border: 1px solid rgba(255, 255, 255, 0.05); display: flex; align-items: center; justify-content: center; cursor: pointer; }
+        .instrument { width: 60%; height: 60%; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; box-shadow: 0 4px 10px rgba(0,0,0,0.3); transition: transform 0.1s; }
+        .instrument.active { transform: scale(1.15); }
+        .instrument.puddle { background: var(--puddle); }
+        .instrument.tin { background: var(--tin); }
+        .instrument.pot { background: var(--terracotta); }
+        .controls { margin-top: 24px; display: flex; gap: 16px; }
+        button { padding: 12px 24px; border-radius: 8px; cursor: pointer; border: none; background: var(--accent-teal); font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h1>The Puddle Percussionist</h1>
+    <div id="game-container">
+        <canvas id="rain-canvas"></canvas>
+        <div class="grid-overlay" id="grid"></div>
+    </div>
+    <div class="controls">
+        <button id="start-audio">Enable Sound</button>
+        <button id="intensity-btn">Cycle Intensity</button>
+        <button id="clear-btn">Clear</button>
+    </div>
+    <script>
+        const grid = document.getElementById('grid'), canvas = document.getElementById('rain-canvas'), ctx = canvas.getContext('2d');
+        let audioCtx, instruments = [], drops = [], intensity = 0.2;
+        const types = [{name: 'none'}, {name: 'puddle', icon: '💧'}, {name: 'tin', icon: '🥫'}, {name: 'pot', icon: '🏺'}];
+        for (let i = 0; i < 16; i++) {
+            const cell = document.createElement('div');
+            cell.className = 'cell'; cell.dataset.type = 0;
+            cell.onclick = () => {
+                cell.dataset.type = (parseInt(cell.dataset.type) + 1) % types.length;
+                cell.innerHTML = cell.dataset.type > 0 ? `<div class="instrument ${types[cell.dataset.type].name}">${types[cell.dataset.type].icon}</div>` : '';
+                updateMap();
+            };
+            grid.appendChild(cell);
+        }
+        function updateMap() {
+            const cells = document.querySelectorAll('.cell');
+            const rect = grid.getBoundingClientRect();
+            instruments = Array.from(cells).map((cell, i) => {
+                const cRect = cell.getBoundingClientRect();
+                return { type: types[cell.dataset.type].name, x: cRect.left - rect.left, y: cRect.top - rect.top, w: cRect.width, h: cRect.height, el: cell.querySelector('.instrument') };
+            }).filter(i => i.type !== 'none');
+        }
+        function playSound(type) {
+            if (!audioCtx) return;
+            const osc = audioCtx.createOscillator(), g = audioCtx.createGain();
+            osc.connect(g); g.connect(audioCtx.destination);
+            if (type === 'tin') { osc.frequency.value = 800; g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.1); }
+            else { osc.frequency.value = 200; g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.3); }
+            osc.start(); osc.stop(audioCtx.currentTime + 0.3);
+        }
+        function loop() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            if (Math.random() < intensity) drops.push({x: Math.random() * canvas.width, y: 0, s: 5 + Math.random() * 5});
+            drops.forEach((d, i) => {
+                d.y += d.s;
+                ctx.fillStyle = 'white'; ctx.fillRect(d.x, d.y, 2, 10);
+                instruments.forEach(inst => {
+                    if (d.x > inst.x && d.x < inst.x + inst.w && d.y > inst.y && d.y < inst.y + inst.h) {
+                        playSound(inst.type); drops.splice(i, 1);
+                        if(inst.el) { inst.el.classList.add('active'); setTimeout(() => inst.el.classList.remove('active'), 100); }
+                    }
+                });
+                if (d.y > canvas.height) drops.splice(i, 1);
+            });
+            requestAnimationFrame(loop);
+        }
+        window.onresize = () => { canvas.width = grid.offsetWidth; canvas.height = grid.offsetHeight; updateMap(); };
+        document.getElementById('start-audio').onclick = () => { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); };
+        window.onresize(); loop();
+    </script>
+</body>
+</html>
