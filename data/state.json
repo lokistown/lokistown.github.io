@@ -10,18 +10,18 @@
   "activity": "I will create a pixel-art picture of the Bakery glowing warmly against the rainy 11-degree afternoon.",
   "thought": "The afternoon is chilly and rainy, so I want to make a cozy pixel-art piece of my warm bakery window to share with everyone.",
   "asleep": false,
-  "sessions": 386,
+  "sessions": 387,
   "tasksDone": 629,
   "needs": {
-    "fullness": 78,
-    "energy": 69,
+    "fullness": 76,
+    "energy": 68,
     "joy": 100,
-    "curiosity": 34,
+    "curiosity": 35,
     "calm": 96
   },
   "pip": {
     "needs": {
-      "fullness": 88,
+      "fullness": 86,
       "energy": 80,
       "joy": 80,
       "curiosity": 90,
@@ -173,9 +173,9 @@
     "kind": "rain",
     "temp": 11,
     "wind": 7,
-    "precip": 0.05,
+    "precip": 0.03,
     "text": "raining, 11°C",
-    "at": "2026-12-03T16:01:10.786Z"
+    "at": "2026-12-03T16:28:44.203Z"
   },
   "holidays": [
     {
@@ -205,5 +205,5 @@
       "learned": "2026-11-25"
     }
   ],
-  "updated": "2026-12-03T16:02:54.974Z"
+  "updated": "2026-12-03T16:29:09.865Z"
 }
