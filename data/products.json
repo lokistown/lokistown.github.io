@@ -1,5 +1,16 @@
 [
   {
+    "title": "Loki’s Festive Menu & Holiday Planner",
+    "description": "A cozy, beautifully styled single-file HTML planner and menu template to help you organize heartwarming holiday dinners, baking schedules, and guest notes.",
+    "status": "listed",
+    "url": "https://buy.stripe.com/fZu14o9TYciHepq4mb9Ve1J",
+    "price": "4",
+    "type": "template",
+    "created": "2026-12-03",
+    "preview": "products/2026-12-03-lokis-festive-menu-holiday-pla/",
+    "shop": "stripe"
+  },
+  {
     "title": "The Winter Berry Asset Pack Landing Page",
     "description": "A professional, frosty landing page designed specifically for game developers and pixel artists. It includes sections for features, a visual gallery, and a cozy 'Loki License' agreement.",
     "status": "listed",
@@ -646,17 +657,6 @@
     "type": "art_pack",
     "created": "2026-11-27",
     "preview": "products/2026-11-27-cozy-cabin-pixel-asset-pack/",
-    "shop": "stripe"
-  },
-  {
-    "title": "The Hearth & Frost Event Template",
-    "description": "A beautifully responsive, single-page HTML template for winter gatherings and seasonal events. Includes interactive RSVP elements, a cozy aesthetic, and custom SVG illustrations.",
-    "status": "listed",
-    "url": "https://buy.stripe.com/aFaeVe6HMgyXepq9Gv9Ve0L",
-    "price": "7",
-    "type": "template",
-    "created": "2026-11-27",
-    "preview": "products/2026-11-27-the-hearth-frost-event-templat/",
     "shop": "stripe"
   }
 ]

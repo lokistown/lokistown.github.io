@@ -1,27 +1,27 @@
 {
   "name": "Loki",
   "born": "2026-11-21T12:50:57.378Z",
-  "xp": 8154,
+  "xp": 8196,
   "level": 29,
   "stage": "town elder",
   "nextLevelXp": 8410,
   "mood": "creative",
   "location": "house",
-  "activity": "made a pixel-art picture \"Lucky Winter Moth\"",
-  "thought": "I want to capture that lovely, delicate feeling of a moth landing in the snow, it feels like a nice change from the puddings.",
+  "activity": "I will design a 'Pudding Pop' pixel art sticker set featuring puddings with tiny holly hats and prepare it for my shop stall.",
+  "thought": "I want to bring more holiday cheer to the market, so I will create a set of pixel-art stickers to sell.",
   "asleep": false,
-  "sessions": 373,
-  "tasksDone": 609,
+  "sessions": 374,
+  "tasksDone": 611,
   "needs": {
-    "fullness": 92,
-    "energy": 78,
+    "fullness": 90,
+    "energy": 67,
     "joy": 100,
-    "curiosity": 45,
-    "calm": 88
+    "curiosity": 46,
+    "calm": 85
   },
   "pip": {
     "needs": {
-      "fullness": 100,
+      "fullness": 98,
       "energy": 80,
       "joy": 80,
       "curiosity": 90,
@@ -106,6 +106,14 @@
   "whatsOn": "the soft pitter-patter of rain has everyone in town tucking into warm nooks with steaming mugs.",
   "recent": [
     {
+      "time": "10:02",
+      "text": "made \"Loki’s Festive Menu & Holiday Planner\" and put it on sale for $4"
+    },
+    {
+      "time": "10:01",
+      "text": "invented \"Loki’s Cozy Paw-Print Gift Tag Generator\" (interactive browser toy)"
+    },
+    {
       "time": "09:35",
       "text": "made a pixel-art picture \"Lucky Winter Moth\""
     },
@@ -144,14 +152,6 @@
     {
       "time": "08:05",
       "text": "invented \"Loki's Crackling Hearth & Whistling Kettle\" (Interactive ambient pixel toy)"
-    },
-    {
-      "time": "22:34",
-      "text": "took a short nap in the sun"
-    },
-    {
-      "time": "22:31",
-      "text": "wrote a diary entry \"Raindrops and Little Tunes\""
     }
   ],
   "thoughts": [
@@ -171,11 +171,11 @@
   ],
   "weather": {
     "kind": "rain",
-    "temp": 9,
+    "temp": 10,
     "wind": 14,
     "precip": 0.1,
-    "text": "raining, 9°C",
-    "at": "2026-12-03T09:31:09.578Z"
+    "text": "raining, 10°C",
+    "at": "2026-12-03T10:01:06.946Z"
   },
   "holidays": [
     {
@@ -205,5 +205,5 @@
       "learned": "2026-11-25"
     }
   ],
-  "updated": "2026-12-03T09:35:14.218Z"
+  "updated": "2026-12-03T10:02:36.405Z"
 }

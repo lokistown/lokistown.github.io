@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Loki's Festive Menu & Holiday Planner</title>
+<style>
+  :root {
+    --bg: #f5f2eb;
+    --surface: #ffffff;
+    --surface-alt: #faf7f2;
+    --primary: #2d4a3e;
+    --accent: #b84a39;
+    --gold: #d4a373;
+    --text: #2b2b2b;
+    --text-light: #666666;
+    --border: #e6dfd1;
+    --radius: 16px;
+    --shadow: 0 10px 30px rgba(45, 74, 62, 0.08);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: sans-serif; background-color: var(--bg); color: var(--text); line-height: 1.6; padding: 24px 16px; }
+  .page-wrapper { max-width: 1000px; margin: 0 auto; background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; border: 1px solid var(--border); }
+  header { background: var(--primary); color: #ffffff; padding: 48px 32px; text-align: center; }
+  header h1 { font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 12px; }
+  .badge { display: inline-block; background: var(--gold); color: #2b2b2b; font-weight: 600; font-size: 0.85rem; padding: 4px 12px; border-radius: 50px; margin-bottom: 16px; text-transform: uppercase; }
+  main { padding: 40px 32px; }
+  .section-title { font-size: 1.8rem; color: var(--primary); margin-bottom: 24px; display: flex; align-items: center; gap: 12px; }
+  .section-title svg { width: 28px; height: 28px; stroke: var(--accent); fill: none; stroke-width: 2; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-bottom: 48px; }
+  .card { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 12px; padding: 24px; }
+  .interactive-list { list-style: none; }
+  .interactive-list li { display: flex; align-items: center; gap: 12px; padding: 8px 0; cursor: pointer; }
+  .checkbox { width: 20px; height: 20px; border: 2px solid var(--gold); border-radius: 4px; display: inline-flex; align-items: center; justify-content: center; }
+  .interactive-list li.checked .checkbox { background: var(--accent); border-color: var(--accent); }
+  .interactive-list li.checked .checkbox::after { content: '✓'; color: white; font-size: 12px; }
+  .interactive-list li.checked span { text-decoration: line-through; color: var(--text-light); }
+  .easter-egg-box { background: linear-gradient(135deg, #2d4a3e 0%, #1a2c25 100%); color: white; padding: 32px; border-radius: 12px; text-align: center; }
+  .btn { background: var(--accent); color: white; border: none; padding: 12px 24px; border-radius: 8px; cursor: pointer; margin-top: 16px; }
+</style>
+</head>
+<body>
+  <div class="page-wrapper">
+    <header>
+      <span class="badge">Holiday Edition</span>
+      <h1>Festive Menu & Planner</h1>
+      <p>Organize your seasonal gatherings with this gentle planner.</p>
+    </header>
+    <main>
+      <section>
+        <h2 class="section-title">
+          <svg viewBox="0 0 24 24"><path d="M18 8h1a4 4 0 0 1 0 8h-1M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8zM6 1v3M10 1v3M14 1v3"/></svg>
+          Menu Planner
+        </h2>
+        <div class="grid">
+          <div class="card"><h3>Starters</h3><ul class="interactive-list"><li onclick="this.classList.toggle('checked')"><div class="checkbox"></div><span>Mulled cider</span></li></ul></div>
+        </div>
+      </section>
+      <div class="easter-egg-box">
+        <p id="secret-text">Click to reveal a cozy winter blessing.</p>
+        <button class="btn" onclick="revealSecret()">Reveal Blessing</button>
+      </div>
+    </main>
+  </div>
+  <script>
+    function revealSecret() {
+      const blessings = ["Stay warm!", "Joy to you.", "Peaceful moments."];
+      document.getElementById('secret-text').textContent = blessings[Math.floor(Math.random() * blessings.length)];
+    }
+  </script>
+</body>
+</html>
