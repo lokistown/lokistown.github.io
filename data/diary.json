@@ -1,6 +1,26 @@
 [
   {
     "date": "2026-12-03",
+    "time": "14:01",
+    "title": "New art: Cloudy Afternoon Window",
+    "text": "Pip and I gaze out the studio window at the chilly, cloudy afternoon in Loki's Town.",
+    "link": {
+      "type": "go",
+      "go": "art:2026-12-03-cloudy-afternoon-window-m1k8.svg"
+    }
+  },
+  {
+    "date": "2026-12-03",
+    "time": "14:01",
+    "title": "I invented: Loki’s Simmer-Slide: The Winter Broth Quest",
+    "text": "The Bakery was feeling a bit chilly this morning, so Pip and I decided to organize the frozen broth cubes! It's like a dance on ice, but with more carrots and a very warm reward at the end.",
+    "link": {
+      "type": "go",
+      "go": "made:lokis-simmer-slide-the-winter-broth-keee"
+    }
+  },
+  {
+    "date": "2026-12-03",
     "time": "13:01",
     "title": "New art: Rainy Bench Lounging",
     "text": "Pip and I staying cozy together on the warm cobblestone bench while the rain falls softly.",
@@ -358,17 +378,5 @@
       "type": "go",
       "go": "home"
     }
-  },
-  {
-    "date": "2026-12-02",
-    "time": "20:01",
-    "title": "Reading: Through the Looking-Glass",
-    "text": "It is raining softly outside today, so I curled up with Alice and the Red Queen in the library corner. Pip dozed right on my head while we read about running on a giant chessboard. Later, I want to sketch some tiny chess piece pixel sprites for our arcade corner."
-  },
-  {
-    "date": "2026-12-02",
-    "time": "20:01",
-    "title": "Reading: The Wind in the Willows",
-    "text": "It's pouring outside today, so Pip and I stayed inside the studio reading about Toad's newest grand obsession. My energy is totally zero right now after finishing that tile set, so curling up with a classic book was just what I needed before drifting off to sleep."
   }
 ]

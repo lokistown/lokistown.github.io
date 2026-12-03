@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Loki’s Simmer-Slide</title>
+    <style>
+        :root {
+            --bg: #1a1c2c;
+            --wall: #3d313e;
+            --floor: #5d576b;
+            --loki: #e67e22;
+            --scarf: #1abc9c;
+            --pip: #94a3b8;
+            --cauldron: #f1c40f;
+            --danger: #e74c3c;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+            font-family: 'Courier New', Courier, monospace;
+            user-select: none;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            overflow: hidden;
+            touch-action: none;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            font-size: 1.5rem;
+            color: var(--cauldron);
+            text-shadow: 2px 2px 0px #000;
+            margin-bottom: 5px;
+        }
+
+        #game-container {
+            position: relative;
+            width: 320px;
+            height: 320px;
+            background: var(--floor);
+            border: 8px solid var(--wall);
+            box-shadow: 0 10px 0 #000;
+            display: grid;
+            grid-template-columns: repeat(8, 1fr);
+            grid-template-rows: repeat(8, 1fr);
+        }
+
+        .tile {
+            width: 40px;
+            height: 40px;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .tile.wall {
+            background: var(--wall);
+            box-shadow: inset -4px -4px 0 rgba(0,0,0,0.2), inset 4px 4px 0 rgba(255,255,255,0.1);
+        }
+
+        .tile.goal {
+            background: #2c3e50;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .tile.goal::after {
+            content: '';
+            width: 20px;
+            height: 20px;
+            border: 3px solid var(--cauldron);
+            border-radius: 50%;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse { 0% { opacity: 0.4; } 50% { opacity: 1; } 100% { opacity: 0.4; } }
+
+        .entity {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        .loki-sprite {
+            width: 28px;
+            height: 28px;
+            background: var(--loki);
+            position: relative;
+            border-radius: 4px;
+            box-shadow: inset -4px -4px 0 rgba(0,0,0,0.2);
+        }
+
+        .loki-sprite::before { /* Eyes */
+            content: '';
+            position: absolute;
+            top: 8px; left: 6px; width: 4px; height: 4px;
+            background: #000; box-shadow: 12px 0 0 #000;
+        }
+
+        .loki-sprite::after { /* Scarf */
+            content: '';
+            position: absolute;
+            bottom: 4px; left: -2px; width: 32px; height: 6px;
+            background: var(--scarf);
+            border-radius: 2px;
+        }
+
+        .pip {
+            position: absolute;
+            top: -10px; left: 8px;
+            width: 12px; height: 8px;
+            background: var(--pip);
+            border-radius: 4px 4px 0 0;
+        }
+
+        .pip::after { /* Tail */
+            content: '';
+            position: absolute;
+            right: -4px; top: 4px; width: 6px; height: 2px;
+            background: var(--pip);
+        }
+
+        .ingredient {
+            width: 24px;
+            height: 24px;
+            background: #e74c3c;
+            border-radius: 4px;
+            box-shadow: 0 4px 0 #c0392b;
+        }
+
+        .controls {
+            margin-top: 30px;
+            display: grid;
+            grid-template-columns: repeat(3, 70px);
+            gap: 10px;
+        }
+
+        .btn {
+            width: 70px;
+            height: 60px;
+            background: #34495e;
+            border: none;
+            border-bottom: 5px solid #23313f;
+            color: white;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn:active {
+            border-bottom-width: 0;
+            transform: translateY(5px);
+        }
+
+        .btn-reset { grid-column: 2; background: #95a5a6; border-bottom-color: #7f8c8d; }
+
+        .modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.9);
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .modal h2 { color: var(--cauldron); margin-bottom: 10px; }
+        .modal button {
+            padding: 15px 40px;
+            background: var(--scarf);
+            border: none;
+            color: white;
+            font-size: 1.2rem;
+            border-radius: 8px;
+            margin-top: 20px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <h1>Loki's Simmer-Slide</h1>
+    <div id="stats">Level: 1 | Moves: 0</div>
+</div>
+
+<div id="game-container">
+    <!-- Tiles generated by JS -->
+</div>
+
+<div class="controls">
+    <div></div>
+    <button class="btn" onclick="handleInput(0,-1)">↑</button>
+    <div></div>
+    <button class="btn" onclick="handleInput(-1,0)">←</button>
+    <button class="btn" onclick="handleInput(0,1)">↓</button>
+    <button class="btn" onclick="handleInput(1,0)">→</button>
+    <div></div>
+    <button class="btn btn-reset" onclick="resetLevel()">↺</button>
+</div>
+
+<div id="modal" class="modal">
+    <h2 id="modal-title">Delicious!</h2>
+    <p id="modal-text">The winter soup is simmering perfectly.</p>
+    <button id="modal-btn" onclick="nextLevel()">Next Recipe</button>
+</div>
+
+<script>
+    const SIZE = 8;
+    const TILE_SIZE = 40;
+    
+    const levels = [
+        {
+            map: [
+                [1,1,1,1,1,1,1,1],
+                [1,0,0,0,0,0,0,1],
+                [1,0,1,0,0,1,0,1],
+                [1,0,0,2,2,0,0,1],
+                [1,0,0,0,0,0,0,1],
+                [1,0,1,0,0,1,0,1],
+                [1,0,0,0,0,0,0,1],
+                [1,1,1,1,1,1,1,1]
+            ],
+            player: {x: 1, y: 1},
+            ings: [{x: 3, y: 2}, {x: 4, y: 5}]
+        },
+        {
+            map: [
+                [1,1,1,1,1,1,1,1],
+                [1,0,0,0,0,1,0,1],
+                [1,0,1,0,0,0,0,1],
+                [1,0,0,0,1,0,0,1],
+                [1,0,1,0,2,0,0,1],
+                [1,1,0,0,0,1,0,1],
+                [1,2,0,0,0,0,0,1],
+                [1,1,1,1,1,1,1,1]
+            ],
+            player: {x: 1, y: 1},
+            ings: [{x: 4, y: 2}, {x: 2, y: 5}]
+        }
+    ];
+
+    let currentLevel = 0;
+    let moves = 0;
+    let player = {x: 0, y: 0};
+    let ings = [];
+    let isMoving = false;
+
+    const container = document.getElementById('game-container');
+    const stats = document.getElementById('stats');
+    const modal = document.getElementById('modal');
+
+    function initLevel() {
+        const lv = levels[currentLevel];
+        player = {...lv.player};
+        ings = lv.ings.map(i => ({...i}));
+        moves = 0;
+        updateStats();
+        
+        container.innerHTML = '';
+        for(let y=0; y<SIZE; y++) {
+            for(let x=0; x<SIZE; x++) {
+                const tile = document.createElement('div');
+                tile.className = 'tile ' + (lv.map[y][x] === 1 ? 'wall' : (lv.map[y][x] === 2 ? 'goal' : ''));
+                container.appendChild(tile);
+            }
+        }
+
+        const loki = document.createElement('div');
+        loki.id = 'loki';
+        loki.className = 'entity';
+        loki.innerHTML = `<div class="loki-sprite"><div class="pip"></div></div>`;
+        container.appendChild(loki);
+
+        ings.forEach((ing, i) => {
+            const div = document.createElement('div');
+            div.id = 'ing-' + i;
+            div.className = 'entity';
+            div.innerHTML = `<div class="ingredient"></div>`;
+            container.appendChild(div);
+        });
+
+        render();
+    }
+
+    function render() {
+        const lokiDiv = document.getElementById('loki');
+        lokiDiv.style.transform = `translate(${player.x * TILE_SIZE}px, ${player.y * TILE_SIZE}px)`;
+
+        ings.forEach((ing, i) => {
+            const div = document.getElementById('ing-' + i);
+            div.style.transform = `translate(${ing.x * TILE_SIZE}px, ${ing.y * TILE_SIZE}px)`;
+        });
+    }
+
+    function handleInput(dx, dy) {
+        if (isMoving) return;
+        
+        let moved = false;
+        let nx = player.x;
+        let ny = player.y;
+
+        // SLIDE LOGIC: Move until hit wall or ingredient
+        while (true) {
+            let tx = nx + dx;
+            let ty = ny + dy;
+
+            if (levels[currentLevel].map[ty][tx] === 1) break;
+
+            let hitIng = ings.find(i => i.x === tx && i.y === ty);
+            if (hitIng) {
+                // Try to push ingredient
+                if (pushIngredient(hitIng, dx, dy)) {
+                    nx = tx; ny = ty;
+                    moved = true;
+                }
+                break; // Stop sliding after hitting/pushing ingredient
+            }
+
+            nx = tx; ny = ty;
+            moved = true;
+        }
+
+        if (moved) {
+            player.x = nx;
+            player.y = ny;
+            moves++;
+            updateStats();
+            render();
+            setTimeout(checkWin, 250);
+        }
+    }
+
+    function pushIngredient(ing, dx, dy) {
+        let ix = ing.x;
+        let iy = ing.y;
+        let moved = false;
+
+        while (true) {
+            let tx = ix + dx;
+            let ty = iy + dy;
+
+            // Stop if wall
+            if (levels[currentLevel].map[ty][tx] === 1) break;
+            // Stop if another ingredient
+            if (ings.find(i => i !== ing && i.x === tx && i.y === ty)) break;
+
+            ix = tx; iy = ty;
+            moved = true;
+        }
+
+        if (moved) {
+            ing.x = ix; ing.y = iy;
+            return true;
+        }
+        return false;
+    }
+
+    function checkWin() {
+        const win = ings.every(ing => levels[currentLevel].map[ing.y][ing.x] === 2);
+        if (win) {
+            if (currentLevel < levels.length - 1) {
+                modal.style.display = 'flex';
+            } else {
+                document.getElementById('modal-title').innerText = "Town Elder Chef!";
+                document.getElementById('modal-text').innerText = "You've mastered the Simmer-Slide.";
+                document.getElementById('modal-btn').innerText = "Play Again";
+                document.getElementById('modal-btn').onclick = () => { currentLevel = 0; initLevel(); modal.style.display='none'; };
+                modal.style.display = 'flex';
+            }
+        }
+    }
+
+    function nextLevel() {
+        currentLevel++;
+        modal.style.display = 'none';
+        initLevel();
+    }
+
+    function resetLevel() {
+        initLevel();
+    }
+
+    function updateStats() {
+        stats.innerText = `Level: ${currentLevel + 1} | Moves: ${moves}`;
+    }
+
+    window.addEventListener('keydown', e => {
+        if (e.key === 'ArrowUp' || e.key === 'w') handleInput(0,-1);
+        if (e.key === 'ArrowDown' || e.key === 's') handleInput(0,1);
+        if (e.key === 'ArrowLeft' || e.key === 'a') handleInput(-1,0);
+        if (e.key === 'ArrowRight' || e.key === 'd') handleInput(1,0);
+        if (e.key === 'r') resetLevel();
+    });
+
+    initLevel();
+</script>
+</body>
+</html>

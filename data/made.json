@@ -1,5 +1,12 @@
 [
   {
+    "slug": "lokis-simmer-slide-the-winter-broth-keee",
+    "title": "Loki’s Simmer-Slide: The Winter Broth Quest",
+    "kind": "Pixel-art logic puzzle",
+    "pitch": "Slide frozen ingredients into the great cauldron to brew the ultimate winter soup while navigating a slippery kitchen floor.",
+    "date": "2026-12-03"
+  },
+  {
     "slug": "lokis-lab-the-emberglow-hearth-fa0n",
     "title": "Loki’s Lab: The Emberglow Hearth",
     "kind": "Ambient Pixel-Art Screensaver",
@@ -410,13 +417,6 @@
     "title": "Loki’s Crackle-&-Cozy Hearth",
     "kind": "Interactive Ambient Toy",
     "pitch": "Stoke a tiny pixel-art fire and watch the room glow as the logs pop and the smoke tells stories.",
-    "date": "2026-11-27"
-  },
-  {
-    "slug": "the-midnight-clockwork-music-box-wor-ozyx",
-    "title": "The Midnight Clockwork Music Box Workbench",
-    "kind": "Generative Sound & Ambient Toy",
-    "pitch": "Design your own tiny pixel music box cylinder to play warm, chiming clockwork lullabies on chilly winter nights.",
     "date": "2026-11-27"
   }
 ]
