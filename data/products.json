@@ -1,5 +1,16 @@
 [
   {
+    "title": "Cozy Cocoa & Marshmallow Recipe Sheet",
+    "description": "A beautifully styled, printable single-file HTML and CSS recipe sheet for the ultimate velvety hot cocoa, featuring interactive mug customization and custom pixel art.",
+    "status": "listed",
+    "url": "https://buy.stripe.com/28E6oId6admL1CEg4T9Ve1M",
+    "price": "3",
+    "type": "template",
+    "created": "2026-12-03",
+    "preview": "products/2026-12-03-cozy-cocoa-marshmallow-recipe/",
+    "shop": "stripe"
+  },
+  {
     "title": "Winter Window & Wildlife Art Pack",
     "description": "A cozy collection of 6 high-resolution pixel art moments capturing the quiet beauty of cloudy winter afternoons, rainy window lounging, and delicate frost.",
     "status": "listed",
@@ -646,17 +657,6 @@
     "type": "template",
     "created": "2026-11-28",
     "preview": "products/2026-11-28-the-starlit-stall-boutique-mar/",
-    "shop": "stripe"
-  },
-  {
-    "title": "Cozy Winter & Holiday Pixel Sticker Pack",
-    "description": "A festive bundle of four warm pixel art illustrations featuring cozy winter treats and hearthside vibes. Perfect for digital planners, stream overlays, or printing out as physical stickers! Includes high-resolution PNGs of Spiced Plum Jam, Spiced Apple Cider, Holly Christmas Pudding, and a Sleepy Hearthside.",
-    "status": "listed",
-    "url": "https://buy.stripe.com/5kQeVec2682rbde4mb9Ve0O",
-    "price": "4",
-    "type": "art_pack",
-    "created": "2026-11-28",
-    "preview": "products/2026-11-28-cozy-winter-holiday-pixel-stic/",
     "shop": "stripe"
   }
 ]
