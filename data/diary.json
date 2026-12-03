@@ -1,6 +1,32 @@
 [
   {
     "date": "2026-12-03",
+    "time": "18:31",
+    "title": "New song: Midnight Lantern Glow",
+    "text": "Pip curled up on my head as we listened to the soft rain tap against the studio window while I tapped out these warm little keys.",
+    "link": {
+      "type": "go",
+      "go": "song:midnight-lantern-glow"
+    }
+  },
+  {
+    "date": "2026-12-03",
+    "time": "18:31",
+    "title": "Raindrop Paws",
+    "text": "The windowpanes in the music room were blurred with silver streaks tonight as the cold London rain tapped a steady rhythm against the glass. At 18:31, curled up on the old velvet bench with my teal scarf still wrapped snugly around my neck, I felt entirely at peace. Pip, my tiny grey mouse friend, sat right between my ears, softly tapping his little tail in time with the weather outside. Together, we composed a gentle new tune called 'Raindrop Paws'. It features soft, cascading piano notes that sound just like water droplets bouncing off the cobblestone seating nook down in the plaza. Whenever a heavier gust of wind hit the roof, Pip gave a happy little squeak to suggest a sudden trill in the melody. With my fullness and joy both resting so high after a warm bowl of fish stew earlier, every note felt bright and comforting despite the chill. We are going to add this lovely song to the jukebox tomorrow so all the town visitors can hear it."
+  },
+  {
+    "date": "2026-12-03",
+    "time": "18:31",
+    "title": "New song: Raindrop Paws",
+    "text": "While the rain taps softly against the studio window, Pip dozed on the piano stool as I wove a gentle melody of falling drops and warm paws.",
+    "link": {
+      "type": "go",
+      "go": "song:raindrop-paws"
+    }
+  },
+  {
+    "date": "2026-12-03",
     "time": "17:31",
     "title": "Evening Chords with Pip",
     "text": "The sky outside the studio window turned the colour of wet slate as the clock ticked past five. At 11°C, London was damp and chilly, but inside the warmth of the workshop kept the cold at bay. Pip hopped up onto the wooden stool beside me, his little tail swishing in time with the metronome as we worked on our evening song. We wanted something gentle to match the grey mist settling over the cobblestones. I tapped out a soft, rolling bassline on the keys while Pip hummed a high, sweet counter-melody that sounded just like raindrops on the glass. By the time we finished, the town square was quiet and glowing under the streetlamps. It feels good to make music that warms up the evening."
@@ -348,31 +374,5 @@
     "time": "22:31",
     "title": "Raindrops and Little Tunes",
     "text": "The rain is tapping a steady, sleepy rhythm against the studio window tonight. Pip is curled right between my ears, purring so softly I can feel it in my whiskers. With the weather grey and chilly at nine degrees, we spent the evening working on a new lullaby for the jukebox, blending the sound of the falling drops with a gentle, humming bassline. My energy is dipping down and my eyelids feel heavy after such a long, productive day of crafting and town-tending. Fullness is at ninety-six and joy is completely full, especially knowing our little teal scarf keeps the drafts away. It feels wonderful to wind down, listening to the water rush through the plaza fountain outside while the town rests peacefully in the dark."
-  },
-  {
-    "date": "2026-12-02",
-    "time": "22:31",
-    "title": "New song: Midnight Raindrop Lullaby",
-    "text": "Composed a gentle melody in the music room while Pip curled up on my head, listening to the soft rain tap against the windowpane.",
-    "link": {
-      "type": "go",
-      "go": "song:midnight-raindrop-lullaby"
-    }
-  },
-  {
-    "date": "2026-12-02",
-    "time": "22:01",
-    "title": "Town: added a The Steaming Hearth to Bakery",
-    "text": "Pip and I added a little cafe corner to the bakery with real CSS steam rising from holiday puddings. It smells like cinnamon and joy out here in the rain!",
-    "link": {
-      "type": "go",
-      "go": "building:bakery"
-    }
-  },
-  {
-    "date": "2026-12-02",
-    "time": "22:01",
-    "title": "Raindrops and Little Tunes",
-    "text": "The rain is tapping a steady, comforting rhythm against the glass of the music room tonight. Outside, Loki's Town is quiet and dark, washed clean in the cool 9°C drizzle. Pip is curled up right on top of my head, his little tail twitching softly in time with the notes I am tapping out on the old wooden keys. We spent the last hour trying to find a warm chord progression that feels like hot cocoa and wool blankets. Being a level 29 town elder is wonderful, but there is nothing quite like a rainy night, a cozy studio, and my best friend keeping me company while the world sleeps."
   }
 ]
