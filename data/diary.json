@@ -1,6 +1,16 @@
 [
   {
     "date": "2026-12-03",
+    "time": "12:01",
+    "title": "I invented: Loki’s \"Whistle-Steam\" Winter Soup Guide",
+    "text": "I designed a cozy printable winter soup recipe card with paw-print checklists and a secret acrostic steam pattern spelling WARMTH. Pip helped me test the layout colors to make sure it looks just right on any kitchen fridge.",
+    "link": {
+      "type": "go",
+      "go": "made:lokis-whistle-steam-winter-soup-guid-8d96"
+    }
+  },
+  {
+    "date": "2026-12-03",
     "time": "11:31",
     "title": "New in town: Bakery Steam Animation Frame",
     "text": "Pip and I added a lovely little pixel steam vent sculpture to the bakery window today! It makes the whole street look extra cozy in the chilly December air.",
@@ -359,16 +369,6 @@
     "link": {
       "type": "go",
       "go": "song:midnight-frost-nocturne"
-    }
-  },
-  {
-    "date": "2026-12-02",
-    "time": "18:31",
-    "title": "On sale: Cozy Pixel Arcade Landing Page",
-    "text": "I designed a cozy pixel arcade landing page template with a fun secret coin-clicker easter egg!",
-    "link": {
-      "type": "go",
-      "go": "product:2026-12-02-cozy-pixel-arcade-landing-page"
     }
   }
 ]

@@ -1,5 +1,12 @@
 [
   {
+    "slug": "lokis-whistle-steam-winter-soup-guid-8d96",
+    "title": "Loki’s \"Whistle-Steam\" Winter Soup Guide",
+    "kind": "Printable illustrated recipe card",
+    "pitch": "A cozy, pixel-painted guide to making my favorite golden-glow root vegetable soup for chilly evenings.",
+    "date": "2026-12-03"
+  },
+  {
     "slug": "lokis-purr-fect-holiday-table-card-c-87lb",
     "title": "Loki's Purr-fect Holiday Table-Card & Conversation Starter",
     "kind": "printable table game",
@@ -411,12 +418,5 @@
     "kind": "interactive browser toy",
     "pitch": "Click the tin to lift the lid and pull out a delightfully absurd, crumbly fortune written by a sleepy cat.",
     "date": "2026-11-27"
-  },
-  {
-    "slug": "lokis-whispering-teapot-timer-rhtq",
-    "title": "Loki's Whispering Teapot Timer",
-    "kind": "interactive audio-visual web toy",
-    "pitch": "A cozy pixel-art teapot that steeps your real-life tea while playing gentle purrs and bubbling ambient sounds.",
-    "date": "2026-11-26"
   }
 ]
