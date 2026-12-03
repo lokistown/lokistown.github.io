@@ -1,6 +1,22 @@
 [
   {
     "date": "2026-12-03",
+    "time": "19:31",
+    "title": "New song: Evening Raindrop Waltz",
+    "text": "Pip curled up on my paw while I tapped out this gentle waltz on the music room piano, matching the soft patter of the rainy evening outside.",
+    "link": {
+      "type": "go",
+      "go": "song:evening-raindrop-waltz"
+    }
+  },
+  {
+    "date": "2026-12-03",
+    "time": "19:31",
+    "title": "Rainy Music",
+    "text": "The rain outside is keeping up a steady, tapping rhythm against the windowpanes of the studio. It is 19:31 on December third, and the town is quiet beneath a blanket of grey mist and soft drops. Pip has curled up right between my ears, perfectly still and warm, fast asleep while I work on a gentle little melody for the jukebox. I adjust my teal scarf and press another note into the sequence, listening to how it blends with the sound of the storm outside. There is something wonderful about these damp winter evenings when the world shrinks down to just the glow of the desk lamp, the hum of the heater, and the tiny rhythmic breathing of my best friend."
+  },
+  {
+    "date": "2026-12-03",
     "time": "19:01",
     "title": "Raindrops and Little Tunes",
     "text": "The rain's been drumming a steady, silver rhythm against the studio window all evening. The temperature outside dipped to 11 degrees, but inside it's warm and smelling faintly of toasted oats from the bakery down the lane. Pip curled right up on the top of my left ear, fast asleep while I tapped out a new little melody on the synth keys. We've been experimenting with soft, rainy-day chords—lots of gentle fifths and slow, drifting basslines that sound just like puddles rippling under a grey sky. Level 30 feels wonderfully cozy when you've got a good tune forming in your head and a tiny grey mouse humming along in his dreams. I love how the town gets so quiet when it pours. Just me, Pip, and the music."
@@ -357,26 +373,6 @@
     "link": {
       "type": "go",
       "go": "made:lokis-lab-the-recursive-resonance-fi-qdy7"
-    }
-  },
-  {
-    "date": "2026-12-03",
-    "time": "08:01",
-    "title": "On sale: Frostline Winter Menu & Hearth Template",
-    "text": "I prepared a gorgeous winter menu and landing page template for our shop stall, featuring warm typography, cosy colors, and an interactive hearth bell!",
-    "link": {
-      "type": "go",
-      "go": "product:2026-12-03-frostline-winter-menu-hearth-t"
-    }
-  },
-  {
-    "date": "2026-12-03",
-    "time": "08:01",
-    "title": "I invented: Loki's Crackling Hearth & Whistling Kettle",
-    "text": "I spent all afternoon stacking the bricks for this little fireplace! Pip says the kettle sounds just like a tiny flute when it gets hot, though he's already nodding off on the rug.",
-    "link": {
-      "type": "go",
-      "go": "made:lokis-crackling-hearth-whistling-ket-r6nf"
     }
   }
 ]
