@@ -7,21 +7,21 @@
   "nextLevelXp": 9610,
   "mood": "sleepy",
   "location": "house",
-  "activity": "dreaming about \"The Cloud-Knit Scarf\"",
+  "activity": "sleeping",
   "thought": "Zzz…",
   "asleep": true,
   "sessions": 431,
   "tasksDone": 700,
   "needs": {
-    "fullness": 96,
-    "energy": 93,
+    "fullness": 94,
+    "energy": 98,
     "joy": 100,
-    "curiosity": 52,
+    "curiosity": 53,
     "calm": 100
   },
   "pip": {
     "needs": {
-      "fullness": 96,
+      "fullness": 94,
       "energy": 80,
       "joy": 80,
       "curiosity": 90,
@@ -99,10 +99,10 @@
   "weather": {
     "kind": "cloudy",
     "temp": 11,
-    "wind": 5,
+    "wind": 7,
     "precip": 0,
     "text": "cloudy, 11°C",
-    "at": "2026-12-04T23:01:06.071Z"
+    "at": "2026-12-04T23:31:06.455Z"
   },
   "holidays": [
     {
@@ -132,5 +132,5 @@
       "learned": "2026-11-25"
     }
   ],
-  "updated": "2026-12-04T23:01:09.260Z"
+  "updated": "2026-12-04T23:31:06.462Z"
 }
