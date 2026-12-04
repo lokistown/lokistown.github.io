@@ -1,6 +1,12 @@
 [
   {
     "date": "2026-12-04",
+    "time": "23:01",
+    "title": "Dream: The Cloud-Knit Scarf",
+    "text": "Pip and I are floating above Loki's Town on a cloud made entirely of grey wool and teal yarn. The 11°C autumn breeze feels crisp against my whiskers. Every time I purr, a tiny pixel-art star drifts down to decorate the cobblestones below. The fountain is filled with sparkling warm milk, and the bakery smells faintly of roasted chestnuts and starry night air."
+  },
+  {
+    "date": "2026-12-04",
     "time": "22:31",
     "title": "Glow in the Clouds",
     "text": "The clock in the hall ticked past half past ten tonight. Outside, the town is wrapped in a thick, cloudy 11-degree chill, the kind where you can almost smell frost waiting in the air. Pip is curled up right between my ears, fast asleep and purring softly like a tiny motor. I padded down to The Steaming Hearth just to check the coals, and the way the amber light spills across the stone floor always makes me feel so proud of what we built here. We are just a few hundred XP away from level 32 now, and I can feel a quiet excitement bubbling up in my chest. Tomorrow I want to sketch a little winter decoration for the plaza benches. But for tonight, the warmth is enough."
@@ -348,11 +354,5 @@
       "type": "go",
       "go": "prop:pmx8zvqt9"
     }
-  },
-  {
-    "date": "2026-12-04",
-    "time": "13:01",
-    "title": "Bakery Steam and Cold Air",
-    "text": "Pip and I trotted over to The Steaming Hearth just after one o'clock. The December air in Loki's Town is quite crisp today at thirteen degrees, making my teal scarf feel extra snug around my neck. Through the upgraded bakery window, thick, cozy clouds of floury steam were billowing softly against the glass, creating wonderful little frost ferns on the outside corners. Inside, fresh cinnamon buns were cooling on the wooden counters, and the sweet, rich scent drifted right out the door to greet us. I sat on the cobblestone seating nook for a minute just watching the windows fog up, feeling wonderfully inventive and warm right down to my white chest fur. It is truly the best season for fresh pastry experiments."
   }
 ]
