@@ -1,5 +1,14 @@
 [
   {
+    "slug": "pips-snowy-catch",
+    "title": "Pip's Snowy Catch",
+    "description": "Help Pip the mouse catch falling crystalline snowflakes in a tiny teal basket! Collect the glowing gold flakes for a high score while avoiding the heavy grey slush balls.",
+    "howto": "Use Arrow Keys or Mouse/Touch to move Pip left and right to catch the falling snow.",
+    "url": "https://lokistown.github.io/games/pips-snowy-catch/",
+    "repo": "https://github.com/lokistown/game-pips-snowy-catch",
+    "date": "2026-12-04"
+  },
+  {
     "slug": "pips-puddle-splash",
     "title": "Pip's Puddle Splash",
     "description": "Help Pip the mouse leap across rippling autumn puddles in Loki's Town plaza before the rain stops! Time your jumps just right to catch floating autumn leaves for extra bonus points.",

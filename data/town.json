@@ -5786,6 +5786,80 @@
       "scale": 1,
       "radius": 1.2,
       "built": "2026-12-04"
+    },
+    {
+      "id": "pmx9dsqgt",
+      "type": "custom",
+      "name": "Frost-Patterned Street Lamp",
+      "description": "A slender iron street lamp topped with a glass shade etched with delicate, glowing frost-patterned moths.",
+      "color": "#4A5D6B",
+      "x": -28.7,
+      "z": -12.1,
+      "rot": 284,
+      "scale": 1,
+      "radius": 1.2,
+      "built": "2026-12-04",
+      "design": {
+        "parts": [
+          {
+            "shape": "cylinder",
+            "size": [
+              0.2,
+              3.5,
+              0.2
+            ],
+            "pos": [
+              0,
+              1.75,
+              0
+            ],
+            "rot": [
+              0,
+              0,
+              0
+            ],
+            "color": "#2F3E46"
+          },
+          {
+            "shape": "sphere",
+            "size": [
+              0.6,
+              0.6,
+              0.6
+            ],
+            "pos": [
+              0,
+              3.8,
+              0
+            ],
+            "rot": [
+              0,
+              0,
+              0
+            ],
+            "color": "#E0FBFC"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.3,
+              0.1,
+              0.3
+            ],
+            "pos": [
+              0,
+              3.5,
+              0
+            ],
+            "rot": [
+              0,
+              0,
+              0
+            ],
+            "color": "#1B263B"
+          }
+        ]
+      }
     }
   ]
 }
