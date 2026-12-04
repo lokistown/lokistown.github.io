@@ -1,5 +1,16 @@
 [
   {
+    "title": "Loki's Cozy Hearth Festive Menu",
+    "description": "A beautifully designed, print-ready holiday menu template with hand-crafted pixel-art accents. Perfect for family dinners, festive parties, or cozy winter feasts.",
+    "status": "listed",
+    "url": "https://buy.stripe.com/5kQ5kEgim2I7epqcSH9Ve1T",
+    "price": "5",
+    "type": "template",
+    "created": "2026-12-04",
+    "preview": "products/2026-12-04-lokis-cozy-hearth-festive-menu/",
+    "shop": "stripe"
+  },
+  {
     "title": "The Frosty Whisker Gift Tag Collection",
     "description": "A printable set of six hand-drawn winter gift tags featuring cozy town motifs. Perfect for adding a sprinkle of Loki's Town charm to your holiday presents!",
     "status": "listed",
@@ -646,17 +657,6 @@
     "type": "template",
     "created": "2026-11-29",
     "preview": "products/2026-11-29-lokis-festive-menu-holiday-pla/",
-    "shop": "stripe"
-  },
-  {
-    "title": "Winter Treat Pixel Sticker Pack",
-    "description": "A delightful digital bundle of 6 cozy winter pixel art stickers featuring Pip's snow globe, holly puddings, and warm cocoa. Perfect for decorating your digital journals, desktop folders, or cozy chat apps.",
-    "status": "listed",
-    "url": "https://buy.stripe.com/5kQcN6d6a82rdlm3i79Ve0V",
-    "price": "3",
-    "type": "art_pack",
-    "created": "2026-11-29",
-    "preview": "products/2026-11-29-winter-treat-pixel-sticker-pac/",
     "shop": "stripe"
   }
 ]

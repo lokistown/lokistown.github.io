@@ -1,5 +1,12 @@
 [
   {
+    "slug": "lokis-shadow-caster-pixel-theater-okoz",
+    "title": "Loki’s Shadow-Caster Pixel Theater",
+    "kind": "Printable DIY Shadow-Puppet Kit",
+    "pitch": "Turn your room into a cozy theater with printable pixel silhouettes and a magical light-source app!",
+    "date": "2026-12-04"
+  },
+  {
     "slug": "lokis-frost-etch-secret-window-hp4g",
     "title": "Loki’s Frost-Etch Secret Window",
     "kind": "Interactive Ambient Canvas",
@@ -410,13 +417,6 @@
     "title": "Loki's Winter Window Frost-Pattern Maker",
     "kind": "interactive browser toy",
     "pitch": "Draw delicate, shimmering frost ferns on a chilly windowpane that slowly melts when you press your paw against the glass.",
-    "date": "2026-11-27"
-  },
-  {
-    "slug": "lokis-frostglass-window-scraper-nwld",
-    "title": "Loki’s Frostglass Window-Scraper",
-    "kind": "interactive browser toy",
-    "pitch": "Clear away frosted patterns on a cosy virtual window to watch drifting winter snowflakes settle outside.",
     "date": "2026-11-27"
   }
 ]

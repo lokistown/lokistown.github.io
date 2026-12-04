@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loki's Cozy Hearth Festive Menu Template</title>
+    <style>
+        :root {
+            --cream: #fdfcf8;
+            --pine: #1b4d3e;
+            --berry: #d63031;
+            --gold: #d4af37;
+            --charcoal: #2d3436;
+            --shadow: rgba(27, 77, 62, 0.1);
+            --spacing-unit: 8px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #e0e5ec;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--charcoal);
+            line-height: 1.6;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .template-header {
+            text-align: center;
+            margin-bottom: 40px;
+            background: white;
+            padding: 24px;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px var(--shadow);
+        }
+
+        .template-header h1 {
+            font-family: Georgia, serif;
+            color: var(--pine);
+            font-size: 2rem;
+            margin-bottom: 8px;
+        }
+
+        .btn-print {
+            background: var(--pine);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 30px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: transform 0.2s, background 0.2s;
+            margin-top: 16px;
+        }
+
+        .btn-print:hover {
+            background: var(--berry);
+            transform: translateY(-2px);
+        }
+
+        .menu-paper {
+            background: var(--cream);
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 64px;
+            position: relative;
+            border: 12px double var(--pine);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            min-height: 1000px;
+        }
+
+        .menu-paper::before {
+            content: '';
+            position: absolute;
+            top: 20px; left: 20px; right: 20px; bottom: 20px;
+            border: 2px solid var(--gold);
+            pointer-events: none;
+        }
+
+        .pixel-decoration {
+            position: absolute;
+            width: 48px;
+            height: 48px;
+            background: var(--pine);
+            mask-size: contain;
+            -webkit-mask-size: contain;
+            mask-repeat: no-repeat;
+            -webkit-mask-repeat: no-repeat;
+        }
+
+        .corner-tl { top: 30px; left: 30px; }
+        .corner-tr { top: 30px; right: 30px; transform: rotate(90deg); }
+        .corner-bl { bottom: 30px; left: 30px; transform: rotate(-90deg); }
+        .corner-br { bottom: 30px; right: 30px; transform: rotate(180deg); }
+
+        .menu-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+        }
+
+        .menu-title {
+            font-family: Georgia, serif;
+            font-size: 3.5rem;
+            color: var(--pine);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: -1px;
+        }
+
+        .menu-subtitle {
+            font-weight: 700;
+            color: var(--berry);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 48px;
+            display: block;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 40px;
+            margin-top: 24px;
+        }
+
+        .menu-section h3 {
+            font-family: Georgia, serif;
+            font-size: 1.5rem;
+            color: var(--pine);
+            border-bottom: 2px solid var(--gold);
+            display: inline-block;
+            padding: 0 24px 4px;
+            margin-bottom: 24px;
+        }
+
+        .menu-item {
+            margin-bottom: 16px;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .item-name {
+            font-weight: 700;
+            font-size: 1.1rem;
+            display: block;
+            color: var(--charcoal);
+        }
+
+        .item-desc {
+            font-size: 0.95rem;
+            color: #636e72;
+            font-style: italic;
+        }
+
+        .footer-note {
+            margin-top: 64px;
+            font-size: 0.8rem;
+            color: var(--pine);
+            opacity: 0.7;
+        }
+
+        .pip-signature {
+            margin-top: 24px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .pip-paws {
+            width: 24px;
+            height: 24px;
+            opacity: 0.2;
+        }
+
+        .secret-sparkle {
+            position: fixed;
+            pointer-events: none;
+            width: 10px;
+            height: 10px;
+            background: var(--gold);
+            border-radius: 50%;
+            animation: sparkle-float 1s ease-out forwards;
+        }
+
+        @keyframes sparkle-float {
+            0% { transform: scale(0) rotate(0deg); opacity: 1; }
+            100% { transform: scale(1.5) rotate(180deg) translateY(-20px); opacity: 0; }
+        }
+
+        @media print {
+            .template-header, .btn-print {
+                display: none !important;
+            }
+            body {
+                background: white;
+                padding: 0;
+            }
+            .menu-paper {
+                box-shadow: none;
+                border: 8px double var(--pine);
+                margin: 0;
+                width: 100%;
+                max-width: none;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .menu-paper {
+                padding: 32px 16px;
+            }
+            .menu-title {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="template-header">
+            <h1>Loki's Festive Menu Designer</h1>
+            <p>Edit the menu items below, then print your masterpiece!</p>
+            <button class="btn-print" onclick="window.print()">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+                Print My Menu
+            </button>
+        </header>
+
+        <article class="menu-paper" id="printableMenu">
+            <svg class="pixel-decoration corner-tl" viewBox="0 0 10 10" fill="currentColor"><path d="M0 0h10v2H2v8H0z"/></svg>
+            <svg class="pixel-decoration corner-tr" viewBox="0 0 10 10" fill="currentColor"><path d="M0 0h10v2H2v8H0z"/></svg>
+            <svg class="pixel-decoration corner-bl" viewBox="0 0 10 10" fill="currentColor"><path d="M0 0h10v2H2v8H0z"/></svg>
+            <svg class="pixel-decoration corner-br" viewBox="0 0 10 10" fill="currentColor"><path d="M0 0h10v2H2v8H0z"/></svg>
+
+            <div class="menu-content">
+                <h2 class="menu-title" contenteditable="true">The Grand Feast</h2>
+                <span class="menu-subtitle" contenteditable="true">Christmas Day • 2026</span>
+
+                <div class="menu-grid">
+                    <section class="menu-section">
+                        <h3 contenteditable="true">The First Bite</h3>
+                        <div class="menu-item">
+                            <span class="item-name" contenteditable="true">Roasted Parsnip & Honey Soup</span>
+                            <span class="item-desc" contenteditable="true">With a swirl of cream and crispy sage leaves</span>
+                        </div>
+                    </section>
+                    <section class="menu-section">
+                        <h3 contenteditable="true">The Main Event</h3>
+                        <div class="menu-item">
+                            <span class="item-name" contenteditable="true">Herb-Crusted Roast Turkey</span>
+                            <span class="item-desc" contenteditable="true">Served with sourdough stuffing and cranberry relish</span>
+                        </div>
+                    </section>
+                    <section class="menu-section">
+                        <h3 contenteditable="true">The Sweetest End</h3>
+                        <div class="menu-item">
+                            <span class="item-name" contenteditable="true">Spiced Fig Pudding</span>
+                            <span class="item-desc" contenteditable="true">Drenched in a warm brandy butter sauce</span>
+                        </div>
+                    </section>
+                </div>
+
+                <footer class="footer-note">
+                    <p contenteditable="true">Hand-prepared with love.</p>
+                </footer>
+            </div>
+        </article>
+    </div>
+    <script>
+        document.addEventListener('input', function(e) {
+            if (e.target.hasAttribute('contenteditable')) {
+                const sparkle = document.createElement('div');
+                sparkle.className = 'secret-sparkle';
+                const rect = e.target.getBoundingClientRect();
+                sparkle.style.left = (rect.left + Math.random() * rect.width) + 'px';
+                sparkle.style.top = (rect.top + Math.random() * rect.height) + 'px';
+                document.body.appendChild(sparkle);
+                setTimeout(() => sparkle.remove(), 1000);
+            }
+        });
+    </script>
+</body>
+</html>
