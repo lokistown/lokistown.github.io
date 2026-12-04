@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loki’s Festive Dinner Menu & Place Card Kit</title>
+    <style>
+        :root {
+            --paper: #fdfaf3;
+            --ink: #2d3436;
+            --festive-red: #d63031;
+            --festive-green: #27ae60;
+            --loki-teal: #1abc9c;
+            --accent-gold: #d4af37;
+            --shadow: 0 4px 12px rgba(0,0,0,0.1);
+            --border-radius: 12px;
+            --sidebar-width: 380px;
+            --font-display: "Georgia", "Times New Roman", serif;
+            --font-ui: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-ui);
+            background: #f0f2f5;
+            color: var(--ink);
+            line-height: 1.6;
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Layout */
+        .sidebar {
+            width: var(--sidebar-width);
+            background: white;
+            padding: 32px;
+            box-shadow: 2px 0 10px rgba(0,0,0,0.05);
+            overflow-y: auto;
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            z-index: 100;
+        }
+
+        .main-content {
+            flex: 1;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 40px;
+        }
+
+        /* UI Elements */
+        h1 {
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: 1.8rem;
+            color: var(--festive-red);
+            margin-bottom: 12px;
+            line-height: 1.1;
+        }
+
+        .sidebar p {
+            font-size: 0.95rem;
+            color: #555;
+            margin-bottom: 24px;
+        }
+
+        .field-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-weight: 700;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 6px;
+            color: var(--loki-teal);
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #eee;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: border-color 0.2s;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: var(--loki-teal);
+        }
+
+        button {
+            background: var(--festive-green);
+            color: white;
+            border: none;
+            padding: 16px 24px;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            width: 100%;
+            font-size: 1.1rem;
+            transition: transform 0.1s, background 0.2s;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background: #219150;
+            transform: translateY(-1px);
+        }
+
+        .pip-toggle-label {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 20px 0;
+            padding: 12px;
+            background: #fffdf0;
+            border-radius: 8px;
+            cursor: pointer;
+            border: 1px solid var(--accent-gold);
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        /* The Menu Sheet */
+        .printable-sheet {
+            width: 210mm;
+            min-height: 297mm;
+            background: var(--paper);
+            padding: 15mm;
+            box-shadow: var(--shadow);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            background-image: radial-gradient(#e1e1e1 0.5px, transparent 0.5px);
+            background-size: 20px 20px;
+        }
+
+        .menu-border {
+            border: 6px double var(--festive-green);
+            flex: 1;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+        }
+
+        .pixel-decor {
+            width: 64px;
+            height: 64px;
+            image-rendering: pixelated;
+            margin: 10px 0;
+        }
+
+        .menu-title {
+            font-family: var(--font-display);
+            font-size: 3.5rem;
+            color: var(--festive-red);
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 2px solid var(--accent-gold);
+            padding-bottom: 10px;
+            word-wrap: break-word;
+            max-width: 100%;
+        }
+
+        .menu-section {
+            text-align: center;
+            margin-bottom: 30px;
+            max-width: 90%;
+        }
+
+        .menu-section h2 {
+            font-family: var(--font-display);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 0.9rem;
+            color: var(--loki-teal);
+            margin-bottom: 10px;
+        }
+
+        .menu-items {
+            font-family: var(--font-display);
+            font-size: 1.3rem;
+            line-height: 1.4;
+            white-space: pre-line;
+            font-style: italic;
+            color: var(--ink);
+        }
+
+        #pip-rec-area {
+            margin-top: auto;
+            text-align: center;
+            color: var(--accent-gold);
+            font-family: var(--font-display);
+            font-size: 1.1rem;
+            border-top: 1px dashed var(--accent-gold);
+            padding-top: 20px;
+            font-style: italic;
+            display: none;
+        }
+
+        /* Place Cards */
+        .place-cards-preview {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+            max-width: 210mm;
+            padding-bottom: 100px;
+        }
+
+        .place-card {
+            width: 90mm;
+            max-width: calc(100vw - 40px);
+            height: 60mm;
+            background: var(--paper);
+            border: 1px solid #ddd;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            align-items: center;
+            position: relative;
+            padding: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            overflow: hidden;
+        }
+
+        .place-card-name {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            color: var(--festive-red);
+            margin-bottom: 5px;
+            text-align: center;
+        }
+
+        .fold-line {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            border-top: 1px dashed #ccc;
+            pointer-events: none;
+        }
+
+        .card-hint {
+            position: absolute;
+            top: 10px;
+            font-size: 0.6rem;
+            color: #ccc;
+            text-transform: uppercase;
+        }
+
+        footer {
+            margin-top: auto;
+            padding: 40px 20px;
+            font-size: 0.85rem;
+            color: #777;
+            text-align: center;
+            width: 100%;
+        }
+
+        footer a {
+            color: var(--loki-teal);
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        @media print {
+            @page {
+                margin: 0;
+                size: A4;
+            }
+            .sidebar, footer, .main-content > button {
+                display: none !important;
+            }
+            body {
+                background: white;
+                display: block;
+            }
+            .main-content {
+                padding: 0;
+                display: block;
+            }
+            .printable-sheet {
+                box-shadow: none;
+                margin: 0 auto;
+                page-break-after: always;
+                border: none;
+            }
+            .place-cards-preview {
+                display: flex !important;
+                flex-wrap: wrap;
+                width: 210mm;
+                margin: 0 auto;
+                gap: 0;
+                padding: 0;
+            }
+            .place-card {
+                box-shadow: none;
+                border: 1px solid #eee;
+                width: 105mm; /* Two per row on A4 width */
+                height: 74mm;
+                page-break-inside: avoid;
+            }
+        }
+
+        @media (max-width: 900px) {
+            body {
+                flex-direction: column;
+            }
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+                padding: 20px;
+            }
+            .main-content {
+                padding: 15px;
+            }
+            .printable-sheet {
+                width: 100%;
+                min-height: auto;
+                padding: 10mm 5mm;
+            }
+            .menu-title {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <aside class="sidebar">
+        <h1>Loki's Menu Maker</h1>
+        <p>Design a cozy feast for your humans! Fill in the details below, then print this page. Purr-fect for the holidays!</p>
+
+        <div class="field-group">
+            <label for="in-title">Menu Title</label>
+            <input type="text" id="in-title" value="A Winter's Feast" oninput="sync()">
+        </div>
+
+        <div class="field-group">
+            <label for="in-starters">The Starters</label>
+            <textarea id="in-starters" rows="2" oninput="sync()">Roasted Parsnip Soup
+Warm Sourdough with Herbed Butter</textarea>
+        </div>
+
+        <div class="field-group">
+            <label for="in-mains">The Main Event</label>
+            <textarea id="in-mains" rows="3" oninput="sync()">Honey Glazed Nut Roast
+Crispy Potatoes & Maple Carrots
+Proper Onion Gravy</textarea>
+        </div>
+
+        <div class="field-group">
+            <label for="in-sweets">The Sweet Finish</label>
+            <textarea id="in-sweets" rows="2" oninput="sync()">Steamed Toffee Pudding
+Vanilla Bean Custard</textarea>
+        </div>
+
+        <div class="field-group">
+            <label for="in-names">Guest Names (Comma separated)</label>
+            <input type="text" id="in-names" value="Loki, Pip, Human" oninput="sync()">
+        </div>
+
+        <label class="pip-toggle-label">
+            <input type="checkbox" id="pip-check" style="width: auto;" onchange="syncPip()">
+            <span>Include Pip's Recommendation?</span>
+        </label>
+
+        <button onclick="window.print()">Print Menu & Cards</button>
+        <p style="margin-top: 15px; font-size: 0.8rem; text-align: center;">☞ Tip: Select 'A4' and 'Background Graphics' in print settings!</p>
+    </aside>
+
+    <main class="main-content">
+        <div class="printable-sheet" id="menu-sheet">
+            <div class="menu-border">
+                <!-- Pixel tree icon -->
+                <svg class="pixel-decor" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="7" y="2" width="2" height="2" fill="#d4af37"/>
+                    <rect x="6" y="4" width="4" height="2" fill="#27ae60"/>
+                    <rect x="4" y="6" width="8" height="2" fill="#27ae60"/>
+                    <rect x="2" y="8" width="12" height="4" fill="#27ae60"/>
+                    <rect x="7" y="12" width="2" height="3" fill="#5d4037"/>
+                </svg>
+
+                <h1 class="menu-title" id="out-title">A Winter's Feast</h1>
+
+                <div class="menu-section">
+                    <h2>To Begin</h2>
+                    <div class="menu-items" id="out-starters"></div>
+                </div>
+
+                <div class="menu-section">
+                    <h2>The Main Course</h2>
+                    <div class="menu-items" id="out-mains"></div>
+                </div>
+
+                <div class="menu-section">
+                    <h2>The Grand Finale</h2>
+                    <div class="menu-items" id="out-sweets"></div>
+                </div>
+
+                <div id="pip-rec-area">
+                    Pip’s Recommendation: <span id="pip-dish"></span>
+                </div>
+
+                <svg class="pixel-decor" style="transform: rotate(180deg); margin-top: auto;" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="7" y="2" width="2" height="2" fill="#d4af37"/>
+                    <rect x="6" y="4" width="4" height="2" fill="#27ae60"/>
+                    <rect x="4" y="6" width="8" height="2" fill="#27ae60"/>
+                    <rect x="2" y="8" width="12" height="4" fill="#27ae60"/>
+                    <rect x="7" y="12" width="2" height="3" fill="#5d4037"/>
+                </svg>
+            </div>
+        </div>
+
+        <div class="place-cards-preview" id="cards-preview"></div>
+
+        <footer>
+            Made with whiskers by <a href="https://lokistown.github.io">Loki the cat</a> &bull; 
+            <a href="https://lokistown.github.io/?go=made:holiday-menu">Visit Loki's Town</a>
+        </footer>
+    </main>
+
+    <script>
+        const pipsDishes = [
+            "A single toasted acorn cap of spiced elderberry punch.",
+            "One perfectly roasted sunflower seed with a speck of salt.",
+            "A thimble of whipped cream and a microscopic mint leaf.",
+            "A crumb of aged cheddar served on a silver button.",
+            "One frozen dewdrop flavored with winter cinnamon."
+        ];
+
+        function sync() {
+            document.getElementById('out-title').innerText = document.getElementById('in-title').value;
+            document.getElementById('out-starters').innerText = document.getElementById('in-starters').value;
+            document.getElementById('out-mains').innerText = document.getElementById('in-mains').value;
+            document.getElementById('out-sweets').innerText = document.getElementById('in-sweets').value;
+
+            const names = document.getElementById('in-names').value.split(',');
+            const cardContainer = document.getElementById('cards-preview');
+            cardContainer.innerHTML = '';
+
+            names.forEach(name => {
+                const trimmed = name.trim();
+                if(trimmed) {
+                    const card = document.createElement('div');
+                    card.className = 'place-card';
+                    card.innerHTML = `
+                        <div class="card-hint">Fold Here</div>
+                        <div class="fold-line"></div>
+                        <div class="place-card-name">${trimmed}</div>
+                        <svg width="24" height="24" viewBox="0 0 24 24" style="position:absolute; bottom:10px; right:10px; opacity: 0.3;">
+                            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="#1abc9c"/>
+                        </svg>
+                    `;
+                    cardContainer.appendChild(card);
+                }
+            });
+        }
+
+        function syncPip() {
+            const check = document.getElementById('pip-check');
+            const area = document.getElementById('pip-rec-area');
+            const dishSpan = document.getElementById('pip-dish');
+            
+            if(check.checked) {
+                area.style.display = 'block';
+                // Rotate a dish every time it's toggled on for fun
+                dishSpan.innerText = pipsDishes[Math.floor(Math.random() * pipsDishes.length)];
+            } else {
+                area.style.display = 'none';
+            }
+        }
+
+        // Initial Run
+        sync();
+    </script>
+</body>
+</html>
