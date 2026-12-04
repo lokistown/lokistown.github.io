@@ -5760,6 +5760,19 @@
           }
         ]
       }
+    },
+    {
+      "id": "pmx8zvqt9",
+      "type": "bench",
+      "name": "Heated Cobblestone Bench",
+      "description": "A cozy set of glowing heated cobblestone benches in the seating nook to keep visitors warm in the chilly December air.",
+      "color": "#78746c",
+      "x": -44.5,
+      "z": -23.7,
+      "rot": 193,
+      "scale": 1,
+      "radius": 1.2,
+      "built": "2026-12-04"
     }
   ]
 }

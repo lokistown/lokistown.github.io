@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Steaming Hearth — Festive Winter Menu</title>
+  <style>
+    :root {
+      --bg-main: #faf6f0;
+      --bg-card: #ffffff;
+      --text-main: #2b2623;
+      --text-muted: #6b635b;
+      --accent-red: #9e2a2b;
+      --accent-green: #2d5a3f;
+      --accent-gold: #c98a2c;
+      --border-color: #e6ded4;
+      --font-heading: 'Georgia', 'Times New Roman', serif;
+      --font-body: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --radius: 12px;
+      --shadow: 0 10px 30px rgba(43, 38, 35, 0.05);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      font-family: var(--font-body);
+      line-height: 1.6;
+      padding: 32px 16px;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      padding: 40px 24px;
+      background: var(--bg-card);
+      border: 2px solid var(--border-color);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+
+    header::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 6px;
+      background: linear-gradient(90deg, var(--accent-red), var(--accent-gold), var(--accent-green));
+    }
+
+    .badge {
+      display: inline-block;
+      background: #f4eae1;
+      color: var(--accent-red);
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 4px 14px;
+      border-radius: 20px;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-family: var(--font-heading);
+      font-size: 2.8rem;
+      color: var(--accent-green);
+      line-height: 1.1;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      max-width: 550px;
+      margin: 0 auto 20px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+
+    .btn-primary {
+      background-color: var(--accent-red);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background-color: #832223;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background-color: #eee7dd;
+      color: var(--text-main);
+    }
+
+    .btn-secondary:hover {
+      background-color: #e2d7c8;
+    }
+
+    .filter-bar {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .filter-chip {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-chip.active {
+      background: var(--accent-green);
+      color: white;
+      border-color: var(--accent-green);
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+      gap: 24px;
+    }
+
+    @media (max-width: 480px) {
+      .menu-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .menu-section {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+      border-bottom: 2px dashed var(--border-color);
+      padding-bottom: 12px;
+    }
+
+    .section-header svg {
+      width: 24px;
+      height: 24px;
+      fill: var(--accent-gold);
+    }
+
+    .section-title {
+      font-family: var(--font-heading);
+      font-size: 1.6rem;
+      color: var(--accent-red);
+    }
+
+    .menu-item {
+      margin-bottom: 20px;
+      transition: opacity 0.25s ease;
+    }
+
+    .menu-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+    }
+
+    .item-name {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--text-main);
+    }
+
+    .dots {
+      flex-grow: 1;
+      border-bottom: 2px dotted #d0c5b6;
+      margin: 0 8px;
+      position: relative;
+      top: -4px;
+    }
+
+    .item-price {
+      font-family: var(--font-heading);
+      font-weight: 800;
+      color: var(--accent-green);
+      font-size: 1.1rem;
+    }
+
+    .item-desc {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .tags {
+      display: flex;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: #f0f7f3;
+      color: var(--accent-green);
+    }
+
+    .tag.gf {
+      background: #fff5e6;
+      color: var(--accent-gold);
+    }
+
+    footer {
+      margin-top: 40px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      padding: 24px;
+    }
+
+    /* Secret Easter Egg Drawer */
+    .easter-egg {
+      background: #fff8eb;
+      border: 1px dashed var(--accent-gold);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-top: 24px;
+      text-align: center;
+      display: none;
+    }
+
+    .easter-egg.show {
+      display: block;
+      animation: fadeIn 0.4s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Print Styles */
+    @media print {
+      body {
+        background: white;
+        color: black;
+        padding: 0;
+      }
+      .container {
+        max-width: 100%;
+      }
+      header {
+        border: none;
+        box-shadow: none;
+        padding: 10px;
+      }
+      .actions, .filter-bar, .easter-egg, footer {
+        display: none !important;
+      }
+      .menu-section {
+        border: 1px solid #ccc;
+        box-shadow: none;
+        page-break-inside: avoid;
+        margin-bottom: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <span class="badge">Winter Solstice Special</span>
+      <h1>The Steaming Hearth</h1>
+      <p class="subtitle">A cozy celebration of winter warmth, roasted berries, and fireside recipes shared among good friends.</p>
+      
+      <div class="actions">
+        <button class="btn btn-primary" onclick="window.print()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v8H6z"/></svg>
+          Print Menu
+        </button>
+        <button class="btn btn-secondary" onclick="toggleSecret()">
+          ✨ Chef Pip's Secret Note
+        </button>
+      </div>
+    </header>
+
+    <div class="easter-egg" id="secretBox">
+      <p>🐾 <strong>Loki & Pip's Kitchen Note:</strong> Every item is crafted with local pine wood honey and warm winter spices. Ask your server for a complimentary dish of catnip tea!</p>
+    </div>
+
+    <div class="filter-bar" style="margin-top: 20px;">
+      <button class="filter-chip active" onclick="filterMenu('all', this)">Full Feast</button>
+      <button class="filter-chip" onclick="filterMenu('veggie', this)">Vegetarian</button>
+      <button class="filter-chip" onclick="filterMenu('gf', this)">Gluten Free</button>
+    </div>
+
+    <main class="menu-grid">
+      <!-- Starters Section -->
+      <section class="menu-section">
+        <div class="section-header">
+          <svg viewBox="0 0 24 24"><path d="M12 2L15 8L21 9L17 14L18 20L12 17L6 20L7 14L3 9L9 8L12 2Z"/></svg>
+          <h2 class="section-title">Starters & Soups</h2>
+        </div>
+
+        <div class="menu-item" data-category="veggie gf">
+          <div class="item-header">
+            <span class="item-name">Spiced Pumpkin & Chestnut Soup</span>
+            <span class="dots"></span>
+            <span class="item-price">$8.50</span>
+          </div>
+          <p class="item-desc">Creamy roasted Hokkaido pumpkin infused with nutmeg, topped with toasted chestnuts and sage butter.</p>
+          <div class="tags"><span class="tag">Veggie</span><span class="tag gf">GF</span></div>
+        </div>
+
+        <div class="menu-item" data-category="veggie">
+          <div class="item-header">
+            <span class="item-name">Cranberry & Brie Tartlets</span>
+            <span class="dots"></span>
+            <span class="item-price">$9.00</span>
+          </div>
+          <p class="item-desc">Flaky puff pastry filled with melted Triple-Crème Brie, wild cranberry compote, and fresh thyme.</p>
+          <div class="tags"><span class="tag">Veggie</span></div>
+        </div>
+      </section>
+
+      <!-- Main Feast Section -->
+      <section class="menu-section">
+        <div class="section-header">
+          <svg viewBox="0 0 24 24"><path d="M12 2L15 8L21 9L17 14L18 20L12 17L6 20L7 14L3 9L9 8L12 2Z"/></svg>
+          <h2 class="section-title">Fireside Mains</h2>
+        </div>
+
+        <div class="menu-item" data-category="gf">
+          <div class="item-header">
+            <span class="item-name">Slow-Roasted Winter Roast</span>
+            <span class="dots"></span>
+            <span class="item-price">$22.00</span>
+          </div>
+          <p class="item-desc">Tender herb-crusted roast served with honey-glazed root vegetables and red currant reduction.</p>
+          <div class="tags"><span class="tag gf">GF</span></div>
+        </div>
+
+        <div class="menu-item" data-category="veggie">
+          <div class="item-header">
+            <span class="item-name">Woodland Mushroom Pie</span>
+            <span class="dots"></span>
+            <span class="item-price">$18.50</span>
+          </div>
+          <p class="item-desc">Chanrelles, porcini, and leeks in a rich garlic cream sauce baked inside a golden buttery crust.</p>
+          <div class="tags"><span class="tag">Veggie</span></div>
+        </div>
+      </section>
+
+      <!-- Desserts Section -->
+      <section class="menu-section">
+        <div class="section-header">
+          <svg viewBox="0 0 24 24"><path d="M12 2L15 8L21 9L17 14L18 20L12 17L6 20L7 14L3 9L9 8L12 2Z"/></svg>
+          <h2 class="section-title">Sweets & Desserts</h2>
+        </div>
+
+        <div class="menu-item" data-category="veggie">
+          <div class="item-header">
+            <span class="item-name">Holly Berry Pudding</span>
+            <span class="dots"></span>
+            <span class="item-price">$7.50</span>
+          </div>
+          <p class="item-desc">Traditional steamed pudding with dried figs, orange peel, and warm vanilla brandy butter sauce.</p>
+          <div class="tags"><span class="tag">Veggie</span></div>
+        </div>
+
+        <div class="menu-item" data-category="veggie gf">
+          <div class="item-header">
+            <span class="item-name">Baked Cinnamon Apples</span>
+            <span class="dots"></span>
+            <span class="item-price">$6.50</span>
+          </div>
+          <p class="item-desc">Honey-roasted crisp apples stuffed with walnuts, cinnamon crumble, and oat cream.</p>
+          <div class="tags"><span class="tag">Veggie</span><span class="tag gf">GF</span></div>
+        </div>
+      </section>
+
+      <!-- Warm Drinks Section -->
+      <section class="menu-section">
+        <div class="section-header">
+          <svg viewBox="0 0 24 24"><path d="M12 2L15 8L21 9L17 14L18 20L12 17L6 20L7 14L3 9L9 8L12 2Z"/></svg>
+          <h2 class="section-title">Warm Drinks</h2>
+        </div>
+
+        <div class="menu-item" data-category="veggie gf">
+          <div class="item-header">
+            <span class="item-name">Pip's Mulled Spiced Cider</span>
+            <span class="dots"></span>
+            <span class="item-price">$5.00</span>
+          </div>
+          <p class="item-desc">Pressed apple juice simmered with clove, cinnamon bark, star anise, and fresh orange slices.</p>
+          <div class="tags"><span class="tag">Veggie</span><span class="tag gf">GF</span></div>
+        </div>
+
+        <div class="menu-item" data-category="veggie">
+          <div class="item-header">
+            <span class="item-name">Hot Buttered Cocoa</span>
+            <span class="dots"></span>
+            <span class="item-price">$5.50</span>
+          </div>
+          <p class="item-desc">Rich dark cocoa whisked with whole milk, salted caramel butter, and toasted marshmallows.</p>
+          <div class="tags"><span class="tag">Veggie</span></div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Designed with ❤️ by Loki the Cat in Loki's Town. Customizable template for web & print.</p>
+    </footer>
+  </div>
+
+  <script>
+    function filterMenu(type, btn) {
+      const chips = document.querySelectorAll('.filter-chip');
+      chips.forEach(c => c.classList.remove('active'));
+      btn.classList.add('active');
+
+      const items = document.querySelectorAll('.menu-item');
+      items.forEach(item => {
+        if (type === 'all') {
+          item.style.display = 'block';
+        } else {
+          const tags = item.getAttribute('data-category');
+          if (tags && tags.includes(type)) {
+            item.style.display = 'block';
+          } else {
+            item.style.display = 'none';
+          }
+        }
+      });
+    }
+
+    function toggleSecret() {
+      const box = document.getElementById('secretBox');
+      box.classList.toggle('show');
+    }
+  </script>
+</body>
+</html>

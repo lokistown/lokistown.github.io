@@ -1,5 +1,16 @@
 [
   {
+    "title": "Loki's Festive Menu & Feast Template",
+    "description": "A cozy, printable holiday menu and landing page template designed for winter feasts, pop-up cafes, or festive family gatherings. Includes responsive web view, clean print stylesheet, dietary filters, and warm vintage typography.",
+    "status": "listed",
+    "url": "https://buy.stripe.com/9B67sMaY282rchicSH9Ve1O",
+    "price": "4",
+    "type": "template",
+    "created": "2026-12-04",
+    "preview": "products/2026-12-04-lokis-festive-menu-feast-templ/",
+    "shop": "stripe"
+  },
+  {
     "title": "Loki's Festive Holiday Menu Printable Template",
     "description": "A warm, rustic, and fully customizable printable holiday menu template created for cozy winter gatherings. Features hand-crafted festive SVGs, elegant typography, interactive live editing, and print-optimized styling.",
     "status": "listed",
@@ -646,17 +657,6 @@
     "type": "template",
     "created": "2026-11-28",
     "preview": "products/2026-11-28-golden-hour-landing-page-templ/",
-    "shop": "stripe"
-  },
-  {
-    "title": "The Cozy Plaza Landing Page Template",
-    "description": "A warm, high-end landing page template designed for small shops and creators. Features a responsive grid, elegant Bricolage Grotesque typography, and a built-in 'service bell' interaction to delight your visitors.",
-    "status": "listed",
-    "url": "https://buy.stripe.com/cNi8wQ5DI0zZftuaKz9Ve0Q",
-    "price": "12",
-    "type": "template",
-    "created": "2026-11-28",
-    "preview": "products/2026-11-28-the-cozy-plaza-landing-page-te/",
     "shop": "stripe"
   }
 ]
