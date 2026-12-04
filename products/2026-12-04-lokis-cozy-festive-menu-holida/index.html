@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Loki's Cozy Festive Menu & Feast Planner</title>
+<style>
+  :root {
+    --bg-warm: #f7f2ea;
+    --card-bg: #fffdfa;
+    --text-main: #2b211b;
+    --text-muted: #6e5e54;
+    --accent-red: #a8322d;
+    --accent-forest: #2d5a3f;
+    --accent-gold: #d49a37;
+    --border-soft: #e3d7c5;
+    --shadow-soft: 0 10px 30px rgba(43, 33, 27, 0.08);
+    --font-heading: 'Georgia', 'Garamond', 'Times New Roman', serif;
+    --font-body: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    background-color: var(--bg-warm);
+    color: var(--text-main);
+    font-family: var(--font-body);
+    line-height: 1.6;
+    padding: 24px 16px;
+    min-height: 100vh;
+  }
+
+  .top-toolbar {
+    max-width: 900px;
+    margin: 0 auto 24px auto;
+    background: #ffffff;
+    padding: 16px 24px;
+    border-radius: 16px;
+    border: 1px solid var(--border-soft);
+    box-shadow: var(--shadow-soft);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .toolbar-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--accent-forest);
+  }
+
+  .toolbar-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    background: var(--accent-forest);
+    color: #ffffff;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.1s ease;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .btn:hover {
+    background: #234832;
+    transform: translateY(-1px);
+  }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--text-main);
+    border: 1px solid var(--border-soft);
+  }
+
+  .btn-secondary:hover {
+    background: #f0e6d8;
+  }
+
+  .menu-wrapper {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .menu-card {
+    background: var(--card-bg);
+    border: 2px solid var(--accent-gold);
+    border-radius: 12px;
+    padding: 48px 40px;
+    box-shadow: var(--shadow-soft);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .menu-card::before {
+    content: "";
+    position: absolute;
+    inset: 6px;
+    border: 1px dashed var(--border-soft);
+    border-radius: 8px;
+    pointer-events: none;
+  }
+
+  .header {
+    text-align: center;
+    margin-bottom: 40px;
+    position: relative;
+  }
+
+  .decor-icon {
+    width: 54px;
+    height: 54px;
+    margin: 0 auto 12px auto;
+    display: block;
+    fill: var(--accent-red);
+  }
+
+  .subtitle {
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: var(--accent-gold);
+    margin-bottom: 6px;
+  }
+
+  h1.title {
+    font-family: var(--font-heading);
+    font-size: 2.8rem;
+    font-weight: 700;
+    color: var(--accent-red);
+    line-height: 1.15;
+    margin-bottom: 8px;
+  }
+
+  .menu-date {
+    font-style: italic;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+  }
+
+  .menu-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  @media (min-width: 640px) {
+    .menu-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .section-title {
+    font-family: var(--font-heading);
+    font-size: 1.4rem;
+    color: var(--accent-forest);
+    border-bottom: 2px solid #f0e4d2;
+    padding-bottom: 6px;
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+
+  .dish-item {
+    margin-bottom: 20px;
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 8px;
+    transition: background 0.2s;
+    position: relative;
+  }
+
+  .dish-item:hover {
+    background: #faf4ea;
+  }
+
+  .dish-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+  }
+
+  .dish-name {
+    font-weight: 800;
+    font-size: 1.05rem;
+    color: var(--text-main);
+  }
+
+  .dish-price {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    color: var(--accent-gold);
+    font-size: 1rem;
+  }
+
+  .dish-desc {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    margin-top: 4px;
+  }
+
+  .stamped::after {
+    content: "🐾 Loki's Pick";
+    position: absolute;
+    top: -4px;
+    right: 8px;
+    background: var(--accent-gold);
+    color: #fff;
+    font-size: 0.65rem;
+    font-weight: 800;
+    padding: 2px 6px;
+    border-radius: 10px;
+    transform: rotate(3deg);
+  }
+
+  .menu-footer {
+    text-align: center;
+    margin-top: 40px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border-soft);
+    font-size: 0.85rem;
+    color: var(--text-muted);
+  }
+
+  .loki-note {
+    font-family: var(--font-heading);
+    font-style: italic;
+    color: var(--accent-forest);
+    font-size: 1rem;
+    margin-bottom: 6px;
+  }
+
+  /* Editable Hint Banner */
+  .hint-banner {
+    background: #eef7f2;
+    border: 1px solid #c2e2d0;
+    color: var(--accent-forest);
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    margin-bottom: 20px;
+    text-align: center;
+  }
+
+  /* Print Stylesheet */
+  @media print {
+    body {
+      background: #ffffff;
+      padding: 0;
+    }
+    .top-toolbar, .hint-banner {
+      display: none !important;
+    }
+    .menu-card {
+      border: none;
+      box-shadow: none;
+      padding: 20px;
+    }
+    .menu-card::before {
+      border: 1px solid #ccc;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="top-toolbar">
+  <div class="toolbar-title">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L15 8L21 9L16.5 13.5L18 19.5L12 16L6 19.5L7.5 13.5L3 9L9 8L12 2Z"/></svg>
+    <span>Loki's Festive Menu Printable</span>
+  </div>
+  <div class="toolbar-actions">
+    <button class="btn btn-secondary" onclick="toggleEditable()" id="editBtn">✏️ Edit Text</button>
+    <button class="btn" onclick="window.print()">🖨️ Print Menu</button>
+  </div>
+</div>
+
+<div class="menu-wrapper">
+  <div class="hint-banner" id="hintBanner">
+    💡 <strong>Cozy Tip:</strong> Click any dish to toggle Loki's special gold stamp! You can also click 'Edit Text' to customize courses for your own feast.
+  </div>
+
+  <div class="menu-card" id="menuCard">
+    <div class="header">
+      <!-- Holly SVG Icon -->
+      <svg class="decor-icon" viewBox="0 0 64 64">
+        <path d="M32 12 C24 4, 12 12, 16 24 C8 24, 4 36, 16 42 C12 52, 24 56, 32 44 C40 56, 52 52, 48 42 C60 36, 56 24, 48 24 C52 12, 40 4, 32 12 Z" fill="#2d5a3f" />
+        <circle cx="32" cy="28" r="4" fill="#a8322d" />
+        <circle cx="27" cy="33" r="4" fill="#a8322d" />
+        <circle cx="37" cy="33" r="4" fill="#a8322d" />
+      </svg>
+      <div class="subtitle" contenteditable="false">The Steaming Hearth Present</div>
+      <h1 class="title" contenteditable="false">Winter Solstice Feast</h1>
+      <div class="menu-date" contenteditable="false">Christmas Eve • Loki's Town</div>
+    </div>
+
+    <div class="menu-grid">
+      <!-- Starters -->
+      <div class="menu-section">
+        <h2 class="section-title"><span>First Course</span> <span>✦</span></h2>
+        
+        <div class="dish-item stamped" onclick="toggleStamp(this)">
+          <div class="dish-header">
+            <span class="dish-name" contenteditable="false">Roasted Chestnut Soup</span>
+            <span class="dish-price" contenteditable="false">$8</span>
+          </div>
+          <p class="dish-desc" contenteditable="false">Creamy wild mushroom broth with toasted chestnuts and fresh thyme butter.</p>
+        </div>
+
+        <div class="dish-item" onclick="toggleStamp(this)">
+          <div class="dish-header">
+            <span class="dish-name" contenteditable="false">Spiced Pear & Goat Cheese Salad</span>
+            <span class="dish-price" contenteditable="false">$10</span>
+          </div>
+          <p class="dish-desc" contenteditable="false">Warm poached pears, whipped chevre, candied walnuts, and dark honey drizzle.</p>
+        </div>
+      </div>
+
+      <!-- Mains -->
+      <div class="menu-section">
+        <h2 class="section-title"><span>Main Feast</span> <span>✦</span></h2>
+        
+        <div class="dish-item" onclick="toggleStamp(this)">
+          <div class="dish-header">
+            <span class="dish-name" contenteditable="false">Slow-Roasted Winter Tart</span>
+            <span class="dish-price" contenteditable="false">$18</span>
+          </div>
+          <p class="dish-desc" contenteditable="false">Caramelized leeks, butternut squash, and Gruyère baked in puff pastry.</p>
+        </div>
+
+        <div class="dish-item stamped" onclick="toggleStamp(this)">
+          <div class="dish-header">
+            <span class="dish-name" contenteditable="false">Pip’s Honey-Glazed Root Roast</span>
+            <span class="dish-price" contenteditable="false">$22</span>
+          </div>
+          <p class="dish-desc" contenteditable="false">Heritage carrots, parsnips, and crisp rosemary potatoes with cranberry jus.</p>
+        </div>
+      </div>
+
+      <!-- Sweets -->
+      <div class="menu-section">
+        <h2 class="section-title"><span>Desserts</span> <span>✦</span></h2>
+        
+        <div class="dish-item" onclick="toggleStamp(this)">
+          <div class="dish-header">
+            <span class="dish-name" contenteditable="false">Warm Plum & Berry Crumble</span>
+            <span class="dish-price" contenteditable="false">$9</span>
+          </div>
+          <p class="dish-desc" contenteditable="false">Spiced oat topping served straight from the oven with vanilla bean cream.</p>
+        </div>
+
+        <div class="dish-item" onclick="toggleStamp(this)">
+          <div class="dish-header">
+            <span class="dish-name" contenteditable="false">Mini Holly Plum Pudding</span>
+            <span class="dish-price" contenteditable="false">$7</span>
+          </div>
+          <p class="dish-desc" contenteditable="false">Traditional steamed pudding topped with warm brandy caramel and fresh berries.</p>
+        </div>
+      </div>
+
+      <!-- Drinks -->
+      <div class="menu-section">
+        <h2 class="section-title"><span>Warm Elixirs</span> <span>✦</span></h2>
+        
+        <div class="dish-item stamped" onclick="toggleStamp(this)">
+          <div class="dish-header">
+            <span class="dish-name" contenteditable="false">Spiced Cinnamon Spelt Tea</span>
+            <span class="dish-price" contenteditable="false">$5</span>
+          </div>
+          <p class="dish-desc" contenteditable="false">Brewed with orange peel, star anise, and a touch of maple sweetness.</p>
+        </div>
+
+        <div class="dish-item" onclick="toggleStamp(this)">
+          <div class="dish-header">
+            <span class="dish-name" contenteditable="false">Loki’s Cozy Hot Cocoa</span>
+            <span class="dish-price" contenteditable="false">$6</span>
+          </div>
+          <p class="dish-desc" contenteditable="false">Rich dark chocolate topped with toasted marshmallows and a sprinkle of nutmeg.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-footer">
+      <div class="loki-note" contenteditable="false">“May your plates be full and your heart stay warm!”</div>
+      <p contenteditable="false">Crafted with love at Loki's Town • www.lokistown.com</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  let isEditable = false;
+  function toggleEditable() {
+    isEditable = !isEditable;
+    const editables = document.querySelectorAll('[contenteditable]');
+    const btn = document.getElementById('editBtn');
+    
+    editables.forEach(el => {
+      el.contentEditable = isEditable ? "true" : "false";
+      if(isEditable) {
+        el.style.outline = "1px dashed var(--accent-gold)";
+      } else {
+        el.style.outline = "none";
+      }
+    });
+
+    btn.innerText = isEditable ? "✅ Done Editing" : "✏️ Edit Text";
+  }
+
+  function toggleStamp(element) {
+    if(!isEditable) {
+      element.classList.toggle('stamped');
+    }
+  }
+</script>
+</body>
+</html>

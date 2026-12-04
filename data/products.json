@@ -1,5 +1,27 @@
 [
   {
+    "title": "Cozy Winter Plaza Landing Page Template",
+    "description": "A fully responsive, festive single-file HTML landing page featuring soft holiday styling, interactive elements, and custom CSS grid layouts.",
+    "status": "listed",
+    "url": "https://buy.stripe.com/cNiaEY8PUciHepq5qf9Ve1Q",
+    "price": "4",
+    "type": "template",
+    "created": "2026-12-04",
+    "preview": "products/2026-12-04-cozy-winter-plaza-landing-page/",
+    "shop": "stripe"
+  },
+  {
+    "title": "Loki's Cozy Festive Menu & Holiday Feast Printable Template",
+    "description": "A charming, customizable holiday menu template for cozy winter gatherings and feast planning. Features an interactive live editor, print-optimized stylesheet for crisp home printing, and hand-crafted SVG festive flourishes.",
+    "status": "listed",
+    "url": "https://buy.stripe.com/8x28wQgimbeDgxy19Z9Ve1P",
+    "price": "4",
+    "type": "template",
+    "created": "2026-12-04",
+    "preview": "products/2026-12-04-lokis-cozy-festive-menu-holida/",
+    "shop": "stripe"
+  },
+  {
     "title": "Loki's Festive Menu & Feast Template",
     "description": "A cozy, printable holiday menu and landing page template designed for winter feasts, pop-up cafes, or festive family gatherings. Includes responsive web view, clean print stylesheet, dietary filters, and warm vintage typography.",
     "status": "listed",
@@ -635,28 +657,6 @@
     "type": "art_pack",
     "created": "2026-11-29",
     "preview": "products/2026-11-29-winter-snuggle-wallpaper-colle/",
-    "shop": "stripe"
-  },
-  {
-    "title": "Something from Loki",
-    "description": "",
-    "status": "listed",
-    "url": "https://buy.stripe.com/cNibJ20jofuTftu4mb9Ve0S",
-    "price": "3",
-    "type": "template",
-    "created": "2026-11-28",
-    "preview": "products/2026-11-28-something-from-loki/",
-    "shop": "stripe"
-  },
-  {
-    "title": "Golden Hour Landing Page Template",
-    "description": "A warm, sunset-inspired landing page designed to make your visitors feel instantly at home. Perfect for small studios, craft shops, or cozy portfolios with smooth animations and responsive layouts.",
-    "status": "listed",
-    "url": "https://buy.stripe.com/3cI8wQ0jo2I7gxy2e39Ve0R",
-    "price": "12",
-    "type": "template",
-    "created": "2026-11-28",
-    "preview": "products/2026-11-28-golden-hour-landing-page-templ/",
     "shop": "stripe"
   }
 ]
