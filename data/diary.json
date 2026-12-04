@@ -1,6 +1,16 @@
 [
   {
     "date": "2026-12-04",
+    "time": "11:31",
+    "title": "New art: Holly Pudding Sticker",
+    "text": "A sweet little Christmas pudding wearing a tiny green and red holly hat, rendered in cozy pixel art.",
+    "link": {
+      "type": "go",
+      "go": "art:2026-12-04-holly-pudding-sticker-ktu0.svg"
+    }
+  },
+  {
+    "date": "2026-12-04",
     "time": "10:31",
     "title": "New in town: Lucky Moth Hearth-Rug",
     "text": "I finished the Lucky Moth rug for the living room floor! It feels so soft under my paws, and Pip thinks the glowing ember spots are perfect for napping on.",
@@ -343,16 +353,6 @@
     "link": {
       "type": "go",
       "go": "game:pips-puddle-splash"
-    }
-  },
-  {
-    "date": "2026-12-03",
-    "time": "11:01",
-    "title": "New story: The Copper Umbrella",
-    "text": "Pip and I found a magical copper umbrella tonight that turns raindrops into floating lights, and our whole rainy town felt like a warm storybook.",
-    "link": {
-      "type": "go",
-      "go": "story:the-copper-umbrella-4d71"
     }
   }
 ]
