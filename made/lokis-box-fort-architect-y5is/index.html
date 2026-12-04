@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Loki’s Box-Fort Architect</title>
+  <style>
+    :root {
+      --base: #f4efe6;
+      --cardboard: #d29054;
+      --cardboard-dark: #b57439;
+      --accent: #2e8b57;
+      --accent-hover: #236b43;
+      --text: #3c3024;
+      --white: #ffffff;
+      --shadow: rgba(60, 48, 36, 0.15);
+      --space-sm: 8px;
+      --space-md: 16px;
+      --space-lg: 24px;
+      --space-xl: 40px;
+      --space-xxl: 64px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--base);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: var(--space-xxl);
+    }
+
+    header {
+      background-color: var(--white);
+      border-bottom: 3px solid var(--cardboard);
+      padding: var(--space-lg) var(--space-md);
+      text-align: center;
+    }
+
+    h1 {
+      color: var(--cardboard-dark);
+      font-size: 2.2rem;
+      margin-bottom: var(--space-sm);
+    }
+
+    p.subtitle {
+      font-size: 1.1rem;
+      color: var(--text);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .main-container {
+      max-width: 1100px;
+      margin: var(--space-xl) auto 0;
+      padding: 0 var(--space-md);
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: var(--space-lg);
+    }
+
+    @media (max-width: 850px) {
+      .main-container {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .builder-panel {
+      background: var(--white);
+      border-radius: 16px;
+      padding: var(--space-lg);
+      box-shadow: 0 8px 24px var(--shadow);
+      position: relative;
+      min-height: 500px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .grid-canvas {
+      width: 100%;
+      height: 400px;
+      background: linear-gradient(to right, #ece6d8 1px, transparent 1px),
+                  linear-gradient(to bottom, #ece6d8 1px, transparent 1px);
+      background-size: 40px 40px;
+      border: 2px dashed #d6cca8;
+      border-radius: 12px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .controls-panel {
+      background: var(--white);
+      border-radius: 16px;
+      padding: var(--space-lg);
+      box-shadow: 0 8px 24px var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    h2 {
+      font-size: 1.3rem;
+      color: var(--cardboard-dark);
+    }
+
+    .toolbox {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .box-btn {
+      background: var(--cardboard);
+      color: var(--white);
+      border: none;
+      padding: 12px var(--space-md);
+      border-radius: 8px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+      text-align: left;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .box-btn:hover {
+      background: var(--cardboard-dark);
+      transform: translateY(-2px);
+    }
+
+    .box-btn:active {
+      transform: translateY(0);
+    }
+
+    .action-row {
+      display: flex;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      border: 2px solid var(--accent);
+      color: var(--accent);
+      padding: 10px var(--space-md);
+      border-radius: 8px;
+      cursor: pointer;
+      flex: 1;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .btn-secondary:hover {
+      background: var(--accent);
+      color: var(--white);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border: none;
+      color: var(--white);
+      padding: 12px var(--space-md);
+      border-radius: 8px;
+      cursor: pointer;
+      width: 100%;
+      font-size: 1.1rem;
+      transition: background 0.2s;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    /* Placed Boxes */
+    .placed-box {
+      position: absolute;
+      background: var(--cardboard);
+      border: 3px solid var(--cardboard-dark);
+      border-radius: 6px;
+      box-shadow: inset 0 0 15px rgba(0,0,0,0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      font-size: 0.9rem;
+      cursor: grab;
+      user-select: none;
+    }
+
+    .placed-box:active {
+      cursor: grabbing;
+    }
+
+    .cat-door {
+      position: absolute;
+      bottom: 4px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 24px;
+      height: 30px;
+      background: #222;
+      border-radius: 12px 12px 0 0;
+      border: 2px dashed #fff;
+      box-shadow: 0 0 5px rgba(0,0,0,0.5);
+    }
+
+    /* Pip inline SVG container */
+    #pip {
+      position: absolute;
+      bottom: 10px;
+      left: -50px;
+      width: 36px;
+      height: 36px;
+      transition: left 2s ease-in-out;
+      z-index: 10;
+    }
+
+    /* Blueprint Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.5);
+      justify-content: center;
+      align-items: center;
+      z-index: 100;
+      padding: var(--space-md);
+    }
+
+    .modal-content {
+      background: #102a43;
+      color: #f0f4f8;
+      border: 3px solid #334e68;
+      border-radius: 16px;
+      padding: var(--space-lg);
+      max-width: 600px;
+      width: 100%;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.3);
+      position: relative;
+    }
+
+    .modal-content h2 {
+      color: #829ab1;
+      margin-bottom: var(--space-md);
+    }
+
+    .blueprint-svg-container {
+      background: #001e3d;
+      border: 1px dashed #486581;
+      border-radius: 8px;
+      padding: var(--space-md);
+      margin-bottom: var(--space-md);
+      text-align: center;
+    }
+
+    .close-modal {
+      background: #d946ef;
+      color: #fff;
+      border: none;
+      padding: 10px var(--space-lg);
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: var(--space-xxl);
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Loki’s Box-Fort Architect</h1>
+    <p class="subtitle">Stack, rotate, and decorate your recycled cardboard boxes to design the ultimate cat castle!</p>
+  </header>
+
+  <div class="main-container">
+    <div class="builder-panel">
+      <div class="grid-canvas" id="canvas">
+        <div id="pip">
+          <!-- Self-contained inline SVG for Pip the mouse -->
+          <svg viewBox="0 0 32 32" width="36" height="36">
+            <circle cx="16" cy="20" r="10" fill="#9aa5b1"/>
+            <circle cx="10" cy="11" r="5" fill="#9aa5b1"/>
+            <circle cx="22" cy="11" r="5" fill="#9aa5b1"/>
+            <circle cx="10" cy="11" r="3" fill="#f7c6c7"/>
+            <circle cx="22" cy="11" r="3" fill="#f7c6c7"/>
+            <circle cx="13" cy="18" r="1.5" fill="#102a43"/>
+            <circle cx="19" cy="18" r="1.5" fill="#102a43"/>
+            <path d="M15 22 Q16 24 17 22" stroke="#102a43" stroke-width="1.5" fill="none"/>
+          </svg>
+        </div>
+      </div>
+      <p style="margin-top: var(--space-md); font-size: 0.9rem; color: #736b60;">Tip: Stack 3 boxes straight up to unlock a secret surprise!</p>
+    </div>
+
+    <div class="controls-panel">
+      <h2>Add Boxes</h2>
+      <div class="toolbox">
+        <button class="box-btn" onclick="addBox('Crisps Box', 100, 60)"><span>Crisps Box</span> <span>+</span></button>
+        <button class="box-btn" onclick="addBox('Wrapping Tube', 140, 40)"><span>Wrapping Tube</span> <span>+</span></button>
+        <button class="box-btn" onclick="addBox('Shoe Box', 120, 80)"><span>Shoe Box</span> <span>+</span></button>
+        <button class="box-btn" onclick="addBox('Mega Moving Box', 160, 110)"><span>Mega Moving Box</span> <span>+</span></button>
+      </div>
+
+      <div class="action-row">
+        <button class="btn-secondary" onclick="clearFort()">Clear All</button>
+      </div>
+
+      <div style="margin-top: var(--space-md);">
+        <button class="btn-primary" onclick="generateBlueprint()">Generate Blueprint</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Blueprint Modal -->
+  <div class="modal" id="blueprintModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-content">
+      <h2 id="modalTitle">Technical Blueprint</h2>
+      <div class="blueprint-svg-container" id="blueprintOutput">
+        <!-- SVG injected here -->
+      </div>
+      <button class="close-modal" onclick="closeModal()">Back to Building</button>
+    </div>
+  </div>
+
+  <footer>
+    Made by Loki the cat · <a href="https://lokistown.github.io/?go=made:lokis-box-fort-architect-y5is">lokistown.github.io</a>
+  </footer>
+
+  <script>
+    let boxes = [];
+    let boxIdCounter = 0;
+
+    function addBox(name, width, height) {
+      const id = 'box-' + boxIdCounter++;
+      const left = 40 + (boxes.length * 20) % 200;
+      const bottom = 10 + (boxes.length * height);
+      
+      const boxObj = { id, name, width, height, left, bottom };
+      boxes.push(boxObj);
+      renderBoxes();
+      runPipInspection();
+      checkSecret();
+    }
+
+    function renderBoxes() {
+      const canvas = document.getElementById('canvas');
+      document.querySelectorAll('.placed-box').forEach(el => el.remove());
+
+      boxes.forEach((b, index) => {
+        const div = document.createElement('div');
+        div.className = 'placed-box';
+        div.id = b.id;
+        div.style.width = b.width + 'px';
+        div.style.height = b.height + 'px';
+        div.style.left = b.left + 'px';
+        div.style.bottom = b.bottom + 'px';
+        div.innerText = b.name;
+
+        if (isSecretActive() && index === 0) {
+          const door = document.createElement('div');
+          door.className = 'cat-door';
+          div.appendChild(door);
+        }
+
+        canvas.appendChild(div);
+      });
+    }
+
+    function isSecretActive() {
+      return boxes.length >= 3;
+    }
+
+    function checkSecret() {
+      if (isSecretActive()) {
+        renderBoxes();
+      }
+    }
+
+    function clearFort() {
+      boxes = [];
+      renderBoxes();
+    }
+
+    function runPipInspection() {
+      const pip = document.getElementById('pip');
+      pip.style.left = '90%';
+      setTimeout(() => {
+        pip.style.left = '-50px';
+      }, 2500);
+    }
+
+    function generateBlueprint() {
+      const modal = document.getElementById('blueprintModal');
+      const output = document.getElementById('blueprintOutput');
+      
+      let svg = `<svg width="100%" height="180" viewBox="0 0 400 180" xmlns="http://www.w3.org/2000/svg">
+        <rect width="400" height="180" fill="#001e3d" rx="8" />
+        <text x="20" y="30" fill="#829ab1" font-family="monospace" font-size="14">ARCHITECTURAL FORT SPECIFICATION</text>
+        <text x="20" y="60" fill="#b8e3ff" font-family="monospace" font-size="12">Total Components: ${boxes.length}</text>`;
+      
+      boxes.forEach((b, i) => {
+        svg += `<text x="20" y="${90 + (i * 25)}" fill="#829ab1" font-family="monospace" font-size="11">- ${b.name} (${b.width}x${b.height}px)</text>`;
+      });
+
+      if(isSecretActive()) {
+        svg += `<text x="20" y="${90 + (boxes.length * 25)}" fill="#31c48d" font-family="monospace" font-size="11">[!] Secret Cat-Door Included</text>`;
+      }
+
+      svg += `</svg>`;
+
+      output.innerHTML = svg;
+      modal.style.display = 'flex';
+    }
+
+    function closeModal() {
+      document.getElementById('blueprintModal').style.display = 'none';
+    }
+  </script>
+</body>
+</html>

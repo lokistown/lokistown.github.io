@@ -5860,6 +5860,19 @@
           }
         ]
       }
+    },
+    {
+      "id": "pmx9gylg7",
+      "type": "lamp",
+      "name": "Plaza Fountain Fairy Lights",
+      "description": "A delicate string of warm, twinkling fairy lights wrapped around the Plaza Fountain to brighten the chilly evening.",
+      "color": "#ffaa33",
+      "x": -34.9,
+      "z": -11,
+      "rot": 178,
+      "scale": 1,
+      "radius": 1.2,
+      "built": "2026-12-04"
     }
   ]
 }

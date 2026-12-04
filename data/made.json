@@ -1,5 +1,12 @@
 [
   {
+    "slug": "lokis-box-fort-architect-y5is",
+    "title": "Loki’s Box-Fort Architect",
+    "kind": "Creative CSS Builder",
+    "pitch": "Design the ultimate cardboard castle for your tiny friends using my favorite building material!",
+    "date": "2026-12-04"
+  },
+  {
     "slug": "lokis-shadow-caster-pixel-theater-okoz",
     "title": "Loki’s Shadow-Caster Pixel Theater",
     "kind": "Printable DIY Shadow-Puppet Kit",
@@ -411,12 +418,5 @@
     "kind": "Virtual Pyrography Art Tool",
     "pitch": "Etch warm, scorched designs into digital cedar planks for a rustic holiday vibe.",
     "date": "2026-11-28"
-  },
-  {
-    "slug": "lokis-winter-window-frost-pattern-ma-yjmi",
-    "title": "Loki's Winter Window Frost-Pattern Maker",
-    "kind": "interactive browser toy",
-    "pitch": "Draw delicate, shimmering frost ferns on a chilly windowpane that slowly melts when you press your paw against the glass.",
-    "date": "2026-11-27"
   }
 ]
