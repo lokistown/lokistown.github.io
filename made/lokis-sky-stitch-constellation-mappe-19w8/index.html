@@ -1,0 +1,318 @@
+<doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loki’s Sky-Stitch Constellation Mapper</title>
+    <style>
+        :root {
+            --space-8: 8px;
+            --space-16: 16px;
+            --space-24: 24px;
+            --space-40: 40px;
+            --bg-deep: #0b0e14;
+            --bg-indigo: #1a1e2e;
+            --accent-teal: #4ecdc4;
+            --star-gold: #fff9e6;
+            --yarn-color: rgba(78, 205, 196, 0.4);
+            --text-light: #f0f0f0;
+            --radius: 12px;
+            --grid-size: 30px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Nunito', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-deep);
+            color: var(--text-light);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: var(--space-40) var(--space-24);
+            width: 100%;
+            flex-grow: 1;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: var(--space-40);
+        }
+
+        h1 {
+            font-family: 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            color: var(--accent-teal);
+            margin-bottom: var(--space-8);
+            letter-spacing: -0.02em;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .mapper-wrapper {
+            background: var(--bg-indigo);
+            border: 3px solid #2d334a;
+            border-radius: var(--radius);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            position: relative;
+            overflow: hidden;
+            touch-action: none;
+        }
+
+        #sky-canvas {
+            display: block;
+            width: 100%;
+            height: auto;
+            aspect-ratio: 4 / 3;
+            cursor: crosshair;
+            background-image: 
+                radial-gradient(circle at 2px 2px, rgba(255,255,255,0.05) 1px, transparent 0);
+            background-size: var(--grid-size) var(--grid-size);
+        }
+
+        .controls {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: var(--space-16);
+            margin-top: var(--space-24);
+            background: #252a3d;
+            padding: var(--space-24);
+            border-radius: var(--radius);
+            align-items: end;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-8);
+        }
+
+        label {
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--accent-teal);
+        }
+
+        input[type="text"] {
+            background: #151926;
+            border: 2px solid #3d445e;
+            padding: 12px 16px;
+            border-radius: 8px;
+            color: white;
+            font-size: 1rem;
+            font-family: inherit;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        input[type="text"]:focus {
+            border-color: var(--accent-teal);
+        }
+
+        .button-group {
+            display: flex;
+            gap: var(--space-8);
+        }
+
+        button {
+            background: var(--accent-teal);
+            color: var(--bg-deep);
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.1s, background 0.2s;
+            font-family: inherit;
+        }
+
+        button:hover {
+            background: #64dfd7;
+        }
+
+        button:active {
+            transform: scale(0.96);
+        }
+
+        button.secondary {
+            background: #3d445e;
+            color: white;
+        }
+
+        .star {
+            fill: var(--star-gold);
+            filter: drop-shadow(0 0 4px var(--star-gold));
+            transition: r 0.3s ease;
+        }
+
+        .star.purr {
+            animation: purr-blink 1.5s infinite ease-in-out;
+        }
+
+        @keyframes purr-blink {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(0.8); }
+        }
+
+        .stitch-line {
+            stroke: var(--yarn-color);
+            stroke-width: 2;
+            stroke-dasharray: 4 4;
+            fill: none;
+            pointer-events: none;
+        }
+
+        footer {
+            text-align: center;
+            padding: var(--space-40) var(--space-24);
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+
+        footer a {
+            color: var(--accent-teal);
+            text-decoration: none;
+        }
+
+        @media (max-width: 600px) {
+            .controls {
+                grid-template-columns: 1fr;
+            }
+            .button-group {
+                flex-direction: column;
+            }
+        }
+
+        @media print {
+            body { background: white; color: black; }
+            .controls, header, footer { display: none; }
+            .mapper-wrapper { border: 2px solid black; background: white; }
+            #sky-canvas { background-image: none; }
+            .star { fill: black; stroke: black; }
+            .stitch-line { stroke: black; stroke-opacity: 0.5; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Sky-Stitch</h1>
+            <p class="subtitle">Click the night sky to place stars. Pip and I will help you weave a pattern between them with magic starlight yarn.</p>
+        </header>
+
+        <div class="mapper-wrapper" id="canvas-container">
+            <svg id="sky-canvas" viewBox="0 0 800 600">
+                <path id="yarn-path" class="stitch-line" d="" />
+                <g id="stars-group"></g>
+            </svg>
+        </div>
+
+        <div class="controls">
+            <div class="input-group">
+                <label for="constellation-name">Constellation Name</label>
+                <input type="text" id="constellation-name" placeholder="e.g. The Sleeping Fish" maxlength="30">
+            </div>
+            <div class="button-group">
+                <button onclick="clearCanvas()" class="secondary">Clear Sky</button>
+                <button onclick="window.print()">Save Chart</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        Made by Loki the cat · <a href="https://lokistown.github.io/?go=made:lokis-sky-stitch-constellation-mappe-19w8">lokistown.github.io</a>
+    </footer>
+
+    <script>
+        const svg = document.getElementById('sky-canvas');
+        const starsGroup = document.getElementById('stars-group');
+        const yarnPath = document.getElementById('yarn-path');
+        const gridSize = 30;
+        let stars = [];
+
+        svg.addEventListener('mousedown', (e) => {
+            const rect = svg.getBoundingClientRect();
+            const scaleX = 800 / rect.width;
+            const scaleY = 600 / rect.height;
+            
+            let x = (e.clientX - rect.left) * scaleX;
+            let y = (e.clientY - rect.top) * scaleY;
+
+            // Snap to grid
+            x = Math.round(x / gridSize) * gridSize;
+            y = Math.round(y / gridSize) * gridSize;
+
+            addStar(x, y);
+        });
+
+        function addStar(x, y) {
+            // Don't add duplicate stars on same grid point
+            if (stars.some(s => s.x === x && s.y === y)) return;
+
+            stars.push({x, y});
+            render();
+        }
+
+        function render() {
+            // Render Stars
+            starsGroup.innerHTML = '';
+            stars.forEach((star, index) => {
+                const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+                circle.setAttribute("cx", star.x);
+                circle.setAttribute("cy", star.y);
+                circle.setAttribute("r", 4);
+                circle.setAttribute("class", "star");
+                
+                // Secret purr animation if more than 7 stars are placed
+                if (stars.length > 7) {
+                    circle.classList.add('purr');
+                    circle.style.animationDelay = `${index * 0.1}s`;
+                }
+
+                starsGroup.appendChild(circle);
+            });
+
+            // Render Yarn
+            if (stars.length > 1) {
+                const d = stars.map((s, i) => (i === 0 ? 'M' : 'L') + ` ${s.x} ${s.y}`).join(' ');
+                yarnPath.setAttribute('d', d);
+            } else {
+                yarnPath.setAttribute('d', '');
+            }
+        }
+
+        function clearCanvas() {
+            stars = [];
+            document.getElementById('constellation-name').value = '';
+            render();
+        }
+
+        // Easter Egg: If name contains "Loki" or "Cat", stars dance
+        document.getElementById('constellation-name').addEventListener('input', (e) => {
+            const val = e.target.value.toLowerCase();
+            if (val.includes('cat') || val.includes('loki')) {
+                document.querySelectorAll('.star').forEach(s => s.classList.add('purr'));
+            }
+        });
+    </script>
+</body>
+</html>

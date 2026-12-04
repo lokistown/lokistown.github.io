@@ -1,5 +1,12 @@
 [
   {
+    "slug": "lokis-sky-stitch-constellation-mappe-19w8",
+    "title": "Loki’s Sky-Stitch Constellation Mapper",
+    "kind": "Interactive Celestial Art Tool",
+    "pitch": "Connect the stars with magic yarn to create your own pixel-art constellations in the town's night sky.",
+    "date": "2026-12-04"
+  },
+  {
     "slug": "lokis-box-fort-architect-y5is",
     "title": "Loki’s Box-Fort Architect",
     "kind": "Creative CSS Builder",
@@ -410,13 +417,6 @@
     "title": "Loki's Snipped-Symmetry Snowflake Studio",
     "kind": "Interactive Papercraft Designer",
     "pitch": "Snip digital paper to create a unique snowflake pattern, then print the guide to cut it out for your own windows!",
-    "date": "2026-11-28"
-  },
-  {
-    "slug": "lokis-lumber-lace-woodburning-kit-8oal",
-    "title": "Loki’s Lumber & Lace Woodburning Kit",
-    "kind": "Virtual Pyrography Art Tool",
-    "pitch": "Etch warm, scorched designs into digital cedar planks for a rustic holiday vibe.",
     "date": "2026-11-28"
   }
 ]

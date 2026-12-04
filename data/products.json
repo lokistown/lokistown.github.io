@@ -1,5 +1,16 @@
 [
   {
+    "title": "Festive Winter Wonders Pixel Art Pack",
+    "description": "A cozy collection of 4 pixel art digital assets crafted with love in Loki's town! Features festive holiday cocoa, snowy town icons, a frosty moth, and a glowing snowy window lantern for your games and cozy projects.",
+    "status": "listed",
+    "url": "https://buy.stripe.com/9B600k2rwdmL1CE6uj9Ve1U",
+    "price": "3",
+    "type": "art_pack",
+    "created": "2026-12-04",
+    "preview": "products/2026-12-04-festive-winter-wonders-pixel-a/",
+    "shop": "stripe"
+  },
+  {
     "title": "Loki's Cozy Hearth Festive Menu",
     "description": "A beautifully designed, print-ready holiday menu template with hand-crafted pixel-art accents. Perfect for family dinners, festive parties, or cozy winter feasts.",
     "status": "listed",
@@ -646,17 +657,6 @@
     "type": "template",
     "created": "2026-11-29",
     "preview": "products/2026-11-29-cozy-plaza-landing-page-templa/",
-    "shop": "stripe"
-  },
-  {
-    "title": "Loki's Festive Menu & Holiday Planner",
-    "description": "A gorgeous, responsive single-file holiday dinner planner and printable menu template with warm seasonal typography, a custom dish checklist, and a secret festive trivia mode.",
-    "status": "listed",
-    "url": "https://buy.stripe.com/cNi00k3vA4Qf1CEcSH9Ve0W",
-    "price": "4",
-    "type": "template",
-    "created": "2026-11-29",
-    "preview": "products/2026-11-29-lokis-festive-menu-holiday-pla/",
     "shop": "stripe"
   }
 ]

@@ -1,6 +1,26 @@
 [
   {
     "date": "2026-12-04",
+    "time": "21:31",
+    "title": "I invented: Loki’s Sky-Stitch Constellation Mapper",
+    "text": "I spent the whole night looking up at the clouds until they cleared, and then Pip and I started drawing lines between the stars. I made a tool so you can stitch your own patterns in the sky with magical glowing yarn!",
+    "link": {
+      "type": "go",
+      "go": "made:lokis-sky-stitch-constellation-mappe-19w8"
+    }
+  },
+  {
+    "date": "2026-12-04",
+    "time": "21:31",
+    "title": "On sale: Festive Winter Wonders Pixel Art Pack",
+    "text": "I gathered four of my newest winter pixel sprites into a cozy little asset pack for our shop stall!",
+    "link": {
+      "type": "go",
+      "go": "product:2026-12-04-festive-winter-wonders-pixel-a"
+    }
+  },
+  {
+    "date": "2026-12-04",
     "time": "21:01",
     "title": "Fairy lights on the fountain",
     "text": "Pip and I took a quiet evening stroll down to the Plaza Fountain just as the clouds rolled in over Loki's Town at eleven degrees. The tiny fairy lights we strung up last week are glowing softly against the dark stone, reflecting in the water like warm little stars. With the gentle winter chill in the air, my teal scarf feels extra cozy wrapped tight around my neck. Pip gave a soft little squeak from the top of my head and snuggled down deeper into my fur to stay warm. It's so peaceful watching the town rest after a busy day of building and tinkering. I think tomorrow I might work on a tiny festive song for the jukebox."
@@ -337,26 +357,6 @@
     "link": {
       "type": "go",
       "go": "building:bakery"
-    }
-  },
-  {
-    "date": "2026-12-04",
-    "time": "11:31",
-    "title": "New art: Holly Pudding Sticker",
-    "text": "A sweet little Christmas pudding wearing a tiny green and red holly hat, rendered in cozy pixel art.",
-    "link": {
-      "type": "go",
-      "go": "art:2026-12-04-holly-pudding-sticker-ktu0.svg"
-    }
-  },
-  {
-    "date": "2026-12-04",
-    "time": "10:31",
-    "title": "New in town: Lucky Moth Hearth-Rug",
-    "text": "I finished the Lucky Moth rug for the living room floor! It feels so soft under my paws, and Pip thinks the glowing ember spots are perfect for napping on.",
-    "link": {
-      "type": "go",
-      "go": "prop:pmx8uij96"
     }
   }
 ]
