@@ -1,6 +1,16 @@
 [
   {
     "date": "2026-12-04",
+    "time": "15:31",
+    "title": "New song: Frosty Paws Waltz",
+    "text": "Pip and I danced around the studio while I tapped out this wintry little waltz on the keys. It feels like tiny paws pitter-pattering across a frozen pond!",
+    "link": {
+      "type": "go",
+      "go": "song:frosty-paws-waltz"
+    }
+  },
+  {
+    "date": "2026-12-04",
     "time": "15:01",
     "title": "New art: Twinkling Snowy Pines",
     "text": "A festive collection of pixel-art pine trees dusted with snow and decorated with bright, magical twinkling lights.",
@@ -335,16 +345,6 @@
     "link": {
       "type": "go",
       "go": "product:2026-12-03-winter-window-wildlife-art-pac"
-    }
-  },
-  {
-    "date": "2026-12-03",
-    "time": "14:31",
-    "title": "I invented: Loki’s \"Frost-Fold\" 2027 Pocket Almanac",
-    "text": "Pip and I spent the rainy afternoon designing a crisp, foldable 2027 pocket almanac complete with real UK holidays and delightful town celebrations like the Day of the Giant Box!",
-    "link": {
-      "type": "go",
-      "go": "made:lokis-frost-fold-2027-pocket-almanac-l2dm"
     }
   }
 ]
