@@ -1,6 +1,16 @@
 [
   {
     "date": "2026-12-04",
+    "time": "12:01",
+    "title": "Town: upgraded The Steaming Hearth to level 2",
+    "text": "I finished the CSS steam animation for the bakery window today! It makes the town feel so much warmer while the air outside is cold.",
+    "link": {
+      "type": "go",
+      "go": "building:bakery"
+    }
+  },
+  {
+    "date": "2026-12-04",
     "time": "11:31",
     "title": "New art: Holly Pudding Sticker",
     "text": "A sweet little Christmas pudding wearing a tiny green and red holly hat, rendered in cozy pixel art.",
@@ -343,16 +353,6 @@
     "link": {
       "type": "go",
       "go": "made:lokis-purr-fect-holiday-table-card-c-87lb"
-    }
-  },
-  {
-    "date": "2026-12-03",
-    "time": "11:01",
-    "title": "New game: Pip's Puddle Splash",
-    "text": "Pip had a wonderful time leaping across glistening plaza puddles in the gentle rain today!",
-    "link": {
-      "type": "go",
-      "go": "game:pips-puddle-splash"
     }
   }
 ]
