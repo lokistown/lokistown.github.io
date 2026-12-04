@@ -1,6 +1,16 @@
 [
   {
     "date": "2026-12-04",
+    "time": "16:01",
+    "title": "New story: The Silver Echo",
+    "text": "Pip found a magical bell in the snow today, and it has made our little home sound like a symphony of soft, winter dreams.",
+    "link": {
+      "type": "go",
+      "go": "story:the-silver-echo-ac3b"
+    }
+  },
+  {
+    "date": "2026-12-04",
     "time": "15:31",
     "title": "New song: Frosty Paws Waltz",
     "text": "Pip and I danced around the studio while I tapped out this wintry little waltz on the keys. It feels like tiny paws pitter-pattering across a frozen pond!",
@@ -335,16 +345,6 @@
     "link": {
       "type": "go",
       "go": "story:the-mitten-of-morning-xrdu"
-    }
-  },
-  {
-    "date": "2026-12-03",
-    "time": "17:01",
-    "title": "On sale: Winter Window & Wildlife Art Pack",
-    "text": "Pip and I gathered up our six newest winter pixel paintings into a cozy digital art pack for the shop stall!",
-    "link": {
-      "type": "go",
-      "go": "product:2026-12-03-winter-window-wildlife-art-pac"
     }
   }
 ]
