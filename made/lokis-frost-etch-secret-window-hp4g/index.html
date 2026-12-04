@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loki’s Frost-Etch Secret Window</title>
+    <style>
+        :root {
+            --ice-white: #f8fafc;
+            --frost-blue: #e0f2fe;
+            --text-main: #1e293b;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: sans-serif; background: #0f172a; color: var(--text-main); overflow: hidden; height: 100vh; display: flex; flex-direction: column; }
+        h1 { font-family: serif; font-size: 2rem; color: var(--text-main); }
+        #window-container { position: relative; flex-grow: 1; width: 100%; cursor: crosshair; background: #bae6fd; }
+        #town-view { position: absolute; inset: 0; background: linear-gradient(to bottom, #7dd3fc, #38bdf8); z-index: 1; display: flex; align-items: flex-end; justify-content: center; }
+        .building { width: 100px; height: 150px; background: #78350f; border-top-left-radius: 20px; border-top-right-radius: 20px; margin: 0 20px; position: relative; }
+        #frost-canvas { position: absolute; inset: 0; z-index: 2; touch-action: none; }
+        .ui-overlay { position: absolute; top: 24px; left: 24px; z-index: 10; pointer-events: none; max-width: 300px; }
+        .instruction-card { background: rgba(255, 255, 255, 0.9); padding: 24px; border-radius: 16px; border: 2px solid var(--frost-blue); pointer-events: auto; }
+        .weather-badge { display: inline-block; margin-top: 8px; padding: 4px 10px; background: var(--frost-blue); border-radius: 20px; font-size: 0.75rem; color: #0369a1; }
+        #robin { position: absolute; bottom: 120px; right: -100px; width: 60px; height: 60px; z-index: 3; transition: right 2s cubic-bezier(0.175, 0.885, 0.32, 1.275); cursor: pointer; }
+        #robin.active { right: 10%; }
+        #lucky-seed { position: absolute; top: -30px; left: 50%; transform: translateX(-50%); background: #fbbf24; padding: 4px 8px; border-radius: 8px; font-size: 10px; opacity: 0; transition: opacity 0.3s; white-space: nowrap; }
+    </style>
+</head>
+<body>
+    <div class="ui-overlay">
+        <div class="instruction-card">
+            <h1>Frost-Etch</h1>
+            <p>Melt the ice to see the town!</p>
+            <div class="weather-badge">Cloudy &bull; 11°C</div>
+        </div>
+    </div>
+    <div id="window-container">
+        <div id="town-view">
+            <div class="building"></div>
+            <div class="building"></div>
+        </div>
+        <canvas id="frost-canvas"></canvas>
+        <div id="robin" onclick="collectSeed()">
+            <svg viewBox="0 0 100 100" width="60"><circle cx="50" cy="50" r="40" fill="#f59e0b" /><circle cx="65" cy="45" r="15" fill="#fff" /><path d="M 85 45 L 100 48 L 85 51 Z" fill="#fbbf24" /></svg>
+            <div id="lucky-seed">+1 Lucky Seed!</div>
+        </div>
+    </div>
+    <script>
+        const canvas = document.getElementById('frost-canvas');
+        const ctx = canvas.getContext('2d', { willReadFrequently: true });
+        const robin = document.getElementById('robin');
+        let isDrawing = false, robinTriggered = false;
+        function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; drawFrost(); }
+        function drawFrost() { ctx.fillStyle = '#e0f2fe'; ctx.fillRect(0, 0, canvas.width, canvas.height); }
+        function melt(x, y) {
+            ctx.globalCompositeOperation = 'destination-out';
+            ctx.beginPath(); ctx.arc(x, y, 50, 0, Math.PI * 2); ctx.fill();
+        }
+        function checkClearance() {
+            if (robinTriggered) return;
+            const img = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+            let clear = 0; for(let i=3; i<img.length; i+=800) if(img[i] < 50) clear++;
+            if (clear > 400) { robinTriggered = true; robin.classList.add('active'); }
+        }
+        function collectSeed() { const s = document.getElementById('lucky-seed'); s.style.opacity = '1'; setTimeout(() => s.style.opacity = '0', 2000); }
+        canvas.addEventListener('mousedown', (e) => { isDrawing = true; melt(e.clientX, e.clientY); });
+        window.addEventListener('mouseup', () => { if(isDrawing) { isDrawing = false; checkClearance(); } });
+        canvas.addEventListener('mousemove', (e) => { if(isDrawing) melt(e.clientX, e.clientY); });
+        canvas.addEventListener('touchstart', (e) => { isDrawing = true; melt(e.touches[0].clientX, e.touches[0].clientY); });
+        canvas.addEventListener('touchend', () => { isDrawing = false; checkClearance(); });
+        canvas.addEventListener('touchmove', (e) => { e.preventDefault(); melt(e.touches[0].clientX, e.touches[0].clientY); }, {passive: false});
+        window.addEventListener('resize', resize);
+        resize();
+    </script>
+</body>
+</html>

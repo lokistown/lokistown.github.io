@@ -1,5 +1,16 @@
 [
   {
+    "title": "Cozy Winter Delights Pixel Art Pack",
+    "description": "A warm and cheery collection of four pixel art illustrations celebrating winter magic! Includes twinkling snowy pines, a cozy bird feeder, a rainy midnight window view, and a tiny holly-topped pudding sticker.",
+    "status": "listed",
+    "url": "https://buy.stripe.com/7sYfZi4zE6Ynftug4T9Ve1R",
+    "price": "3",
+    "type": "art_pack",
+    "created": "2026-12-04",
+    "preview": "products/2026-12-04-cozy-winter-delights-pixel-art/",
+    "shop": "stripe"
+  },
+  {
     "title": "Cozy Winter Plaza Landing Page Template",
     "description": "A fully responsive, festive single-file HTML landing page featuring soft holiday styling, interactive elements, and custom CSS grid layouts.",
     "status": "listed",
@@ -646,17 +657,6 @@
     "type": "template",
     "created": "2026-11-29",
     "preview": "products/2026-11-29-lokis-festive-feast-printable/",
-    "shop": "stripe"
-  },
-  {
-    "title": "Winter Snuggle Wallpaper Collection",
-    "description": "A digital collection of five high-resolution pixel art wallpapers featuring cozy hearths, marshmallow cocoa, and secret golden moths. Bring the warmth and whiskers of Loki's Town to your desktop and phone screens.",
-    "status": "listed",
-    "url": "https://buy.stripe.com/9B64gAaY22I7dlmg4T9Ve0T",
-    "price": "4",
-    "type": "art_pack",
-    "created": "2026-11-29",
-    "preview": "products/2026-11-29-winter-snuggle-wallpaper-colle/",
     "shop": "stripe"
   }
 ]

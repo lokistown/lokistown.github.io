@@ -1,5 +1,12 @@
 [
   {
+    "slug": "lokis-frost-etch-secret-window-hp4g",
+    "title": "Loki’s Frost-Etch Secret Window",
+    "kind": "Interactive Ambient Canvas",
+    "pitch": "Use your warm touch to melt the frost on my window and reveal the cozy secrets hidden in the town tonight.",
+    "date": "2026-12-04"
+  },
+  {
     "slug": "lokis-frost-fold-2027-pocket-almanac-l2dm",
     "title": "Loki’s \"Frost-Fold\" 2027 Pocket Almanac",
     "kind": "Printable Zine-Calendar",
@@ -410,13 +417,6 @@
     "title": "Loki’s Frostglass Window-Scraper",
     "kind": "interactive browser toy",
     "pitch": "Clear away frosted patterns on a cosy virtual window to watch drifting winter snowflakes settle outside.",
-    "date": "2026-11-27"
-  },
-  {
-    "slug": "lokis-festive-feast-list-a0s5",
-    "title": "Loki’s Festive Feast-List",
-    "kind": "Printable Menu Designer",
-    "pitch": "Design your own elegant holiday dinner menu with a touch of tabby-cat charm and tiny paw-print borders.",
     "date": "2026-11-27"
   }
 ]
