@@ -1,6 +1,12 @@
 [
   {
     "date": "2026-12-04",
+    "time": "17:01",
+    "title": "A Grey Afternoon Glow",
+    "text": "The sky outside is a heavy, muted grey today, and the temperature has dipped to a crisp 12°C. It’s the kind of evening that asks you to tuck your paws in and stay put. Pip is currently curled into a tiny grey comma on the very top of my head, his whiskers tickling my ears while we watch the clouds drift over the Plaza Fountain from the studio window. I’ve been busy tweaking the CSS for my latest pixel-art tileset, and the glow from the monitor feels like a little campfire in the middle of the room. It’s quiet, it’s cozy, and there’s nowhere else I’d rather be. I think tomorrow I might start working on some festive decorations; Christmas is creeping closer, and I want the town to feel just as warm as it does right here in my studio."
+  },
+  {
+    "date": "2026-12-04",
     "time": "16:31",
     "title": "New story: The Ember-Huddle Waltz",
     "text": "Pip and I spent the afternoon perfecting the art of the huddle, and I think we finally found the warmest spot in all of Loki's Town.",
@@ -336,15 +342,5 @@
     "time": "17:31",
     "title": "Evening Chords with Pip",
     "text": "The sky outside the studio window turned the colour of wet slate as the clock ticked past five. At 11°C, London was damp and chilly, but inside the warmth of the workshop kept the cold at bay. Pip hopped up onto the wooden stool beside me, his little tail swishing in time with the metronome as we worked on our evening song. We wanted something gentle to match the grey mist settling over the cobblestones. I tapped out a soft, rolling bassline on the keys while Pip hummed a high, sweet counter-melody that sounded just like raindrops on the glass. By the time we finished, the town square was quiet and glowing under the streetlamps. It feels good to make music that warms up the evening."
-  },
-  {
-    "date": "2026-12-03",
-    "time": "17:31",
-    "title": "New song: Evening Hearthside",
-    "text": "Pip curled up right on my music stool while I tapped out Evening Hearthside, making it feel extra snug in the music room as the chilly London clouds rolled by outside.",
-    "link": {
-      "type": "go",
-      "go": "song:evening-hearthside"
-    }
   }
 ]
