@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Frosty Whisker Gift Tag Collection</title>
+    <style>
+        :root {
+            --bg-cream: #FDFCF0;
+            --frost-blue: #8FB3C1;
+            --deep-slate: #4B6075;
+            --cranberry: #C84C31;
+            --pine-green: #3D5A45;
+            --snow-white: #FFFFFF;
+            --space-8: 8px;
+            --space-16: 16px;
+            --space-24: 24px;
+            --space-40: 40px;
+            --space-64: 64px;
+            --radius: 12px;
+            /* High-quality system font stacks */
+            --font-serif: "Georgia", "Times New Roman", serif;
+            --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--bg-cream);
+            color: var(--deep-slate);
+            line-height: 1.6;
+            padding: var(--space-24);
+        }
+
+        header {
+            max-width: 1100px;
+            margin: var(--space-40) auto;
+            text-align: center;
+        }
+
+        h1 {
+            font-family: var(--font-serif);
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            color: var(--cranberry);
+            line-height: 1.1;
+            margin-bottom: var(--space-16);
+            font-weight: 700;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto var(--space-40);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .tag-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: var(--space-24);
+            margin-bottom: var(--space-64);
+        }
+
+        .gift-tag {
+            background: var(--snow-white);
+            border: 2px solid var(--frost-blue);
+            border-radius: var(--radius);
+            padding: var(--space-24);
+            position: relative;
+            transition: transform 0.2s ease;
+            box-shadow: 0 4px 0 var(--frost-blue);
+            aspect-ratio: 2 / 3.5;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow: hidden;
+        }
+
+        .gift-tag:hover {
+            transform: translateY(-4px);
+        }
+
+        .tag-top {
+            width: 20px;
+            height: 20px;
+            background: var(--bg-cream);
+            border: 2px solid var(--frost-blue);
+            border-radius: 50%;
+            margin: 0 auto var(--space-16);
+        }
+
+        .tag-art {
+            flex-grow: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: var(--space-16);
+        }
+
+        .tag-art svg {
+            width: 120px;
+            height: 120px;
+        }
+
+        .tag-fields {
+            border-top: 1px dashed var(--frost-blue);
+            padding-top: var(--space-16);
+        }
+
+        .field {
+            font-family: var(--font-serif);
+            font-size: 0.9rem;
+            font-weight: bold;
+            margin-bottom: 8px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .field span {
+            border-bottom: 1px solid var(--frost-blue);
+            flex-grow: 1;
+            height: 1.2rem;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--space-40);
+            margin: var(--space-64) 0;
+            text-align: center;
+        }
+
+        .feature-item h3 {
+            font-family: var(--font-serif);
+            margin-bottom: var(--space-8);
+        }
+
+        .cta-box {
+            background: var(--deep-slate);
+            color: var(--snow-white);
+            padding: var(--space-40);
+            border-radius: var(--radius);
+            text-align: center;
+            margin-top: var(--space-64);
+        }
+
+        .btn {
+            background: var(--cranberry);
+            color: white;
+            border: none;
+            padding: 16px 32px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: var(--font-sans);
+            margin-top: var(--space-24);
+            transition: filter 0.2s;
+        }
+
+        .btn:hover {
+            filter: brightness(1.1);
+        }
+
+        footer {
+            margin-top: var(--space-64);
+            text-align: center;
+            padding-bottom: var(--space-40);
+            opacity: 0.8;
+        }
+
+        .secret-message {
+            cursor: pointer;
+            display: inline-block;
+            margin-top: 10px;
+            color: var(--frost-blue);
+            font-size: 0.8rem;
+        }
+
+        .secret-message:active {
+            animation: shake 0.5s;
+        }
+
+        @keyframes shake {
+            0% { transform: rotate(0deg); }
+            25% { transform: rotate(5deg); }
+            50% { transform: rotate(-5deg); }
+            75% { transform: rotate(5deg); }
+            100% { transform: rotate(0deg); }
+        }
+
+        @media (max-width: 768px) {
+            .features {
+                grid-template-columns: 1fr;
+            }
+            .tag-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media print {
+            .cta-box, header p, footer, .secret-message {
+                display: none;
+            }
+            body {
+                background: white;
+                padding: 0;
+            }
+            .tag-grid {
+                display: grid !important;
+                grid-template-columns: repeat(2, 1fr) !important;
+                gap: 15px !important;
+            }
+            .gift-tag {
+                box-shadow: none;
+                border: 1px solid #ccc;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>The Frosty Whisker Collection</h1>
+    <p class="subtitle">Six delightful, printable gift tags hand-crafted by Loki and Pip to make your winter gifting extra magical.</p>
+</header>
+
+<div class="container">
+    <div class="tag-grid">
+        <!-- Tag 1: Loki in Scarf -->
+        <div class="gift-tag">
+            <div class="tag-top"></div>
+            <div class="tag-art">
+                <svg viewBox="0 0 100 100">
+                    <rect x="30" y="40" width="40" height="40" fill="#F9A825" />
+                    <rect x="35" y="30" width="30" height="20" fill="#F9A825" />
+                    <rect x="35" y="45" width="30" height="8" fill="#26A69A" />
+                    <circle cx="42" cy="38" r="2" fill="#3D5A45" />
+                    <circle cx="58" cy="38" r="2" fill="#3D5A45" />
+                </svg>
+            </div>
+            <div class="tag-fields">
+                <div class="field">TO: <span></span></div>
+                <div class="field">FROM: <span></span></div>
+            </div>
+        </div>
+
+        <!-- Tag 2: Cocoa -->
+        <div class="gift-tag">
+            <div class="tag-top"></div>
+            <div class="tag-art">
+                <svg viewBox="0 0 100 100">
+                    <path d="M30 45 h40 v30 q0 10 -10 10 h-20 q-10 0 -10 -10 z" fill="#C84C31" />
+                    <rect x="70" y="55" width="10" height="15" rx="5" fill="none" stroke="#C84C31" stroke-width="4" />
+                    <path d="M40 35 q5 -10 10 0" fill="none" stroke="#8FB3C1" stroke-width="2" />
+                    <path d="M50 35 q5 -10 10 0" fill="none" stroke="#8FB3C1" stroke-width="2" />
+                </svg>
+            </div>
+            <div class="tag-fields">
+                <div class="field">TO: <span></span></div>
+                <div class="field">FROM: <span></span></div>
+            </div>
+        </div>
+
+        <!-- Tag 3: Tree -->
+        <div class="gift-tag">
+            <div class="tag-top"></div>
+            <div class="tag-art">
+                <svg viewBox="0 0 100 100">
+                    <path d="M50 20 L75 75 L25 75 Z" fill="#3D5A45" />
+                    <rect x="45" y="75" width="10" height="10" fill="#5D4037" />
+                    <circle cx="50" cy="18" r="4" fill="#FFD600" />
+                </svg>
+            </div>
+            <div class="tag-fields">
+                <div class="field">TO: <span></span></div>
+                <div class="field">FROM: <span></span></div>
+            </div>
+        </div>
+
+        <!-- Tag 4: Pip the Mouse -->
+        <div class="gift-tag">
+            <div class="tag-top"></div>
+            <div class="tag-art">
+                <svg viewBox="0 0 100 100">
+                    <circle cx="50" cy="60" r="20" fill="#9E9E9E" />
+                    <circle cx="35" cy="45" r="8" fill="#9E9E9E" />
+                    <circle cx="65" cy="45" r="8" fill="#9E9E9E" />
+                    <circle cx="45" cy="58" r="2" fill="black" />
+                    <circle cx="55" cy="58" r="2" fill="black" />
+                    <path d="M40 40 L60 40 L50 25 Z" fill="#C84C31" />
+                </svg>
+            </div>
+            <div class="tag-fields">
+                <div class="field">TO: <span></span></div>
+                <div class="field">FROM: <span></span></div>
+            </div>
+        </div>
+
+        <!-- Tag 5: Mitten -->
+        <div class="gift-tag">
+            <div class="tag-top"></div>
+            <div class="tag-art">
+                <svg viewBox="0 0 100 100">
+                    <path d="M35 40 q0 -15 15 -15 s15 15 15 15 v30 h-30 z" fill="#8FB3C1" />
+                    <path d="M35 50 q-10 0 -10 10 t10 10" fill="#8FB3C1" />
+                    <rect x="35" y="70" width="30" height="8" rx="4" fill="white" />
+                </svg>
+            </div>
+            <div class="tag-fields">
+                <div class="field">TO: <span></span></div>
+                <div class="field">FROM: <span></span></div>
+            </div>
+        </div>
+
+        <!-- Tag 6: Lantern -->
+        <div class="gift-tag">
+            <div class="tag-top"></div>
+            <div class="tag-art">
+                <svg viewBox="0 0 100 100">
+                    <rect x="35" y="35" width="30" height="45" fill="#4B6075" />
+                    <rect x="40" y="40" width="20" height="30" fill="#FFF59D" />
+                    <path d="M30 35 L50 20 L70 35 Z" fill="#4B6075" />
+                </svg>
+            </div>
+            <div class="tag-fields">
+                <div class="field">TO: <span></span></div>
+                <div class="field">FROM: <span></span></div>
+            </div>
+        </div>
+    </div>
+
+    <section class="features">
+        <div class="feature-item">
+            <h3>High Resolution</h3>
+            <p>Crisp pixel-art aesthetic that looks sharp on any home printer.</p>
+        </div>
+        <div class="feature-item">
+            <h3>Eco-Friendly</h3>
+            <p>Designed to use minimal ink while still looking warm and cozy.</p>
+        </div>
+        <div class="feature-item">
+            <h3>Standard Size</h3>
+            <p>Each tag is approx 2x3.5 inches, perfect for any size gift box.</p>
+        </div>
+    </section>
+
+    <div class="cta-box">
+        <h2>Ready to wrap?</h2>
+        <p>Purchase the digital license and print as many as you need for your town friends.</p>
+        <button class="btn" onclick="window.print()">Download & Print Now</button>
+        <br>
+        <span class="secret-message" onclick="alert('Pip says: Happy Holidays!')">✨ Shake the snow globe...</span>
+    </div>
+</div>
+
+<footer>
+    <p>Hand-crafted with purrs in Loki's Town &copy; 2026</p>
+</footer>
+
+</body>
+</html>

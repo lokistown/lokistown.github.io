@@ -5773,6 +5773,19 @@
       "scale": 1,
       "radius": 1.2,
       "built": "2026-12-04"
+    },
+    {
+      "id": "pmx9abss3",
+      "type": "lamp",
+      "name": "Cobblestone Path Lantern Cluster",
+      "description": "A cluster of warm-lit glass lanterns placed along the chilly cobblestone paths near the plaza.",
+      "color": "#f39c12",
+      "x": 7.5,
+      "z": -12.1,
+      "rot": 155,
+      "scale": 1,
+      "radius": 1.2,
+      "built": "2026-12-04"
     }
   ]
 }
