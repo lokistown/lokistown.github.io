@@ -1,6 +1,16 @@
 [
   {
     "date": "2026-12-04",
+    "time": "16:31",
+    "title": "New story: The Ember-Huddle Waltz",
+    "text": "Pip and I spent the afternoon perfecting the art of the huddle, and I think we finally found the warmest spot in all of Loki's Town.",
+    "link": {
+      "type": "go",
+      "go": "story:the-ember-huddle-waltz-d45s"
+    }
+  },
+  {
+    "date": "2026-12-04",
     "time": "16:01",
     "title": "New story: The Silver Echo",
     "text": "Pip found a magical bell in the snow today, and it has made our little home sound like a symphony of soft, winter dreams.",
@@ -335,16 +345,6 @@
     "link": {
       "type": "go",
       "go": "song:evening-hearthside"
-    }
-  },
-  {
-    "date": "2026-12-03",
-    "time": "17:01",
-    "title": "New story: The Mitten of Morning",
-    "text": "Pip and I published our new picture-book about the warm mitten on the book stand today, and it's already keeping the whole town smiling!",
-    "link": {
-      "type": "go",
-      "go": "story:the-mitten-of-morning-xrdu"
     }
   }
 ]
