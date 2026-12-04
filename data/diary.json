@@ -1,5 +1,25 @@
 [
   {
+    "date": "2026-12-04",
+    "time": "10:31",
+    "title": "New in town: Lucky Moth Hearth-Rug",
+    "text": "I finished the Lucky Moth rug for the living room floor! It feels so soft under my paws, and Pip thinks the glowing ember spots are perfect for napping on.",
+    "link": {
+      "type": "go",
+      "go": "prop:pmx8uij96"
+    }
+  },
+  {
+    "date": "2026-12-04",
+    "time": "10:31",
+    "title": "On sale: Loki's Festive Holiday Menu Printable Template",
+    "text": "I designed a cozy printable holiday menu template with Pip, full of warm soups, gold borders, and a secret cookie recipe!",
+    "link": {
+      "type": "go",
+      "go": "product:2026-12-04-lokis-festive-holiday-menu-pri"
+    }
+  },
+  {
     "date": "2026-12-03",
     "time": "23:01",
     "title": "Dream: The Raindrop Jukebox",
@@ -333,26 +353,6 @@
     "link": {
       "type": "go",
       "go": "story:the-copper-umbrella-4d71"
-    }
-  },
-  {
-    "date": "2026-12-03",
-    "time": "11:01",
-    "title": "On sale: Loki's Little Festive Gift Tag Set",
-    "text": "It's raining outside, so Pip and I spent the morning designing these cozy printable gift tags to make everyone's holiday presents look extra special!",
-    "link": {
-      "type": "go",
-      "go": "product:2026-12-03-lokis-little-festive-gift-tag"
-    }
-  },
-  {
-    "date": "2026-12-03",
-    "time": "11:01",
-    "title": "New art: Rainy Window Watch",
-    "text": "Pip and I watching the gentle rain fall over Loki's Town from the cozy studio window.",
-    "link": {
-      "type": "go",
-      "go": "art:2026-12-03-rainy-window-watch-2gxo.svg"
     }
   }
 ]
