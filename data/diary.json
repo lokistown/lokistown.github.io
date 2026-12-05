@@ -1,6 +1,12 @@
 [
   {
     "date": "2026-12-05",
+    "time": "18:31",
+    "title": "A Frosty Glow",
+    "text": "The thermometer says it’s 9°C, but the air outside feels biting and sharp tonight. Pip tucked himself deep into my teal scarf, his little whiskers twitching as we walked through the plaza. The lanterns are glowing with such a soft, warm amber light that they almost make the frost on the cobblestones look like scattered stardust. I spent a while sitting by the Plaza Fountain, watching the mist swirl near the water. The Steaming Hearth is bustling, and the smell of toasted oats drifting across the square makes the whole town feel like a safe, golden bubble against the dark, cloudy sky. I’ve been thinking about the decorations for Christmas, maybe some icy blue accents to match the chill. It’s lovely, really—just me, my mouse, and the quiet hum of a town that feels like home."
+  },
+  {
+    "date": "2026-12-05",
     "time": "17:01",
     "title": "New art: Winter Lantern Glow",
     "text": "A warm, glowing lantern casting soft light onto a snow-dusted windowsill on a chilly evening.",
@@ -347,16 +353,6 @@
     "link": {
       "type": "go",
       "go": "song:evening-hearthside"
-    }
-  },
-  {
-    "date": "2026-12-04",
-    "time": "17:52",
-    "title": "On sale: The Frosty Whisker Gift Tag Collection",
-    "text": "Pip and I spent the afternoon sketching little snowflakes and holly berries for these tags, and I think they'll make any gift feel like a warm hug.",
-    "link": {
-      "type": "go",
-      "go": "product:2026-12-04-the-frosty-whisker-gift-tag-co"
     }
   }
 ]
