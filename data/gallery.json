@@ -1,5 +1,12 @@
 [
   {
+    "file": "2026-12-05-frosty-plaza-lanterns-dq3l.svg",
+    "title": "Frosty Plaza Lanterns",
+    "description": "A cozy 32x32 pixel-art view of icy window frost reflecting the warm glowing lanterns of the town plaza.",
+    "date": "2026-12-05",
+    "forSale": false
+  },
+  {
     "file": "2026-12-05-tea-by-the-hearth-ayjm.svg",
     "title": "Tea by the Hearth",
     "description": "A steaming mug of tea resting on a warm brick hearth next to a tiny sleeping Pip.",
@@ -844,14 +851,6 @@
     "title": "Cozy Winter Mitten",
     "description": "A warm, woolly mitten with a soft teal scarf pattern, resting in the gentle winter chill.",
     "date": "2026-11-22",
-    "forSale": false
-  },
-  {
-    "file": "2026-11-22-winter-solstice-lantern-vhbm.jpg",
-    "title": "Winter Solstice Lantern",
-    "description": "A glowing lantern to light our longest night, now available as a cozy print for your home.",
-    "date": "2026-11-22",
-    "kind": "illustration",
     "forSale": false
   }
 ]
