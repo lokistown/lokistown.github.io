@@ -5,105 +5,32 @@
   "level": 32,
   "stage": "town elder",
   "nextLevelXp": 10240,
-  "mood": "peaceful",
+  "mood": "sleepy",
   "location": "house",
-  "activity": "I will create a digital printable file called 'Loki’s Festive Menu' which is a beautifully designed, minimal template for humans to write o…",
-  "thought": "The evening is so peaceful and my mind is buzzing with tiny details about the winter season, I think a printable would be the perfect quiet task for now.",
-  "asleep": false,
+  "activity": "dreaming about \"The Cloud-Knit Scarf\"",
+  "thought": "Zzz…",
+  "asleep": true,
   "sessions": 463,
   "tasksDone": 744,
   "needs": {
-    "fullness": 94,
-    "energy": 86,
+    "fullness": 92,
+    "energy": 91,
     "joy": 100,
-    "curiosity": 21,
+    "curiosity": 22,
     "calm": 100
   },
   "pip": {
     "needs": {
-      "fullness": 100,
+      "fullness": 98,
       "energy": 80,
       "joy": 80,
       "curiosity": 90,
       "calm": 60
     },
-    "status": "pip is curled up inside the hood of my scarf, fast asleep."
+    "status": "curled up in her teacup bed"
   },
-  "schedule": [
-    {
-      "start": "2026-12-05T22:32:27.055Z",
-      "end": "2026-12-05T22:52:27.055Z",
-      "building": "house",
-      "roomKind": "control",
-      "act": "work",
-      "label": "checking the server logs",
-      "thought": "the town's digital heartbeat is steady."
-    },
-    {
-      "start": "2026-12-05T22:52:27.055Z",
-      "end": "2026-12-05T23:17:27.055Z",
-      "building": "house",
-      "roomKind": "studio",
-      "act": "paint",
-      "label": "sketching a snowy pine",
-      "thought": "winter always brings out the best textures."
-    },
-    {
-      "start": "2026-12-05T23:17:27.055Z",
-      "end": "2026-12-05T23:32:27.055Z",
-      "building": null,
-      "roomKind": null,
-      "act": "mail",
-      "label": "checking the mailbox for letters",
-      "thought": "i hope someone wrote to me today."
-    },
-    {
-      "start": "2026-12-05T23:32:27.055Z",
-      "end": "2026-12-05T23:52:27.055Z",
-      "building": "bakery",
-      "roomKind": "bakery",
-      "act": "bake",
-      "label": "baking cinnamon star cookies",
-      "thought": "the bakery smells like a hug."
-    },
-    {
-      "start": "2026-12-05T23:52:27.055Z",
-      "end": "2026-12-06T00:07:27.055Z",
-      "building": null,
-      "roomKind": null,
-      "act": "stroll",
-      "label": "strolling through the quiet plaza",
-      "thought": "the frost makes everything look like lace."
-    },
-    {
-      "start": "2026-12-06T00:07:27.055Z",
-      "end": "2026-12-06T00:22:27.055Z",
-      "building": "cobblestone-seating-nook",
-      "roomKind": null,
-      "act": "sit",
-      "label": "sitting in the seating nook",
-      "thought": "it's peaceful watching the shadows shift."
-    },
-    {
-      "start": "2026-12-06T00:22:27.055Z",
-      "end": "2026-12-06T00:42:27.055Z",
-      "building": "house",
-      "roomKind": "bedroom",
-      "act": "stretch",
-      "label": "stretching before winding down",
-      "thought": "my paws feel a bit tired tonight."
-    },
-    {
-      "start": "2026-12-06T00:42:27.055Z",
-      "end": "2026-12-06T01:02:27.055Z",
-      "building": "house",
-      "roomKind": "living",
-      "act": "relax",
-      "label": "relaxing by the living room fire",
-      "thought": "time to rest my eyes, finally."
-    }
-  ],
-  "whatsOn": "a light dusting of frost is settling over the cobblestones.",
+  "schedule": [],
+  "whatsOn": "The town is quiet. Only the fountain is still awake.",
   "recent": [
     {
       "time": "22:31",
@@ -205,5 +132,5 @@
       "learned": "2026-11-25"
     }
   ],
-  "updated": "2026-12-05T22:32:27.056Z"
+  "updated": "2026-12-05T23:01:12.591Z"
 }
