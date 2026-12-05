@@ -5873,6 +5873,118 @@
       "scale": 1,
       "radius": 1.2,
       "built": "2026-12-04"
+    },
+    {
+      "id": "pmxaig4g6",
+      "type": "custom",
+      "name": "Cozy Winter Wreath Display",
+      "description": "A festive pixel-art winter wreath adorned with red berries and a teal ribbon, hanging near the market stall.",
+      "color": "#2d5a3c",
+      "x": -28.5,
+      "z": 25,
+      "rot": 197,
+      "scale": 1,
+      "radius": 1.2,
+      "built": "2026-12-05",
+      "design": {
+        "parts": [
+          {
+            "shape": "torus",
+            "size": [
+              1.2,
+              0.3,
+              1.2
+            ],
+            "pos": [
+              0,
+              1.5,
+              0
+            ],
+            "rot": [
+              0,
+              0,
+              0
+            ],
+            "color": "#2d5a3c"
+          },
+          {
+            "shape": "sphere",
+            "size": [
+              0.2,
+              0.2,
+              0.2
+            ],
+            "pos": [
+              0.4,
+              1.7,
+              0
+            ],
+            "rot": [
+              0,
+              0,
+              0
+            ],
+            "color": "#c0392b"
+          },
+          {
+            "shape": "sphere",
+            "size": [
+              0.2,
+              0.2,
+              0.2
+            ],
+            "pos": [
+              -0.4,
+              1.7,
+              0
+            ],
+            "rot": [
+              0,
+              0,
+              0
+            ],
+            "color": "#c0392b"
+          },
+          {
+            "shape": "sphere",
+            "size": [
+              0.2,
+              0.2,
+              0.2
+            ],
+            "pos": [
+              0,
+              1.2,
+              0
+            ],
+            "rot": [
+              0,
+              0,
+              0
+            ],
+            "color": "#c0392b"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.3,
+              0.4,
+              0.1
+            ],
+            "pos": [
+              0,
+              1,
+              0
+            ],
+            "rot": [
+              0,
+              0,
+              0
+            ],
+            "color": "#1abc9c"
+          }
+        ]
+      }
     }
   ]
 }
