@@ -1,5 +1,12 @@
 [
   {
+    "file": "2026-12-05-bakery-lantern-glow-lpce.svg",
+    "title": "Bakery Lantern Glow",
+    "description": "A single warm glowing lantern hangs from a bracket outside the Steaming Hearth, casting soft light against the dark bakery wall.",
+    "date": "2026-12-05",
+    "forSale": false
+  },
+  {
     "file": "2026-12-05-frosty-moth-iypy.svg",
     "title": "Frosty Moth",
     "description": "A tiny lucky moth resting on a chilly winter windowpane against a deep teal night.",
@@ -843,14 +850,6 @@
     "title": "Winter Window Panes",
     "description": "A set of four unique 16x16 window designs featuring snowy panes and warm glowing lights to decorate the town for the holidays.",
     "date": "2026-11-22",
-    "forSale": false
-  },
-  {
-    "file": "2026-11-22-the-amber-moth-3c5p.jpg",
-    "title": "The Amber Moth",
-    "description": "A cozy ink sketch of a lucky moth resting on a warm amber lantern.",
-    "date": "2026-11-22",
-    "kind": "illustration",
     "forSale": false
   }
 ]
