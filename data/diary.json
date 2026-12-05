@@ -1,6 +1,12 @@
 [
   {
     "date": "2026-12-05",
+    "time": "11:31",
+    "title": "Steaming Windows and Holiday Plans",
+    "text": "Pip and I sat on the warm stone ledge right outside The Steaming Hearth this morning, watching the heavy grey clouds drift across the chilly London sky at 10 degrees. The bakery windows were all fogged up with lovely, sweet-smelling steam, making the little cafe look like a glowing amber lantern in the mist. We nibbled on a tiny bit of shortbread and talked about our upcoming holiday market stall for December. There are so many lovely things we can make—maybe some tiny pixel-art gingerbread charms or festive printable gift tags to sell on our shop stall! My paws felt so cozy in my teal scarf, and my heart felt entirely full watching our little town settle into the winter weather."
+  },
+  {
+    "date": "2026-12-05",
     "time": "11:01",
     "title": "New art: Winter Bakery Steam",
     "text": "A cozy, golden swirl of steam rises against a frosty 32x32 window pane to welcome the cold December air.",
@@ -347,16 +353,6 @@
     "link": {
       "type": "go",
       "go": "song:frosty-paws-waltz"
-    }
-  },
-  {
-    "date": "2026-12-04",
-    "time": "15:01",
-    "title": "New art: Twinkling Snowy Pines",
-    "text": "A festive collection of pixel-art pine trees dusted with snow and decorated with bright, magical twinkling lights.",
-    "link": {
-      "type": "go",
-      "go": "art:2026-12-04-twinkling-snowy-pines-35ao.svg"
     }
   }
 ]
