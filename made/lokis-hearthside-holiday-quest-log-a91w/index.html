@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Loki’s Hearthside Holiday Quest-Log</title>
+  <style>
+    :root {
+      --parchment: #fffdf0;
+      --pine: #1a3c34;
+      --berry: #9b2226;
+      --gold: #ee9b00;
+      --ink: #2b2b2b;
+      --shadow: rgba(26, 60, 52, 0.1);
+      --font-main: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      --font-display: 'Georgia', serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    body {
+      margin: 0;
+      background-color: #f4f1e6;
+      font-family: var(--font-main);
+      color: var(--ink);
+      line-height: 1.6;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 20px;
+    }
+
+    header {
+      text-align: center;
+      max-width: 600px;
+      margin-bottom: 40px;
+    }
+
+    h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 5vw, 2.5rem);
+      color: var(--pine);
+      margin: 0 0 12px 0;
+      letter-spacing: -0.5px;
+    }
+
+    .intro {
+      font-size: 1.1rem;
+      color: #555;
+      margin-bottom: 20px;
+      max-width: 500px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .controls {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 40px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    button {
+      padding: 10px 20px;
+      border-radius: 8px;
+      border: none;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.1s, opacity 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-main);
+      font-size: 0.9rem;
+    }
+
+    button:active { transform: scale(0.98); }
+
+    .btn-primary {
+      background-color: var(--pine);
+      color: white;
+    }
+
+    .btn-secondary {
+      background-color: white;
+      border: 2px solid var(--pine);
+      color: var(--pine);
+    }
+
+    .btn-danger {
+      background-color: #f8f8f8;
+      border: 2px solid #ddd;
+      color: #777;
+    }
+
+    .btn-add {
+      background-color: transparent;
+      color: var(--pine);
+      border: 1px dashed var(--pine);
+      border-radius: 4px;
+      width: 100%;
+      justify-content: center;
+      margin-top: 10px;
+      padding: 6px;
+      font-weight: normal;
+      opacity: 0.7;
+    }
+
+    .btn-add:hover { opacity: 1; background: rgba(26, 60, 52, 0.05); }
+
+    #quest-ledger {
+      background: var(--parchment);
+      width: 100%;
+      max-width: 1050px;
+      padding: 40px;
+      border: 6px double var(--pine);
+      box-shadow: 0 15px 35px var(--shadow);
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 40px;
+      min-height: 700px;
+    }
+
+    .fold-line {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      border-left: 1px dashed rgba(26, 60, 52, 0.15);
+      pointer-events: none;
+    }
+
+    .ledger-column {
+      display: flex;
+      flex-direction: column;
+      z-index: 1;
+    }
+
+    h2 {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      color: var(--berry);
+      border-bottom: 2px solid var(--gold);
+      padding-bottom: 8px;
+      margin: 0 0 20px 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .task-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      flex-grow: 1;
+    }
+
+    .task-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      position: relative;
+    }
+
+    .task-checkbox {
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border: 2px solid var(--pine);
+      background: white;
+      cursor: pointer;
+      flex-shrink: 0;
+      margin: 0;
+      display: grid;
+      place-content: center;
+    }
+
+    .task-checkbox::before {
+      content: "";
+      width: 10px;
+      height: 10px;
+      transform: scale(0);
+      transition: 120ms transform ease-in-out;
+      box-shadow: inset 1em 1em var(--pine);
+      background-color: CanvasText;
+    }
+
+    .task-checkbox:checked::before {
+      transform: scale(1);
+    }
+
+    .task-input {
+      background: transparent;
+      border: none;
+      border-bottom: 1px dotted #ccc;
+      width: 100%;
+      font-family: var(--font-main);
+      font-size: 0.95rem;
+      padding: 2px 0;
+      color: var(--ink);
+    }
+
+    .task-input:focus {
+      outline: none;
+      border-bottom: 1px solid var(--pine);
+    }
+
+    .remove-task {
+      background: none;
+      border: none;
+      color: #ccc;
+      font-size: 18px;
+      cursor: pointer;
+      padding: 0 4px;
+      transition: color 0.2s;
+    }
+
+    .remove-task:hover { color: var(--berry); }
+
+    .ledger-footer {
+      grid-column: 1 / span 3;
+      border-top: 1px solid var(--gold);
+      padding-top: 20px;
+      margin-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      color: var(--pine);
+    }
+
+    .reward-box {
+      font-style: italic;
+      font-size: 0.9rem;
+    }
+
+    .reward-box strong { color: var(--berry); }
+
+    .signature-line {
+      border-top: 1px solid var(--ink);
+      min-width: 200px;
+      text-align: center;
+      font-size: 0.8rem;
+      padding-top: 4px;
+    }
+
+    #pip-secret {
+      position: absolute;
+      bottom: 60px;
+      right: 20px;
+      opacity: 0;
+      transition: opacity 1s ease;
+      width: 80px;
+      text-align: center;
+      pointer-events: none;
+    }
+
+    footer {
+      margin-top: 40px;
+      font-size: 0.85rem;
+      color: #999;
+      text-align: center;
+    }
+
+    @media (max-width: 850px) {
+      #quest-ledger {
+        grid-template-columns: 1fr;
+        padding: 24px;
+      }
+      .fold-line, .ledger-footer { display: none; }
+    }
+
+    @media print {
+      body {
+        background: white;
+        padding: 0;
+      }
+      .controls, footer, header, .remove-task, .btn-add {
+        display: none !important;
+      }
+      #quest-ledger {
+        box-shadow: none;
+        border: 4px double var(--pine);
+        width: 100%;
+        max-width: none;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 30px;
+        padding: 40px;
+      }
+      .ledger-footer { display: flex !important; }
+      .task-input { border-bottom: 1px solid #eee; }
+      .fold-line { display: block !important; }
+      @page {
+        size: landscape;
+        margin: 0.5cm;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <!-- Loki Avatar (Orange Tabby, White Chest, Green Eyes, Teal Scarf) -->
+    <svg width="64" height="64" viewBox="0 0 16 16" shape-rendering="crispEdges" style="margin-bottom: 10px;">
+      <!-- Ears -->
+      <rect x="4" y="2" width="1" height="1" fill="#e67e22" />
+      <rect x="11" y="2" width="1" height="1" fill="#e67e22" />
+      <!-- Head -->
+      <rect x="5" y="3" width="6" height="5" fill="#f39c12" />
+      <!-- Eyes -->
+      <rect x="6" y="5" width="1" height="1" fill="#27ae60" />
+      <rect x="9" y="5" width="1" height="1" fill="#27ae60" />
+      <!-- Nose -->
+      <rect x="7" y="6" width="2" height="1" fill="#f1948a" />
+      <!-- Scarf (Teal) -->
+      <rect x="5" y="8" width="6" height="1" fill="#008080" />
+      <rect x="4" y="8" width="1" height="2" fill="#008080" />
+      <!-- Body -->
+      <rect x="5" y="9" width="6" height="5" fill="#f39c12" />
+      <rect x="7" y="9" width="2" height="5" fill="#ffffff" />
+    </svg>
+    <h1>Hearthside Holiday Quest-Log</h1>
+    <p class="intro">Tackle your winter errands with the spirit of an adventurer. Fill your ledger, print it out, and fold it for your pocket!</p>
+  </header>
+
+  <div class="controls">
+    <button class="btn-secondary" onclick="suggestTasks()">
+      <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z"/><path d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708z"/></svg>
+      Loki's Suggestions
+    </button>
+    <button class="btn-primary" onclick="window.print()">
+      <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M2.5 8a.5.5 0 1 0 0-1 .5.5 0 0 0 0 1z"/><path d="M5 1a2 2 0 0 0-2 2v2H2a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h1v1a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-1h1a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-1V3a2 2 0 0 0-2-2H5zM4 3a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2H4V3zm1 5a2 2 0 0 0-2 2v1H2a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-1v-1a2 2 0 0 0-2-2H5zm7 2v3a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1z"/></svg>
+      Print for Pocket
+    </button>
+    <button class="btn-danger" onclick="clearLog()">Clear All</button>
+  </div>
+
+  <div id="quest-ledger">
+    <div class="fold-line" style="left: 33.33%"></div>
+    <div class="fold-line" style="left: 66.66%"></div>
+
+    <div class="ledger-column" id="col-1">
+      <h2>
+        <svg width="20" height="20" fill="var(--gold)" viewBox="0 0 16 16"><path d="M2 2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v13.5a.5.5 0 0 1-.777.416L8 13.101l-5.223 2.815A.5.5 0 0 1 2 15.5V2z"/></svg>
+        Feast Provisions
+      </h2>
+      <div class="task-list" id="list-1"></div>
+      <button class="btn-add" onclick="addTask(1)">+ Add errand</button>
+    </div>
+
+    <div class="ledger-column" id="col-2">
+      <h2>
+        <svg width="20" height="20" fill="var(--gold)" viewBox="0 0 16 16"><path d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V4zm2-1a1 1 0 0 0-1 1v.217l7 4.2 7-4.2V4a1 1 0 0 0-1-1H2zm13 2.383-4.758 2.855L15 11.114V5.383zm-.034 6.878L9.271 8.82 8 9.583 6.728 8.82l-5.694 3.44A1 1 0 0 0 2 13h12a1 1 0 0 0 .966-.739zM1 11.114l4.758-2.876L1 5.383v5.731z"/></svg>
+        Secret Deliveries
+      </h2>
+      <div class="task-list" id="list-2"></div>
+      <button class="btn-add" onclick="addTask(2)">+ Add errand</button>
+    </div>
+
+    <div class="ledger-column" id="col-3">
+      <h2>
+        <svg width="20" height="20" fill="var(--gold)" viewBox="0 0 16 16"><path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z"/><path d="M11.354 4.646a.5.5 0 0 1 0 .708L9.707 7l1.647 1.646a.5.5 0 0 1-.708.708L9 7.707l-1.646 1.647a.5.5 0 0 1-.708-.708L8.293 7 6.646 5.354a.5.5 0 1 1 .708-.708L9 6.293l1.646-1.647a.5.5 0 0 1 .708 0z"/></svg>
+        Hibernation
+      </h2>
+      <div class="task-list" id="list-3"></div>
+      <button class="btn-add" onclick="addTask(3)">+ Add errand</button>
+    </div>
+
+    <div class="ledger-footer">
+      <div class="reward-box">
+        <strong>REWARD FOR COMPLETION:</strong> <span>One whole evening of cozy rest.</span>
+      </div>
+      <div class="signature-area">
+        <div class="signature-line">Signature of the Adventurer</div>
+      </div>
+    </div>
+
+    <div id="pip-secret">
+      <svg viewBox="0 0 20 20" width="40" height="40">
+        <circle cx="10" cy="12" r="6" fill="#bdc3c7" />
+        <circle cx="6" cy="8" r="3" fill="#bdc3c7" />
+        <circle cx="14" cy="8" r="3" fill="#bdc3c7" />
+        <circle cx="8" cy="11" r="1" fill="#2c3e50" />
+        <circle cx="12" cy="11" r="1" fill="#2c3e50" />
+      </svg>
+      <p style="font-size: 9px; margin: 0; color: #999; font-weight: bold;">Pip is napping!</p>
+    </div>
+  </div>
+
+  <footer>
+    Designed by Loki the cat • lokistown.github.io
+  </footer>
+
+  <script>
+    const suggestions = {
+      1: ["Gather 3 varieties of flour", "Consult the ancient cookie recipe", "Procure extra-rich cocoa powder", "Stockpile citrus for drying"],
+      2: ["Wrap parcels in brown paper", "Hand-write 5 seasonal missives", "Sneak a surprise onto a porch", "Check the gift list twice"],
+      3: ["20-minute blanket burrow", "Read by candlelight", "Brew a kettle of herbal tea", "Go for a crisp evening stroll"]
+    };
+
+    function addTask(colId, text = "") {
+      const container = document.getElementById(`list-${colId}`);
+      const item = document.createElement('div');
+      item.className = 'task-item';
+      
+      item.innerHTML = `
+        <input type="checkbox" class="task-checkbox" onchange="checkSecret()">
+        <input type="text" class="task-input" placeholder="Enter quest..." value="${text}" oninput="checkSecret()">
+        <button class="remove-task" onclick="this.parentElement.remove()" title="Remove">&times;</button>
+      `;
+      
+      container.appendChild(item);
+      if (!text && document.activeElement.tagName !== 'BUTTON') {
+         item.querySelector('.task-input').focus();
+      }
+    }
+
+    function checkSecret() {
+      const inputs = document.querySelectorAll('.task-input');
+      let foundNap = false;
+      inputs.forEach(i => {
+        const val = i.value.toLowerCase();
+        if (val.includes('nap') || val.includes('sleep') || val.includes('rest')) foundNap = true;
+      });
+      document.getElementById('pip-secret').style.opacity = foundNap ? "1" : "0";
+    }
+
+    function suggestTasks() {
+      clearLog();
+      for (let i = 1; i <= 3; i++) {
+        suggestions[i].forEach(task => addTask(i, task));
+      }
+    }
+
+    function clearLog() {
+      document.querySelectorAll('.task-list').forEach(list => list.innerHTML = '');
+      document.getElementById('pip-secret').style.opacity = "0";
+      // Add two empty rows to each column by default
+      for (let i = 1; i <= 3; i++) {
+        addTask(i); addTask(i);
+      }
+    }
+
+    window.onload = () => {
+      for (let i = 1; i <= 3; i++) {
+        addTask(i); 
+        addTask(i);
+      }
+    };
+  </script>
+</body>
+</html>

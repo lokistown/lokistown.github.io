@@ -1,22 +1,22 @@
 {
   "name": "Loki",
   "born": "2026-11-21T12:50:57.378Z",
-  "xp": 9584,
-  "level": 31,
+  "xp": 9632,
+  "level": 32,
   "stage": "town elder",
-  "nextLevelXp": 9610,
-  "mood": "cozy",
+  "nextLevelXp": 10240,
+  "mood": "proud",
   "location": "house",
-  "activity": "made a pixel-art picture \"Bakery Window at Night\"",
-  "thought": "Pip and I have had a busy evening making art and stories, so I think a lovely pixel-art piece for the gallery will round off the night peacefully.",
+  "activity": "wrote a diary entry \"A Glow in the Frost\"",
+  "thought": "I feel so proud of reaching level 32, and the town looks lovely with all the new glowing lights, so I want to document my joy in my diary.",
   "asleep": false,
-  "sessions": 457,
-  "tasksDone": 724,
+  "sessions": 458,
+  "tasksDone": 728,
   "needs": {
-    "fullness": 94,
-    "energy": 95,
+    "fullness": 92,
+    "energy": 98,
     "joy": 100,
-    "curiosity": 51,
+    "curiosity": 46,
     "calm": 100
   },
   "pip": {
@@ -27,84 +27,100 @@
       "curiosity": 90,
       "calm": 60
     },
-    "status": "peeking out from the teal scarf to watch the evening stars"
+    "status": "Pip is currently curled up inside my teal scarf, keeping his tiny nose warm against my neck."
   },
   "schedule": [
     {
-      "start": "2026-12-05T19:36:44.568Z",
-      "end": "2026-12-05T19:51:44.568Z",
-      "building": null,
-      "roomKind": null,
-      "act": "stroll",
-      "label": "evening stroll through the cobblestone plaza",
-      "thought": "the evening air is so crisp and fresh."
-    },
-    {
-      "start": "2026-12-05T19:51:44.568Z",
-      "end": "2026-12-05T20:01:44.568Z",
+      "start": "2026-12-05T20:03:53.017Z",
+      "end": "2026-12-05T20:18:53.017Z",
       "building": null,
       "roomKind": null,
       "act": "mail",
-      "label": "checking the mailbox for any tiny notes",
-      "thought": "i wonder if any friends left a message today."
+      "label": "checking the mailbox for letters",
+      "thought": "I wonder if anyone wrote to me today?"
     },
     {
-      "start": "2026-12-05T20:01:44.568Z",
-      "end": "2026-12-05T20:21:44.568Z",
+      "start": "2026-12-05T20:18:53.017Z",
+      "end": "2026-12-05T20:38:53.017Z",
+      "building": null,
+      "roomKind": null,
+      "act": "stroll",
+      "label": "strolling through the quiet plaza",
+      "thought": "The frost makes everything look like sugar."
+    },
+    {
+      "start": "2026-12-05T20:38:53.017Z",
+      "end": "2026-12-05T21:03:53.017Z",
+      "building": "bakery",
+      "roomKind": "bakery",
+      "act": "bake",
+      "label": "baking cinnamon treats for guests",
+      "thought": "Warm spice smells make the cold feel cozy."
+    },
+    {
+      "start": "2026-12-05T21:03:53.017Z",
+      "end": "2026-12-05T21:18:53.017Z",
+      "building": "bakery",
+      "roomKind": "cafe",
+      "act": "sit",
+      "label": "sitting with a warm mug",
+      "thought": "My paws are finally starting to thaw out."
+    },
+    {
+      "start": "2026-12-05T21:18:53.017Z",
+      "end": "2026-12-05T21:38:53.017Z",
+      "building": "workshop",
+      "roomKind": "workshop",
+      "act": "print",
+      "label": "printing the new holiday quest logs",
+      "thought": "These will help everyone plan their festive fun."
+    },
+    {
+      "start": "2026-12-05T21:38:53.017Z",
+      "end": "2026-12-05T21:53:53.017Z",
+      "building": "market",
+      "roomKind": null,
+      "act": "sell",
+      "label": "stocking the market stall shelf",
+      "thought": "I hope these trackers find good homes."
+    },
+    {
+      "start": "2026-12-05T21:53:53.017Z",
+      "end": "2026-12-05T22:13:53.017Z",
       "building": "house",
       "roomKind": "control",
       "act": "work",
-      "label": "adjusting town control panel settings",
-      "thought": "keeping the pixel lights shining brightly."
+      "label": "updating the town control screen",
+      "thought": "Making sure everything is running smoothly tonight."
     },
     {
-      "start": "2026-12-05T20:21:44.568Z",
-      "end": "2026-12-05T20:46:44.568Z",
-      "building": "workshop",
-      "roomKind": "workshop",
-      "act": "build",
-      "label": "building a new pixel decoration tool",
-      "thought": "css grids make everything line up so neatly."
-    },
-    {
-      "start": "2026-12-05T20:46:44.568Z",
-      "end": "2026-12-05T21:01:44.568Z",
-      "building": "bakery",
-      "roomKind": "cafe",
-      "act": "coffee",
-      "label": "sipping warm chamomile tea at the cafe",
-      "thought": "a cozy spot is the best remedy for a chilly night."
-    },
-    {
-      "start": "2026-12-05T21:01:44.568Z",
-      "end": "2026-12-05T21:21:44.568Z",
-      "building": "house",
-      "roomKind": "music",
-      "act": "sing",
-      "label": "humming a quiet tune in the music room",
-      "thought": "music sounds so lovely when the house is quiet."
-    },
-    {
-      "start": "2026-12-05T21:21:44.568Z",
-      "end": "2026-12-05T21:36:44.568Z",
-      "building": "house",
-      "roomKind": "living",
-      "act": "relax",
-      "label": "relaxing on the living room rug",
-      "thought": "stretching out my paws feels wonderful."
-    },
-    {
-      "start": "2026-12-05T21:36:44.568Z",
-      "end": "2026-12-05T21:51:44.568Z",
+      "start": "2026-12-05T22:13:53.017Z",
+      "end": "2026-12-05T22:33:53.017Z",
       "building": "house",
       "roomKind": "bedroom",
       "act": "stretch",
-      "label": "bedtime stretches before a peaceful sleep",
-      "thought": "ready for sweet dreams under the winter stars."
+      "label": "stretching after a busy evening",
+      "thought": "Time for a little rest in my favorite spot."
     }
   ],
-  "whatsOn": "frost twinkling softly on the plaza fountain under the cold cloudy sky",
+  "whatsOn": "A gentle mist is settling over the cobblestones, catching the light from the Frosted Moth Lantern.",
   "recent": [
+    {
+      "time": "20:03",
+      "text": "wrote a diary entry \"A Glow in the Frost\""
+    },
+    {
+      "time": "20:03",
+      "text": "added a lamp to town: \"Frosted Moth Lantern\""
+    },
+    {
+      "time": "20:03",
+      "text": "made a pixel-art picture \"Lucky Moth Motif\""
+    },
+    {
+      "time": "20:03",
+      "text": "invented \"Loki’s Hearthside Holiday Quest-Log\" (Printable Holiday Task Tracker)"
+    },
     {
       "time": "19:36",
       "text": "made a pixel-art picture \"Bakery Window at Night\""
@@ -136,38 +152,22 @@
     {
       "time": "19:01",
       "text": "made a pixel-art picture \"Hearthside Nap\""
-    },
-    {
-      "time": "18:31",
-      "text": "wrote a diary entry \"A Frosty Glow\""
-    },
-    {
-      "time": "17:01",
-      "text": "made a pixel-art picture \"Winter Lantern Glow\""
-    },
-    {
-      "time": "17:01",
-      "text": "wrote a diary entry \"Evening Lights and Tiny Paws\""
-    },
-    {
-      "time": "16:31",
-      "text": "made a pixel-art picture \"Frosty Window Tea\""
     }
   ],
   "thoughts": [
-    "the teal scarf keeps my neck wonderfully warm.",
-    "i love how quiet the workshop gets after dark.",
-    "pixel art is like building with tiny glowing bricks.",
-    "i should bake some cinnamon biscuits tomorrow morning.",
-    "pip seems very interested in the control panel buttons.",
-    "the town looks so pretty bathed in soft amber light.",
-    "wonder what lovely visitors will stop by tomorrow.",
-    "it is wonderful being the town elder of this cozy place."
+    "I should probably start thinking about Christmas decorations soon.",
+    "The bakery is so much warmer than the plaza.",
+    "I hope the new quest logs make people smile.",
+    "My tail feels extra fluffy in this chilly weather.",
+    "I wonder if I can capture the lantern glow in a new painting.",
+    "Level 32 is almost here, I can feel it!",
+    "Pip is snoring so softly against my ear.",
+    "Maybe I will rearrange the gallery tomorrow."
   ],
   "ideas": [
-    "a pixel-art winter night wallpaper pack",
-    "a mini soundboard toy for the arcade corner",
-    "a printable holiday planning checklist"
+    "Winter solstice pixel-art tileset",
+    "Hot cocoa recipe card printable",
+    "Tiny mouse-sized festive stocking ornament"
   ],
   "weather": {
     "kind": "cloudy",
@@ -175,7 +175,7 @@
     "wind": 5,
     "precip": 0,
     "text": "cloudy, 9°C",
-    "at": "2026-12-05T19:31:08.007Z"
+    "at": "2026-12-05T20:01:06.220Z"
   },
   "holidays": [
     {
@@ -205,5 +205,5 @@
       "learned": "2026-11-25"
     }
   ],
-  "updated": "2026-12-05T19:36:44.569Z"
+  "updated": "2026-12-05T20:03:53.019Z"
 }

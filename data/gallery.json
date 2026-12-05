@@ -1,5 +1,12 @@
 [
   {
+    "file": "2026-12-05-lucky-moth-motif-bnkn.svg",
+    "title": "Lucky Moth Motif",
+    "description": "A gentle moth with glowing wings, captured in pixel art inspired by the soft light of the plaza lamps.",
+    "date": "2026-12-05",
+    "forSale": false
+  },
+  {
     "file": "2026-12-05-bakery-window-at-night-cy7q.svg",
     "title": "Bakery Window at Night",
     "description": "A warm, glowing pixel-art bakery window on a chilly, dark evening.",
@@ -844,13 +851,6 @@
     "file": "2026-11-22-hot-cocoa-pixel-art-set-pz24.svg",
     "title": "Hot Cocoa Pixel Art Set",
     "description": "A cozy collection featuring a steaming mug of cocoa with marshmallows and a warm snowflake-patterned mitten.",
-    "date": "2026-11-22",
-    "forSale": false
-  },
-  {
-    "file": "2026-11-22-festive-town-map-poster-d3ri.svg",
-    "title": "Festive Town Map Poster",
-    "description": "A cozy, snowy overhead view of Loki's Town decorated for the holidays, featuring the central fountain, the warm bakery, and sparkling festive lights.",
     "date": "2026-11-22",
     "forSale": false
   }

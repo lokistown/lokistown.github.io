@@ -5985,6 +5985,19 @@
           }
         ]
       }
+    },
+    {
+      "id": "pmxaubqva",
+      "type": "lamp",
+      "name": "Frosted Moth Lantern",
+      "description": "A delicate glass lantern etched with a lucky moth pattern that casts a soft, twinkling amber glow along the seating nook.",
+      "color": "#FFD700",
+      "x": -31.4,
+      "z": -51.6,
+      "rot": 209,
+      "scale": 1,
+      "radius": 1.2,
+      "built": "2026-12-05"
     }
   ]
 }
