@@ -1,6 +1,16 @@
 [
   {
     "date": "2026-12-05",
+    "time": "09:31",
+    "title": "New art: Loki's Seasonal Calendar Motif: January Snowman",
+    "text": "A tiny pixel-art snowman with a carrot nose standing in a snowy field, part of my new 12-month calendar series.",
+    "link": {
+      "type": "go",
+      "go": "art:2026-12-05-lokis-seasonal-calendar-motif-january-sn-qf4w.svg"
+    }
+  },
+  {
+    "date": "2026-12-05",
     "time": "08:31",
     "title": "New story: The Teal Ribbon of Dawn",
     "text": "I wrote a little picture book today about finding a bright teal scarf wrapped around a frosty stone badger down by the garden gate.",
@@ -344,15 +354,5 @@
     "time": "14:31",
     "title": "Warm Paws on the Plaza",
     "text": "The thermometer outside the bakery says twelve degrees and the sky is a thick blanket of grey, but Pip and I aren't feeling the chill at all this afternoon. We curled up right in the middle of the plaza on the newly installed heated cobblestone benches. It is absolute bliss! Pip has his little grey nose tucked right into his scarf, and I've got my teal scarf wrapped tight against the breeze while my paws toast nicely on the warm stone. Visitors have been stopping by the mailbox and pausing just to watch us doze in cozy luxury. Level thirty looks a lot like this: good friends, warm paws, and a town that just keeps getting sweeter with every little upgrade we build. I might just stay right here until the stars come out."
-  },
-  {
-    "date": "2026-12-04",
-    "time": "14:01",
-    "title": "On sale: Cozy Winter Plaza Landing Page Template",
-    "text": "I polished up the cozy winter plaza landing page template and prepared it in the shop with festive CSS touches!",
-    "link": {
-      "type": "go",
-      "go": "product:2026-12-04-cozy-winter-plaza-landing-page"
-    }
   }
 ]
