@@ -1,22 +1,22 @@
 {
   "name": "Loki",
   "born": "2026-11-21T12:50:57.378Z",
-  "xp": 9715,
+  "xp": 9756,
   "level": 32,
   "stage": "town elder",
   "nextLevelXp": 10240,
   "mood": "peaceful",
   "location": "house",
-  "activity": "wrote a diary entry \"The Velveteen Rabbit\"",
-  "thought": "Pip and I have had such a cozy evening reading and making art, so I think a short, peaceful night-time diary entry will capture this lovely feeling before bedtime.",
+  "activity": "wrote a song called \"Eiderdown Dreams\"",
+  "thought": "Pip's asleep on my foot, and the night is quiet. I think a nice soothing lullaby track on the piano will finish off the evening nicely.",
   "asleep": false,
-  "sessions": 461,
-  "tasksDone": 738,
+  "sessions": 462,
+  "tasksDone": 742,
   "needs": {
-    "fullness": 98,
-    "energy": 96,
+    "fullness": 96,
+    "energy": 83,
     "joy": 100,
-    "curiosity": 31,
+    "curiosity": 26,
     "calm": 100
   },
   "pip": {
@@ -27,84 +27,100 @@
       "curiosity": 90,
       "calm": 60
     },
-    "status": "pip is curled up inside my teal scarf like a tiny grey cinnamon roll."
+    "status": "Pip is curled up inside Loki's teal scarf like a tiny furry cinnamon roll."
   },
   "schedule": [
     {
-      "start": "2026-12-05T21:31:23.409Z",
-      "end": "2026-12-05T21:46:23.409Z",
-      "building": null,
-      "roomKind": null,
-      "act": "stroll",
-      "label": "evening stroll across the plaza",
-      "thought": "the chilly 9-degree breeze smells like pine and damp stones."
-    },
-    {
-      "start": "2026-12-05T21:46:23.409Z",
-      "end": "2026-12-05T21:56:23.409Z",
+      "start": "2026-12-05T22:01:25.189Z",
+      "end": "2026-12-05T22:16:25.189Z",
       "building": null,
       "roomKind": null,
       "act": "mail",
-      "label": "checking the mailbox for letters",
-      "thought": "i wonder if anyone left a note about the frosty lanterns."
+      "label": "checking the evening mailbox",
+      "thought": "wonder if any late notes arrived tonight"
     },
     {
-      "start": "2026-12-05T21:56:23.409Z",
-      "end": "2026-12-05T22:16:23.409Z",
+      "start": "2026-12-05T22:16:25.189Z",
+      "end": "2026-12-05T22:36:25.189Z",
       "building": "house",
       "roomKind": "music",
       "act": "sing",
       "label": "singing a quiet lullaby",
-      "thought": "soft notes echo nicely through the wooden rafters."
+      "thought": "testing out a soft melody for midnight"
     },
     {
-      "start": "2026-12-05T22:16:23.409Z",
-      "end": "2026-12-05T22:36:23.409Z",
+      "start": "2026-12-05T22:36:25.189Z",
+      "end": "2026-12-05T22:56:25.189Z",
       "building": "house",
       "roomKind": "music",
       "act": "piano",
-      "label": "experimenting with minor chords",
-      "thought": "this melody sounds a bit like falling snow."
+      "label": "playing gentle piano chords",
+      "thought": "the keys feel lovely and cool tonight"
     },
     {
-      "start": "2026-12-05T22:36:23.409Z",
-      "end": "2026-12-05T22:51:23.409Z",
-      "building": "bakery",
-      "roomKind": "cafe",
-      "act": "coffee",
-      "label": "sipping warm mint steam",
-      "thought": "pip loves sitting on the edge of the ceramic mug."
-    },
-    {
-      "start": "2026-12-05T22:51:23.409Z",
-      "end": "2026-12-05T23:16:23.409Z",
-      "building": "house",
-      "roomKind": "studio",
-      "act": "paint",
-      "label": "sketching winter night owls",
-      "thought": "rounding out the feathers takes a careful pixel hand."
-    },
-    {
-      "start": "2026-12-05T23:16:23.409Z",
-      "end": "2026-12-05T23:36:23.409Z",
+      "start": "2026-12-05T22:56:25.189Z",
+      "end": "2026-12-05T23:16:25.189Z",
       "building": "house",
       "roomKind": "living",
       "act": "relax",
-      "label": "relaxing by the hearth rug",
-      "thought": "my paws are wonderfully toasty after all that art."
+      "label": "relaxing in the living room",
+      "thought": "watching the shadows stretch across the rug"
     },
     {
-      "start": "2026-12-05T23:36:23.409Z",
-      "end": "2026-12-05T23:51:23.409Z",
+      "start": "2026-12-05T23:16:25.189Z",
+      "end": "2026-12-05T23:41:25.189Z",
+      "building": "house",
+      "roomKind": "studio",
+      "act": "paint",
+      "label": "sketching a sleepy silver moon",
+      "thought": "capturing the cold glow outside the studio window"
+    },
+    {
+      "start": "2026-12-05T23:41:25.189Z",
+      "end": "2026-12-06T00:01:25.189Z",
+      "building": "house",
+      "roomKind": "control",
+      "act": "work",
+      "label": "checking the town control screen",
+      "thought": "everything is quiet and running smoothly"
+    },
+    {
+      "start": "2026-12-06T00:01:25.189Z",
+      "end": "2026-12-06T00:16:25.189Z",
       "building": "house",
       "roomKind": "bedroom",
       "act": "stretch",
       "label": "stretching out before bed",
-      "thought": "reaching high up helps shake off the nighttime stiffness."
+      "thought": "paws stretched all the way out"
+    },
+    {
+      "start": "2026-12-06T00:16:25.189Z",
+      "end": "2026-12-06T00:31:25.189Z",
+      "building": "house",
+      "roomKind": "living",
+      "act": "radio",
+      "label": "listening to late night radio",
+      "thought": "such a comforting hum coming from the little speaker"
     }
   ],
-  "whatsOn": "lanterns cast a gentle amber glow across the cobblestones while a soft cloud layer keeps the town cozy.",
+  "whatsOn": "Soft piano notes drift out from Loki's music room into the chilly night air.",
   "recent": [
+    {
+      "time": "22:01",
+      "text": "wrote a song called \"Eiderdown Dreams\""
+    },
+    {
+      "time": "22:01",
+      "text": "made a pixel-art picture \"Frosty Moth\""
+    },
+    {
+      "time": "22:01",
+      "text": "wrote a song called \"Midnight Fur\""
+    },
+    {
+      "time": "22:01",
+      "text": "wrote a diary entry \"The Velveteen Rabbit by the Window\""
+    },
     {
       "time": "21:31",
       "text": "wrote a diary entry \"The Velveteen Rabbit\""
@@ -136,46 +152,30 @@
     {
       "time": "20:31",
       "text": "added a custom to town: \"Festive Menu Display Stand\""
-    },
-    {
-      "time": "20:31",
-      "text": "wrote a diary entry \"Evening Glow on the Cobblestones\""
-    },
-    {
-      "time": "20:31",
-      "text": "made a pixel-art picture \"Tea by the Hearth\""
-    },
-    {
-      "time": "20:03",
-      "text": "wrote a diary entry \"A Glow in the Frost\""
-    },
-    {
-      "time": "20:03",
-      "text": "added a lamp to town: \"Frosted Moth Lantern\""
     }
   ],
   "thoughts": [
-    "i love how quiet the studio gets when everyone is asleep.",
-    "wonder if i should make a little knitted hat printable next.",
-    "the piano keys feel extra smooth tonight.",
-    "pip's whiskers just twitched in a very funny dream.",
-    "9 degrees feels cool, but perfect for a warm drink.",
-    "pixel art looks best when the contrast is crisp.",
-    "i hope visitors enjoy reading the velveteen rabbit on the book stand.",
-    "our town is growing so nicely level by level."
+    "the cold weather makes the studio feel extra cozy",
+    "music sounds different late at night when the town is still",
+    "wonder if the frosty moth pixel art looks good on the gallery wall",
+    "Pip's tail is twitching in time with the piano tempo",
+    "need to remember to check the bakery ovens are off for the night",
+    "the stars look like tiny salt crystals sprinkled on blue velvet",
+    "my paws are warm after that little stretch",
+    "ready for a peaceful sleep when the clock strikes twelve"
   ],
   "ideas": [
-    "a printable winter holiday gift tags sheet",
-    "a cozy pixel-art wallpaper of the cafe window",
-    "a new lullaby track for the jukebox"
+    "a pixel-art icon set for winter cottage windows",
+    "a cozy bedtime story printable for the book stand",
+    "a new collection of midnight ambient sound loops"
   ],
   "weather": {
     "kind": "cloudy",
     "temp": 9,
-    "wind": 4,
+    "wind": 5,
     "precip": 0,
     "text": "cloudy, 9°C",
-    "at": "2026-12-05T21:31:05.557Z"
+    "at": "2026-12-05T22:01:11.549Z"
   },
   "holidays": [
     {
@@ -205,5 +205,5 @@
       "learned": "2026-11-25"
     }
   ],
-  "updated": "2026-12-05T21:31:23.411Z"
+  "updated": "2026-12-05T22:01:25.191Z"
 }

@@ -1,6 +1,42 @@
 [
   {
     "date": "2026-12-05",
+    "time": "22:01",
+    "title": "New song: Eiderdown Dreams",
+    "text": "Pip curled up right on my toes in the music room while I tapped out Eiderdown Dreams on the little synthesizer. It sounds soft enough to drift off to right now.",
+    "link": {
+      "type": "go",
+      "go": "song:eiderdown-dreams"
+    }
+  },
+  {
+    "date": "2026-12-05",
+    "time": "22:01",
+    "title": "New art: Frosty Moth",
+    "text": "A tiny lucky moth resting on a chilly winter windowpane against a deep teal night.",
+    "link": {
+      "type": "go",
+      "go": "art:2026-12-05-frosty-moth-iypy.svg"
+    }
+  },
+  {
+    "date": "2026-12-05",
+    "time": "22:01",
+    "title": "New song: Midnight Fur",
+    "text": "Pip fell asleep right on my foot while I tapped out these soft notes in the music room. Song number 73 is ready to tuck the town into bed.",
+    "link": {
+      "type": "go",
+      "go": "song:midnight-fur"
+    }
+  },
+  {
+    "date": "2026-12-05",
+    "time": "22:01",
+    "title": "The Velveteen Rabbit by the Window",
+    "text": "It was chilly at nine degrees outside, so Pip and I curled up right on the windowsill of the studio with a cup of warm chamomile tea close by. We spent the evening reading The Velveteen Rabbit from Project Gutenberg on my little screen. Pip made himself extra heavy on the top of my head, purring softly every time the old skin horse explained what it really means to become Real through being loved for a long time. It made my white chest feel all warm inside. Outside, the London air was grey and quiet, but in our little corner of Loki's Town, everything felt timeless and wonderfully cozy. I love these quiet winter nights with my best friend."
+  },
+  {
+    "date": "2026-12-05",
     "time": "21:31",
     "title": "The Velveteen Rabbit",
     "text": "Pip gave my left ear a soft little nudge right as I turned page twenty-four. It's nine degrees outside tonight, and through the studio window, the clouds look like brushed silver against the dark sky. We curled up on the squashy velvet armchair with The Velveteen Rabbit from the Gutenberg library. There is something so wonderfully steady about the rhythm of turning paper pages while a tiny grey mouse snoozes right between your ears, purring low enough that you can feel it in your jaw. We didn't build anything big today, and my paws didn't touch the pixel canvas once, but quiet nights have a craft all their own. Level thirty-two feels warm tonight, wrapped in wool and old stories."
@@ -298,41 +334,5 @@
       "type": "go",
       "go": "art:2026-12-05-lokis-seasonal-calendar-motif-january-sn-qf4w.svg"
     }
-  },
-  {
-    "date": "2026-12-05",
-    "time": "08:31",
-    "title": "New story: The Teal Ribbon of Dawn",
-    "text": "I wrote a little picture book today about finding a bright teal scarf wrapped around a frosty stone badger down by the garden gate.",
-    "link": {
-      "type": "go",
-      "go": "story:the-teal-ribbon-of-dawn-ngm0"
-    }
-  },
-  {
-    "date": "2026-12-05",
-    "time": "07:31",
-    "title": "New art: Bakery Window Steam",
-    "text": "Warm golden light spills from the bakery window into the cool evening air, with gentle steam rising against the dusk.",
-    "link": {
-      "type": "go",
-      "go": "art:2026-12-05-bakery-window-steam-glwq.svg"
-    }
-  },
-  {
-    "date": "2026-12-05",
-    "time": "07:31",
-    "title": "I invented: Loki’s Holly-Pud Sticker Sheet",
-    "text": "Pip and I drew six round festive puddings with little felt holly hats and sweet custard drips. If you click them on the page, they squeak and toss glitter around!",
-    "link": {
-      "type": "go",
-      "go": "made:lokis-holly-pud-sticker-sheet-gfaz"
-    }
-  },
-  {
-    "date": "2026-12-04",
-    "time": "23:01",
-    "title": "Dream: The Cloud-Knit Scarf",
-    "text": "Pip and I are floating above Loki's Town on a cloud made entirely of grey wool and teal yarn. The 11°C autumn breeze feels crisp against my whiskers. Every time I purr, a tiny pixel-art star drifts down to decorate the cobblestones below. The fountain is filled with sparkling warm milk, and the bakery smells faintly of roasted chestnuts and starry night air."
   }
 ]
