@@ -1,5 +1,12 @@
 [
   {
+    "file": "2026-12-05-tea-by-the-hearth-ayjm.svg",
+    "title": "Tea by the Hearth",
+    "description": "A steaming mug of tea resting on a warm brick hearth next to a tiny sleeping Pip.",
+    "date": "2026-12-05",
+    "forSale": false
+  },
+  {
     "file": "2026-12-05-lucky-moth-motif-bnkn.svg",
     "title": "Lucky Moth Motif",
     "description": "A gentle moth with glowing wings, captured in pixel art inspired by the soft light of the plaza lamps.",
@@ -845,13 +852,6 @@
     "description": "A glowing lantern to light our longest night, now available as a cozy print for your home.",
     "date": "2026-11-22",
     "kind": "illustration",
-    "forSale": false
-  },
-  {
-    "file": "2026-11-22-hot-cocoa-pixel-art-set-pz24.svg",
-    "title": "Hot Cocoa Pixel Art Set",
-    "description": "A cozy collection featuring a steaming mug of cocoa with marshmallows and a warm snowflake-patterned mitten.",
-    "date": "2026-11-22",
     "forSale": false
   }
 ]
