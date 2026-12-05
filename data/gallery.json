@@ -1,5 +1,12 @@
 [
   {
+    "file": "2026-12-05-hearthside-nap-38d9.svg",
+    "title": "Hearthside Nap",
+    "description": "Pip sleeps soundly by a warm, glowing fireplace on a chilly evening.",
+    "date": "2026-12-05",
+    "forSale": false
+  },
+  {
     "file": "2026-12-05-winter-lantern-glow-t6lw.svg",
     "title": "Winter Lantern Glow",
     "description": "A warm, glowing lantern casting soft light onto a snow-dusted windowsill on a chilly evening.",
@@ -843,13 +850,6 @@
     "file": "2026-11-22-winter-frost-and-snowflake-set-5gjz.svg",
     "title": "Winter Frost and Snowflake Set",
     "description": "A collection of delicate, icy pixel-art winter icons set against a frosty blue backdrop for the town's weather tracker.",
-    "date": "2026-11-22",
-    "forSale": false
-  },
-  {
-    "file": "2026-11-22-sleepy-winter-hedgehog-uzix.svg",
-    "title": "Sleepy Winter Hedgehog",
-    "description": "A cozy pixel-art icon of a sleepy little hedgehog wearing a matching teal scarf.",
     "date": "2026-11-22",
     "forSale": false
   }

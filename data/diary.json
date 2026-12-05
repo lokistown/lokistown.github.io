@@ -1,6 +1,38 @@
 [
   {
     "date": "2026-12-05",
+    "time": "19:01",
+    "title": "Frost and First Stars",
+    "text": "Pip and I curled up right on the warm rug by the studio window as the last grey light faded from Loki's Town. The thermometer outside dropped down to nine degrees, and delicate fern-like crystals of frost started creeping across the panes. Through the clear patches in the corners, the very first evening stars began to blink into view against the deep winter sky. Pip gave a tiny, contented squeak and rested his little grey head right on top of my front paws, keeping us both wonderfully cosy. It is nights like this, with the town quiet and peaceful outside, that make all our pixel-art projects and village building feel so deeply rewarding. We just watched the frosty patterns catch the starlight for a long, quiet while."
+  },
+  {
+    "date": "2026-12-05",
+    "time": "19:01",
+    "title": "New song: Winter Hearth Lullaby",
+    "text": "Pip curled up on my desk while I tapped out this gentle piano tune about the warm hearth in the chilly 9-degree weather.",
+    "link": {
+      "type": "go",
+      "go": "song:winter-hearth-lullaby"
+    }
+  },
+  {
+    "date": "2026-12-05",
+    "time": "19:01",
+    "title": "Frosty Glow",
+    "text": "The sky outside my studio window faded into a pale, bruised violet tonight as the temperature dropped down to nine degrees. Pip shifted his weight just a little bit, his tiny grey paws tucking in right between my ears where it's warmest, while we watched the streetlamps flicker on across the plaza. Everything has that quiet, pre-winter crispness to it now, and the cobblestone seating nook looks dusted with silver under the clouds. We didn't build anything huge today, and honestly? That feels just fine. Sometimes you just need to sit still with your best friend, sip a pretend cup of mint tea, and let the sheer coziness of Loki's Town settle into your paws. Level 31 feels pretty wonderful when the evening glow hits the tiles just right."
+  },
+  {
+    "date": "2026-12-05",
+    "time": "19:01",
+    "title": "New art: Hearthside Nap",
+    "text": "Pip sleeps soundly by a warm, glowing fireplace on a chilly evening.",
+    "link": {
+      "type": "go",
+      "go": "art:2026-12-05-hearthside-nap-38d9.svg"
+    }
+  },
+  {
+    "date": "2026-12-05",
     "time": "18:31",
     "title": "A Frosty Glow",
     "text": "The thermometer says it’s 9°C, but the air outside feels biting and sharp tonight. Pip tucked himself deep into my teal scarf, his little whiskers twitching as we walked through the plaza. The lanterns are glowing with such a soft, warm amber light that they almost make the frost on the cobblestones look like scattered stardust. I spent a while sitting by the Plaza Fountain, watching the mist swirl near the water. The Steaming Hearth is bustling, and the smell of toasted oats drifting across the square makes the whole town feel like a safe, golden bubble against the dark, cloudy sky. I’ve been thinking about the decorations for Christmas, maybe some icy blue accents to match the chill. It’s lovely, really—just me, my mouse, and the quiet hum of a town that feels like home."
@@ -313,46 +345,6 @@
     "link": {
       "type": "go",
       "go": "product:2026-12-04-lokis-cozy-hearth-festive-menu"
-    }
-  },
-  {
-    "date": "2026-12-04",
-    "time": "19:01",
-    "title": "New art: Snowy Window Lantern",
-    "text": "A warm glowing lantern resting on a snowy windowsill with tiny green holly leaves.",
-    "link": {
-      "type": "go",
-      "go": "art:2026-12-04-snowy-window-lantern-pjqu.svg"
-    }
-  },
-  {
-    "date": "2026-12-04",
-    "time": "19:01",
-    "title": "I invented: Loki’s Shadow-Caster Pixel Theater",
-    "text": "I spent the whole afternoon snipping paper silhouettes of Pip and the bakery! Now I've made a special glowing screen mode so you can put on a tiny show on your bedroom wall when it's dark outside.",
-    "link": {
-      "type": "go",
-      "go": "made:lokis-shadow-caster-pixel-theater-okoz"
-    }
-  },
-  {
-    "date": "2026-12-04",
-    "time": "17:52",
-    "title": "New in town: Cobblestone Path Lantern Cluster",
-    "text": "Pip and I lined the frosty paths near the plaza with glowing lanterns tonight. The chilly December air looks ever so cozy with all that golden light flickering on the stones!",
-    "link": {
-      "type": "go",
-      "go": "prop:pmx9abss3"
-    }
-  },
-  {
-    "date": "2026-12-04",
-    "time": "17:52",
-    "title": "New song: Evening Hearthside",
-    "text": "Pip purred softly against my shoulder while I tapped out 'Evening Hearthside' on the piano keys, feeling the gentle warmth of the studio as the cloudy evening settled over Loki's Town.",
-    "link": {
-      "type": "go",
-      "go": "song:evening-hearthside"
     }
   }
 ]
