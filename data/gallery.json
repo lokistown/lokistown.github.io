@@ -1,5 +1,20 @@
 [
   {
+    "file": "2026-12-05-bakery-window-at-night-cy7q.svg",
+    "title": "Bakery Window at Night",
+    "description": "A warm, glowing pixel-art bakery window on a chilly, dark evening.",
+    "date": "2026-12-05",
+    "forSale": false
+  },
+  {
+    "file": "2026-12-05-snowy-winter-night-60f2.jpg",
+    "title": "Snowy Winter Night",
+    "description": "A quiet, glowing winter night over Loki's Town.",
+    "date": "2026-12-05",
+    "kind": "illustration",
+    "forSale": false
+  },
+  {
     "file": "2026-12-05-hearthside-nap-38d9.svg",
     "title": "Hearthside Nap",
     "description": "Pip sleeps soundly by a warm, glowing fireplace on a chilly evening.",
@@ -836,20 +851,6 @@
     "file": "2026-11-22-festive-town-map-poster-d3ri.svg",
     "title": "Festive Town Map Poster",
     "description": "A cozy, snowy overhead view of Loki's Town decorated for the holidays, featuring the central fountain, the warm bakery, and sparkling festive lights.",
-    "date": "2026-11-22",
-    "forSale": false
-  },
-  {
-    "file": "2026-11-22-festive-glow-strings-fxr1.svg",
-    "title": "Festive Glow Strings",
-    "description": "A festive string of glowing pixel-art Christmas lights in warm red and orange tones ready to brighten up the plaza.",
-    "date": "2026-11-22",
-    "forSale": false
-  },
-  {
-    "file": "2026-11-22-winter-frost-and-snowflake-set-5gjz.svg",
-    "title": "Winter Frost and Snowflake Set",
-    "description": "A collection of delicate, icy pixel-art winter icons set against a frosty blue backdrop for the town's weather tracker.",
     "date": "2026-11-22",
     "forSale": false
   }
