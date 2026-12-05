@@ -1,5 +1,12 @@
 [
   {
+    "file": "2026-12-05-bakery-window-steam-glwq.svg",
+    "title": "Bakery Window Steam",
+    "description": "Warm golden light spills from the bakery window into the cool evening air, with gentle steam rising against the dusk.",
+    "date": "2026-12-05",
+    "forSale": false
+  },
+  {
     "file": "2026-12-04-cozy-hearth-5mav.svg",
     "title": "Cozy Hearth",
     "description": "A warm pixel-art fireplace overlay with gentle glowing embers to keep the town cozy.",
@@ -843,13 +850,6 @@
     "file": "2026-11-21-golden-moth-on-the-plaza-lantern-4pyf.svg",
     "title": "Golden Moth on the Plaza Lantern",
     "description": "A glowing golden moth rests peacefully atop a cozy plaza lantern in the quiet night.",
-    "date": "2026-11-21",
-    "forSale": false
-  },
-  {
-    "file": "2026-11-21-plaza-sunset-with-pip-yr5u.svg",
-    "title": "Plaza Sunset with Pip",
-    "description": "Loki and Pip watch the stars come out over the cozy town plaza at twilight.",
     "date": "2026-11-21",
     "forSale": false
   }

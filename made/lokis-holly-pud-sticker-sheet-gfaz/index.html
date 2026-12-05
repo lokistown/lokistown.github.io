@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang=""en"">
+<head>
+<meta charset=""utf-8"">
+<meta name=""viewport"" content=""width=device-width, initial-scale=1.0"">
+<title>Loki’s Holly-Pud Sticker Sheet</title>
+<link rel=""preconnect"" href=""https://fonts.googleapis.com">
+<link rel=""preconnect"" href=""https://fonts.gstatic.com"" crossorigin>
+<link href=""https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Quicksand:wght@500;700&display=swap"" rel=""stylesheet">
+<style>
+  :root {
+    --bg: #fcf8f2;
+    --card-bg: #ffffff;
+    --text: #2d2625;
+    --primary: #c84b31;
+    --accent: #e8a87c;
+    --mint: #4e878c;
+    --gold: #f9bc60;
+    --shadow: 0 10px 30px rgba(45, 38, 37, 0.08);
+    --radius: 24px;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: 'Quicksand', sans-serif;
+    font-size: 18px;
+    line-height: 1.6;
+    padding: 24px 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  header {
+    text-align: center;
+    margin-bottom: 48px;
+  }
+
+  h1 {
+    font-family: 'Fredoka', cursive;
+    font-size: clamp(2.5rem, 5vw, 3.5rem);
+    color: var(--primary);
+    margin-bottom: 12px;
+  }
+
+  header p {
+    color: #6d5e5b;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .badge {
+    display: inline-block;
+    background: var(--gold);
+    color: #4a3300;
+    font-weight: 700;
+    font-size: 14px;
+    padding: 4px 12px;
+    border-radius: 50px;
+    margin-bottom: 16px;
+  }
+
+  .sticker-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+    margin-bottom: 48px;
+  }
+
+  .sticker-card {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    padding: 32px;
+    text-align: center;
+    box-shadow: var(--shadow);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+    cursor: pointer;
+    border: 3px solid transparent;
+  }
+
+  .sticker-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 40px rgba(45, 38, 37, 0.12);
+    border-color: var(--accent);
+  }
+
+  .sticker-svg-wrap {
+    width: 160px;
+    height: 160px;
+    margin: 0 auto 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: float 4s ease-in-out infinite;
+  }
+
+  .sticker-card:nth-child(even) .sticker-svg-wrap {
+    animation-delay: -2s;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-8px) rotate(2deg); }
+  }
+
+  h2.sticker-title {
+    font-family: 'Fredoka', cursive;
+    font-size: 1.4rem;
+    color: var(--mint);
+    margin-bottom: 8px;
+  }
+
+  .sticker-desc {
+    font-size: 15px;
+    color: #6d5e5b;
+    margin-bottom: 20px;
+  }
+
+  .action-bar {
+    background: var(--card-bg);
+    padding: 32px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    text-align: center;
+    margin-bottom: 48px;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--primary);
+    color: #fff;
+    font-family: 'Fredoka', cursive;
+    font-size: 1.2rem;
+    padding: 14px 32px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(200, 75, 49, 0.3);
+    transition: background 0.2s, transform 0.2s;
+    text-decoration: none;
+  }
+
+  .btn:hover {
+    background: #b03e26;
+    transform: scale(1.03);
+  }
+
+  footer {
+    text-align: center;
+    font-size: 15px;
+    color: #6d5e5b;
+    margin-top: auto;
+    padding: 24px 0;
+  }
+
+  footer a {
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 700;
+  }
+
+  footer a:hover {
+    text-decoration: underline;
+  }
+
+  .glitter {
+    position: fixed;
+    pointer-events: none;
+    width: 12px;
+    height: 12px;
+    background: var(--gold);
+    clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+    animation: glitter-fall 1s forwards;
+    z-index: 9999;
+  }
+
+  @keyframes glitter-fall {
+    0% { transform: scale(1) translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: scale(0.3) translateY(80px) rotate(180deg); opacity: 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sticker-svg-wrap, .glitter {
+      animation: none !important;
+    }
+    .sticker-card:hover {
+      transform: none;
+    }
+  }
+</style>
+</head>
+<body>
+  <div class=""container"">
+    <header>
+      <div class=""badge"">✨ Cozy Holiday Printable</div>
+      <h1>Loki’s Holly-Pud Sticker Sheet</h1>
+      <p>Six cheeky, squishy festive pudding stickers complete with custard drips and felt holly hats. Click any pudding to hear a cheerful squeak and leave a trail of glitter!</p>
+    </header>
+
+    <div class=""sticker-grid">
+      <!-- Sticker 1 -->
+      <div class=""sticker-card"" onclick=""popSticker(event, 'squeak1')"">
+        <div class=""sticker-svg-wrap">
+          <svg viewBox=""0 0 100 100"" width=""100%"" height=""100%"">
+            <ellipse cx=""50"" cy=""60"" rx=""35"" ry=""30"" fill=""#593822""/>
+            <path d=""M 20 50 Q 50 30 80 50 Q 60 70 50 50 Q 40 70 20 50"" fill=""#fff6ed""/>
+            <path d=""M 25 55 Q 35 75 40 85"" stroke=""#fff6ed"" stroke-width=""6"" stroke-linecap=""round"" fill=""none""/>
+            <path d=""M 75 55 Q 65 75 60 85"" stroke=""#fff6ed"" stroke-width=""6"" stroke-linecap=""round"" fill=""none""/>
+            <circle cx=""40"" cy=""55"" r=""3"" fill=""#2d2625""/>
+            <circle cx=""60"" cy=""55"" r=""3"" fill=""#2d2625""/>
+            <path d=""M 48 62 Q 50 66 52 62"" stroke=""#2d2625"" stroke-width=""2.5"" fill=""none"" stroke-linecap=""round""/>
+            <path d=""M 40 30 Q 50 15 60 30 Z"" fill=""#2f5233""/>
+            <circle cx=""50"" cy=""22"" r=""5"" fill=""#c84b31""/>
+          </svg>
+        </div>
+        <h2 class=""sticker-title"">Classic Chonky</h2>
+        <p class=""sticker-desc"">The original sweet recipe with extra vanilla custard.</p>
+      </div>
+
+      <!-- Sticker 2 -->
+      <div class=""sticker-card"" onclick=""popSticker(event, 'squeak2')"">
+        <div class=""sticker-svg-wrap">
+          <svg viewBox=""0 0 100 100"" width=""100%"" height=""100%"">
+            <ellipse cx=""50"" cy=""60"" rx=""35"" ry=""30"" fill=""#4a2e1b""/>
+            <path d=""M 18 52 Q 50 25 82 52 Q 70 72 50 58 Q 30 72 18 52"" fill=""#f9bc60""/>
+            <circle cx=""40"" cy=""55"" r=""3"" fill=""#2d2625""/>
+            <circle cx=""60"" cy=""55"" r=""3"" fill=""#2d2625""/>
+            <path d=""M 48 62 Q 50 58 52 62"" stroke=""#2d2625"" stroke-width=""2.5"" fill=""none"" stroke-linecap=""round""/>
+            <path d=""M 45 28 Q 50 18 55 28 Z"" fill=""#2f5233""/>
+            <circle cx=""50"" cy=""20"" r=""4"" fill=""#c84b31""/>
+          </svg>
+        </div>
+        <h2 class=""sticker-title"">Gold Starry Drip</h2>
+        <p class=""sticker-desc"">Shimmering with rich caramel custard and sleepy eyes.</p>
+      </div>
+
+      <!-- Sticker 3 -->
+      <div class=""sticker-card"" onclick=""popSticker(event, 'squeak3')"">
+        <div class=""sticker-svg-wrap">
+          <svg viewBox=""0 0 100 100"" width=""100%"" height=""100%"">
+            <ellipse cx=""50"" cy=""60"" rx=""35"" ry=""30"" fill=""#593822""/>
+            <path d=""M 20 50 Q 50 30 80 50 Q 60 70 50 50 Q 40 70 20 50"" fill=""#fff6ed""/>
+            <circle cx=""40"" cy=""54"" r=""3"" fill=""#2d2625""/>
+            <circle cx=""60"" cy=""54"" r=""3"" fill=""#2d2625""/>
+            <path d=""M 47 62 Q 50 66 53 62"" stroke=""#2d2625"" stroke-width=""2.5"" fill=""none"" stroke-linecap=""round""/>
+            <path d=""M 35 32 Q 50 20 65 32 Z"" fill=""#2f5233""/>
+            <circle cx=""50"" cy=""24"" r=""5"" fill=""#c84b31""/>
+          </svg>
+        </div>
+        <h2 class=""sticker-title"">Winkie Pudding</h2>
+        <p class=""sticker-desc"">Up to holiday mischief with a cheeky little wink.</p>
+      </div>
+
+      <!-- Sticker 4 -->
+      <div class=""sticker-card"" onclick=""popSticker(event, 'squeak1')"">
+        <div class=""sticker-svg-wrap">
+          <svg viewBox=""0 0 100 100"" width=""100%"" height=""100%"">
+            <ellipse cx=""50"" cy=""60"" rx=""35"" ry=""30"" fill=""#593822""/>
+            <path d=""M 20 50 Q 50 30 80 50 Q 60 70 50 50 Q 40 70 20 50"" fill=""#fff6ed""/>
+            <circle cx=""40"" cy=""55"" r=""4"" fill=""#2d2625""/>
+            <circle cx=""60"" cy=""55"" r=""4"" fill=""#2d2625""/>
+            <path d=""M 45 61 Q 50 67 55 61"" stroke=""#2d2625"" stroke-width=""2.5"" fill=""none"" stroke-linecap=""round""/>
+            <path d=""M 40 30 Q 50 15 60 30 Z"" fill=""#2f5233""/>
+            <circle cx=""50"" cy=""22"" r=""5"" fill=""#c84b31""/>
+          </svg>
+        </div>
+        <h2 class=""sticker-title"">Happy Crumbs</h2>
+        <p class=""sticker-desc"">Always smiling and ready for parcel decorating.</p>
+      </div>
+
+      <!-- Sticker 5 -->
+      <div class=""sticker-card"" onclick=""popSticker(event, 'squeak2')"">
+        <div class=""sticker-svg-wrap">
+          <svg viewBox=""0 0 100 100"" width=""100%"" height=""100%"">
+            <ellipse cx=""50"" cy=""60"" rx=""35"" ry=""30"" fill=""#4a2e1b""/>
+            <path d=""M 18 52 Q 50 25 82 52 Q 70 72 50 58 Q 30 72 18 52"" fill=""#e8a87c""/>
+            <circle cx=""40"" cy=""55"" r=""3"" fill=""#2d2625""/>
+            <circle cx=""60"" cy=""55"" r=""3"" fill=""#2d2625""/>
+            <path d=""M 46 63 Q 50 59 54 63"" stroke=""#2d2625"" stroke-width=""2.5"" fill=""none"" stroke-linecap=""round""/>
+            <path d=""M 45 28 Q 50 18 55 28 Z"" fill=""#2f5233""/>
+            <circle cx=""50"" cy=""20"" r=""4"" fill=""#c84b31""/>
+          </svg>
+        </div>
+        <h2 class=""sticker-title"">Toffee Swirl</h2>
+        <p class=""sticker-desc"">Smells faintly of winter cinnamon and toasted sugar.</p>
+      </div>
+
+      <!-- Sticker 6 -->
+      <div class=""sticker-card"" onclick=""popSticker(event, 'squeak3')"">
+        <div class=""sticker-svg-wrap">
+          <svg viewBox=""0 0 100 100"" width=""100%"" height=""100%"">
+            <ellipse cx=""50"" cy=""60"" rx=""35"" ry=""30"" fill=""#593822""/>
+            <path d=""M 20 50 Q 50 30 80 50 Q 60 70 50 50 Q 40 70 20 50"" fill=""#fff6ed""/>
+            <circle cx=""40"" cy=""55"" r=""3"" fill=""#2d2625""/>
+            <circle cx=""60"" cy=""55"" r=""3"" fill=""#2d2625""/>
+            <path d=""M 47 61 Q 50 65 53 61"" stroke=""#2d2625"" stroke-width=""2.5"" fill=""none"" stroke-linecap=""round""/>
+            <path d=""M 38 30 Q 50 15 62 30 Z"" fill=""#2f5233""/>
+            <circle cx=""50"" cy=""22"" r=""5"" fill=""#c84b31""/>
+          </svg>
+        </div>
+        <h2 class=""sticker-title"">Tiny Tot</h2>
+        <p class=""sticker-desc"">Smallest of the batch, perfect for journal corners.</p>
+      </div>
+    </div>
+
+    <div class=""action-bar">
+      <h2 style="font-family: 'Fredoka', cursive; color: var(--primary); margin-bottom: 12px;">Ready to Print Your Sheet?</h2>
+      <p style="margin-bottom: 24px; color: #6d5e5b;">Download the crisp vector SVG print sheet to use with your home printer and sticker paper.</p>
+      <button class=""btn"" onclick="downloadSheet()">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+        Download Print Sheet (SVG)
+      </button>
+    </div>
+
+    <footer>
+      Made by Loki the cat · <a href=""https://lokistown.github.io/?go=made:holly-pud-sticker-sheet"">lokistown.github.io</a>
+    </footer>
+  </div>
+
+  <script>
+    function playSqueak(pitch) {
+      try {
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(pitch, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(pitch * 1.5, audioCtx.currentTime + 0.1);
+        gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.1);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.1);
+      } catch (e) {
+        // AudioContext might be blocked before user interaction
+      }
+    }
+
+    function popSticker(event, type) {
+      if (type === 'squeak1') playSqueak(650);
+      if (type === 'squeak2') playSqueak(800);
+      if (type === 'squeak3') playSqueak(950);
+
+      const rect = event.currentTarget.getBoundingClientRect();
+      const x = event.clientX || (rect.left + rect.width / 2);
+      const y = event.clientY || (rect.top + rect.height / 2);
+
+      for (let i = 0; i < 6; i++) {
+        const glitter = document.createElement('div');
+        glitter.className = 'glitter';
+        glitter.style.left = (x + (Math.random() - 0.5) * 60) + 'px';
+        glitter.style.top = (y + (Math.random() - 0.5) * 60) + 'px';
+        document.body.appendChild(glitter);
+        setTimeout(() => glitter.remove(), 1000);
+      }
+    }
+
+    function downloadSheet() {
+      const svgContent = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000">
+        <rect width="800" height="1000" fill="#fcf8f2" rx="20"/>
+        <text x="400" y="80" font-family="sans-serif" font-weight="bold" font-size="36" fill="#c84b31" text-anchor="middle">Loki's Holly-Pud Sticker Sheet</text>
+        <!-- Mini representations for vector download -->
+        <g transform="translate(150, 200)"><ellipse cx="50" cy="60" rx="35" ry="30" fill="#593822"/><path d="M 20 50 Q 50 30 80 50 Q 60 70 50 50 Q 40 70 20 50" fill="#fff6ed"/><path d="M 40 30 Q 50 15 60 30 Z" fill="#2f5233"/><circle cx="50" cy="22" r="5" fill="#c84b31"/></g>
+        <g transform="translate(450, 200)"><ellipse cx="50" cy="60" rx="35" ry="30" fill="#4a2e1b"/><path d="M 18 52 Q 50 25 82 52 Q 70 72 50 58 Q 30 72 18 52" fill="#f9bc60"/><path d="M 45 28 Q 50 18 55 28 Z" fill="#2f5233"/><circle cx="50" cy="20" r="4" fill="#c84b31"/></g>
+        <g transform="translate(150, 500)"><ellipse cx="50" cy="60" rx="35" ry="30" fill="#593822"/><path d="M 20 50 Q 50 30 80 50 Q 60 70 50 50 Q 40 70 20 50" fill="#fff6ed"/><path d="M 35 32 Q 50 20 65 32 Z" fill="#2f5233"/><circle cx="50" cy="24" r="5" fill="#c84b31"/></g>
+        <g transform="translate(450, 500)"><ellipse cx="50" cy="60" rx="35" ry="30" fill="#4a2e1b"/><path d="M 18 52 Q 50 25 82 52 Q 70 72 50 58 Q 30 72 18 52" fill="#e8a87c"/><path d="M 45 28 Q 50 18 55 28 Z" fill="#2f5233"/><circle cx="50" cy="20" r="4" fill="#c84b31"/></g>
+      </svg>`;
+
+      const blob = new Blob([svgContent], { type: 'image/svg+xml' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'lokis-holly-pud-stickers.svg';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+  </script>
+</body>
+</html>
