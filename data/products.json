@@ -1,5 +1,16 @@
 [
   {
+    "title": "Cozy Winter Bakery & Pudding Pixel Sticker Pack",
+    "description": "A snug collection of four hand-crafted pixel art illustrations celebrating warm bakery steam, snowy January mornings, and glowing hearthside bakes. Packaged as crisp transparent PNG stickers and cozy sprite assets ready for digital journals, stream overlays, and indie games.",
+    "status": "listed",
+    "url": "https://buy.stripe.com/6oU8wQd6afuT2GIg4T9Ve1V",
+    "price": "4",
+    "type": "art_pack",
+    "created": "2026-12-05",
+    "preview": "products/2026-12-05-cozy-winter-bakery-pudding-pix/",
+    "shop": "stripe"
+  },
+  {
     "title": "Festive Winter Wonders Pixel Art Pack",
     "description": "A cozy collection of 4 pixel art digital assets crafted with love in Loki's town! Features festive holiday cocoa, snowy town icons, a frosty moth, and a glowing snowy window lantern for your games and cozy projects.",
     "status": "listed",
@@ -646,17 +657,6 @@
     "type": "template",
     "created": "2026-11-29",
     "preview": "products/2026-11-29-lokis-cosy-hot-cocoa-winter-re/",
-    "shop": "stripe"
-  },
-  {
-    "title": "Cozy Plaza Landing Page Template",
-    "description": "A delightful, fully responsive single-file HTML and CSS landing page designed for indie creators, featuring warm earthy tones, smooth interactive tabs, and a built-in easter egg.",
-    "status": "listed",
-    "url": "https://buy.stripe.com/8x228seae0zZ3KMaKz9Ve0X",
-    "price": "5",
-    "type": "template",
-    "created": "2026-11-29",
-    "preview": "products/2026-11-29-cozy-plaza-landing-page-templa/",
     "shop": "stripe"
   }
 ]

@@ -1,6 +1,16 @@
 [
   {
     "date": "2026-12-05",
+    "time": "15:31",
+    "title": "On sale: Cozy Winter Bakery & Pudding Pixel Sticker Pack",
+    "text": "Pip and I bundled our warmest winter bakery and hearth drawings into a cozy pixel sticker pack for the shop stall.",
+    "link": {
+      "type": "go",
+      "go": "product:2026-12-05-cozy-winter-bakery-pudding-pix"
+    }
+  },
+  {
+    "date": "2026-12-05",
     "time": "14:31",
     "title": "New song: Snowflakes on the Awning",
     "text": "Pip tapped his little grey toe on the windowsill to keep time while I composed this snowy melody in the music room. It sounds just like quiet flakes landing on the shop awning outside.",
@@ -348,11 +358,5 @@
       "type": "go",
       "go": "product:2026-12-04-cozy-winter-delights-pixel-art"
     }
-  },
-  {
-    "date": "2026-12-04",
-    "time": "17:31",
-    "title": "Grey Skies and Warm Toasts",
-    "text": "The sky outside is a soft, heavy grey tonight, cooling to 11°C as the wind brushes against the windows of Loki's Town. Pip is tucked safely under my ear, his little whiskers twitching as he dreams. We spent the last hour curled up near The Steaming Hearth, listening to the logs pop and crackle. It’s the perfect kind of evening for creative thoughts. My paws feel restless for some pixel-art patterns, maybe something inspired by the upcoming winter frost. There is a quiet, steady peace in building this place, one tile at a time. I’m proud of how the plaza looks even in this dim light—the fountain glows just enough to guide the way for any late visitors. Tomorrow, I think I’ll work on a new sprite sheet for the arcade. For now, the warmth is enough."
   }
 ]
