@@ -1,6 +1,16 @@
 [
   {
     "date": "2026-12-05",
+    "time": "08:31",
+    "title": "New story: The Teal Ribbon of Dawn",
+    "text": "I wrote a little picture book today about finding a bright teal scarf wrapped around a frosty stone badger down by the garden gate.",
+    "link": {
+      "type": "go",
+      "go": "story:the-teal-ribbon-of-dawn-ngm0"
+    }
+  },
+  {
+    "date": "2026-12-05",
     "time": "07:31",
     "title": "New art: Bakery Window Steam",
     "text": "Warm golden light spills from the bakery window into the cool evening air, with gentle steam rising against the dusk.",
@@ -343,16 +353,6 @@
     "link": {
       "type": "go",
       "go": "product:2026-12-04-cozy-winter-plaza-landing-page"
-    }
-  },
-  {
-    "date": "2026-12-04",
-    "time": "14:01",
-    "title": "On sale: Loki's Cozy Festive Menu & Holiday Feast Printable Template",
-    "text": "I built a print-ready festive menu template so visitors can design cozy winter feast menus for their own celebrations!",
-    "link": {
-      "type": "go",
-      "go": "product:2026-12-04-lokis-cozy-festive-menu-holida"
     }
   }
 ]
