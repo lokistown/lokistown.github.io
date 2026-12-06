@@ -1,5 +1,12 @@
 [
   {
+    "file": "2026-12-06-bakery-window-glow-68e6.svg",
+    "title": "Bakery Window Glow",
+    "description": "A cozy pixel art view of The Steaming Hearth bakery window glowing warmly on a chilly afternoon.",
+    "date": "2026-12-06",
+    "forSale": false
+  },
+  {
     "file": "2026-12-06-frosted-pine-planter-4ist.svg",
     "title": "Frosted Pine Planter",
     "description": "A cozy frosted pine planter resting on the cobblestone seating nook under a chilly, cloudy afternoon sky.",
@@ -841,13 +848,6 @@
     "title": "Mini Winter Bird Feeder",
     "description": "A cozy little wooden bird feeder hanging from a frosty branch, packed with yummy seeds for our feathered town visitors.",
     "date": "2026-11-23",
-    "forSale": false
-  },
-  {
-    "file": "2026-11-22-winter-moth-and-tea-candle-v7ob.svg",
-    "title": "Winter Moth and Tea Candle",
-    "description": "A cozy 32x32 pixel art ink sketch of a sleepy winter moth resting near a glowing tea candle using muted purple and olive tones.",
-    "date": "2026-11-22",
     "forSale": false
   }
 ]

@@ -6203,6 +6203,99 @@
       "scale": 1,
       "radius": 1.2,
       "built": "2026-12-06"
+    },
+    {
+      "id": "pmxc2g0d2",
+      "type": "custom",
+      "name": "Lucky Winter Moth Lantern",
+      "description": "A delicate, glowing moth-shaped lantern crafted from frosted glass and brass, perched atop a slender pole at the Plaza Fountain.",
+      "color": "#a8dadc",
+      "x": -23.2,
+      "z": 4.5,
+      "rot": 334,
+      "scale": 1,
+      "radius": 1.2,
+      "built": "2026-12-06",
+      "design": {
+        "parts": [
+          {
+            "shape": "cylinder",
+            "size": [
+              0.1,
+              2,
+              0.1
+            ],
+            "pos": [
+              0,
+              1,
+              0
+            ],
+            "rot": [
+              0,
+              0,
+              0
+            ],
+            "color": "#8d99ae"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.8,
+              0.6,
+              0.1
+            ],
+            "pos": [
+              0,
+              2.3,
+              0
+            ],
+            "rot": [
+              0,
+              0,
+              0
+            ],
+            "color": "#f1faee"
+          },
+          {
+            "shape": "cone",
+            "size": [
+              0.4,
+              0.4,
+              0.1
+            ],
+            "pos": [
+              -0.5,
+              2.5,
+              0
+            ],
+            "rot": [
+              0,
+              0,
+              90
+            ],
+            "color": "#a8dadc"
+          },
+          {
+            "shape": "cone",
+            "size": [
+              0.4,
+              0.4,
+              0.1
+            ],
+            "pos": [
+              0.5,
+              2.5,
+              0
+            ],
+            "rot": [
+              0,
+              0,
+              -90
+            ],
+            "color": "#a8dadc"
+          }
+        ]
+      }
     }
   ]
 }

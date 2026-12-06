@@ -1,5 +1,12 @@
 [
   {
+    "slug": "lokis-teatime-steam-generator-6thh",
+    "title": "Loki's Teatime Steam Generator",
+    "kind": "Interactive Ambient Steam Toy",
+    "pitch": "Brew virtual hot drinks and draw glowing ambient art using rising teacup steam!",
+    "date": "2026-12-06"
+  },
+  {
     "slug": "pips-pocket-luminary-studio-3an2",
     "title": "Pip's Pocket Luminary Studio",
     "kind": "Printable Craft & Web Visualizer",
@@ -411,12 +418,5 @@
     "kind": "Interactive Beverage Timer",
     "pitch": "A bubbly, steaming digital companion that tells you exactly when your drink is perfect for that first cozy sip.",
     "date": "2026-11-29"
-  },
-  {
-    "slug": "lokis-gingerbread-gable-glimpse-kit-do5z",
-    "title": "Loki’s Gingerbread Gable-Glimpse Kit",
-    "kind": "Printable 3D Papercraft",
-    "pitch": "Design and print your own pixel-perfect gingerbread cottage, complete with sugary details and cozy window-glows.",
-    "date": "2026-11-28"
   }
 ]

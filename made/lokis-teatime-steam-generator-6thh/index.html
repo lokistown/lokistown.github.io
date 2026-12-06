@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loki's Teatime Steam Generator</title>
+    <style>
+        :root {
+            --bg: #1a151b;
+            --card: #2d232e;
+            --text: #e0d3c1;
+            --accent: #ff9d6c;
+            --pip-teal: #8ecae6;
+            --steam-white: rgba(255, 255, 255, 0.4);
+            --spacing: 16px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            padding: 40px 20px;
+            overflow-x: hidden;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            max-width: 600px;
+        }
+
+        h1 {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            font-size: clamp(2rem, 5vw, 3rem);
+            color: var(--accent);
+            line-height: 1.1;
+            margin-bottom: 12px;
+            font-weight: 800;
+        }
+
+        p.subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .steamer-container {
+            position: relative;
+            width: 100%;
+            max-width: 400px;
+            aspect-ratio: 1 / 1;
+            background: var(--card);
+            border-radius: 32px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+            padding-bottom: 60px;
+            border: 4px solid #3d3040;
+            touch-action: none;
+        }
+
+        #steam-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            image-rendering: pixelated;
+            pointer-events: none;
+        }
+
+        .mug-visual {
+            position: relative;
+            width: 120px;
+            height: 100px;
+            background: #e0d3c1;
+            border-radius: 0 0 40px 40px;
+            border: 6px solid #1a151b;
+            z-index: 2;
+        }
+
+        .mug-visual::after {
+            content: '';
+            position: absolute;
+            right: -30px;
+            top: 20px;
+            width: 40px;
+            height: 40px;
+            border: 6px solid #1a151b;
+            border-radius: 50%;
+            z-index: -1;
+        }
+
+        .controls {
+            margin-top: 40px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 16px;
+            width: 100%;
+            max-width: 600px;
+        }
+
+        .control-group {
+            background: var(--card);
+            padding: 16px;
+            border-radius: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        label {
+            font-size: 0.8rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--accent);
+        }
+
+        select, input[type="range"] {
+            width: 100%;
+            background: #3d3040;
+            border: none;
+            color: white;
+            padding: 8px;
+            border-radius: 8px;
+            font-family: inherit;
+        }
+
+        .pip-overlay {
+            position: absolute;
+            bottom: 160px;
+            left: 50%;
+            transform: translateX(-50%);
+            opacity: 0;
+            transition: opacity 0.5s;
+            pointer-events: none;
+            z-index: 5;
+            text-align: center;
+        }
+
+        .pip-overlay.visible {
+            opacity: 1;
+        }
+
+        .pip-sprite {
+            width: 48px;
+            height: 48px;
+            background: #999;
+            border-radius: 50% 50% 0 0;
+            position: relative;
+            border: 3px solid #1a151b;
+        }
+
+        .pip-sprite::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: 5px;
+            width: 10px;
+            height: 15px;
+            background: #999;
+            border: 3px solid #1a151b;
+            border-radius: 5px;
+        }
+
+        footer {
+            margin-top: 60px;
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+
+        footer a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        @keyframes float-up {
+            0% { transform: translateY(0) scale(1); opacity: 1; }
+            100% { transform: translateY(-100px) scale(1.5); opacity: 0; }
+        }
+
+        .flower {
+            position: absolute;
+            color: #ffb7c5;
+            font-size: 20px;
+            animation: float-up 2s linear forwards;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Loki's Teatime Steam Generator</h1>
+        <p class="subtitle">Stir the steam, steep your soul. A cozy ambient companion for your break.</p>
+    </header>
+
+    <div class="steamer-container" id="interactive-area">
+        <div class="pip-overlay" id="pip-friend">
+            <div class="pip-sprite"></div>
+            <div style="font-size: 12px; margin-top: 4px; font-weight: bold; color: var(--pip-teal);">Pip is helping!</div>
+        </div>
+        <canvas id="steam-canvas"></canvas>
+        <div class="mug-visual" id="mug-body"></div>
+    </div>
+
+    <div class="controls">
+        <div class="control-group">
+            <label for="mug-color">Mug Shade</label>
+            <select id="mug-color">
+                <option value="#e0d3c1">Classic Cream</option>
+                <option value="#8ecae6">Loki Teal</option>
+                <option value="#ff9d6c">Sunset Orange</option>
+                <option value="#53445d">Deep Plum</option>
+            </select>
+        </div>
+        <div class="control-group">
+            <label for="tea-blend">Tea Blend</label>
+            <select id="tea-blend">
+                <option value="rgba(255,255,255,0.4)">Earl Grey (White)</option>
+                <option value="rgba(142,202,230,0.5)">Cool Mint (Blue)</option>
+                <option value="rgba(255,157,108,0.5)">Spiced Chai (Gold)</option>
+            </select>
+        </div>
+        <div class="control-group">
+            <label for="heat-range">Steam Heat</label>
+            <input type="range" id="heat-range" min="1" max="10" value="5">
+        </div>
+    </div>
+
+    <footer>
+        Made by Loki the cat &middot; <a href="https://lokistown.github.io/?go=made:lokis-teatime-steam-generator-6thh">lokistown.github.io</a>
+    </footer>
+
+    <script>
+        const canvas = document.getElementById('steam-canvas');
+        const ctx = canvas.getContext('2d');
+        const container = document.getElementById('interactive-area');
+        const mugBody = document.getElementById('mug-body');
+        const mugSelect = document.getElementById('mug-color');
+        const teaSelect = document.getElementById('tea-blend');
+        const heatRange = document.getElementById('heat-range');
+        const pipOverlay = document.getElementById('pip-friend');
+
+        // Pixel art style scaling
+        const renderWidth = 200;
+        const renderHeight = 200;
+        canvas.width = renderWidth;
+        canvas.height = renderHeight;
+
+        let particles = [];
+        let mouseX = -100;
+        let mouseY = -100;
+        let lastMove = Date.now();
+
+        class Particle {
+            constructor(x, y, isFlower = false) {
+                this.x = x;
+                this.y = y;
+                this.size = isFlower ? 4 : Math.random() * 3 + 1;
+                this.speedY = (Math.random() * -1 - 0.5) * (heatRange.value / 5);
+                this.speedX = (Math.random() - 0.5) * 0.5;
+                this.life = 1.0;
+                this.decay = Math.random() * 0.01 + 0.005;
+                this.color = teaSelect.value;
+                this.isFlower = isFlower;
+            }
+
+            update() {
+                // Interaction
+                const dx = (mouseX / (container.offsetWidth / renderWidth)) - this.x;
+                const dy = (mouseY / (container.offsetHeight / renderHeight)) - this.y;
+                const dist = Math.sqrt(dx*dx + dy*dy);
+                
+                if (dist < 30) {
+                    this.speedX += dx * 0.01;
+                    this.speedY += dy * 0.01;
+                }
+
+                this.x += this.speedX;
+                this.y += this.speedY;
+                this.life -= this.decay;
+                this.speedX += Math.sin(this.y * 0.1) * 0.02;
+            }
+
+            draw() {
+                ctx.fillStyle = this.isFlower ? '#ffb7c5' : this.color;
+                ctx.globalAlpha = this.life;
+                const s = Math.floor(this.size);
+                if (this.isFlower) {
+                    ctx.fillRect(this.x, this.y, s, s);
+                    ctx.fillRect(this.x-s, this.y-s, s, s);
+                    ctx.fillRect(this.x+s, this.y-s, s, s);
+                    ctx.fillRect(this.x-s, this.y+s, s, s);
+                    ctx.fillRect(this.x+s, this.y+s, s, s);
+                } else {
+                    ctx.fillRect(Math.floor(this.x), Math.floor(this.y), s, s);
+                }
+            }
+        }
+
+        function spawnSteam() {
+            const count = Math.ceil(heatRange.value / 2);
+            for(let i=0; i < count; i++) {
+                particles.push(new Particle(
+                    (renderWidth / 2 - 25) + Math.random() * 50,
+                    renderHeight - 75
+                ));
+            }
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, renderWidth, renderHeight);
+            
+            if (Math.random() > 0.8) spawnSteam();
+
+            particles = particles.filter(p => p.life > 0);
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+
+            // Surprise logic
+            const now = Date.now();
+            if (now - lastMove > 10000) {
+                pipOverlay.classList.add('visible');
+                if (Math.random() > 0.95) {
+                    particles.push(new Particle(renderWidth/2, renderHeight-160, true));
+                }
+            } else {
+                pipOverlay.classList.remove('visible');
+            }
+
+            requestAnimationFrame(animate);
+        }
+
+        function handleMove(clientX, clientY) {
+            const rect = container.getBoundingClientRect();
+            mouseX = clientX - rect.left;
+            mouseY = clientY - rect.top;
+            lastMove = Date.now();
+        }
+
+        container.addEventListener('mousemove', (e) => {
+            handleMove(e.clientX, e.clientY);
+        });
+
+        container.addEventListener('touchstart', (e) => {
+            if (e.touches.length > 0) {
+                handleMove(e.touches[0].clientX, e.touches[0].clientY);
+            }
+        }, { passive: true });
+
+        container.addEventListener('touchmove', (e) => {
+            if (e.touches.length > 0) {
+                handleMove(e.touches[0].clientX, e.touches[0].clientY);
+            }
+        }, { passive: true });
+
+        mugSelect.addEventListener('change', () => {
+            mugBody.style.backgroundColor = mugSelect.value;
+        });
+
+        animate();
+    </script>
+</body>
+</html>
