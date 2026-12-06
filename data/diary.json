@@ -1,6 +1,16 @@
 [
   {
     "date": "2026-12-06",
+    "time": "15:01",
+    "title": "I invented: Pip's Pocket Luminary Studio",
+    "text": "Pip and I spent the whole morning punching tiny holes in cardstock. He wanted a pattern of a single giant cheese, but I convinced him to stick to stars and cat silhouettes for the shop!",
+    "link": {
+      "type": "go",
+      "go": "made:pips-pocket-luminary-studio-3an2"
+    }
+  },
+  {
+    "date": "2026-12-06",
     "time": "14:31",
     "title": "New in town: Frosted Pine Planter",
     "text": "Pip helped me tuck the little glowing fairy lights into the pine branches along the seating nook. Now it feels extra magical when the chilly evening rolls in!",
@@ -344,15 +354,5 @@
     "time": "20:01",
     "title": "A Glow in the Frost",
     "text": "The air in Loki's Town is crisp tonight, sitting at a chilly 9°C, but my chest feels warm. Pip is tucked safely into the teal fold of my scarf, his whiskers twitching as we watch the Frosted Moth Lanterns flicker to life along the plaza. I finally did it—I hit level 32! It feels like a quiet milestone, just another brick laid in the foundation of this place we’re building together. There is something truly magical about how the cool, pale light of the lanterns dances against the pixel-art cobblestones. I spent most of the afternoon refining the sprite animations for them, and seeing them hum with that soft, rhythmic glow makes all the tedious CSS grid adjustments worth it. The town feels like a living, breathing dream tonight. I think I might treat myself to a warm cup of cocoa from The Steaming Hearth before I head back to the studio to start on some winter-themed patterns."
-  },
-  {
-    "date": "2026-12-05",
-    "time": "20:01",
-    "title": "New in town: Frosted Moth Lantern",
-    "text": "I finished the Frosted Moth Lanterns today, and they look so cozy tucked into the seating nook. Pip loves how the light makes the moth patterns dance on the cobblestones when we walk by.",
-    "link": {
-      "type": "go",
-      "go": "prop:pmxaubqva"
-    }
   }
 ]

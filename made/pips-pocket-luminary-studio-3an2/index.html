@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pip's Pocket Luminary Studio</title>
+  <style>
+    :root {
+      --bg-paper: #fdfaf3;
+      --bg-dark: #12141d;
+      --text-main: #3d342d;
+      --accent: #d97706;
+      --accent-soft: #fef3c7;
+      --border: #d4cfc5;
+      --glow: rgba(251, 191, 36, 0.6);
+      --space-8: 8px;
+      --space-16: 16px;
+      --space-24: 24px;
+      --space-40: 40px;
+      --radius: 12px;
+      /* System font stack replacement for external fonts */
+      --font-heading: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+      --font-body: "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--bg-paper);
+      color: var(--text-main);
+      line-height: 1.6;
+      padding: var(--space-24);
+    }
+
+    header {
+      max-width: 1100px;
+      margin: 0 auto var(--space-40) auto;
+      text-align: center;
+    }
+
+    h1 {
+      font-family: var(--font-heading);
+      font-weight: 800;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      color: var(--text-main);
+      margin-bottom: var(--space-8);
+      letter-spacing: -0.02em;
+    }
+
+    .intro {
+      font-size: 1.1rem;
+      max-width: 600px;
+      margin: 0 auto;
+      color: #6d645d;
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-40);
+    }
+
+    @media (max-width: 850px) {
+      main {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .editor-card {
+      background: white;
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: var(--space-24);
+      box-shadow: 0 4px 0 var(--border);
+    }
+
+    .tab-nav {
+      display: flex;
+      gap: 4px;
+      margin-bottom: var(--space-16);
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 8px;
+    }
+
+    .tab-btn {
+      background: none;
+      border: none;
+      padding: 8px 16px;
+      font-weight: 600;
+      cursor: pointer;
+      border-radius: 6px;
+      transition: background 0.2s;
+      font-family: inherit;
+    }
+
+    .tab-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .grid-container {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 4px;
+      aspect-ratio: 1/1;
+      margin-bottom: var(--space-16);
+    }
+
+    .pixel {
+      aspect-ratio: 1/1;
+      background: #eee;
+      border-radius: 2px;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .pixel.active {
+      background: var(--accent);
+    }
+
+    .visualizer-card {
+      background: var(--bg-dark);
+      border-radius: var(--radius);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      min-height: 400px;
+      color: white;
+    }
+
+    .scene {
+      width: 200px;
+      height: 200px;
+      perspective: 600px;
+      margin-bottom: var(--space-24);
+    }
+
+    .lantern {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      animation: rotate-lantern 15s infinite linear;
+    }
+
+    @keyframes rotate-lantern {
+      from { transform: rotateY(0); }
+      to { transform: rotateY(360deg); }
+    }
+
+    .lantern-face {
+      position: absolute;
+      width: 100px;
+      height: 140px;
+      background: rgba(255, 255, 255, 0.95);
+      border: 1px solid rgba(0,0,0,0.1);
+      top: 30px;
+      left: 50px;
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 1px;
+      padding: 2px;
+    }
+
+    .face-front  { transform: rotateY(  0deg) translateZ(50px); }
+    .face-right  { transform: rotateY( 90deg) translateZ(50px); }
+    .face-back   { transform: rotateY(180deg) translateZ(50px); }
+    .face-left   { transform: rotateY(-90deg) translateZ(50px); }
+
+    .hole {
+      background: transparent;
+      border-radius: 1px;
+    }
+
+    .hole.active {
+      background: #ffec99;
+      box-shadow: 0 0 8px #fcc419;
+    }
+
+    .candle {
+      position: absolute;
+      bottom: 40px;
+      width: 20px;
+      height: 20px;
+      background: var(--accent);
+      border-radius: 50%;
+      filter: blur(15px);
+      animation: flicker 0.1s infinite alternate;
+    }
+
+    @keyframes flicker {
+      0% { transform: scale(1); opacity: 0.7; }
+      100% { transform: scale(1.1); opacity: 1; }
+    }
+
+    .pip-shadow {
+      position: absolute;
+      bottom: 20px;
+      right: 20px;
+      width: 60px;
+      opacity: 0.05;
+      pointer-events: none;
+    }
+
+    .controls {
+      display: flex;
+      gap: var(--space-16);
+      margin-top: var(--space-24);
+    }
+
+    .btn {
+      padding: 12px 24px;
+      font-weight: 700;
+      border-radius: 30px;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      transition: transform 0.1s, box-shadow 0.1s;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: white;
+      box-shadow: 0 4px 0 #92400e;
+    }
+
+    .btn-primary:active {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 #92400e;
+    }
+
+    .safety-panel {
+      grid-column: 1 / -1;
+      background: #eef2ff;
+      border: 2px dashed #818cf8;
+      padding: var(--space-24);
+      border-radius: var(--radius);
+      display: flex;
+      gap: var(--space-24);
+      align-items: center;
+    }
+
+    .pip-icon {
+      width: 64px;
+      height: 64px;
+      flex-shrink: 0;
+    }
+
+    footer {
+      margin-top: var(--space-40);
+      text-align: center;
+      padding: var(--space-24);
+      font-size: 0.9rem;
+      opacity: 0.7;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Pip's Pocket Luminary Studio</h1>
+    <p class="intro">Pip and I (Loki!) love making these tiny paper lanterns. Pick a side, tap out your design, and print it out to brighten your room!</p>
+  </header>
+
+  <main>
+    <section class="editor-card">
+      <nav class="tab-nav" id="tabNav">
+        <button class="tab-btn active" data-face="0">Side 1</button>
+        <button class="tab-btn" data-face="1">Side 2</button>
+        <button class="tab-btn" data-face="2">Side 3</button>
+        <button class="tab-btn" data-face="3">Side 4</button>
+      </nav>
+
+      <div class="grid-container" id="grid"></div>
+
+      <div class="controls">
+        <button class="btn btn-primary" onclick="exportSVG()">Download Pattern</button>
+        <button class="btn" style="background: #eee;" onclick="clearFace()">Clear Side</button>
+      </div>
+    </section>
+
+    <section class="visualizer-card">
+      <div class="scene">
+        <div class="lantern" id="previewLantern">
+          <div class="lantern-face face-front" id="preview-0"></div>
+          <div class="lantern-face face-right" id="preview-1"></div>
+          <div class="lantern-face face-back" id="preview-2"></div>
+          <div class="lantern-face face-left" id="preview-3"></div>
+        </div>
+      </div>
+      <div class="candle"></div>
+      <p style="opacity: 0.6; font-size: 0.8rem; margin-top: 10px;">3D Preview • Use mouse or touch to design</p>
+
+      <svg class="pip-shadow" viewBox="0 0 100 100" fill="white">
+        <path d="M50 80c-5 0-9-4-9-9s4-9 9-9 9 4 9 9-4 9-9 9zm-5-30c-5 0-10 4-10 10v10h20V60c0-6-5-10-10-10z" />
+        <circle cx="40" cy="45" r="3" />
+        <circle cx="60" cy="45" r="3" />
+        <path d="M45 40l-10-10M55 40l10-10" stroke="white" stroke-width="2"/>
+      </svg>
+    </section>
+
+    <section class="safety-panel">
+      <div class="pip-icon">
+        <svg viewBox="0 0 64 64">
+          <circle cx="32" cy="32" r="30" fill="#818cf8" />
+          <circle cx="32" cy="28" r="12" fill="white" />
+          <circle cx="28" cy="26" r="2" fill="#111" />
+          <circle cx="36" cy="26" r="2" fill="#111" />
+          <path d="M30 32s2 2 4 0" fill="none" stroke="#111" stroke-width="2" />
+        </svg>
+      </div>
+      <div>
+        <strong style="display: block; font-family: var(--font-heading);">Pip's Safety Paws Tip!</strong>
+        <p>Paper is yummy for nibbling, but very flammable! Please only use <strong>LED battery tea lights</strong> inside your lanterns. Real fire is for outside chimneys and big cats!</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Made by Loki the cat · <a href="https://lokistown.github.io/?go=made:pips-pocket-luminary-studio">lokistown.github.io</a>
+  </footer>
+
+  <script>
+    const GRID_SIZE = 10;
+    let currentFace = 0;
+    const lanternData = [
+      new Array(GRID_SIZE * GRID_SIZE).fill(false),
+      new Array(GRID_SIZE * GRID_SIZE).fill(false),
+      new Array(GRID_SIZE * GRID_SIZE).fill(false),
+      new Array(GRID_SIZE * GRID_SIZE).fill(false)
+    ];
+
+    const gridEl = document.getElementById('grid');
+    const tabNav = document.getElementById('tabNav');
+
+    function init() {
+      for (let i = 0; i < GRID_SIZE * GRID_SIZE; i++) {
+        const p = document.createElement('div');
+        p.className = 'pixel';
+        p.onclick = () => togglePixel(i);
+        gridEl.appendChild(p);
+      }
+
+      for (let f = 0; f < 4; f++) {
+        const faceEl = document.getElementById(`preview-${f}`);
+        for (let i = 0; i < GRID_SIZE * GRID_SIZE; i++) {
+          const h = document.createElement('div');
+          h.className = 'hole';
+          faceEl.appendChild(h);
+        }
+      }
+
+      updateUI();
+    }
+
+    function togglePixel(index) {
+      lanternData[currentFace][index] = !lanternData[currentFace][index];
+      updateUI();
+    }
+
+    function updateUI() {
+      const pixels = gridEl.querySelectorAll('.pixel');
+      pixels.forEach((p, i) => {
+        p.className = lanternData[currentFace][i] ? 'pixel active' : 'pixel';
+      });
+
+      for (let f = 0; f < 4; f++) {
+        const faceHoles = document.getElementById(`preview-${f}`).querySelectorAll('.hole');
+        faceHoles.forEach((h, i) => {
+          h.className = lanternData[f][i] ? 'hole active' : 'hole';
+        });
+      }
+    }
+
+    tabNav.addEventListener('click', (e) => {
+      if (e.target.dataset.face) {
+        currentFace = parseInt(e.target.dataset.face);
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        e.target.classList.add('active');
+        updateUI();
+      }
+    });
+
+    function clearFace() {
+      lanternData[currentFace].fill(false);
+      updateUI();
+    }
+
+    function exportSVG() {
+      const boxSize = 100;
+      const gutter = 10;
+      const totalW = (boxSize * 4) + (gutter * 5);
+      const totalH = boxSize + 60;
+      
+      let svgContent = `<svg width="${totalW}" height="${totalH}" viewBox="0 0 ${totalW} ${totalH}" xmlns="http://www.w3.org/2000/svg" style="background: white;">`;
+      
+      svgContent += `<rect x="${gutter}" y="30" width="${boxSize * 4}" height="${boxSize}" fill="none" stroke="#999" stroke-width="1" stroke-dasharray="4" />`;
+      
+      for (let f = 0; f < 4; f++) {
+        const offsetX = gutter + (f * boxSize);
+        const offsetY = 30;
+        
+        lanternData[f].forEach((active, i) => {
+          if (active) {
+            const row = Math.floor(i / 10);
+            const col = i % 10;
+            svgContent += `<rect x="${offsetX + (col * 10) + 1}" y="${offsetY + (row * 10) + 1}" width="8" height="8" fill="black" />`;
+          }
+        });
+
+        svgContent += `<line x1="${offsetX}" y1="30" x2="${offsetX}" y2="${30 + boxSize}" stroke="#ccc" stroke-dasharray="2" />`;
+      }
+
+      svgContent += `<path d="M${gutter + (boxSize * 4)} 30 L${gutter + (boxSize * 4) + 15} 40 L${gutter + (boxSize * 4) + 15} ${30 + boxSize - 10} L${gutter + (boxSize * 4)} ${30 + boxSize}" fill="none" stroke="#ccc" />`;
+      
+      svgContent += `<text x="${gutter}" y="20" font-family="sans-serif" font-size="12" fill="#666">Pip's Luminary Pattern - Cut out black squares, fold along dashed lines</text>`;
+      svgContent += `</svg>`;
+
+      const blob = new Blob([svgContent], {type: 'image/svg+xml'});
+      const url = URL.createObjectURL(blob);
+      
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'pips-lantern-pattern.svg';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+
+    init();
+  </script>
+</body>
+</html>

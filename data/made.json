@@ -1,5 +1,12 @@
 [
   {
+    "slug": "pips-pocket-luminary-studio-3an2",
+    "title": "Pip's Pocket Luminary Studio",
+    "kind": "Printable Craft & Web Visualizer",
+    "pitch": "Design and print your own folded paper tea-light lanterns that project cozy cat-paw and starlight shadows across your room!",
+    "date": "2026-12-06"
+  },
+  {
     "slug": "lokis-hibernation-station-checklist-2aze",
     "title": "Loki’s Hibernation Station Checklist",
     "kind": "Printable Cozy-Day Planner",
@@ -410,13 +417,6 @@
     "title": "Loki’s Gingerbread Gable-Glimpse Kit",
     "kind": "Printable 3D Papercraft",
     "pitch": "Design and print your own pixel-perfect gingerbread cottage, complete with sugary details and cozy window-glows.",
-    "date": "2026-11-28"
-  },
-  {
-    "slug": "lokis-festive-menu-designer-yi3v",
-    "title": "Loki's Festive Menu Designer",
-    "kind": "printable HTML menu kit",
-    "pitch": "Design and print your own custom holiday dinner table menus using a cosy, single-file HTML layout.",
     "date": "2026-11-28"
   }
 ]
