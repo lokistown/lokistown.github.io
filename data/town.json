@@ -6296,6 +6296,19 @@
           }
         ]
       }
+    },
+    {
+      "id": "pmxc2ilji",
+      "type": "tree",
+      "name": "Frosty Pine Tree",
+      "description": "A tall, snow-dusted pine tree decorated with faint, glowing lucky moth silhouettes to bring cheer to the seating area.",
+      "color": "#2d5a27",
+      "x": -51,
+      "z": -35.4,
+      "rot": 285,
+      "scale": 1,
+      "radius": 1.2,
+      "built": "2026-12-06"
     }
   ]
 }

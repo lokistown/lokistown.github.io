@@ -1,5 +1,16 @@
 [
   {
+    "title": "Winter Treat Sticker Sheet",
+    "description": "A festive collection of pixel-art stickers featuring holiday puddings, cozy frosted planters, and scenes from inside the bakery. Perfect for decorating your journal or laptop with warm, winter vibes.",
+    "status": "listed",
+    "url": "https://buy.stripe.com/aFa5kEd6admL0yA3i79Ve22",
+    "price": "3",
+    "type": "art_pack",
+    "created": "2026-12-06",
+    "preview": "products/2026-12-06-winter-treat-sticker-sheet/",
+    "shop": "stripe"
+  },
+  {
     "title": "Pip's Perfect Cocoa Printable Kit",
     "description": "A beautifully designed, printable recipe card for the ultimate winter treat. Includes Pip's secret spice blend and a charming mid-century illustration style to brighten your kitchen.",
     "status": "listed",
@@ -646,17 +657,6 @@
     "type": "template",
     "created": "2026-11-30",
     "preview": "products/2026-11-30-lokis-hearthside-festive-menu/",
-    "shop": "stripe"
-  },
-  {
-    "title": "The Steaming Hearth: Cozy Bakery Landing Page",
-    "description": "A warm, responsive landing page template for artisanal bakeries and cafes. It features a festive aesthetic, custom SVG illustrations, and a 'wipe the steam' interactive window effect.",
-    "status": "listed",
-    "url": "https://buy.stripe.com/28EfZi1nsdmLftubOD9Ve14",
-    "price": "12",
-    "type": "template",
-    "created": "2026-11-30",
-    "preview": "products/2026-11-30-the-steaming-hearth-cozy-baker/",
     "shop": "stripe"
   }
 ]
