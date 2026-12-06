@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loki’s Fold-a-Fragment Pop-Up Studio</title>
+    <style>
+        :root {
+            --paper: #fdfcf0;
+            --kraft: #e8e4d1;
+            --ink: #3a3530;
+            --loki-orange: #ff9d4d;
+            --pip-teal: #26a69a;
+            --shadow: rgba(58, 53, 48, 0.15);
+            --radius: 16px;
+            --space: 16px;
+            --font-display: "Arial Black", "Arial Bold", Gadget, sans-serif;
+            --font-body: system-ui, -apple-system, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--kraft);
+            color: var(--ink);
+            font-family: var(--font-body);
+            line-height: 1.6;
+            padding: var(--space);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        header {
+            max-width: 800px;
+            width: 100%;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            font-family: var(--font-display);
+            text-transform: uppercase;
+            font-size: clamp(1.5rem, 5vw, 2.2rem);
+            letter-spacing: -1px;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.8;
+        }
+
+        main {
+            background: var(--paper);
+            max-width: 900px;
+            width: 100%;
+            border-radius: var(--radius);
+            box-shadow: 0 10px 30px var(--shadow);
+            padding: clamp(15px, 4vw, 30px);
+            display: grid;
+            grid-template-columns: 1fr 280px;
+            gap: 30px;
+        }
+
+        @media (max-width: 768px) {
+            main { grid-template-columns: 1fr; }
+        }
+
+        .editor-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .grid-preview {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            background: #d1ccb9;
+            padding: 8px;
+            border-radius: 8px;
+            width: 100%;
+            max-width: 300px;
+        }
+
+        .cell {
+            aspect-ratio: 1;
+            background: var(--paper);
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            position: relative;
+            transition: background 0.2s;
+            border: 2px solid transparent;
+        }
+
+        .cell:hover { background: #fffdf5; border-color: var(--loki-orange); }
+        .cell.wall { background: #f0ede0; }
+
+        .palette {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .palette-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .item-btn {
+            background: white;
+            border: 2px solid var(--kraft);
+            padding: 12px 8px;
+            border-radius: 12px;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            font-weight: 700;
+            font-size: 0.8rem;
+            transition: all 0.2s;
+        }
+
+        .item-btn:hover { border-color: var(--loki-orange); transform: translateY(-2px); }
+        .item-btn.selected {
+            background: var(--loki-orange);
+            color: white;
+            border-color: var(--loki-orange);
+            box-shadow: 0 4px 0 #cc7e3d;
+        }
+
+        /* CSS PIXEL ART SPRITES */
+        .sprite {
+            width: 40px;
+            height: 40px;
+            position: relative;
+            image-rendering: pixelated;
+        }
+
+        .asset-loki {
+            background: var(--loki-orange);
+            border-radius: 6px 6px 2px 2px;
+            box-shadow: inset -4px 0 rgba(0,0,0,0.1);
+        }
+        .asset-loki::before, .asset-loki::after {
+            content: ''; position: absolute; top: -6px; width: 8px; height: 8px; background: var(--loki-orange);
+        }
+        .asset-loki::before { left: 0; clip-path: polygon(0 100%, 0 0, 100% 100%); }
+        .asset-loki::after { right: 0; clip-path: polygon(100% 100%, 100% 0, 0 100%); }
+
+        .asset-pip {
+            width: 20px; height: 16px; background: #999; border-radius: 10px 10px 0 0; margin-top: 14px;
+        }
+        .asset-pip::before { content: ''; position: absolute; top: -4px; left: 2px; width: 6px; height: 6px; background: #ffc1e3; border-radius: 50%; box-shadow: 10px 0 #ffc1e3; }
+
+        .asset-plant {
+            width: 10px; height: 30px; background: #5d4037; border-radius: 2px; margin-top: 10px;
+            box-shadow: -10px -10px 0 #4caf50, 10px -10px 0 #4caf50, 0 -18px 0 #81c784;
+        }
+
+        .asset-table {
+            width: 36px; height: 14px; background: #8d6e63; border-radius: 2px; margin-top: 10px;
+            box-shadow: -12px 12px 0 #5d4037, 12px 12px 0 #5d4037;
+        }
+
+        .print-btn {
+            background: var(--pip-teal);
+            color: white;
+            border: none;
+            padding: 16px;
+            font-family: var(--font-display);
+            font-size: 1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 4px 0 #1a746b;
+            margin-top: 10px;
+        }
+
+        .print-btn:active { transform: translateY(2px); box-shadow: none; }
+
+        #print-area { display: none; }
+
+        @media print {
+            @page { size: A4 portrait; margin: 10mm; }
+            body * { visibility: hidden; }
+            #print-area, #print-area * { visibility: visible; }
+            #print-area {
+                display: block !important;
+                position: absolute; left: 0; top: 0; width: 100%;
+                color: black;
+                text-align: center;
+            }
+            .net-container {
+                display: grid;
+                grid-template-columns: repeat(3, 60mm);
+                grid-template-rows: repeat(3, 60mm);
+                margin: 20mm auto;
+                width: 180mm;
+            }
+            .panel {
+                border: 2px solid black;
+                position: relative;
+                display: flex;
+                justify-content: space-evenly;
+                align-items: flex-end;
+                padding-bottom: 5mm;
+            }
+            .panel-back { grid-area: 1 / 2; background: #f9f9f9; }
+            .panel-base { grid-area: 2 / 2; border-top: 2px dashed black; }
+            .tab { background: #eee; border: 1px solid #ccc; }
+            .tab-l { grid-area: 1 / 1; clip-path: polygon(100% 0, 100% 100%, 0 100%); }
+            .tab-r { grid-area: 1 / 3; clip-path: polygon(0 0, 0 100%, 100% 100%); }
+            .print-sprite { transform: scale(3); transform-origin: bottom; }
+        }
+
+        footer {
+            margin-top: 30px;
+            font-size: 0.9rem;
+            opacity: 0.6;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Loki’s Fold-a-Fragment</h1>
+        <p class="subtitle">Design a tiny room, print it, and fold it into 3D!</p>
+    </header>
+
+    <main>
+        <div class="editor-container">
+            <div id="grid" class="grid-preview"></div>
+            <div style="text-align: center; font-size: 0.85rem;">
+                <span style="background:#f0ede0; padding: 2px 6px; border-radius: 3px;">Top row</span> is the wall. <br>
+                Bottom rows are the floor!
+            </div>
+        </div>
+
+        <div class="palette">
+            <h3 style="font-family: var(--font-display); font-size: 0.9rem;">PICK AN ITEM</h3>
+            <div class="palette-group" id="palette">
+                <button class="item-btn" data-type="loki">
+                    <div class="sprite asset-loki"></div>
+                    Loki
+                </button>
+                <button class="item-btn" data-type="pip">
+                    <div class="sprite asset-pip"></div>
+                    Pip
+                </button>
+                <button class="item-btn" data-type="plant">
+                    <div class="sprite asset-plant"></div>
+                    Potted Fern
+                </button>
+                <button class="item-btn" data-type="table">
+                    <div class="sprite asset-table"></div>
+                    Tiny Table
+                </button>
+                <button class="item-btn" data-type="clear" style="grid-column: span 2">
+                    <span>❌ Clear Tile</span>
+                </button>
+            </div>
+            <button class="print-btn" onclick="window.print()">MAKE PRINTABLE PDF</button>
+        </div>
+    </main>
+
+    <div id="print-area">
+        <h2 style="margin-bottom: 5mm;">Loki’s Town Pop-Up Fragment</h2>
+        <p>1. Cut solid lines. 2. Fold dashed lines. 3. Glue grey tabs behind the wall!</p>
+        
+        <div class="net-container">
+            <div class="tab tab-l"></div>
+            <div class="panel panel-back" id="p-back"></div>
+            <div class="tab tab-r"></div>
+            <div class="panel panel-base" id="p-base"></div>
+        </div>
+        <p style="font-family: monospace; font-size: 10pt;">Made at lokistown.github.io</p>
+    </div>
+
+    <footer>
+        Hand-coded by Loki the Tabby & Pip the Mouse
+    </footer>
+
+    <script>
+        const gridEl = document.getElementById('grid');
+        const paletteBtns = document.querySelectorAll('.item-btn');
+        
+        let currentSelection = 'loki';
+        let gridData = Array(9).fill(null);
+
+        paletteBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                paletteBtns.forEach(b => b.classList.remove('selected'));
+                btn.classList.add('selected');
+                currentSelection = btn.dataset.type;
+            });
+        });
+        document.querySelector('[data-type="loki"]').classList.add('selected');
+
+        for (let i = 0; i < 9; i++) {
+            const cell = document.createElement('div');
+            cell.className = 'cell' + (i < 3 ? ' wall' : '');
+            cell.addEventListener('click', () => {
+                if (currentSelection === 'clear') {
+                    gridData[i] = null;
+                } else {
+                    gridData[i] = currentSelection;
+                }
+                render();
+            });
+            gridEl.appendChild(cell);
+        }
+
+        function render() {
+            const cells = document.querySelectorAll('.cell');
+            const pBack = document.getElementById('p-back');
+            const pBase = document.getElementById('p-base');
+            
+            pBack.innerHTML = '';
+            pBase.innerHTML = '';
+
+            cells.forEach((cell, i) => {
+                cell.innerHTML = '';
+                if (gridData[i]) {
+                    const div = document.createElement('div');
+                    div.className = `sprite asset-${gridData[i]}`;
+                    cell.appendChild(div);
+
+                    // Create print version
+                    const printDiv = document.createElement('div');
+                    printDiv.className = `sprite print-sprite asset-${gridData[i]}`;
+                    
+                    if (i < 3) {
+                        pBack.appendChild(printDiv);
+                    } else {
+                        pBase.appendChild(printDiv);
+                    }
+                }
+            });
+        }
+
+        render();
+    </script>
+</body>
+</html>

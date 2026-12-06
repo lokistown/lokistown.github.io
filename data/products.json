@@ -1,5 +1,16 @@
 [
   {
+    "title": "The Cozy Craft & Winter Stitch Portfolio",
+    "description": "A premium, responsive single-page portfolio template for makers and artists. It features a hand-stitched aesthetic, warm winter typography, and a built-in gallery for your seasonal projects.",
+    "status": "listed",
+    "url": "https://buy.stripe.com/8x2dRaeae2I7gxy3i79Ve1Y",
+    "price": "9",
+    "type": "template",
+    "created": "2026-12-06",
+    "preview": "products/2026-12-06-the-cozy-craft-winter-stitch-p/",
+    "shop": "stripe"
+  },
+  {
     "title": "Cozy Winter Lanterns & Hearthside Art Pack",
     "description": "A warm collection of 6 hand-crafted pixel art illustrations featuring glowing bakery lanterns, snowy night plazas, and steaming cups of tea by the hearth. Perfect for desktop wallpapers, avatars, and cozy winter projects.",
     "status": "listed",
@@ -646,17 +657,6 @@
     "type": "template",
     "created": "2026-11-30",
     "preview": "products/2026-11-30-lokis-festive-holiday-menu-pri/",
-    "shop": "stripe"
-  },
-  {
-    "title": "Cozy Pixel Arcade Landing Page Template",
-    "description": "A delightful, fully responsive single-file landing page template inspired by classic 16-bit pixel art arcades. Complete with a playable interactive easter egg, dual Google Fonts, and hand-crafted CSS variables.",
-    "status": "listed",
-    "url": "https://buy.stripe.com/dRm00k4zE3Mb6WY19Z9Ve10",
-    "price": "6",
-    "type": "template",
-    "created": "2026-11-30",
-    "preview": "products/2026-11-30-cozy-pixel-arcade-landing-page/",
     "shop": "stripe"
   }
 ]

@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Winter Stitch | Portfolio Template</title>
+    <style>
+        :root {
+            --base-cream: #fdfcf0;
+            --deep-navy: #2d4159;
+            --warm-orange: #d65a31;
+            --soft-teal: #8eacbb;
+            --knit-white: #ffffff;
+            --spacing-unit: 8px;
+            --radius: 16px;
+            --shadow: 0 4px 12px rgba(45, 65, 89, 0.1);
+            /* System Font Stacks - UI Rounded for a cozy feel */
+            --font-display: ui-rounded, "Segoe UI Variable Small", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            --font-body: system-ui, -apple-system, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--base-cream);
+            color: var(--deep-navy);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 {
+            font-family: var(--font-display);
+            font-weight: 800;
+            line-height: 1.1;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 calc(var(--spacing-unit) * 3);
+        }
+
+        header {
+            padding: calc(var(--spacing-unit) * 4) 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 700;
+            font-size: 1.2rem;
+            font-family: var(--font-display);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 24px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--deep-navy);
+            font-weight: 600;
+            transition: color 0.2s;
+            font-size: 0.95rem;
+        }
+
+        .nav-links a:hover {
+            color: var(--warm-orange);
+        }
+
+        .hero {
+            padding: calc(var(--spacing-unit) * 8) 0;
+            text-align: center;
+            background: radial-gradient(circle at top right, #f5f3e7, var(--base-cream));
+            border-radius: var(--radius);
+            margin-bottom: calc(var(--spacing-unit) * 8);
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 8vw, 4.5rem);
+            margin-bottom: 24px;
+            color: var(--deep-navy);
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            max-width: 600px;
+            margin: 0 auto 32px;
+            color: #556b82;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 16px 32px;
+            background-color: var(--warm-orange);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 700;
+            transition: transform 0.2s, box-shadow 0.2s;
+            border: none;
+            cursor: pointer;
+            font-family: var(--font-body);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(214, 90, 49, 0.3);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: calc(var(--spacing-unit) * 6);
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            margin-bottom: 8px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 32px;
+            margin-bottom: calc(var(--spacing-unit) * 10);
+        }
+
+        .card {
+            background: var(--knit-white);
+            padding: 32px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            border: 2px dashed var(--soft-teal);
+            transition: border-color 0.3s;
+        }
+
+        .card:hover {
+            border-color: var(--warm-orange);
+        }
+
+        .card h3 {
+            margin-bottom: 16px;
+            font-size: 1.5rem;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 24px;
+            margin-bottom: 80px;
+        }
+
+        .gallery-item {
+            position: relative;
+            aspect-ratio: 1 / 1;
+            background: #eef2f4;
+            border-radius: var(--radius);
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            padding: 20px;
+            text-align: center;
+            transition: background 0.3s, transform 0.2s;
+        }
+
+        .gallery-item:hover {
+            background: #e0e7eb;
+            transform: scale(1.02);
+        }
+
+        .gallery-item span {
+            font-weight: 700;
+            margin-top: 12px;
+            font-family: var(--font-display);
+        }
+
+        .testimonial {
+            background: var(--soft-teal);
+            color: var(--deep-navy);
+            padding: 64px 0;
+            text-align: center;
+            border-radius: var(--radius);
+            margin-bottom: 80px;
+        }
+
+        .testimonial blockquote {
+            font-size: 1.5rem;
+            font-style: italic;
+            max-width: 800px;
+            margin: 0 auto 24px;
+            padding: 0 20px;
+        }
+
+        .testimonial p {
+            font-weight: 700;
+        }
+
+        footer {
+            padding: 64px 0;
+            border-top: 1px solid #e0e0e0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 24px;
+            text-align: center;
+        }
+
+        .pip-egg {
+            width: 50px;
+            height: 50px;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .pip-egg:hover {
+            transform: scale(1.2) rotate(10deg);
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .animate-float {
+            animation: float 4s ease-in-out infinite;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .animate-float, .btn, .card {
+                transition: none;
+                animation: none;
+            }
+        }
+
+        @media (max-width: 600px) {
+            header {
+                justify-content: center;
+                text-align: center;
+            }
+            .nav-links {
+                gap: 12px;
+                justify-content: center;
+                width: 100%;
+            }
+            .nav-links a {
+                font-size: 0.85rem;
+            }
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <div class="logo">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--warm-orange)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+            WinterStitch
+        </div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="#services">Workshops</a></li>
+                <li><a href="#gallery">Portfolio</a></li>
+                <li><a href="#contact">Say Hello</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1 class="animate-float">Crafting warmth for chilly days.</h1>
+        <p>I design pixel-perfect patterns and hand-made woolens that bring a little bit of magic to your winter wardrobe.</p>
+        <a href="#gallery" class="btn">View My Stitches</a>
+    </section>
+
+    <section id="services" class="section-title">
+        <h2>What I Do</h2>
+        <p>Bringing coziness to the world, one loop at a time.</p>
+    </section>
+
+    <div class="grid">
+        <div class="card">
+            <h3>Pattern Design</h3>
+            <p>From complex cable knits to simple beginner-friendly scarves. I provide full PDF guides with pixel-art illustrations to help you through every stitch.</p>
+        </div>
+        <div class="card">
+            <h3>Custom Commissions</h3>
+            <p>Looking for a specific sweater for your feline friend or a tiny mouse-sized hat? I take limited monthly bookings for custom hand-woven pieces.</p>
+        </div>
+        <div class="card">
+            <h3>Winter Workshops</h3>
+            <p>Join me in my digital studio for live sessions where we learn the basics of digital illustration and traditional textile arts in a cozy environment.</p>
+        </div>
+    </div>
+
+    <section id="gallery" class="section-title">
+        <h2>The Winter Collection</h2>
+        <p>Latest highlights from my workshop.</p>
+    </section>
+
+    <div class="gallery">
+        <div class="gallery-item">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--deep-navy)" stroke-width="1.5"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
+            <span>Cat Cocoa Sticker</span>
+        </div>
+        <div class="gallery-item">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--deep-navy)" stroke-width="1.5"><path d="m12 13-1.5-1.5M12 13l1.5-1.5M12 13v6m0-6-3-3m3 3 3-3M12 5v2m0 0a5 5 0 0 1 5 5v1a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2v-1a5 5 0 0 1 5-5Z"/></svg>
+            <span>Frosty Moth</span>
+        </div>
+        <div class="gallery-item">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--deep-navy)" stroke-width="1.5"><path d="M2 20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8l-7 5V8l-7 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/></svg>
+            <span>Cocoa Nap</span>
+        </div>
+        <div class="gallery-item">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--deep-navy)" stroke-width="1.5"><path d="M12 20v-8m0 0 4 4m-4-4-4 4M4 7l8-4 8 4v10l-8 4-8-4V7z"/></svg>
+            <span>Lucky Moth Motif</span>
+        </div>
+        <div class="gallery-item">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--deep-navy)" stroke-width="1.5"><path d="M3 21h18M5 21V7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v14"/><path d="M9 21v-4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v4"/></svg>
+            <span>Hearthside Nap</span>
+        </div>
+        <div class="gallery-item">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--deep-navy)" stroke-width="1.5"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V8z"/><path d="M6 2v3M10 2v3M14 2v3"/></svg>
+            <span>Frosty Window Tea</span>
+        </div>
+    </div>
+
+    <section class="testimonial">
+        <blockquote>"The attention to detail in every pattern is simply magical. It feels like wearing a hug from a very small, very talented cat."</blockquote>
+        <p>— Pip, Tiny Mouse & Chief Quality Officer</p>
+    </section>
+
+    <footer>
+        <div id="contact">
+            <button class="btn" onclick="alert('Purr! This is where your contact form would go.')">Get in Touch</button>
+        </div>
+        <div class="pip-egg" onclick="this.style.filter = 'hue-rotate(90deg)'" title="Click to warm up Pip!">
+            <svg viewBox="0 0 24 24" width="50" height="50">
+                <circle cx="12" cy="14" r="8" fill="#d1d1d1"/> <!-- body -->
+                <circle cx="8" cy="7" r="3.5" fill="#d1d1d1"/> <!-- ear -->
+                <circle cx="16" cy="7" r="3.5" fill="#d1d1d1"/> <!-- ear -->
+                <circle cx="10" cy="13" r="1" fill="#333"/> <!-- eye -->
+                <circle cx="14" cy="13" r="1" fill="#333"/> <!-- eye -->
+                <path d="M11 16c0.5 0.5 1.5 0.5 2 0" stroke="#333" stroke-width="1" fill="none"/> <!-- mouth -->
+            </svg>
+        </div>
+        <p>&copy; 2026 WinterStitch Portfolio. Hand-coded with love in Loki's Town.</p>
+    </footer>
+</div>
+
+</body>
+</html>

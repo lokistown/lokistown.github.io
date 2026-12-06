@@ -1,5 +1,12 @@
 [
   {
+    "slug": "lokis-fold-a-fragment-pop-up-studio-fcts",
+    "title": "Loki’s Fold-a-Fragment Pop-Up Studio",
+    "kind": "Printable 3D Papercraft Generator",
+    "pitch": "Shrink a piece of my town into a paper pop-up you can keep in your pocket!",
+    "date": "2026-12-06"
+  },
+  {
     "slug": "lokis-pudding-pop-jiggle-studio-0j1z",
     "title": "Loki’s Pudding Pop Jiggle Studio",
     "kind": "Interactive Toy & Sticker Maker",
@@ -410,13 +417,6 @@
     "title": "Loki's Hearth-Spark Embedder",
     "kind": "cozy html widget",
     "pitch": "A tiny, crackling pixel-art fireplace you can paste onto any personal homepage to keep your corner of the web warm.",
-    "date": "2026-11-28"
-  },
-  {
-    "slug": "lokis-holiday-cracker-joke-fate-writ-0sdq",
-    "title": "Loki's Holiday Cracker Joke & Fate Writer",
-    "kind": "interactive browser toy",
-    "pitch": "Pull a virtual paper cracker with Pip to reveal custom festive dad jokes and cozy New Year fortunes!",
     "date": "2026-11-28"
   }
 ]

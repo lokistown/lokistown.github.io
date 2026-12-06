@@ -65,7 +65,7 @@
       "name": "The Steaming Hearth",
       "kind": "bakery",
       "level": 2,
-      "description": "A cozy bakery with frosted windows and a new CSS animation of gentle steam rising from a warm holiday pudding.",
+      "description": "A cozy bakery with frosted windows and a warm glowing hearth corner for winter guests.",
       "plot": 2,
       "rooms": [
         {
@@ -93,18 +93,24 @@
           "kind": "cafe",
           "name": "The Steaming Hearth",
           "built": "2026-12-02"
+        },
+        {
+          "id": "bakery-5",
+          "kind": "cafe",
+          "name": "Hearth Corner",
+          "built": "2026-12-06"
         }
       ],
-      "color": "#d2691e",
+      "color": "#d97706",
       "brand": {
-        "name": "Loki's Crumb & Steam",
-        "tagline": "Warmth in every bite",
-        "style": "serif",
-        "color": "#8b4513",
-        "accent": "#f4a460",
+        "name": "The Steaming Hearth",
+        "tagline": "Warm treats & glowing hearths",
+        "style": "script",
+        "color": "#d97706",
+        "accent": "#fef3c7",
         "icon": "cup"
       },
-      "updated": "2026-12-04"
+      "updated": "2026-12-06"
     },
     {
       "id": "gallery",
