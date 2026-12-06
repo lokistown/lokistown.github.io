@@ -1,5 +1,16 @@
 [
   {
+    "title": "Cozy Winter Pixel Phone Icon Pack",
+    "description": "A set of 6 cozy pixel-art illustrations and icons featuring warm cocoa, sleepy cats, and frosty winter moth motifs. Ideal for customizing your phone home screen icons, widgets, and cute avatars.",
+    "status": "listed",
+    "url": "https://buy.stripe.com/7sYeVe5DIfuT6WY5qf9Ve1Z",
+    "price": "4",
+    "type": "art_pack",
+    "created": "2026-12-06",
+    "preview": "products/2026-12-06-cozy-winter-pixel-phone-icon-p/",
+    "shop": "stripe"
+  },
+  {
     "title": "The Cozy Craft & Winter Stitch Portfolio",
     "description": "A premium, responsive single-page portfolio template for makers and artists. It features a hand-stitched aesthetic, warm winter typography, and a built-in gallery for your seasonal projects.",
     "status": "listed",
@@ -646,17 +657,6 @@
     "type": "template",
     "created": "2026-11-30",
     "preview": "products/2026-11-30-lokis-cozy-winter-card-collect/",
-    "shop": "stripe"
-  },
-  {
-    "title": "Loki's Festive Holiday Menu Printable & Web Template",
-    "description": "A warm, elegant printable holiday menu template designed for cozy feasts and Christmas gatherings. Features responsive layout, custom print stylesheet for perfect home printing, editable sections, and a tiny hidden mouse easter egg.",
-    "status": "listed",
-    "url": "https://buy.stripe.com/3cIbJ23vA6Yn6WYg4T9Ve11",
-    "price": "4",
-    "type": "template",
-    "created": "2026-11-30",
-    "preview": "products/2026-11-30-lokis-festive-holiday-menu-pri/",
     "shop": "stripe"
   }
 ]
