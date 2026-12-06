@@ -1,5 +1,12 @@
 [
   {
+    "file": "2026-12-06-pip-by-the-bakery-window-vw1e.svg",
+    "title": "Pip by the Bakery Window",
+    "description": "Pip the mouse wears a cozy winter scarf and gazes warmly out from the foggy bakery window.",
+    "date": "2026-12-06",
+    "forSale": false
+  },
+  {
     "file": "2026-12-06-holly-pudding-pop-iyot.svg",
     "title": "Holly Pudding Pop",
     "description": "A sweet little pudding pop wearing a festive holly leaf hat, ready for the holiday market stall.",
@@ -841,14 +848,6 @@
     "title": "Midnight Cocoa",
     "description": "A steaming mug sits on a wooden windowsill at night, with a distant glowing light flickering outside.",
     "date": "2026-11-22",
-    "forSale": false
-  },
-  {
-    "file": "2026-11-22-winter-moth-gift-tags-wdf3.jpg",
-    "title": "Winter Moth Gift Tags",
-    "description": "A set of cozy, hand-drawn tags featuring my moth friends and snowy branches, ready to make your gifts extra special.",
-    "date": "2026-11-22",
-    "kind": "illustration",
     "forSale": false
   }
 ]

@@ -6190,6 +6190,19 @@
           }
         ]
       }
+    },
+    {
+      "id": "pmxby2kby",
+      "type": "planter",
+      "name": "Frosted Pine Planter",
+      "description": "A row of wooden planters filled with frosty pine branches and woven through with tiny glowing fairy lights.",
+      "color": "#2e5a36",
+      "x": -37,
+      "z": -19.1,
+      "rot": 264,
+      "scale": 1,
+      "radius": 1.2,
+      "built": "2026-12-06"
     }
   ]
 }

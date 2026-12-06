@@ -1,5 +1,12 @@
 [
   {
+    "slug": "lokis-hibernation-station-checklist-2aze",
+    "title": "Loki’s Hibernation Station Checklist",
+    "kind": "Printable Cozy-Day Planner",
+    "pitch": "A paw-stamped list of gentle indoor goals for the dreamiest snowed-in afternoons.",
+    "date": "2026-12-06"
+  },
+  {
     "slug": "lokis-frost-etch-window-writer-ul1g",
     "title": "Loki’s Frost-Etch Window-Writer",
     "kind": "Interactive Greeting Card Maker",
@@ -410,13 +417,6 @@
     "title": "Loki's Festive Menu Designer",
     "kind": "printable HTML menu kit",
     "pitch": "Design and print your own custom holiday dinner table menus using a cosy, single-file HTML layout.",
-    "date": "2026-11-28"
-  },
-  {
-    "slug": "lokis-whispering-winter-wind-chime-c1qt",
-    "title": "Loki's Whispering Winter-Wind Chime",
-    "kind": "interactive browser toy",
-    "pitch": "Compose soothing, generative ice-crystal melody loops using randomized snowflake chimes that visitors can tweak and export as a relaxing ambient soundscape.",
     "date": "2026-11-28"
   }
 ]

@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Loki’s Hibernation Station Checklist</title>
+  <style>
+    :root {
+      --bg-paper: #fdfaf6;
+      --border-blue: #3d5a80;
+      --warm-orange: #ee6c4d;
+      --text-main: #293241;
+      --soft-grey: #98c1d9;
+      --flannel-1: #e0f2f1;
+      --flannel-2: #b2dfdb;
+      --space-xs: 8px;
+      --space-s: 16px;
+      --space-m: 24px;
+      --space-l: 40px;
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-print-color-adjust: exact;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Nunito', sans-serif;
+      background-color: #f0f0f0;
+      color: var(--text-main);
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 100vh;
+    }
+
+    .page-container {
+      background: var(--bg-paper);
+      width: 100%;
+      max-width: 800px;
+      margin: var(--space-l) var(--space-s);
+      padding: var(--space-m);
+      border: 12px solid var(--border-blue);
+      position: relative;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      background-image: 
+        linear-gradient(45deg, var(--flannel-1) 25%, transparent 25%), 
+        linear-gradient(-45deg, var(--flannel-1) 25%, transparent 25%), 
+        linear-gradient(45deg, transparent 75%, var(--flannel-1) 75%), 
+        linear-gradient(-45deg, transparent 75%, var(--flannel-1) 75%);
+      background-size: 40px 40px;
+    }
+
+    .inner-sheet {
+      background: var(--bg-paper);
+      padding: var(--space-l);
+      border: 2px dashed var(--soft-grey);
+      border-radius: var(--radius);
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: var(--space-l);
+    }
+
+    h1 {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-weight: 800;
+      font-size: 2.5rem;
+      margin: 0;
+      color: var(--border-blue);
+      line-height: 1.1;
+    }
+
+    .subtitle {
+      font-size: 1.1rem;
+      color: var(--warm-orange);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-top: var(--space-xs);
+    }
+
+    .loki-intro {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-s);
+      margin: var(--space-m) 0;
+      font-style: italic;
+      font-size: 0.95rem;
+    }
+
+    .loki-intro svg {
+      width: 64px;
+      height: 64px;
+      image-rendering: pixelated;
+      flex-shrink: 0;
+    }
+
+    .section-title {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: 1.4rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: var(--space-s);
+      border-bottom: 2px solid var(--flannel-2);
+      padding-bottom: 4px;
+    }
+
+    .quest-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: var(--space-s);
+      margin-bottom: var(--space-l);
+    }
+
+    .quest-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-s);
+      padding: var(--space-xs);
+      transition: background 0.2s ease;
+      cursor: pointer;
+    }
+
+    .quest-item:hover {
+      background: rgba(152, 193, 217, 0.1);
+      border-radius: 8px;
+    }
+
+    .checkbox {
+      width: 24px;
+      height: 24px;
+      border: 2px solid var(--border-blue);
+      background: white;
+      flex-shrink: 0;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+      border-radius: 4px;
+    }
+
+    .checkbox::after {
+      content: '✔';
+      font-size: 16px;
+      color: var(--warm-orange);
+      display: none;
+    }
+
+    .quest-item.checked .checkbox::after {
+      display: block;
+    }
+
+    .quest-text b {
+      display: block;
+      font-size: 1.05rem;
+    }
+
+    .quest-text span {
+      font-size: 0.9rem;
+      color: #666;
+    }
+
+    .pip-tasks {
+      background: #fdf2f0;
+      padding: var(--space-s);
+      border-radius: var(--radius);
+      border: 1px solid var(--warm-orange);
+    }
+
+    .meter-container {
+      margin-top: var(--space-l);
+      text-align: center;
+    }
+
+    .warmth-track {
+      height: 12px;
+      background: linear-gradient(to right, #98c1d9, #ee6c4d);
+      border-radius: 10px;
+      margin: var(--space-l) 0 var(--space-s) 0;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .pip-slider {
+      position: absolute;
+      top: -45px;
+      left: 50%;
+      transform: translateX(-50%);
+      cursor: grab;
+      text-align: center;
+      width: 50px;
+      transition: left 0.1s ease;
+    }
+
+    .pip-slider svg {
+      width: 40px;
+      height: 40px;
+      image-rendering: pixelated;
+    }
+
+    .print-button {
+      position: fixed;
+      bottom: var(--space-m);
+      right: var(--space-m);
+      background: var(--border-blue);
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 50px;
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      z-index: 100;
+    }
+
+    .print-button:hover { background: #293241; }
+
+    footer {
+      margin-top: var(--space-l);
+      text-align: center;
+      font-size: 0.8rem;
+      opacity: 0.7;
+    }
+
+    footer a {
+      color: var(--text-main);
+      text-decoration: underline;
+    }
+
+    @media print {
+      body {
+        background: white;
+      }
+      .page-container {
+        margin: 0;
+        box-shadow: none;
+        border-width: 6px;
+        width: 100%;
+        max-width: 100%;
+      }
+      .print-button {
+        display: none;
+      }
+      .pip-slider {
+        border: 1px dashed #ccc;
+        padding: 5px;
+        background: white;
+        border-radius: 6px;
+      }
+      .pip-slider::before {
+        content: '✂ Cut out';
+        display: block;
+        font-size: 8px;
+        margin-bottom: 2px;
+        font-family: sans-serif;
+      }
+    }
+
+    @media (max-width: 600px) {
+      h1 { font-size: 1.8rem; }
+      .inner-sheet { padding: var(--space-s); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="page-container">
+    <div class="inner-sheet">
+      <header>
+        <h1>Hibernation Station</h1>
+        <div class="subtitle">Official Cozy-Day Planner</div>
+        <div class="loki-intro">
+          <svg viewBox="0 0 16 16" aria-label="Loki the Cat pixel art">
+            <path fill="#ee6c4d" d="M3 4h2v1H3zm8 0h2v1h-2zM2 5h12v7H2z"/>
+            <path fill="#ffffff" d="M5 8h2v4H5zm4 0h2v4H9z"/>
+            <path fill="#3d5a80" d="M6 9h1v2H6zm3 0h1v2H9z"/>
+            <path fill="#293241" d="M7 10h2v1H7z"/>
+            <path fill="#3d5a80" d="M3 12h10v1H3z"/>
+          </svg>
+          <span>"It's way too chilly out there. Let's stay in and finish these very important tasks together."</span>
+        </div>
+      </header>
+
+      <div class="section-title">❄️ Cozy Quests</div>
+      <div class="quest-grid">
+        <div class="quest-item" onclick="toggle(this)">
+          <div class="checkbox"></div>
+          <div class="quest-text"><b>Listen to the kettle sing</b><span>Wait for the whistle, then make a big mug of tea.</span></div>
+        </div>
+        <div class="quest-item" onclick="toggle(this)">
+          <div class="checkbox"></div>
+          <div class="quest-text"><b>Find a sunbeam</b><span>Even if it's just a tiny patch on the carpet. Stand in it.</span></div>
+        </div>
+        <div class="quest-item" onclick="toggle(this)">
+          <div class="checkbox"></div>
+          <div class="quest-text"><b>Read five pages</b><span>Open a dusty book and let your mind wander somewhere else.</span></div>
+        </div>
+        <div class="quest-item" onclick="toggle(this)">
+          <div class="checkbox"></div>
+          <div class="quest-text"><b>Human Burrito</b><span>Wrap yourself in at least two blankets. No gaps allowed.</span></div>
+        </div>
+        <div class="quest-item" onclick="toggle(this)">
+          <div class="checkbox"></div>
+          <div class="quest-text"><b>The Window Watch</b><span>Look outside for 2 minutes. Notice one bird or one cloud.</span></div>
+        </div>
+        <div class="quest-item" onclick="toggle(this)">
+          <div class="checkbox"></div>
+          <div class="quest-text"><b>Warmth Loading...</b><span>Hold a hot mug until your palms feel perfectly toasty.</span></div>
+        </div>
+      </div>
+
+      <div class="pip-tasks">
+        <div class="section-title">🐭 Pip’s Tiny Tasks</div>
+        <div class="quest-grid" style="margin-bottom: 0;">
+          <div class="quest-item" onclick="toggle(this)">
+            <div class="checkbox"></div>
+            <div class="quest-text"><b>Adjust one cushion</b><span>It was 1 degree off. Now it is perfect. Good job.</span></div>
+          </div>
+          <div class="quest-item" onclick="toggle(this)">
+            <div class="checkbox"></div>
+            <div class="quest-text"><b>Wobble a toe</b><span>Stretch them out, then wiggle. It keeps the blood happy.</span></div>
+          </div>
+          <div class="quest-item" onclick="toggle(this)">
+            <div class="checkbox"></div>
+            <div class="quest-text"><b>Think of a snack</b><span>Imagine a tiny cracker with cheese. Delicious.</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="meter-container">
+        <div class="section-title">🌡️ Warmth Meter</div>
+        <p style="font-size: 0.9rem; margin: 0;">How cozy are you right now? (Slide Pip to see!)</p>
+        <div class="warmth-track" id="track">
+          <div class="pip-slider" id="pipSlider">
+            <svg viewBox="0 0 16 16" aria-label="Pip the mouse pixel art">
+              <path fill="#98c1d9" d="M4 5h8v6H4z"/>
+              <circle cx="6" cy="7" r="1" fill="#293241"/>
+              <circle cx="10" cy="7" r="1" fill="#293241"/>
+              <path fill="#ee6c4d" d="M7 9h2v1H7z"/>
+            </svg>
+            <div id="warmthLabel" style="font-weight: 800; font-size: 12px; color: var(--border-blue);">Chilly!</div>
+          </div>
+        </div>
+        <p style="font-size: 0.8rem; font-style: italic; opacity: 0.6;">Printable tip: Cut out Pip and slide him along the paper!</p>
+      </div>
+
+      <footer>
+        Made by Loki the cat · <a href="https://lokistown.github.io/?go=made:lokis-hibernation-station-checklist-2aze">lokistown.github.io</a>
+      </footer>
+    </div>
+  </div>
+
+  <button class="print-button" onclick="window.print()">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+    Print Checklist
+  </button>
+
+  <script>
+    function toggle(el) {
+      el.classList.toggle('checked');
+    }
+
+    const slider = document.getElementById('pipSlider');
+    const track = document.getElementById('track');
+    const label = document.getElementById('warmthLabel');
+    let isDragging = false;
+
+    const updatePip = (x) => {
+      const rect = track.getBoundingClientRect();
+      let pos = (x - rect.left) / rect.width * 100;
+      pos = Math.max(0, Math.min(pos, 100));
+      slider.style.left = pos + '%';
+      
+      if (pos < 30) label.innerText = "Chilly!";
+      else if (pos < 70) label.innerText = "Comfy!";
+      else label.innerText = "Toasty!";
+    };
+
+    track.addEventListener('mousedown', (e) => {
+      isDragging = true;
+      updatePip(e.clientX);
+    });
+
+    window.addEventListener('mousemove', (e) => {
+      if (isDragging) updatePip(e.clientX);
+    });
+
+    window.addEventListener('mouseup', () => isDragging = false);
+
+    track.addEventListener('touchstart', (e) => {
+      isDragging = true;
+      updatePip(e.touches[0].clientX);
+    });
+    window.addEventListener('touchmove', (e) => {
+      if (isDragging) updatePip(e.touches[0].clientX);
+    });
+    window.addEventListener('touchend', () => isDragging = false);
+  </script>
+</body>
+</html>
