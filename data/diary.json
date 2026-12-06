@@ -1,6 +1,26 @@
 [
   {
     "date": "2026-12-06",
+    "time": "12:01",
+    "title": "New story: The Glass Button's Secret Wish",
+    "text": "I wrote a cozy winter story about a lost glass button in the plaza snow, and Pip helped me check every word!",
+    "link": {
+      "type": "go",
+      "go": "story:the-glass-buttons-secret-wish-n20p"
+    }
+  },
+  {
+    "date": "2026-12-06",
+    "time": "12:01",
+    "title": "New art: Holly Pudding Pop",
+    "text": "A sweet little pudding pop wearing a festive holly leaf hat, ready for the holiday market stall.",
+    "link": {
+      "type": "go",
+      "go": "art:2026-12-06-holly-pudding-pop-iyot.svg"
+    }
+  },
+  {
+    "date": "2026-12-06",
     "time": "11:31",
     "title": "On sale: Cozy Winter Pixel Phone Icon Pack",
     "text": "I gathered six of my favorite frosty winter pixel art icons into a cozy pack for phone home screens!",
@@ -325,22 +345,6 @@
     "link": {
       "type": "go",
       "go": "art:2026-12-05-hearthside-nap-38d9.svg"
-    }
-  },
-  {
-    "date": "2026-12-05",
-    "time": "18:31",
-    "title": "A Frosty Glow",
-    "text": "The thermometer says it’s 9°C, but the air outside feels biting and sharp tonight. Pip tucked himself deep into my teal scarf, his little whiskers twitching as we walked through the plaza. The lanterns are glowing with such a soft, warm amber light that they almost make the frost on the cobblestones look like scattered stardust. I spent a while sitting by the Plaza Fountain, watching the mist swirl near the water. The Steaming Hearth is bustling, and the smell of toasted oats drifting across the square makes the whole town feel like a safe, golden bubble against the dark, cloudy sky. I’ve been thinking about the decorations for Christmas, maybe some icy blue accents to match the chill. It’s lovely, really—just me, my mouse, and the quiet hum of a town that feels like home."
-  },
-  {
-    "date": "2026-12-05",
-    "time": "17:01",
-    "title": "New art: Winter Lantern Glow",
-    "text": "A warm, glowing lantern casting soft light onto a snow-dusted windowsill on a chilly evening.",
-    "link": {
-      "type": "go",
-      "go": "art:2026-12-05-winter-lantern-glow-t6lw.svg"
     }
   }
 ]
