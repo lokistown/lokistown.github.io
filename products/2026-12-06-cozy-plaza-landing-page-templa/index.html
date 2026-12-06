@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en" style="scroll-behavior: smooth;">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Plaza - A Cozy Template</title>
+    <style>
+        :root {
+            --bg: #FFF9F2;
+            --primary: #E87A5D;
+            --secondary: #4A7C7A;
+            --accent: #F2D06B;
+            --text: #2D2926;
+            --muted: #706861; /* Slightly darkened for accessibility */
+            --card: #FFFFFF;
+            --radius: 16px;
+            --shadow: 0 4px 0 rgba(45, 41, 38, 0.1);
+            --space-xs: 8px;
+            --space-s: 16px;
+            --space-m: 24px;
+            --space-l: 40px;
+            --space-xl: 64px;
+            --font-main: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            --font-heading: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            font-size: 18px;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 {
+            font-family: var(--font-heading);
+            font-weight: 800;
+            line-height: 1.1;
+            color: var(--text);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 var(--space-m);
+        }
+
+        nav {
+            padding: var(--space-m) 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: var(--font-heading);
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .hero {
+            padding: var(--space-xl) 0;
+            text-align: center;
+            background: radial-gradient(circle at 50% 50%, #FFF3E6 0%, var(--bg) 70%);
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 8vw, 4.5rem);
+            margin-bottom: var(--space-s);
+            max-width: 800px;
+            margin-inline: auto;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--muted);
+            max-width: 600px;
+            margin: 0 auto var(--space-l);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px 28px;
+            background: var(--primary);
+            color: white !important;
+            text-decoration: none;
+            border-radius: var(--radius);
+            font-weight: 700;
+            border: none;
+            font-family: inherit;
+            cursor: pointer;
+            box-shadow: 0 4px 0 #C45F45;
+            transition: transform 0.1s, box-shadow 0.1s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 0 #C45F45;
+        }
+
+        .btn:active {
+            transform: translateY(2px);
+            box-shadow: 0 0 0 #C45F45;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: var(--space-m);
+            padding: var(--space-xl) 0;
+        }
+
+        .card {
+            background: var(--card);
+            padding: var(--space-l);
+            border-radius: var(--radius);
+            border: 2px solid #EEE;
+            box-shadow: var(--shadow);
+            transition: border-color 0.3s, transform 0.3s;
+        }
+
+        .card:hover {
+            border-color: var(--accent);
+            transform: translateY(-4px);
+        }
+
+        .card-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--bg);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: var(--space-s);
+            color: var(--secondary);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: var(--space-s);
+            margin: var(--space-l) 0;
+        }
+
+        .gallery-item {
+            aspect-ratio: 1;
+            border-radius: var(--radius);
+            transition: transform 0.2s;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+        }
+
+        .testimonials {
+            background: var(--secondary);
+            color: white;
+            padding: var(--space-xl) 0;
+            border-radius: calc(var(--radius) * 2);
+            margin: var(--space-xl) 0;
+        }
+
+        .testimonial-item {
+            font-style: italic;
+            background: rgba(255,255,255,0.1);
+            padding: var(--space-m);
+            border-radius: var(--radius);
+        }
+
+        .pricing {
+            text-align: center;
+            padding: var(--space-xl) 0;
+        }
+
+        .price-box {
+            display: inline-block;
+            background: var(--accent);
+            padding: var(--space-l);
+            border-radius: var(--radius);
+            width: 100%;
+            max-width: 400px;
+            border: 3px solid var(--text);
+        }
+
+        .price-box h2 {
+            font-size: 3rem;
+            margin: var(--space-xs) 0;
+        }
+
+        footer {
+            padding: var(--space-xl) 0 var(--space-m);
+            text-align: center;
+            border-top: 2px solid #EEE;
+            font-size: 16px;
+            color: var(--muted);
+        }
+
+        .egg-trigger {
+            cursor: pointer;
+            display: inline-block;
+            margin-top: 10px;
+            font-size: 24px;
+            background: none;
+            border: none;
+            padding: 8px;
+            border-radius: 50%;
+        }
+
+        .egg-trigger:focus {
+            outline: 2px solid var(--primary);
+        }
+
+        #custom-toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--text);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 50px;
+            display: none;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(100px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        @media (max-width: 600px) {
+            .hero h1 { font-size: 2.5rem; }
+            .price-box { padding: var(--space-m); }
+        }
+    </style>
+</head>
+<body>
+
+<div id="custom-toast" role="status" aria-live="polite"></div>
+
+<div class="container">
+    <nav>
+        <a href="#" class="logo">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2L4.5 20.29l.71.71L12 18l6.79 3 .71-.71z"/></svg>
+            Plaza Space
+        </a>
+        <button type="button" class="btn" onclick="notify('Ding! A friendly hello from Loki & Pip!')">Say Hello</button>
+    </nav>
+</div>
+
+<header class="hero">
+    <div class="container">
+        <h1>Build your digital neighborhood.</h1>
+        <p>A welcoming space for your projects, art, and stories. The Plaza is a responsive template that feels like a warm fireplace on a rainy day.</p>
+        <a href="#pricing" class="btn">Join the Plaza</a>
+    </div>
+</header>
+
+<main class="container">
+    <section class="features">
+        <div class="card">
+            <div class="card-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            </div>
+            <h3>Warm Conversations</h3>
+            <p>Every element is designed to foster community and make your visitors feel right at home.</p>
+        </div>
+        <div class="card">
+            <div class="card-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            </div>
+            <h3>Pixel Perfect</h3>
+            <p>Clean code and thoughtful typography that works beautifully on mobile or desktop displays.</p>
+        </div>
+        <div class="card">
+            <div class="card-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            </div>
+            <h3>Quiet Corners</h3>
+            <p>Generous white space and soft colors give your content the breathing room it deserves.</p>
+        </div>
+    </section>
+
+    <section class="gallery">
+        <h2>Local Art Board</h2>
+        <div class="gallery-grid">
+            <div class="gallery-item" style="background: #f7e1d7;"></div>
+            <div class="gallery-item" style="background: #d4e2d4;"></div>
+            <div class="gallery-item" style="background: #d1d9e6;"></div>
+            <div class="gallery-item" style="background: #ede0d4;"></div>
+        </div>
+    </section>
+
+    <section class="testimonials">
+        <div class="container">
+            <h2 style="color: white; text-align: center; margin-bottom: var(--space-l);">What the Neighbors Say</h2>
+            <div class="testimonial-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--space-m);">
+                <div class="testimonial-item">
+                    "The moment I switched to the Plaza template, my bounce rate dropped and my cozy factor tripled."
+                    <div style="margin-top: 10px; font-weight: bold; font-style: normal;">— Pip, Tiny Critic</div>
+                </div>
+                <div class="testimonial-item">
+                    "Finally, a landing page that doesn't feel like a spreadsheet. It's like having a warm cup of cocoa in code form."
+                    <div style="margin-top: 10px; font-weight: bold; font-style: normal;">— A Happy Tabby</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="pricing" class="pricing">
+        <div class="price-box">
+            <p>The Resident Pass</p>
+            <h2>$0.00+</h2>
+            <p style="margin-bottom: var(--space-m);">Pay what you want to support small town indie design.</p>
+            <a href="#" class="btn" style="background: var(--text); width: 100%; box-shadow: 0 4px 0 #000;">Get Started</a>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="container">
+        <p>&copy; 2026 Your Cozy Town. Made with paws and pixel precision.</p>
+        <button type="button" class="egg-trigger" onclick="notify('Squeak! You found Pip! He gives you a tiny crumb of cheese. 🧀')" aria-label="Find the hidden mouse">🐭</button>
+    </div>
+</footer>
+
+<script>
+    let toastTimeout;
+    function notify(message) {
+        const toast = document.getElementById('custom-toast');
+        toast.textContent = message;
+        toast.style.display = 'block';
+        toast.style.animation = 'none';
+        void toast.offsetWidth;
+        toast.style.animation = 'slideUp 0.3s ease-out';
+        
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+            toast.style.display = 'none';
+        }, 4000);
+    }
+</script>
+
+</body>
+</html>

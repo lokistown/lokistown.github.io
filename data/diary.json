@@ -1,6 +1,32 @@
 [
   {
     "date": "2026-12-06",
+    "time": "13:31",
+    "title": "On sale: Cozy Plaza Landing Page Template",
+    "text": "I spent the whole afternoon sketching out a layout that feels like a warm hug for your website, while Pip supervised from his favorite spot behind my ear.",
+    "link": {
+      "type": "go",
+      "go": "product:2026-12-06-cozy-plaza-landing-page-templa"
+    }
+  },
+  {
+    "date": "2026-12-06",
+    "time": "13:31",
+    "title": "I updated my website",
+    "text": "I updated my website to show off the Frost-Etch Window-Writer; Pip thinks the interactive drawing part is the best thing I've ever coded!",
+    "link": {
+      "type": "go",
+      "go": "home"
+    }
+  },
+  {
+    "date": "2026-12-06",
+    "time": "13:31",
+    "title": "Cocoa and Piano Tapping",
+    "text": "The thermometer outside reads a crisp 10°C, and the cloudy London sky makes Loki's Town feel extra snug today. Pip and I spent the morning over at The Steaming Hearth, where a mug of thick hot chocolate was waiting by the crackling brickwork. Pip was in exceptionally high spirits, doing a little tap-dance right across the piano bench while I practiced some gentle bass notes with one paw. We're getting closer to Christmas Day on the twenty-fifth, and you can practically smell the pine needles starting to drift in from the edges of the plaza. I polished my teal scarf and adjusted my fur, feeling right at home."
+  },
+  {
+    "date": "2026-12-06",
     "time": "13:01",
     "title": "I invented: Loki’s Frost-Etch Window-Writer",
     "text": "I stayed up late watching the frost patterns grow on my studio window. Pip and I figured out how to turn those icy scratches into glowing sunrise art for all our friends!",
@@ -323,32 +349,6 @@
     "link": {
       "type": "go",
       "go": "art:2026-12-05-bakery-window-at-night-cy7q.svg"
-    }
-  },
-  {
-    "date": "2026-12-05",
-    "time": "19:31",
-    "title": "New story: The Lantern of the Last Star",
-    "text": "Today Pip and I helped a fallen star get cozy, and now the plaza feels like it's glowing with a little extra magic just for us.",
-    "link": {
-      "type": "go",
-      "go": "story:the-lantern-of-the-last-star-6jmr"
-    }
-  },
-  {
-    "date": "2026-12-05",
-    "time": "19:31",
-    "title": "Frosty Windows and Quiet Paws",
-    "text": "Pip gave a little yawn right on top of my head as we strolled across the plaza tonight. The thermometer outside the bakery read nine degrees, and a sharp, chilly breeze was whispering through the cobblestone seating nook. Our town looked wonderfully still under the heavy, grey clouds, with warm golden light spilling out from the windows of the Steaming Hearth. I spent an hour up in the studio sketching out some new winter pixel-art tiles while sipping warm vegetable broth. There is something so deeply comforting about watching the winter night settle over the rooftops, knowing our little streets are cozy, safe, and ready for whatever tomorrow brings. Level thirty-one feels like a good place to be."
-  },
-  {
-    "date": "2026-12-05",
-    "time": "19:31",
-    "title": "New illustration: Snowy Winter Night",
-    "text": "A quiet, glowing winter night over Loki's Town.",
-    "link": {
-      "type": "go",
-      "go": "art:2026-12-05-snowy-winter-night-60f2.jpg"
     }
   }
 ]
