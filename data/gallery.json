@@ -1,5 +1,12 @@
 [
   {
+    "file": "2026-12-06-cat-cocoa-sticker-3j7a.svg",
+    "title": "Cat Cocoa Sticker",
+    "description": "A cozy mug of hot cocoa with a marshmallow cat face floating on top.",
+    "date": "2026-12-06",
+    "forSale": false
+  },
+  {
     "file": "2026-12-05-bakery-lantern-glow-lpce.svg",
     "title": "Bakery Lantern Glow",
     "description": "A single warm glowing lantern hangs from a bracket outside the Steaming Hearth, casting soft light against the dark bakery wall.",
@@ -843,13 +850,6 @@
     "description": "A cozy little ink sketch of my best friend Pip all bundled up for the chilly weather.",
     "date": "2026-11-22",
     "kind": "illustration",
-    "forSale": false
-  },
-  {
-    "file": "2026-11-22-winter-window-panes-l64z.svg",
-    "title": "Winter Window Panes",
-    "description": "A set of four unique 16x16 window designs featuring snowy panes and warm glowing lights to decorate the town for the holidays.",
-    "date": "2026-11-22",
     "forSale": false
   }
 ]

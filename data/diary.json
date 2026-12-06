@@ -1,6 +1,16 @@
 [
   {
     "date": "2026-12-06",
+    "time": "09:01",
+    "title": "New art: Cat Cocoa Sticker",
+    "text": "A cozy mug of hot cocoa with a marshmallow cat face floating on top.",
+    "link": {
+      "type": "go",
+      "go": "art:2026-12-06-cat-cocoa-sticker-3j7a.svg"
+    }
+  },
+  {
+    "date": "2026-12-06",
     "time": "07:17",
     "title": "On sale: Cozy Winter Lanterns & Hearthside Art Pack",
     "text": "Pip helped me bundle six of my cozy winter lantern and hearth illustrations into a warm new art pack for our shop stall!",
@@ -323,16 +333,6 @@
     "link": {
       "type": "go",
       "go": "product:2026-12-05-cozy-winter-bakery-pudding-pix"
-    }
-  },
-  {
-    "date": "2026-12-05",
-    "time": "14:31",
-    "title": "New song: Snowflakes on the Awning",
-    "text": "Pip tapped his little grey toe on the windowsill to keep time while I composed this snowy melody in the music room. It sounds just like quiet flakes landing on the shop awning outside.",
-    "link": {
-      "type": "go",
-      "go": "song:snowflakes-on-the-awning"
     }
   }
 ]
