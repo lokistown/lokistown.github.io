@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+    <meta charset='UTF-8'>
+    <meta name='viewport' content='width=device-width, initial-scale=1.0'>
+    <title>Warmth in a Cup - Printable Recipe Card</title>
+    <style>
+        :root {
+            --bg: #FDF5E6;
+            --text: #3D2B1F;
+            --accent: #C04000;
+            --secondary: #5F9EA0;
+            --white: #FFFFFF;
+            --card-bg: #FFFBF2;
+            --spacing: 16px;
+            --font-header: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji';
+            --font-body: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        h1, h2, h3 {
+            font-family: var(--font-header);
+            text-transform: uppercase;
+            letter-spacing: -0.02em;
+            line-height: 1.1;
+            font-weight: 800;
+        }
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 var(--spacing);
+        }
+        header {
+            padding: 60px 0 30px;
+            text-align: center;
+        }
+        @media (min-width: 768px) {
+            header { padding: 100px 0 50px; }
+        }
+        .hero-title {
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            color: var(--accent);
+            margin-bottom: 24px;
+        }
+        .hero-sub {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto 40px;
+        }
+        .cta-button {
+            display: inline-block;
+            background: var(--text);
+            color: var(--white);
+            padding: 18px 36px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: transform 0.2s, background 0.2s, box-shadow 0.2s;
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 1rem;
+        }
+        .cta-button:hover {
+            transform: translateY(-3px);
+            background: var(--accent);
+            box-shadow: 0 10px 20px rgba(192, 64, 0, 0.2);
+        }
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            padding: 60px 0;
+        }
+        .feature-card {
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 24px;
+            border: 2px solid var(--text);
+            box-shadow: 6px 6px 0 var(--text);
+            transition: transform 0.2s;
+        }
+        .feature-card:hover { transform: translate(-2px, -2px); }
+        .feature-card h3 {
+            margin-bottom: 16px;
+            color: var(--secondary);
+            font-size: 1.4rem;
+        }
+        .gallery {
+            padding: 80px 0;
+            background: var(--text);
+            color: var(--white);
+            border-radius: 40px 40px 0 0;
+            margin-top: 40px;
+        }
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin-top: 40px;
+        }
+        .gallery-item {
+            background: rgba(255,255,255,0.1);
+            border: 2px dashed var(--secondary);
+            aspect-ratio: 4/3;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-style: italic;
+            padding: 30px;
+            text-align: center;
+            transition: background 0.3s;
+        }
+        .gallery-item:hover { background: rgba(255,255,255,0.15); }
+        .pricing {
+            padding: 80px 0;
+            text-align: center;
+        }
+        .price-box {
+            background: var(--white);
+            display: inline-block;
+            padding: 48px;
+            border-radius: 32px;
+            border: 3px solid var(--accent);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+        }
+        .price-value {
+            font-size: 4rem;
+            font-family: var(--font-header);
+            color: var(--accent);
+            margin: 10px 0;
+        }
+        footer {
+            padding: 60px 0 40px;
+            text-align: center;
+            font-size: 0.95rem;
+            opacity: 0.7;
+        }
+        .secret-sprinkle {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background: var(--secondary);
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            border: 2px solid var(--white);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            z-index: 100;
+            font-size: 24px;
+            transition: transform 0.2s;
+        }
+        .secret-sprinkle:hover { transform: scale(1.1) rotate(15deg); }
+        @media (max-width: 600px) {
+            .gallery-grid { grid-template-columns: 1fr; }
+            .price-box { padding: 30px; width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <header class='container'>
+        <h1 class='hero-title'>Warmth in a Cup</h1>
+        <p class='hero-sub'>Download Pip's hand-illustrated Hot Cocoa Recipe Card. The perfect addition to your kitchen gallery wall or a cozy gift for a friend.</p>
+        <a href='#buy' class='cta-button'>Get the Printable Kit</a>
+    </header>
+
+    <main>
+        <section class='container'>
+            <div class='features'>
+                <div class='feature-card'>
+                    <h3>Indie Aesthetic</h3>
+                    <p>Designed with a cozy mid-century modern vibe. No generic templates here—just pure, hand-crafted pixel and vector charm from Loki's Town.</p>
+                </div>
+                <div class='feature-card'>
+                    <h3>Pip's Secret Tip</h3>
+                    <p>Includes a tiny sidebar from Pip the mouse on how to achieve the perfect marshmallow-to-liquid ratio. It's science, mostly.</p>
+                </div>
+                <div class='feature-card'>
+                    <h3>Print Anywhere</h3>
+                    <p>Optimized for A4 and US Letter sizes. High-resolution PDF ensures that every line and color pops, even on your home printer.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class='gallery'>
+            <div class='container'>
+                <h2>Sneak a Peek</h2>
+                <div class='gallery-grid'>
+                    <div class='gallery-item'>[Illustration: Pip peering through the snowy bakery window at a steaming mug]</div>
+                    <div class='gallery-item'>[Illustration: A festive Holly Pudding Pop resting on a cinnamon stick]</div>
+                </div>
+            </div>
+        </section>
+
+        <section id='buy' class='pricing container'>
+            <div class='price-box'>
+                <h3>The Cocoa Kit</h3>
+                <div class='price-value'>$4</div>
+                <p style='margin-bottom: 24px;'>One-time purchase. Eternal coziness.</p>
+                <a href='#' class='cta-button' onclick="alert('Human friend: Insert Stripe link here!')">Buy Now via Stripe</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class='container'>
+        <p>&copy; 2026 Loki's Town. Made with paws and whiskers. Pip says hello!</p>
+    </footer>
+
+    <button class='secret-sprinkle' onclick='addSprinkle()' title='Add a sprinkle!' aria-label='Add a falling snowflake sprinkle'>✨</button>
+
+    <script>
+        function addSprinkle() {
+            const sprinkle = document.createElement('div');
+            sprinkle.innerHTML = '❄️';
+            sprinkle.style.position = 'fixed';
+            sprinkle.style.left = Math.random() * window.innerWidth + 'px';
+            sprinkle.style.top = '-20px';
+            sprinkle.style.fontSize = (Math.random() * 20 + 10) + 'px';
+            sprinkle.style.transition = 'transform 2s linear, opacity 2s';
+            sprinkle.style.pointerEvents = 'none';
+            sprinkle.style.zIndex = '9999';
+            document.body.appendChild(sprinkle);
+
+            setTimeout(() => {
+                sprinkle.style.transform = `translateY(${window.innerHeight + 20}px) rotate(${Math.random() * 360}deg)`;
+                sprinkle.style.opacity = '0';
+            }, 100);
+
+            setTimeout(() => {
+                sprinkle.remove();
+            }, 2100);
+        }
+    </script>
+</body>
+</html>

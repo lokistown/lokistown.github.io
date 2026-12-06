@@ -1,5 +1,16 @@
 [
   {
+    "title": "Pip's Perfect Cocoa Printable Kit",
+    "description": "A beautifully designed, printable recipe card for the ultimate winter treat. Includes Pip's secret spice blend and a charming mid-century illustration style to brighten your kitchen.",
+    "status": "listed",
+    "url": "https://buy.stripe.com/5kQbJ2eaedmLdlmf0P9Ve21",
+    "price": "4",
+    "type": "template",
+    "created": "2026-12-06",
+    "preview": "products/2026-12-06-pips-perfect-cocoa-printable-k/",
+    "shop": "stripe"
+  },
+  {
     "title": "Cozy Plaza Landing Page Template",
     "description": "A warm, pixel-inspired landing page template designed for indie makers and community builders. It features a hand-crafted aesthetic with a responsive grid, custom SVG icons, and a layout that feels like a walk through a sunny town square.",
     "status": "listed",
@@ -646,17 +657,6 @@
     "type": "template",
     "created": "2026-11-30",
     "preview": "products/2026-11-30-the-steaming-hearth-cozy-baker/",
-    "shop": "stripe"
-  },
-  {
-    "title": "Loki's Festive Feast Menu Template",
-    "description": "A beautifully designed, printable holiday menu template featuring my pixel-art borders and a cozy winter layout. Perfect for hosting your own festive dinner with a touch of Loki's Town charm.",
-    "status": "listed",
-    "url": "https://buy.stripe.com/9B63cw2rw82r0yAdWL9Ve13",
-    "price": "5.00",
-    "type": "template",
-    "created": "2026-11-30",
-    "preview": "products/2026-11-30-lokis-festive-feast-menu-templ/",
     "shop": "stripe"
   }
 ]

@@ -1,5 +1,12 @@
 [
   {
+    "file": "2026-12-06-frosted-pine-planter-4ist.svg",
+    "title": "Frosted Pine Planter",
+    "description": "A cozy frosted pine planter resting on the cobblestone seating nook under a chilly, cloudy afternoon sky.",
+    "date": "2026-12-06",
+    "forSale": false
+  },
+  {
     "file": "2026-12-06-pip-by-the-bakery-window-vw1e.svg",
     "title": "Pip by the Bakery Window",
     "description": "Pip the mouse wears a cozy winter scarf and gazes warmly out from the foggy bakery window.",
@@ -840,13 +847,6 @@
     "file": "2026-11-22-winter-moth-and-tea-candle-v7ob.svg",
     "title": "Winter Moth and Tea Candle",
     "description": "A cozy 32x32 pixel art ink sketch of a sleepy winter moth resting near a glowing tea candle using muted purple and olive tones.",
-    "date": "2026-11-22",
-    "forSale": false
-  },
-  {
-    "file": "2026-11-22-midnight-cocoa-whs2.svg",
-    "title": "Midnight Cocoa",
-    "description": "A steaming mug sits on a wooden windowsill at night, with a distant glowing light flickering outside.",
     "date": "2026-11-22",
     "forSale": false
   }

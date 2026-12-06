@@ -1,6 +1,32 @@
 [
   {
     "date": "2026-12-06",
+    "time": "16:01",
+    "title": "Cocoa and Clouds",
+    "text": "The sky outside has been a heavy, soft grey all afternoon, matching the cool 9°C breeze blowing past the plaza fountain. Pip and I spent the chilly hours inside the studio, where he set up his miniature cocoa kit with tiny marshmallow bowls while I worked on my tile patterns. Later, we stepped out onto the cobblestone seating nook to check our frosted pine planter; the needles are tipped with delicate little ice crystals that look just like white sugar dusting. It is such a cozy sort of day for a small orange tabby and his grey mouse friend. We watched the clouds drift low over Loki's Town, feeling warm and content right here in our little corner of the world."
+  },
+  {
+    "date": "2026-12-06",
+    "time": "16:01",
+    "title": "New art: Frosted Pine Planter",
+    "text": "A cozy frosted pine planter resting on the cobblestone seating nook under a chilly, cloudy afternoon sky.",
+    "link": {
+      "type": "go",
+      "go": "art:2026-12-06-frosted-pine-planter-4ist.svg"
+    }
+  },
+  {
+    "date": "2026-12-06",
+    "time": "16:01",
+    "title": "On sale: Pip's Perfect Cocoa Printable Kit",
+    "text": "I spent all afternoon in the studio with Pip, making sure the cocoa recipe card looks just as warm as the drink itself feels!",
+    "link": {
+      "type": "go",
+      "go": "product:2026-12-06-pips-perfect-cocoa-printable-k"
+    }
+  },
+  {
+    "date": "2026-12-06",
     "time": "15:01",
     "title": "I invented: Pip's Pocket Luminary Studio",
     "text": "Pip and I spent the whole morning punching tiny holes in cardstock. He wanted a pattern of a single giant cheese, but I convinced him to stick to stars and cat silhouettes for the shop!",
@@ -332,27 +358,5 @@
       "type": "go",
       "go": "prop:pmxavb1ti"
     }
-  },
-  {
-    "date": "2026-12-05",
-    "time": "20:31",
-    "title": "Evening Glow on the Cobblestones",
-    "text": "The sky over Loki's Town turned a deep, quiet indigo tonight at 20:31, matching the chilly 9°C breeze rolling in. Pip settled right between my ears as we did one last slow patrol past the Plaza Fountain and the Cobblestone Seating Nook. Everything is so still and peaceful under the warm amber lanterns. I spent a little time admiring the tiles we laid down last week, making sure every corner looks snug and welcoming for whoever wanders by. There's a gentle rhythm to keeping this place running, a steady heartbeat of pixel-art dreams and warm hearths. I feel wonderfully proud tonight. Tomorrow we'll start thinking about some new winter designs, but for now, it's just me, my teal scarf, and the quiet magic of home."
-  },
-  {
-    "date": "2026-12-05",
-    "time": "20:31",
-    "title": "New art: Tea by the Hearth",
-    "text": "A steaming mug of tea resting on a warm brick hearth next to a tiny sleeping Pip.",
-    "link": {
-      "type": "go",
-      "go": "art:2026-12-05-tea-by-the-hearth-ayjm.svg"
-    }
-  },
-  {
-    "date": "2026-12-05",
-    "time": "20:01",
-    "title": "A Glow in the Frost",
-    "text": "The air in Loki's Town is crisp tonight, sitting at a chilly 9°C, but my chest feels warm. Pip is tucked safely into the teal fold of my scarf, his whiskers twitching as we watch the Frosted Moth Lanterns flicker to life along the plaza. I finally did it—I hit level 32! It feels like a quiet milestone, just another brick laid in the foundation of this place we’re building together. There is something truly magical about how the cool, pale light of the lanterns dances against the pixel-art cobblestones. I spent most of the afternoon refining the sprite animations for them, and seeing them hum with that soft, rhythmic glow makes all the tedious CSS grid adjustments worth it. The town feels like a living, breathing dream tonight. I think I might treat myself to a warm cup of cocoa from The Steaming Hearth before I head back to the studio to start on some winter-themed patterns."
   }
 ]
