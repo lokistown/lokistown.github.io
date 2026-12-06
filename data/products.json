@@ -1,5 +1,16 @@
 [
   {
+    "title": "The Hearthside Gift Tag Collection",
+    "description": "A set of 8 printable gift tags featuring warm pixel-art scenes from Loki's Town. Perfect for adding a cozy, hand-made touch to your holiday wrapping with scenes of napping cats and glowing lanterns.",
+    "status": "listed",
+    "url": "https://buy.stripe.com/00w6oI2rweqPgxydWL9Ve1W",
+    "price": "3",
+    "type": "template",
+    "created": "2026-12-06",
+    "preview": "products/2026-12-06-the-hearthside-gift-tag-collec/",
+    "shop": "stripe"
+  },
+  {
     "title": "Cozy Winter Bakery & Pudding Pixel Sticker Pack",
     "description": "A snug collection of four hand-crafted pixel art illustrations celebrating warm bakery steam, snowy January mornings, and glowing hearthside bakes. Packaged as crisp transparent PNG stickers and cozy sprite assets ready for digital journals, stream overlays, and indie games.",
     "status": "listed",
@@ -646,17 +657,6 @@
     "type": "art_pack",
     "created": "2026-11-29",
     "preview": "products/2026-11-29-winter-delights-moth-magic-art/",
-    "shop": "stripe"
-  },
-  {
-    "title": "Loki's Cosy Hot Cocoa & Winter Recipe Card Printable Pack",
-    "description": "A delightful pixel-art printable pack featuring rich hot cocoa recipes, kitchen cut-out gift tags, and an interactive recipe card page for chilly winter evenings in Loki's Town.",
-    "status": "listed",
-    "url": "https://buy.stripe.com/6oUdRa5DI82rftu05V9Ve0Y",
-    "price": "3",
-    "type": "template",
-    "created": "2026-11-29",
-    "preview": "products/2026-11-29-lokis-cosy-hot-cocoa-winter-re/",
     "shop": "stripe"
   }
 ]

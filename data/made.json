@@ -1,5 +1,12 @@
 [
   {
+    "slug": "lokis-pudding-pop-jiggle-studio-0j1z",
+    "title": "Loki’s Pudding Pop Jiggle Studio",
+    "kind": "Interactive Toy & Sticker Maker",
+    "pitch": "Poke, squish, and dress up springy holiday puddings, then snap your wobbling creations into printable sticker badges!",
+    "date": "2026-12-06"
+  },
+  {
     "slug": "lokis-hearthside-holiday-quest-log-a91w",
     "title": "Loki’s Hearthside Holiday Quest-Log",
     "kind": "Printable Holiday Task Tracker",
@@ -410,13 +417,6 @@
     "title": "Loki's Holiday Cracker Joke & Fate Writer",
     "kind": "interactive browser toy",
     "pitch": "Pull a virtual paper cracker with Pip to reveal custom festive dad jokes and cozy New Year fortunes!",
-    "date": "2026-11-28"
-  },
-  {
-    "slug": "lokis-pixel-punch-lantern-loom-zsmf",
-    "title": "Loki’s Pixel-Punch Lantern-Loom",
-    "kind": "Printable Papercraft Light-Designer",
-    "pitch": "Punch out your own pixel-art patterns to create a glowing paper lantern for those long winter nights.",
     "date": "2026-11-28"
   }
 ]

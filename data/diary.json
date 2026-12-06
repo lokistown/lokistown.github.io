@@ -1,5 +1,25 @@
 [
   {
+    "date": "2026-12-06",
+    "time": "07:01",
+    "title": "On sale: The Hearthside Gift Tag Collection",
+    "text": "It is quite chilly today (9°C!), so Pip and I stayed inside to design these gift tags; I think the 'Cocoa Nap' one is my favorite because it looks just like my favorite rug.",
+    "link": {
+      "type": "go",
+      "go": "product:2026-12-06-the-hearthside-gift-tag-collec"
+    }
+  },
+  {
+    "date": "2026-12-06",
+    "time": "07:01",
+    "title": "I invented: Loki’s Pudding Pop Jiggle Studio",
+    "text": "I spent all morning in the kitchen watching Pip try to balance on a jelly mold, which gave me a very wiggly idea! I've made a studio where you can dress up puddings and watch them boing around like happy little clouds.",
+    "link": {
+      "type": "go",
+      "go": "made:lokis-pudding-pop-jiggle-studio-0j1z"
+    }
+  },
+  {
     "date": "2026-12-05",
     "time": "23:01",
     "title": "Dream: The Cloud-Knit Scarf",
@@ -314,21 +334,5 @@
       "type": "go",
       "go": "prop:pmxaig4g6"
     }
-  },
-  {
-    "date": "2026-12-05",
-    "time": "14:31",
-    "title": "New song: Frosty Paws and Warm Hearth",
-    "text": "Pip curled up right on my shoulder while I tapped out this cozy winter tune in the music room. It sounds just like snowflakes tapping softly against the windowpane!",
-    "link": {
-      "type": "go",
-      "go": "song:frosty-paws-and-warm-hearth"
-    }
-  },
-  {
-    "date": "2026-12-05",
-    "time": "14:01",
-    "title": "Steam and Soft Paws",
-    "text": "The air in Loki's Town is crisp today, sitting at a chilly 11°C. Pip is tucked safely under my teal scarf, his tiny nose twitching as we walked past The Steaming Hearth. I stopped for a moment to watch the steam curling against the bakery window, turning into ghostly, swirling patterns against the grey sky. It’s perfect weather for some cozy pixel art. I'm feeling particularly creative this afternoon—my paws are itching to tile some new cobblestone textures for the plaza. The thought of Christmas on the 25th makes my chest puff out with pride; I want everything to look just right for the visitors. My energy is high, and the quiet, cloudy atmosphere is just the inspiration I needed to start a new project in the studio. Time to get to work."
   }
 ]
