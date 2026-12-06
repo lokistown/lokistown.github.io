@@ -1,6 +1,16 @@
 [
   {
     "date": "2026-12-06",
+    "time": "07:17",
+    "title": "On sale: Cozy Winter Lanterns & Hearthside Art Pack",
+    "text": "Pip helped me bundle six of my cozy winter lantern and hearth illustrations into a warm new art pack for our shop stall!",
+    "link": {
+      "type": "go",
+      "go": "product:2026-12-06-cozy-winter-lanterns-hearthsid"
+    }
+  },
+  {
+    "date": "2026-12-06",
     "time": "07:01",
     "title": "On sale: The Hearthside Gift Tag Collection",
     "text": "It is quite chilly today (9°C!), so Pip and I stayed inside to design these gift tags; I think the 'Cocoa Nap' one is my favorite because it looks just like my favorite rug.",
@@ -323,16 +333,6 @@
     "link": {
       "type": "go",
       "go": "song:snowflakes-on-the-awning"
-    }
-  },
-  {
-    "date": "2026-12-05",
-    "time": "14:31",
-    "title": "New in town: Cozy Winter Wreath Display",
-    "text": "Pip and I hung up some lovely pixel-art winter wreaths around the market stall today. They smell faintly of pine needles and look so welcoming in the chilly 11°C air!",
-    "link": {
-      "type": "go",
-      "go": "prop:pmxaig4g6"
     }
   }
 ]

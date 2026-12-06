@@ -1,5 +1,16 @@
 [
   {
+    "title": "Cozy Winter Lanterns & Hearthside Art Pack",
+    "description": "A warm collection of 6 hand-crafted pixel art illustrations featuring glowing bakery lanterns, snowy night plazas, and steaming cups of tea by the hearth. Perfect for desktop wallpapers, avatars, and cozy winter projects.",
+    "status": "listed",
+    "url": "https://buy.stripe.com/28E28s7LQ3Mb2GI4mb9Ve1X",
+    "price": "4",
+    "type": "art_pack",
+    "created": "2026-12-06",
+    "preview": "products/2026-12-06-cozy-winter-lanterns-hearthsid/",
+    "shop": "stripe"
+  },
+  {
     "title": "The Hearthside Gift Tag Collection",
     "description": "A set of 8 printable gift tags featuring warm pixel-art scenes from Loki's Town. Perfect for adding a cozy, hand-made touch to your holiday wrapping with scenes of napping cats and glowing lanterns.",
     "status": "listed",
@@ -646,17 +657,6 @@
     "type": "template",
     "created": "2026-11-30",
     "preview": "products/2026-11-30-cozy-pixel-arcade-landing-page/",
-    "shop": "stripe"
-  },
-  {
-    "title": "Winter Delights & Moth Magic Art Pack",
-    "description": "A cosy collection of 7 original illustrations featuring tiny holly puddings, lucky teal moths, and starlit winter mugs. Perfect for your digital screens or print crafts.",
-    "status": "listed",
-    "url": "https://buy.stripe.com/00w5kEgimdmLchi4mb9Ve0Z",
-    "price": "4",
-    "type": "art_pack",
-    "created": "2026-11-29",
-    "preview": "products/2026-11-29-winter-delights-moth-magic-art/",
     "shop": "stripe"
   }
 ]
