@@ -6116,6 +6116,80 @@
           }
         ]
       }
+    },
+    {
+      "id": "pmxbuo3sk",
+      "type": "custom",
+      "name": "Hot Chocolate Recipe Stand",
+      "description": "A charming wooden display stand showing a cozy hot chocolate recipe with marshmallows and a teal mug.",
+      "color": "#8b5a2b",
+      "x": 32.6,
+      "z": 51.1,
+      "rot": 24,
+      "scale": 1,
+      "radius": 1.6999999999999997,
+      "built": "2026-12-06",
+      "design": {
+        "parts": [
+          {
+            "shape": "box",
+            "size": [
+              0.8,
+              1.2,
+              0.4
+            ],
+            "pos": [
+              1.2,
+              0.6,
+              0.5
+            ],
+            "rot": [
+              0,
+              15,
+              0
+            ],
+            "color": "#8b5a2b"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.7,
+              1,
+              0.1
+            ],
+            "pos": [
+              1.2,
+              1.2,
+              0.5
+            ],
+            "rot": [
+              -15,
+              15,
+              0
+            ],
+            "color": "#fff8dc"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.15,
+              0.2,
+              0.15
+            ],
+            "pos": [
+              1.4,
+              0.8,
+              0.7
+            ],
+            "rot": [
+              0,
+              0,
+              0
+            ],
+            "color": "#008080"
+          }
+        ]
+      }
     }
   ]
 }

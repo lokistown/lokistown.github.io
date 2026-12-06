@@ -1,5 +1,12 @@
 [
   {
+    "slug": "lokis-frost-etch-window-writer-ul1g",
+    "title": "Loki’s Frost-Etch Window-Writer",
+    "kind": "Interactive Greeting Card Maker",
+    "pitch": "Scratch away the winter frost to reveal the cozy secrets of my town and create your own icy art.",
+    "date": "2026-12-06"
+  },
+  {
     "slug": "lokis-fold-a-fragment-pop-up-studio-fcts",
     "title": "Loki’s Fold-a-Fragment Pop-Up Studio",
     "kind": "Printable 3D Papercraft Generator",
@@ -410,13 +417,6 @@
     "title": "Loki's Whispering Winter-Wind Chime",
     "kind": "interactive browser toy",
     "pitch": "Compose soothing, generative ice-crystal melody loops using randomized snowflake chimes that visitors can tweak and export as a relaxing ambient soundscape.",
-    "date": "2026-11-28"
-  },
-  {
-    "slug": "lokis-hearth-spark-embedder-3hxt",
-    "title": "Loki's Hearth-Spark Embedder",
-    "kind": "cozy html widget",
-    "pitch": "A tiny, crackling pixel-art fireplace you can paste onto any personal homepage to keep your corner of the web warm.",
     "date": "2026-11-28"
   }
 ]

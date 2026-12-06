@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loki’s Frost-Etch Window-Writer</title>
+    <style>
+        :root {
+            --ice-white: #f0f8ff;
+            --frost-blue: #a2d2ff;
+            --gold-glow: #ffcc00;
+            --deep-navy: #1b263b;
+            --wood-frame: #3d2b1f;
+            --glass-shine: rgba(255, 255, 255, 0.3);
+            --spacing-sm: 8px;
+            --spacing-md: 16px;
+            --spacing-lg: 24px;
+            --radius: 16px;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: var(--deep-navy);
+            /* Self-contained font stack */
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            color: var(--ice-white);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        header {
+            text-align: center;
+            padding: var(--spacing-lg);
+            max-width: 600px;
+        }
+
+        h1 {
+            font-weight: 800;
+            font-size: 2.2rem;
+            margin: 0 0 var(--spacing-sm) 0;
+            color: var(--frost-blue);
+            text-shadow: 0 0 10px rgba(162, 210, 255, 0.5);
+        }
+
+        .window-container {
+            position: relative;
+            width: 90vw;
+            max-width: 700px;
+            aspect-ratio: 4 / 3;
+            /* Self-contained CSS background: A cozy room inside */
+            background: 
+                radial-gradient(circle at 70% 80%, #ff9d0044 0%, transparent 40%),
+                radial-gradient(circle at 30% 20%, #ffffff11 0%, transparent 30%),
+                linear-gradient(to bottom, #2c1e14, #1a0f0a);
+            border: 16px solid var(--wood-frame);
+            border-radius: var(--radius);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.6), inset 0 0 60px rgba(0,0,0,0.8);
+            cursor: crosshair;
+            overflow: hidden;
+            touch-action: none;
+        }
+
+        /* Decorative window panes */
+        .window-container::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 50%; width: 4px; height: 100%;
+            background: rgba(255,255,255,0.05);
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        #frost-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 2;
+        }
+
+        .controls {
+            display: flex;
+            gap: var(--spacing-md);
+            margin: var(--spacing-lg) 0;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        button {
+            background: var(--glass-shine);
+            border: 2px solid var(--frost-blue);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            backdrop-filter: blur(5px);
+        }
+
+        button:hover {
+            background: var(--frost-blue);
+            color: var(--deep-navy);
+            transform: translateY(-2px);
+        }
+
+        #robin {
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            pointer-events: none;
+            transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            opacity: 0;
+            z-index: 1;
+        }
+
+        .sunrise-glow {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at center, #ffcc0033 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 2s ease;
+            pointer-events: none;
+            z-index: 3;
+        }
+
+        .sunrise-mode .sunrise-glow { opacity: 1; }
+
+        footer {
+            margin-top: auto;
+            padding: var(--spacing-lg);
+            font-size: 0.85rem;
+            opacity: 0.7;
+        }
+
+        .instructions {
+            background: rgba(255,255,255,0.1);
+            padding: var(--spacing-sm) var(--spacing-md);
+            border-radius: 20px;
+            margin-bottom: var(--spacing-md);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 600px) {
+            h1 { font-size: 1.6rem; }
+            .window-container { aspect-ratio: 1 / 1; border-width: 8px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Frost-Etch Window-Writer</h1>
+        <p>The town is covered in ice! Scratch a message for Pip and me.</p>
+    </header>
+
+    <div class="instructions">❄️ Draw a circle to find a hidden friend...</div>
+
+    <div class="window-container" id="container">
+        <div class="sunrise-glow"></div>
+        <!-- Hidden Robin (SVG) -->
+        <svg id="robin" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2C10 2 8 3.5 8 5.5C8 7.5 10 9 12 9C14 9 16 7.5 16 5.5C16 3.5 14 2 12 2Z" fill="#e74c3c"/>
+            <path d="M12 9C8 9 5 12 5 16C5 18 7 20 12 20C17 20 19 18 19 16C19 12 16 9 12 9Z" fill="#5d4037"/>
+            <circle cx="11" cy="5" r="1" fill="black"/>
+            <path d="M15 5L17 4" stroke="#f39c12" stroke-width="2"/>
+        </svg>
+        <canvas id="frost-canvas"></canvas>
+    </div>
+
+    <div class="controls">
+        <button onclick="resetFrost()">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+            New Ice
+        </button>
+        <button onclick="toggleSunrise()">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+            Sunrise
+        </button>
+        <button onclick="exportSVG()">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Save Card
+        </button>
+    </div>
+
+    <footer>
+        Created by Loki · <a href="https://lokistown.github.io/" style="color: inherit;">Back to Town</a>
+    </footer>
+
+    <script>
+        const canvas = document.getElementById('frost-canvas');
+        const ctx = canvas.getContext('2d');
+        const container = document.getElementById('container');
+        const robin = document.getElementById('robin');
+        
+        let isDrawing = false;
+        let allPaths = [];
+        let currentPath = [];
+        let hasRobinAppeared = false;
+
+        function init() {
+            // Save existing content before resize to prevent data loss
+            const tempImg = canvas.toDataURL();
+            canvas.width = container.offsetWidth;
+            canvas.height = container.offsetHeight;
+            
+            if (allPaths.length === 0) {
+                resetFrost();
+            } else {
+                // Try to restore visual state (simple version)
+                resetFrost(false);
+                redrawAllPaths();
+            }
+        }
+
+        function resetFrost(clearData = true) {
+            ctx.globalCompositeOperation = 'source-over';
+            
+            // Frost Base
+            const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+            grad.addColorStop(0, '#eefaff');
+            grad.addColorStop(0.5, '#ffffff');
+            grad.addColorStop(1, '#d0e9ff');
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            // Ice Texture
+            for (let i = 0; i < 1500; i++) {
+                ctx.fillStyle = `rgba(255, 255, 255, ${Math.random() * 0.4})`;
+                const size = Math.random() * 3;
+                ctx.fillRect(Math.random() * canvas.width, Math.random() * canvas.height, size, size);
+            }
+
+            if (clearData) {
+                allPaths = [];
+                hasRobinAppeared = false;
+                robin.style.opacity = '0';
+                document.body.classList.remove('sunrise-mode');
+            }
+        }
+
+        function redrawAllPaths() {
+            ctx.globalCompositeOperation = 'destination-out';
+            ctx.lineWidth = 20;
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+            
+            allPaths.forEach(path => {
+                if (path.length < 2) return;
+                ctx.beginPath();
+                ctx.moveTo(path[0].x, path[0].y);
+                for (let i = 1; i < path.length; i++) {
+                    ctx.lineTo(path[i].x, path[i].y);
+                }
+                ctx.stroke();
+            });
+        }
+
+        function getPos(e) {
+            const rect = canvas.getBoundingClientRect();
+            const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+            const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+            return {
+                x: clientX - rect.left,
+                y: clientY - rect.top
+            };
+        }
+
+        function startDrawing(e) {
+            isDrawing = true;
+            currentPath = [];
+            const pos = getPos(e);
+            currentPath.push(pos);
+            
+            ctx.globalCompositeOperation = 'destination-out';
+            ctx.lineWidth = 20;
+            ctx.lineCap = 'round';
+            ctx.beginPath();
+            ctx.moveTo(pos.x, pos.y);
+        }
+
+        function draw(e) {
+            if (!isDrawing) return;
+            if (e.cancelable) e.preventDefault();
+            
+            const pos = getPos(e);
+            currentPath.push(pos);
+            
+            ctx.lineTo(pos.x, pos.y);
+            ctx.stroke();
+            
+            checkSecrets();
+        }
+
+        function stopDrawing() {
+            if (isDrawing && currentPath.length > 0) {
+                allPaths.push(currentPath);
+            }
+            isDrawing = false;
+        }
+
+        function checkSecrets() {
+            if (hasRobinAppeared || currentPath.length < 30) return;
+            
+            const xs = currentPath.map(p => p.x);
+            const ys = currentPath.map(p => p.y);
+            const w = Math.max(...xs) - Math.min(...xs);
+            const h = Math.max(...ys) - Math.min(...ys);
+
+            // If user draws a roughly circular area
+            if (w > 60 && h > 60 && Math.abs(w - h) < 40) {
+                hasRobinAppeared = true;
+                robin.style.opacity = '1';
+                robin.style.left = (Math.min(...xs) + w/2 - 25) + 'px';
+                robin.style.top = (Math.min(...ys) + h/2 - 25) + 'px';
+            }
+        }
+
+        function toggleSunrise() {
+            document.body.classList.toggle('sunrise-mode');
+        }
+
+        function exportSVG() {
+            if (allPaths.length === 0) return alert("Draw something in the frost first!");
+            
+            let svgContent = `<svg viewBox="0 0 ${canvas.width} ${canvas.height}" xmlns="http://www.w3.org/2000/svg">`;
+            svgContent += `<rect width="100%" height="100%" fill="#1a0f0a"/>`;
+            
+            allPaths.forEach(path => {
+                const d = path.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(' ');
+                svgContent += `<path d="${d}" fill="none" stroke="#ffcc00" stroke-width="4" stroke-linecap="round" opacity="0.8"/>`;
+            });
+            
+            svgContent += `</svg>`;
+
+            const blob = new Blob([svgContent], {type: 'image/svg+xml'});
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = 'lokis-frost-card.svg';
+            link.click();
+        }
+
+        canvas.addEventListener('mousedown', startDrawing);
+        canvas.addEventListener('mousemove', draw);
+        window.addEventListener('mouseup', stopDrawing);
+        canvas.addEventListener('touchstart', startDrawing, {passive: false});
+        canvas.addEventListener('touchmove', draw, {passive: false});
+        canvas.addEventListener('touchend', stopDrawing);
+
+        window.addEventListener('resize', init);
+        init();
+    </script>
+</body>
+</html>

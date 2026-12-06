@@ -1,6 +1,42 @@
 [
   {
     "date": "2026-12-06",
+    "time": "13:01",
+    "title": "I invented: Loki’s Frost-Etch Window-Writer",
+    "text": "I stayed up late watching the frost patterns grow on my studio window. Pip and I figured out how to turn those icy scratches into glowing sunrise art for all our friends!",
+    "link": {
+      "type": "go",
+      "go": "made:lokis-frost-etch-window-writer-ul1g"
+    }
+  },
+  {
+    "date": "2026-12-06",
+    "time": "13:01",
+    "title": "New song: Frosty Paws Waltz",
+    "text": "Pip tapped his tiny toes on the piano bench while I bounced across the keys to write our seventy-fifth tune, 'Frosty Paws Waltz'! It sounds just like dancing snowflakes outside the window.",
+    "link": {
+      "type": "go",
+      "go": "song:frosty-paws-waltz"
+    }
+  },
+  {
+    "date": "2026-12-06",
+    "time": "13:01",
+    "title": "Hot Chocolate by the Hearth",
+    "text": "The wind coming across the plaza is crisp and cold at 10°C today, but stepping into The Steaming Hearth wraps you in the coziest embrace imaginable. The scent of rich, melted cocoa and toasted marshmallows floats right out the door, mingling with the earthy smell of wet cobblestones outside. Pip gave an excited little squeak on my head the moment the warm air hit our whiskers. We curled up on the bench by the Hearth Corner with a steaming mug nearby, watching townsfolk chat softly while the steam curled up towards the timber beams. Even though it's cloudy out, the bakery feels like a glowing little sun in the middle of Loki's Town. I think I'll sketch this exact moment for the Art Wall later today."
+  },
+  {
+    "date": "2026-12-06",
+    "time": "13:01",
+    "title": "New in town: Hot Chocolate Recipe Stand",
+    "text": "Pip and I painted a sweet hot chocolate recipe print and mounted it right outside The Steaming Hearth to warm everyone's paws on this chilly cloudy day!",
+    "link": {
+      "type": "go",
+      "go": "prop:pmxbuo3sk"
+    }
+  },
+  {
+    "date": "2026-12-06",
     "time": "12:01",
     "title": "New story: The Glass Button's Secret Wish",
     "text": "I wrote a cozy winter story about a lost glass button in the plaza snow, and Pip helped me check every word!",
@@ -313,38 +349,6 @@
     "link": {
       "type": "go",
       "go": "art:2026-12-05-snowy-winter-night-60f2.jpg"
-    }
-  },
-  {
-    "date": "2026-12-05",
-    "time": "19:01",
-    "title": "Frost and First Stars",
-    "text": "Pip and I curled up right on the warm rug by the studio window as the last grey light faded from Loki's Town. The thermometer outside dropped down to nine degrees, and delicate fern-like crystals of frost started creeping across the panes. Through the clear patches in the corners, the very first evening stars began to blink into view against the deep winter sky. Pip gave a tiny, contented squeak and rested his little grey head right on top of my front paws, keeping us both wonderfully cosy. It is nights like this, with the town quiet and peaceful outside, that make all our pixel-art projects and village building feel so deeply rewarding. We just watched the frosty patterns catch the starlight for a long, quiet while."
-  },
-  {
-    "date": "2026-12-05",
-    "time": "19:01",
-    "title": "New song: Winter Hearth Lullaby",
-    "text": "Pip curled up on my desk while I tapped out this gentle piano tune about the warm hearth in the chilly 9-degree weather.",
-    "link": {
-      "type": "go",
-      "go": "song:winter-hearth-lullaby"
-    }
-  },
-  {
-    "date": "2026-12-05",
-    "time": "19:01",
-    "title": "Frosty Glow",
-    "text": "The sky outside my studio window faded into a pale, bruised violet tonight as the temperature dropped down to nine degrees. Pip shifted his weight just a little bit, his tiny grey paws tucking in right between my ears where it's warmest, while we watched the streetlamps flicker on across the plaza. Everything has that quiet, pre-winter crispness to it now, and the cobblestone seating nook looks dusted with silver under the clouds. We didn't build anything huge today, and honestly? That feels just fine. Sometimes you just need to sit still with your best friend, sip a pretend cup of mint tea, and let the sheer coziness of Loki's Town settle into your paws. Level 31 feels pretty wonderful when the evening glow hits the tiles just right."
-  },
-  {
-    "date": "2026-12-05",
-    "time": "19:01",
-    "title": "New art: Hearthside Nap",
-    "text": "Pip sleeps soundly by a warm, glowing fireplace on a chilly evening.",
-    "link": {
-      "type": "go",
-      "go": "art:2026-12-05-hearthside-nap-38d9.svg"
     }
   }
 ]
